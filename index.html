@@ -10,10 +10,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E">
 <!-- HiroDesk 入口ページ（公開版）　絵：ChatGPT　組み立て：Claude　企画：Hiro -->
 <style>
-:root{--bg:#F6F2E9;--card:#FFFDF8;--text:#40464D;--head:#2B3640;--sub:#6A7078;--line:#DDD6C8;--accent:#A8606B;--accent2:#5E8389;
- --chipbg:rgba(255,253,248,.92);--chipOn:#3F6E55;--chipOff:#8A6A2A;--shadow:0 1px 6px rgba(70,60,40,.10);--hover:0 6px 18px rgba(70,60,40,.18)}
+:root{--bg:#CFE3F1;--card:#E7F1F8;--text:#3A444E;--head:#22313F;--sub:#526475;--line:#B3CDDF;--accent:#A8606B;--accent2:#3F7896;
+ --chipbg:rgba(231,241,248,.94);--chipOn:#3F6E55;--chipOff:#8A6A2A;--shadow:0 1px 6px rgba(70,60,40,.10);--hover:0 6px 18px rgba(70,60,40,.18)}
 [data-theme=dark]{--bg:#111926;--card:#1A2433;--text:#D9DEE5;--head:#F0F2F5;--sub:#A3ADBA;--line:#34435A;--accent:#D39AA5;--accent2:#8FB7BD;
  --chipbg:rgba(20,28,40,.88);--chipOn:#8FD3AE;--chipOff:#E3C77E;--shadow:none;--hover:0 0 0 2px #5d7391}
+/* SKY-LIGHT-20261201 Hiro「明るい方は、白いベージュでなく薄い水色。空の中を漂っているような感じに。まぶしくないように」 */
+html[data-theme=light] body{background:
+ radial-gradient(ellipse 380px 90px at 12% 16%,rgba(255,255,255,.55),transparent 70%),
+ radial-gradient(ellipse 300px 70px at 20% 20%,rgba(255,255,255,.4),transparent 70%),
+ radial-gradient(ellipse 460px 100px at 82% 34%,rgba(255,255,255,.5),transparent 70%),
+ radial-gradient(ellipse 320px 80px at 70% 40%,rgba(255,255,255,.35),transparent 70%),
+ radial-gradient(ellipse 420px 90px at 30% 68%,rgba(255,255,255,.45),transparent 70%),
+ radial-gradient(ellipse 360px 80px at 88% 86%,rgba(255,255,255,.45),transparent 70%),
+ linear-gradient(180deg,#B9D5EA 0%,#CDE2F0 45%,#DCEBF4 100%);background-attachment:fixed}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Noto Sans JP","Yu Gothic UI","Hiragino Sans","Meiryo",sans-serif}
 a{color:inherit;text-decoration:none}
