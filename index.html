@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HiroDesk｜大人から子どもまで楽しめる、学びのホームページ</title>
+<meta name="description" content="大人から子どもまで楽しめる、学びのホームページです。地震と地球、世界の地図、星と惑星、元素、野鳥、空と海、乗りつぎ予報など。AIと一緒に作っています。">
+<link rel="canonical" href="https://hirodesk.jp/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="HiroDesk"><meta property="og:title" content="HiroDesk｜大人から子どもまで楽しめる、学びのホームページ">
+<meta property="og:description" content="大人から子どもまで楽しめる、学びのホームページです。地震と地球、世界の地図、星と惑星、元素、野鳥、空と海、乗りつぎ予報など。AIと一緒に作っています。">
+<meta property="og:url" content="https://hirodesk.jp/"><meta property="og:image" content="https://hirodesk.jp/img/head_light.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E">
+<!-- HiroDesk 入口ページ（公開版）　絵：ChatGPT　組み立て：Claude　企画：Hiro -->
+<style>
+:root{--bg:#F6F2E9;--card:#FFFDF8;--text:#40464D;--head:#2B3640;--sub:#6A7078;--line:#DDD6C8;--accent:#A8606B;--accent2:#5E8389;
+ --chipbg:rgba(255,253,248,.92);--chipOn:#3F6E55;--chipOff:#8A6A2A;--shadow:0 1px 6px rgba(70,60,40,.10);--hover:0 6px 18px rgba(70,60,40,.18)}
+[data-theme=dark]{--bg:#111926;--card:#1A2433;--text:#D9DEE5;--head:#F0F2F5;--sub:#A3ADBA;--line:#34435A;--accent:#D39AA5;--accent2:#8FB7BD;
+ --chipbg:rgba(20,28,40,.88);--chipOn:#8FD3AE;--chipOff:#E3C77E;--shadow:none;--hover:0 0 0 2px #5d7391}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Noto Sans JP","Yu Gothic UI","Hiragino Sans","Meiryo",sans-serif}
+a{color:inherit;text-decoration:none}
+.min{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+#bar{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
+#bar .wrap{display:flex;align-items:center;gap:6px;height:46px}
+#bar .logo{font-size:22px;font-weight:800;color:var(--head);letter-spacing:.5px}
+#bar .logo b{color:var(--accent)}
+#bar .tag{font-size:12px;letter-spacing:.2em;color:var(--sub);margin:4px 16px 0 8px}
+#bar nav{display:flex;gap:2px;flex:1;flex-wrap:wrap}
+#bar nav a{padding:4px 12px;border-radius:999px;font-weight:600;font-size:15px}
+#bar nav a:hover{background:var(--bg)}
+#theme{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#theme button{border:0;background:transparent;color:var(--text);font:inherit;font-size:13px;padding:4px 10px;cursor:pointer}
+#theme button.on{background:var(--accent2);color:#fff;font-weight:700}
+[data-theme=dark] #theme button.on{color:#10202a}
+#hero{display:grid;grid-template-columns:54% 1fr;gap:26px;align-items:center;padding-top:12px}
+#hero .pic{border-radius:14px;overflow:hidden;aspect-ratio:3/1;background:var(--line);box-shadow:var(--shadow)}
+#hero .pic img{width:100%;height:100%;object-fit:cover;display:block}
+#hero .pic .dk,[data-theme=dark] #hero .pic .lt{display:none}
+[data-theme=dark] #hero .pic .dk{display:block}
+#hero .en{font-size:12px;letter-spacing:.28em;color:var(--accent2);font-weight:700}
+#hero h1{margin:4px 0 8px;font-size:29px;line-height:1.45;color:var(--head);font-weight:600;letter-spacing:.02em}
+#hero h1 em{font-style:normal;color:var(--accent)}
+#hero p{margin:0;font-size:15.5px;color:var(--sub);line-height:1.75}
+.sec{margin-top:10px}
+.sec>summary{list-style:none;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;color:var(--head);padding:2px 0 6px;cursor:default}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary small{font:700 11px/1 "Yu Gothic UI","Meiryo",sans-serif;letter-spacing:.22em;color:var(--accent2)}
+.sec>summary::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.door{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+a.door[href]:hover{transform:translateY(-3px);box-shadow:var(--hover)}
+a.door[href]:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.door .pic{position:relative;height:104px;overflow:hidden;background:var(--line)}
+.door .pic svg,.door .pic img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.door .pic img{object-fit:cover}
+.door .pic img[src*="door_bus"]{object-position:50% 78%}.door .pic img[src*="door_sky"]{object-position:50% 12%}.door .pic img[src*="door_earth"]{object-position:50% 30%}
+.door .pic img[src*="door_star"]{object-position:50% 22%}.door .pic img[src*="door_bird"]{object-position:50% 34%}.door .pic img[src*="door_art"]{object-position:50% 46%}.door .pic img[src*="door_element"]{object-position:50% 42%}
+[data-theme=dark] .door .pic img,[data-theme=dark] .door .pic svg{filter:brightness(.8) saturate(.88)}
+.chip{position:absolute;left:8px;top:8px;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--chipbg);color:var(--chipOff)}
+.chip.on{color:var(--chipOn)}
+.door .tx{padding:7px 14px 10px;position:relative}
+.door .en{font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--accent2)}
+.door .n{font-size:20px;font-weight:800;color:var(--head);line-height:1.75;letter-spacing:.03em}
+.door .n rt{font-size:9.5px;font-weight:500;color:var(--sub);letter-spacing:0}
+.door .q{font-size:14.5px;color:var(--sub);line-height:1.5}
+.door .go{position:absolute;right:12px;bottom:9px;font-size:20px;font-weight:800;color:var(--accent)}
+.door.wait{opacity:.86;cursor:default}
+#tools .row{grid-template-columns:1fr 1fr}
+#tools .door{display:grid;grid-template-columns:150px 1fr;align-items:stretch}
+#tools .door .pic{height:auto;min-height:92px}
+#tools .door .tx{padding:10px 16px}
+#tools .door .n{font-size:19px}
+#foot{margin-top:12px;padding-top:10px;padding-bottom:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub);display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+#foot b{color:var(--head);font-weight:700}
+@media (max-width:980px){.row{grid-template-columns:1fr 1fr}#hero{grid-template-columns:1fr;gap:10px}#hero h1{font-size:25px}}
+@media (max-width:640px){.wrap{padding:0 12px}#bar nav,#bar .tag{display:none}#bar .logo{flex:1}
+ #hero h1{font-size:22px}#hero p{font-size:14.5px}
+ .row,#tools .row{grid-template-columns:1fr;gap:9px}
+ .door,#tools .door{display:grid;grid-template-columns:112px 1fr}.door .pic{height:auto;min-height:86px}
+ .sec>summary{cursor:pointer}.door .q{padding-right:20px}
+ .sec>summary::after{content:"とじる";flex:none;white-space:nowrap;height:auto;background:none;margin-left:auto;font:600 12.5px/1 "Yu Gothic UI","Meiryo",sans-serif;color:var(--sub)}
+ .sec:not([open])>summary::after{content:"ひらく"}
+ #foot{grid-template-columns:1fr}}
+</style></head><body>
+<div id="bar"><div class="wrap">
+ <a class="logo" href="#top">Hiro<b>Desk</b></a><span class="tag">まなびの入口</span>
+ <nav><a href="#s1">地球と宇宙</a><a href="#s2">身のまわり</a><a href="#tools">道具</a><a href="#contact">お問い合わせ</a></nav>
+ <div id="theme"><button data-t="light">明るい</button><button data-t="dark">暗い</button><button data-t="auto">自動</button></div>
+</div></div>
+<div class="wrap">
+<div id="hero">
+ <div class="pic"><img class="lt" src="img/head_light.jpg?v=1" alt="地球と、バスや電車、飛行機、船のある風景の絵"><img class="dk" src="img/head_dark.jpg?v=1" alt="夜の地球と、乗りもののある風景の絵"></div>
+ <div><div class="en">LEARNING FOR EVERYONE</div>
+  <h1 id="top" class="min">大人から子どもまで楽しめる、<br><em>学び</em>のホームページです。</h1>
+  <p>勉強や調べもののお役に立てば、うれしいです。<br>気になる絵を押すと、そのページへ行けます。</p></div>
+</div>
+
+<details class="sec" id="s1" open><summary class="min">地球と宇宙をしらべる<small>EARTH &amp; SPACE</small></summary>
+<div class="row">
+ <a class="door wait" data-href=""><div class="pic"><img src="img/door_earth.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">準備中</span></div>
+  <div class="tx"><div class="en">EARTHQUAKE</div><div class="n"><ruby>地震<rt>じしん</rt></ruby>と<ruby>地球<rt>ちきゅう</rt></ruby></div><div class="q">地面は、どうしてゆれるの？</div><span class="go"></span></div></a>
+ <a class="door wait" data-href=""><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#E9E1CF"/><path d="M28 30l35-8 34 8 35-8v50l-35 8-34-8-35 8z" fill="#F7F1E1" stroke="#B9A98A" stroke-width="2" stroke-linejoin="round"/><path d="M63 22v50M97 30v50" stroke="#B9A98A"/><path d="M38 42c6-5 13-3 15 2s-4 8-2 13-7 9-11 4-6-14-2-19zM72 38c7-3 15 0 17 6s-6 7-5 13-9 6-13 0-4-16 1-19zM106 44c5-4 12-2 14 3s-3 10-8 11-9-9-6-14z" fill="#A9BFA0"/><circle cx="124" cy="74" r="13" fill="#FFFDF8" stroke="#8C7A5A" stroke-width="2"/><path d="M124 64l4 10-4 10-4-10z" fill="#B5646E"/><path d="M124 74l4 0-4 10-4-10z" fill="#6A7078"/></svg><img src="img/door_map.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">準備中</span></div>
+  <div class="tx"><div class="en">WORLD MAP</div><div class="n"><ruby>世界<rt>せかい</rt></ruby>の<ruby>地図<rt>ちず</rt></ruby></div><div class="q">いちばん深い海は、どこ？</div><span class="go"></span></div></a>
+ <a class="door wait" data-href=""><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#2C3A57"/><g fill="#F3E9C6"><circle cx="22" cy="18" r="1.6"/><circle cx="48" cy="34" r="1.1"/><circle cx="70" cy="14" r="1.4"/><circle cx="92" cy="26" r="1"/><circle cx="136" cy="16" r="1.6"/><circle cx="148" cy="44" r="1.1"/><circle cx="30" cy="52" r="1"/><circle cx="118" cy="62" r="1.2"/></g><g transform="rotate(-18 104 42)"><ellipse cx="104" cy="42" rx="27" ry="7" fill="none" stroke="#EADDBB" stroke-width="2.4"/><circle cx="104" cy="42" r="14" fill="#D9C39A"/><path d="M78 43a27 7 0 0 0 52 0" fill="none" stroke="#EADDBB" stroke-width="2.4"/></g><path d="M0 84c30-14 60-16 90-8s50 4 70-4v28H0z" fill="#1F2A40"/><path d="M36 76l16-12" stroke="#C9D3E2" stroke-width="4" stroke-linecap="round"/><path d="M42 72l-5 14M42 72l6 13" stroke="#C9D3E2" stroke-width="1.6"/></svg><img src="img/door_star.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">準備中</span></div>
+  <div class="tx"><div class="en">STARS &amp; PLANETS</div><div class="n"><ruby>星<rt>ほし</rt></ruby>と<ruby>惑星<rt>わくせい</rt></ruby></div><div class="q">いま、土星はどこにいる？</div><span class="go"></span></div></a>
+ <a class="door wait" data-href=""><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#E6E2EC"/><ellipse cx="80" cy="84" rx="58" ry="7" fill="#D3CCDD"/><path d="M52 82l-8-34 12-18 12 18-6 34z" fill="#B9A6D3" stroke="#8E7BAE" stroke-width="1.5" stroke-linejoin="round"/><path d="M56 30v52" stroke="#8E7BAE"/><path d="M78 84l-6-46 12-22 12 22-6 46z" fill="#DAD2EA" stroke="#8E7BAE" stroke-width="1.5" stroke-linejoin="round"/><path d="M84 16v68" stroke="#8E7BAE"/><path d="M104 83l-4-28 10-14 10 14-5 28z" fill="#A9C7CF" stroke="#6E98A2" stroke-width="1.5" stroke-linejoin="round"/><path d="M110 41v42" stroke="#6E98A2"/><path d="M30 84l-3-14 8-9 8 9-3 14z" fill="#EDE2C4" stroke="#B9A56F" stroke-width="1.5" stroke-linejoin="round"/></svg><img src="img/door_element.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">準備中</span></div>
+  <div class="tx"><div class="en">ELEMENTS</div><div class="n"><ruby>元素<rt>げんそ</rt></ruby></div><div class="q">石や水は、何からできている？</div><span class="go"></span></div></a>
+</div></details>
+
+<details class="sec" id="s2" open><summary class="min">身のまわりで見つける<small>LIFE &amp; TRAVEL</small></summary>
+<div class="row">
+ <a class="door wait" data-href=""><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#E3EBDD"/><path d="M0 72c40-6 80-2 160-14" fill="none" stroke="#8A7458" stroke-width="5" stroke-linecap="round"/><path d="M112 62c8-8 18-8 22-14" fill="none" stroke="#8A7458" stroke-width="3" stroke-linecap="round"/><ellipse cx="128" cy="44" rx="7" ry="4" fill="#B7C9A4" transform="rotate(-30 128 44)"/><ellipse cx="76" cy="52" rx="22" ry="15" fill="#A9BE7A"/><ellipse cx="72" cy="58" rx="15" ry="9" fill="#EFEAD8"/><circle cx="58" cy="42" r="11" fill="#A9BE7A"/><circle cx="55" cy="40" r="4" fill="#FFFDF8"/><circle cx="55" cy="40" r="2" fill="#2B3640"/><path d="M47 43l-8 2 8 3z" fill="#5E5A4E"/><path d="M96 50l20-6-16 14z" fill="#8FA765"/><path d="M70 66v6M78 66v6" stroke="#6A7078" stroke-width="1.6"/></svg><img src="img/door_bird.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">準備中</span></div>
+  <div class="tx"><div class="en">WILD BIRDS</div><div class="n"><ruby>野鳥<rt>やちょう</rt></ruby></div><div class="q">庭に来た鳥の名前は？</div><span class="go"></span></div></a>
+ <a class="door wait" data-href=""><div class="pic"><img src="img/door_sky.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">準備中</span></div>
+  <div class="tx"><div class="en">SKY &amp; SEA</div><div class="n"><ruby>空<rt>そら</rt></ruby>と<ruby>海<rt>うみ</rt></ruby></div><div class="q">あの飛行機は、どこへ行くの？</div><span class="go"></span></div></a>
+ <a class="door wait" data-href="https://root5963.github.io/noritsugi-yoho/"><div class="pic"><img src="img/door_bus.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">準備中</span></div>
+  <div class="tx"><div class="en">TRANSFER</div><div class="n"><ruby>乗<rt>の</rt></ruby>りつぎ<ruby>予報<rt>よほう</rt></ruby></div><div class="q">次のバスに、間に合うかな？</div><span class="go"></span></div></a>
+ <a class="door wait" data-href=""><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#EBE5DA"/><rect y="78" width="160" height="22" fill="#D8CDB9"/><path d="M0 78h160" stroke="#B9A98A"/><rect x="16" y="22" width="36" height="42" fill="#DCE6EE" stroke="#A68B5B" stroke-width="3"/><path d="M19 56c8-10 14-4 18-10s8-2 12 2v13H19z" fill="#A9BFA0"/><rect x="64" y="16" width="34" height="48" fill="#E9DFCB" stroke="#A68B5B" stroke-width="3"/><circle cx="81" cy="36" r="8" fill="#D9A9A0"/><path d="M68 61c4-12 22-12 26 0z" fill="#9FB3C2"/><rect x="110" y="26" width="36" height="34" fill="#D9E3D4" stroke="#A68B5B" stroke-width="3"/><path d="M113 52l10-12 8 8 6-6 6 10v5h-30z" fill="#8FA9B5"/><rect x="58" y="84" width="46" height="5" rx="2" fill="#8C7A5A"/><path d="M62 89v7M100 89v7" stroke="#8C7A5A" stroke-width="2"/></svg><img src="img/door_art.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">準備中</span></div>
+  <div class="tx"><div class="en">MUSEUM</div><div class="n"><ruby>美術館<rt>びじゅつかん</rt></ruby></div><div class="q">世界の絵を、歩いて見てみよう</div><span class="go"></span></div></a>
+</div></details>
+
+<details class="sec" id="tools" open><summary class="min">このサイトを作っている道具<small>ABOUT</small></summary>
+<div class="row">
+ <a class="door wait" data-href=""><div class="pic"><img src="img/door_desk.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">準備中</span></div>
+  <div class="tx"><div class="en">HIRODESK</div><div class="n">HiroDeskとは</div><div class="q">AIが自宅のパソコンを安全に動かす道具です。このサイトも、その道具で作っています。</div><span class="go"></span></div></a>
+ <a class="door wait" id="contact" data-href="https://forms.gle/SxUtHP31G2AVzBLK8"><div class="pic"><img src="img/door_letter.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">準備中</span></div>
+  <div class="tx"><div class="en">CONTACT</div><div class="n">お<ruby>問<rt>と</rt></ruby>い<ruby>合<rt>あ</rt></ruby>わせ</div><div class="q">ご意見・ご質問・「使ってみたい」は、こちらからどうぞ。</div><span class="go"></span></div></a>
+</div></details>
+
+<div id="foot">
+ <div><b>このサイトについて</b>　個人が趣味で作り、無料で公開しています。広告はありません。</div>
+ <div><b>ご注意</b>　地震のページは予知ではありません。予報は、当たることをお約束するものではありません。</div>
+ <div><b>出典</b>　使っているデータの出どころは、それぞれのページに書いています。</div>
+ <div><b>つくり</b>　絵：ChatGPT　／　組み立て：Claude　／　企画：Hiro</div>
+ <div><b>個人情報</b>　このページでは、アクセス解析や広告のしくみを使っていません。お問い合わせはGoogleフォームで受け取り、お返事のためだけに使います。</div>
+ <div><b>絵について</b>　絵はAI（ChatGPT）で作ったものです。実在の場所や作品を写したものではありません。</div>
+</div>
+</div>
+<script>
+"use strict";
+(function(){
+  const R=document.documentElement,B=[...document.querySelectorAll("#theme button")];
+  const Q=new URLSearchParams(location.search);
+  let t="light";try{t=localStorage.getItem("hd_theme")||"light"}catch(e){}
+  if(Q.get("theme"))t=Q.get("theme");
+  function apply(v){t=v;const dark=v==="dark"||(v==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+    R.dataset.theme=dark?"dark":"light";B.forEach(b=>b.classList.toggle("on",b.dataset.t===v));try{localStorage.setItem("hd_theme",v)}catch(e){}}
+  B.forEach(b=>b.onclick=()=>apply(b.dataset.t));apply(t);
+  // 行き先が決まっている扉だけ押せるようにする（data-href に住所を入れると開く）
+  document.querySelectorAll("a.door").forEach(a=>{const h=a.dataset.href,c=a.querySelector(".chip");
+    if(h){const out=/^https?:/.test(h);a.href=h;if(out){a.target="_blank";a.rel="noopener"}a.classList.remove("wait");a.querySelector(".go").textContent="›";
+      c.textContent=chr(20844)+chr(38283)+chr(20013);c.className="chip on"}
+    else a.addEventListener("click",e=>e.preventDefault())});
+  // 携帯では、たたんで見られる。パソコンでは、いつも開いたまま
+  const wide=()=>window.innerWidth>640;
+  document.querySelectorAll("details.sec>summary").forEach(s=>s.addEventListener("click",e=>{if(wide())e.preventDefault()}));
+})();
+</script>
+</body></html>
