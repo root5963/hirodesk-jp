@@ -80,6 +80,11 @@ a.door[href]:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
  .sec>summary::after{content:"とじる";flex:none;white-space:nowrap;height:auto;background:none;margin-left:auto;font:600 12.5px/1 "Yu Gothic UI","Meiryo",sans-serif;color:var(--sub)}
  .sec:not([open])>summary::after{content:"ひらく"}
  #foot{grid-template-columns:1fr}}
+#place{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;padding:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14.5px}
+#place .pl-l{font-weight:700;color:var(--head)}
+#place select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+#place label{display:flex;align-items:center;gap:5px;cursor:pointer}
+#plNote{color:var(--sub);font-size:13px}
 </style></head><body>
 <div id="bar"><div class="wrap">
  <a class="logo" href="#top">Hiro<b>Desk</b></a><span class="tag">まなびの入口</span>
@@ -93,6 +98,8 @@ a.door[href]:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
   <h1 id="top" class="min">大人から子どもまで楽しめる、<br><em>学び</em>のホームページです。</h1>
   <p>勉強や調べもののお役に立てば、うれしいです。<br>気になる絵を押すと、そのページへ行けます。</p></div>
 </div>
+
+<div id="place"><span class="pl-l">あなたの地域</span><select id="plSel" aria-label="都道府県をえらぶ"></select><label><input type="checkbox" id="plFix"> この地域に固定する</label><span id="plNote"></span></div>
 
 <details class="sec" id="s1" open><summary class="min">地球と宇宙をしらべる<small>EARTH &amp; SPACE</small></summary>
 <div class="row">
@@ -131,7 +138,7 @@ a.door[href]:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
  <div><b>ご注意</b>　地震のページは予知ではありません。予報は、当たることをお約束するものではありません。</div>
  <div><b>出典</b>　使っているデータの出どころは、それぞれのページに書いています。</div>
  <div><b>つくり</b>　絵：ChatGPT　／　組み立て：Claude　／　企画：Hiro</div>
- <div><b>個人情報</b>　このページでは、アクセス解析や広告のしくみを使っていません。お問い合わせはGoogleフォームで受け取り、お返事のためだけに使います。</div>
+ <div><b>個人情報</b>　このページでは、広告やアクセス解析のしくみを使っていません。地域を出すために、インターネットの住所（IPアドレス）からおおよその場所を外部サービス（GeoJS）に問い合わせます。えらんだ地域は、この端末の中だけに保存します。お問い合わせはGoogleフォームで受け取り、お返事のためだけに使います。</div>
  <div><b>絵について</b>　絵はAI（ChatGPT）で作ったものです。実在の場所や作品を写したものではありません。</div>
 </div>
 </div>
@@ -153,6 +160,29 @@ a.door[href]:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
   // 携帯では、たたんで見られる。パソコンでは、いつも開いたまま
   const wide=()=>window.innerWidth>640;
   document.querySelectorAll("details.sec>summary").forEach(s=>s.addEventListener("click",e=>{if(wide())e.preventDefault()}));
+})();
+</script>
+<script>
+"use strict";
+// 地域えらび：(1)固定した地域 (2)インターネットの住所（IPアドレス）からのおおよその場所 (3)自分でえらぶ。ほかのページは localStorage「hd_place」か sessionStorage「hd_place_now」を読む。
+(function(){
+  var P="北海道,青森県,岩手県,宮城県,秋田県,山形県,福島県,茨城県,栃木県,群馬県,埼玉県,千葉県,東京都,神奈川県,新潟県,富山県,石川県,福井県,山梨県,長野県,岐阜県,静岡県,愛知県,三重県,滋賀県,京都府,大阪府,兵庫県,奈良県,和歌山県,鳥取県,島根県,岡山県,広島県,山口県,徳島県,香川県,愛媛県,高知県,福岡県,佐賀県,長崎県,熊本県,大分県,宮崎県,鹿児島県,沖縄県".split(",");
+  var R="hokkaido,aomori,iwate,miyagi,akita,yamagata,fukushima,ibaraki,tochigi,gunma,saitama,chiba,tokyo,kanagawa,niigata,toyama,ishikawa,fukui,yamanashi,nagano,gifu,shizuoka,aichi,mie,shiga,kyoto,osaka,hyogo,nara,wakayama,tottori,shimane,okayama,hiroshima,yamaguchi,tokushima,kagawa,ehime,kochi,fukuoka,saga,nagasaki,kumamoto,oita,miyazaki,kagoshima,okinawa".split(",");
+  var sel=document.getElementById("plSel"),fix=document.getElementById("plFix"),note=document.getElementById("plNote");
+  sel.innerHTML='<option value="">えらんでください</option>'+P.map(function(x){return '<option>'+x+'</option>'}).join("");
+  function say(s){note.textContent=s}
+  function load(){try{return JSON.parse(localStorage.getItem("hd_place")||"null")}catch(e){return null}}
+  function set(pref,fixed,how){window.HD_PLACE={pref:pref,fixed:fixed,how:how};
+    try{if(fixed)localStorage.setItem("hd_place",JSON.stringify({pref:pref,fixed:true}));else localStorage.removeItem("hd_place");sessionStorage.setItem("hd_place_now",pref||"")}catch(e){}}
+  var NG="場所が分かりませんでした。左から えらんでください。",s=load();
+  if(s&&s.pref&&P.indexOf(s.pref)>=0){sel.value=s.pref;fix.checked=true;set(s.pref,true,"fixed");say("固定した地域を使っています。")}
+  else{say("おおよその場所を調べています…");var done=false,tm=setTimeout(function(){if(!done){done=true;say(NG)}},5000);
+    fetch("https://get.geojs.io/v1/ip/geo.json").then(function(r){return r.json()}).then(function(g){if(done)return;done=true;clearTimeout(tm);
+      var k=String(g.region||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ prefecture| ken| fu| to/g,"").trim(),i=R.indexOf(k);
+      if(g.country_code==="JP"&&i>=0){sel.value=P[i];set(P[i],false,"ip");say("インターネットの住所から出した、おおよその場所です。ちがうときは えらび直してください。")}else say(NG)
+    }).catch(function(){if(done)return;done=true;clearTimeout(tm);say(NG)})}
+  sel.onchange=function(){var f=fix.checked&&!!sel.value;if(!sel.value)fix.checked=false;set(sel.value,f,"picked");say(f?"この地域に固定しました。次からも ここが出ます。":"えらんだ地域です。固定すると、次からも ここが出ます。")};
+  fix.onchange=function(){if(!sel.value){fix.checked=false;say("先に地域を えらんでください。");return}set(sel.value,fix.checked,"picked");say(fix.checked?"この地域に固定しました。次からも ここが出ます。":"固定を外しました。")};
 })();
 </script>
 </body></html>
