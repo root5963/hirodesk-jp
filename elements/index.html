@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja"><head><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="HiroDesk"><meta name="theme-color" content="#0b0f14"><meta name="darkreader-lock"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>元素の周期表｜HiroDesk</title><meta name="description" content="元素の周期表。分類・電気陰性度・融点などを色で見くらべられます。クイズつき。"><link rel="canonical" href="https://hirodesk.jp/elements/">
+<style>
+html,body{margin:0;height:100%;background:#070a12;color:#dfe6f5;font-family:"Yu Gothic UI","Meiryo",sans-serif}
+#wrap{display:grid;grid-template-columns:1fr 330px;gap:14px;padding:10px 14px;height:100vh;box-sizing:border-box}
+#main{display:flex;flex-direction:column;min-height:0;height:100%}
+h1{font-size:20px;margin:0 12px 0 0;display:inline-block}
+#bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;padding-right:2px}
+button,select{background:#141b2e;color:#dfe6f5;border:1px solid #2c3a5e;border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+button:hover{background:#1e2946}button.on{background:#27407a;border-color:#5b83d8}
+.sl{display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0;color:#b9c6e6}.sl input{flex:1;accent-color:#5b83d8}.sl b{min-width:250px;color:#dfe6f5;font-weight:600}
+#grid{display:grid;grid-template-columns:repeat(18,1fr);grid-template-rows:repeat(7,1fr) 6px repeat(2,1fr);gap:3px;margin-top:4px;flex:1 1 auto;min-height:0}
+.c{position:relative;min-height:0;border-radius:5px;padding:2px 3px;box-sizing:border-box;cursor:pointer;overflow:hidden;transition:opacity .25s,transform .1s;border:1px solid #0000}
+.c:hover{transform:scale(1.12);z-index:2;border-color:#fff}.c.sel{border-color:#fff;box-shadow:0 0 0 2px #fff8}
+.c .z{font-size:min(.62vw,1.05vh);opacity:.85}.c .s{font-size:min(1.22vw,2.15vh);font-weight:700;line-height:1.05}.c .j{font-size:min(.52vw,.95vh);white-space:nowrap;opacity:.9}.c .v{font-size:min(.55vw,.95vh);opacity:.9;position:absolute;right:3px;top:2px}
+.c.dim{opacity:.1}.gap{grid-column:1/-1;height:6px}.lab{font-size:.6vw;color:#8fa3cf;display:flex;align-items:center;justify-content:center;text-align:center}
+#legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;color:#d6def3;margin:4px 0 2px;align-items:center;min-height:22px}
+#legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+#ramp{width:220px;height:12px;border-radius:6px;display:inline-block}
+#exwrap{display:flex;gap:10px;flex:0 0 auto;height:31vh;min-height:190px;margin-top:8px}
+#chart{flex:1 1 auto;min-width:0;height:100%;background:#0d1428;border:1px solid #2c3a5e;border-radius:10px;display:block}
+#ex{flex:0 0 36%;box-sizing:border-box;background:#0d1428;border:1px solid #2c3a5e;border-radius:10px;padding:10px 16px;overflow:auto;font-size:14px;line-height:1.65;color:#e6ecfa}
+#ex h3{margin:0 0 2px;font-size:17px;color:#ffd76a}#ex .one{color:#8ff0b5;font-weight:700;margin-bottom:6px}#ex b{color:#ffffff}
+#ex .tip{margin-top:8px;padding:6px 10px;border-radius:8px;background:#16203a;color:#c9d6f5;font-size:13px}
+#side{background:#0b1020;border:1px solid #2c3a5e;border-radius:12px;padding:12px 14px;align-self:start;margin-top:50px;max-height:calc(100vh - 70px);overflow:auto;box-sizing:border-box}
+#side h2{margin:0;font-size:44px;line-height:1}#side .nm{font-size:18px;margin:2px 0 6px}#side table{width:100%;border-collapse:collapse;font-size:13px}
+#side td{padding:3px 2px;border-bottom:1px solid #1b2440;vertical-align:top}#side td:first-child{color:#8fa3cf;white-space:nowrap;padding-right:8px}
+#bohr{display:block;margin:4px auto}#note{font-size:11.5px;color:#9fadd0;line-height:1.4;margin-top:4px;flex:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#quiz{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:9}
+#qb{background:#0b1020;border:1px solid #2c3a5e;border-radius:14px;padding:22px 26px;width:420px;text-align:center}
+#qq{font-size:40px;font-weight:700;margin:10px 0 14px}#qo button{display:block;width:100%;margin:6px 0;font-size:16px;padding:9px}
+#qo button.ok{background:#1f6b45;border-color:#3fbf7f}#qo button.ng{background:#7a2b2b;border-color:#d86b6b}
+</style></head><body>
+<div id="wrap"><div id="main">
+ <div id="bar"><h1>元素の周期表</h1><span id="modes"></span><button id="bQuiz">クイズ</button></div>
+ <div class="sl"><b id="yl"></b><input id="year" type="range" min="1660" max="2025" value="2025" step="1"></div>
+ <div class="sl" id="tsl"><b id="tl"></b><input id="temp" type="range" min="0" max="6000" value="298" step="1"></div>
+ <div id="legend"></div>
+ <div id="grid"></div>
+ <div id="exwrap"><canvas id="chart"></canvas><div id="ex"></div></div>
+ <div id="note"></div>
+</div>
+<div id="side"><h2 id="ds"></h2><div class="nm" id="dn"></div><canvas id="bohr" width="280" height="280"></canvas><table id="dt"></table></div></div>
+<div id="quiz"><div id="qb"><div id="qh" style="color:#8fa3cf;font-size:13px"></div><div id="qq"></div><div id="qo"></div>
+ <div style="margin-top:12px;display:flex;gap:6px;justify-content:center"><select id="qr"><option value="20">1〜20番</option><option value="36" selected>1〜36番</option><option value="56">1〜56番</option><option value="118">全部</option></select><button id="qx">閉じる</button></div></div></div>
+<script src="elements.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),E=window.ELEMS||[];
+const JP="水素,ヘリウム,リチウム,ベリリウム,ホウ素,炭素,窒素,酸素,フッ素,ネオン,ナトリウム,マグネシウム,アルミニウム,ケイ素,リン,硫黄,塩素,アルゴン,カリウム,カルシウム,スカンジウム,チタン,バナジウム,クロム,マンガン,鉄,コバルト,ニッケル,銅,亜鉛,ガリウム,ゲルマニウム,ヒ素,セレン,臭素,クリプトン,ルビジウム,ストロンチウム,イットリウム,ジルコニウム,ニオブ,モリブデン,テクネチウム,ルテニウム,ロジウム,パラジウム,銀,カドミウム,インジウム,スズ,アンチモン,テルル,ヨウ素,キセノン,セシウム,バリウム,ランタン,セリウム,プラセオジム,ネオジム,プロメチウム,サマリウム,ユウロピウム,ガドリニウム,テルビウム,ジスプロシウム,ホルミウム,エルビウム,ツリウム,イッテルビウム,ルテチウム,ハフニウム,タンタル,タングステン,レニウム,オスミウム,イリジウム,白金,金,水銀,タリウム,鉛,ビスマス,ポロニウム,アスタチン,ラドン,フランシウム,ラジウム,アクチニウム,トリウム,プロトアクチニウム,ウラン,ネプツニウム,プルトニウム,アメリシウム,キュリウム,バークリウム,カリホルニウム,アインスタイニウム,フェルミウム,メンデレビウム,ノーベリウム,ローレンシウム,ラザホージウム,ドブニウム,シーボーギウム,ボーリウム,ハッシウム,マイトネリウム,ダームスタチウム,レントゲニウム,コペルニシウム,ニホニウム,フレロビウム,モスコビウム,リバモリウム,テネシン,オガネソン".split(',');
+E.forEach((e,i)=>e.jp=JP[i]);const BY={};E.forEach(e=>BY[e.s]=e);
+const CAT={'Nonmetal':['非金属','#3f8f5f'],'Noble gas':['貴ガス','#7a5fc7'],'Alkali metal':['アルカリ金属','#c7524f'],'Alkaline earth metal':['アルカリ土類金属','#c98a3a'],'Metalloid':['半金属','#3f8f96'],'Halogen':['ハロゲン','#2f8fcf'],'Post-transition metal':['その他の金属','#6b7a99'],'Transition metal':['遷移金属','#3f5fa8'],'Lanthanide':['ランタノイド','#a8527f'],'Actinide':['アクチノイド','#8f4f9f']};
+const ST={'Gas':'気体','Solid':'固体','Liquid':'液体','Expected to be a Gas':'気体と予想','Expected to be a Solid':'固体と予想'};
+const MODES={cat:{n:'分類'},eneg:{n:'電気陰性度',u:'',d:2},ie:{n:'イオン化エネルギー',u:' eV',d:2},rad:{n:'原子半径',u:' pm',d:0},mp:{n:'融点',u:' K',d:0},bp:{n:'沸点',u:' K',d:0},den:{n:'密度',u:' g/cm³',d:2,log:1},ea:{n:'電子親和力',u:' eV',d:2},state:{n:'状態（温度を変える）'}};
+const HELP={cat:'性質の似た元素が縦（族）に並ぶ。',eneg:'電子を引きつける強さ（ポーリングの値）。右上ほど大きく、貴ガスは値なし。',ie:'原子から電子1個を取り去るのに必要なエネルギー。同じ周期では右ほど大きく、同じ族では下ほど小さい。1 eV = 96.485 kJ/mol。',rad:'ここでの原子半径はファンデルワールス半径（PubChemの値）。教科書の図（共有結合半径など）とは数値が異なる。',mp:'融点（1気圧）。金属ではタングステンが最も高い（データ上の最高は炭素）。',bp:'沸点（1気圧）。',den:'密度（色は対数の目盛り）。気体は非常に小さい。',ea:'原子が電子1個を受け取るときに放出するエネルギー。ハロゲンが大きい。',state:'下の温度スライダーを動かすと、その温度での状態（固体・液体・気体）が変わる。融点・沸点のデータがない元素は灰色。'};
+const RAMP=[[13,8,135],[84,2,163],[139,10,165],[185,50,137],[219,92,104],[244,136,73],[254,188,43],[240,249,33]];
+function ramp(t){t=Math.max(0,Math.min(1,t))*(RAMP.length-1);const i=Math.min(RAMP.length-2,Math.floor(t)),f=t-i,a=RAMP[i],b=RAMP[i+1];return [0,1,2].map(k=>Math.round(a[k]+(b[k]-a[k])*f));}
+const css=c=>'rgb('+c.join(',')+')',lum=c=>(0.299*c[0]+0.587*c[1]+0.114*c[2]);
+function hex(h){return [1,3,5].map(i=>parseInt(h.substr(i,2),16));}
+function pos(z){if(z===1)return[1,1];if(z===2)return[1,18];if(z>=57&&z<=71)return[9,z-54];if(z>=89&&z<=103)return[10,z-86];
+ for(const p of [[3,10,2],[11,18,3],[19,36,4],[37,54,5],[55,86,6],[87,118,7]])if(z>=p[0]&&z<=p[1]){const i=z-p[0],r=p[2];return [r,r<=3?(i<2?i+1:i+11):r<=5?i+1:(i<2?i+1:i-13)];}}
+function fullCfg(e){let c=e.cfg.replace(/\(.*?\)/g,'').trim();const m=c.match(/^\[(\w+)\]/);if(m&&BY[m[1]])c=fullCfg(BY[m[1]])+' '+c.slice(m[0].length);return c;}
+function shells(e){const sh=[];for(const m of fullCfg(e).matchAll(/(\d)([spdf])(\d+)/g)){const n=+m[1];sh[n-1]=(sh[n-1]||0)+(+m[3]);}return sh.map(x=>x||0);}
+let mode='cat',sel=BY.H?1:0,year=2025,temp=298;
+const rng={};for(const k of ['eneg','ie','rad','mp','bp','den','ea']){const v=E.map(e=>e[k]).filter(x=>x!=null&&(k!=='den'||x>0));rng[k]=[Math.min(...v),Math.max(...v)];}
+function tnorm(k,x){const r=rng[k];if(MODES[k].log)return (Math.log(x)-Math.log(r[0]))/(Math.log(r[1])-Math.log(r[0]));return (x-r[0])/(r[1]-r[0]);}
+function stateAt(e,T){if(e.mp==null||e.bp==null)return null;return T<e.mp?'s':T<e.bp?'l':'g';}
+const SC={s:[92,108,140],l:[58,150,255],g:[255,150,80]};
+function colorOf(e){if(mode==='cat')return hex(CAT[e.blk]?CAT[e.blk][1]:'#444444');if(mode==='state'){const s=stateAt(e,temp);return s?SC[s]:[40,44,56];}const x=e[mode];return x==null?[40,44,56]:ramp(tnorm(mode,x));}
+function fmtv(e){if(mode==='cat'||mode==='state')return '';const x=e[mode];if(x==null)return '—';const d=MODES[mode].d;return (mode==='den'&&x<0.01)?x.toExponential(1):x.toFixed(d);}
+function build(){const g=$('grid');g.innerHTML='';const cells={};E.forEach(e=>{const p=pos(e.z),d=document.createElement('div');d.className='c';d.style.gridRow=p[0]>=9?p[0]+0:p[0];d.style.gridColumn=p[1];d.dataset.z=e.z;
+  d.innerHTML='<div class="z">'+e.z+'</div><div class="s">'+e.s+'</div><div class="j">'+e.jp+'</div><div class="v"></div>';d.onclick=()=>{sel=e.z;paint();detail();};g.appendChild(d);cells[e.z]=d;});
+ const gp=document.createElement('div');gp.className='gap';gp.style.gridRow=8;g.appendChild(gp);
+ for(const [r,t,c] of [[6,'57–71',3],[7,'89–103',3],[9,'ランタノイド',1],[10,'アクチノイド',1]]){const l=document.createElement('div');l.className='lab';l.style.gridRow=r;l.style.gridColumn=c===1?'1 / span 2':c;l.textContent=t;g.appendChild(l);}
+ build.cells=cells;const m=$('modes');for(const k in MODES){const b=document.createElement('button');b.textContent=MODES[k].n;b.dataset.k=k;b.title=(EX[k]||{}).one||'';b.onclick=()=>{mode=k;paint();};m.appendChild(b);m.appendChild(document.createTextNode(' '));}}
+function paint(){let known=0;E.forEach(e=>{const d=build.cells[e.z],c=colorOf(e);d.style.background=css(c);d.style.color=lum(c)>150?'#0a0d16':'#f2f5ff';d.querySelector('.v').textContent=fmtv(e);const k=e.yr!=null&&e.yr<=year;if(k)known++;d.classList.toggle('dim',!k);d.classList.toggle('sel',e.z===sel);});
+ document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.k===mode));
+ $('yl').textContent=(year>=2025?'発見年：すべて表示':year+'年までに知られていた元素')+'（'+known+'個）';$('tl').textContent='温度 '+temp+' K（'+(temp-273.15).toFixed(0)+' ℃）';$('tsl').style.display=mode==='state'?'flex':'none';
+ let h='';if(mode==='cat'){for(const k in CAT)h+='<span><i style="background:'+CAT[k][1]+'"></i>'+CAT[k][0]+'</span>';}
+ else if(mode==='state'){const n={s:0,l:0,g:0};E.forEach(e=>{const s=stateAt(e,temp);if(s)n[s]++;});h='<span><i style="background:'+css(SC.s)+'"></i>固体 '+n.s+'</span><span><i style="background:'+css(SC.l)+'"></i>液体 '+n.l+'</span><span><i style="background:'+css(SC.g)+'"></i>気体 '+n.g+'</span><span><i style="background:#282c38"></i>データなし</span>';}
+ else{const r=rng[mode];h='<span>'+r[0]+MODES[mode].u+'</span><span id="ramp" style="background:linear-gradient(90deg,'+RAMP.map(css).join(',')+')"></span><span>'+r[1]+MODES[mode].u+'</span><span><i style="background:#282c38"></i>値なし</span>';}
+ $('legend').innerHTML=h+'<span style="color:#c3cff0">　'+HELP[mode]+'</span>';chart();explain();}
+// 2026-11-22 Hiro: 高校生が読んでわかる説明（ボタンを押すとグラフの右に出る）
+const EX={
+cat:{one:'元素を「性質の似たなかま」に分けた色分けです。',
+ body:'周期表は、<b>縦の列（族）が同じ元素どうしは性質がよく似る</b>ように並んでいます。いちばん外側の電子（最外殻電子）の数が同じだからです。<br>・<b>アルカリ金属</b>（1族）… ナトリウム・カリウムなど。水と激しく反応する。<br>・<b>アルカリ土類金属</b>（2族）… マグネシウム・カルシウムなど。骨や石灰の成分。<br>・<b>遷移金属</b>（3〜12族）… 鉄・銅・金など、身近な金属の多く。<br>・<b>その他の金属</b> … アルミニウム・スズ・鉛など。<br>・<b>半金属</b> … ケイ素など。金属と非金属の中間で、半導体に使われる。<br>・<b>非金属</b> … 水素・炭素・窒素・酸素など。生き物の体の主な材料。<br>・<b>ハロゲン</b>（17族）… フッ素・塩素など。電子を1個受け取りやすく、反応しやすい。<br>・<b>貴ガス</b>（18族）… ヘリウム・ネオンなど。ほとんど反応しない。<br>・<b>ランタノイド・アクチノイド</b> … 下の2段。ネオジム（強力な磁石）、ウラン（原子力）など。',
+ tip:'「分類」には数値がないので、下のグラフは代わりにイオン化エネルギーを表示しています。'},
+eneg:{one:'結びついた相手から、電子を自分の方へ引っぱる強さです。',
+ body:'原子どうしが電子を出し合って結びつく（<b>共有結合</b>）とき、電子は引っぱる力の強い原子の方へかたよります。その強さを数字にしたのが電気陰性度で、単位はありません（ポーリングの値）。<br>・<b>いちばん大きいのはフッ素（3.98）</b>、次が酸素。周期表の<b>右上ほど大きく、左下ほど小さい</b>。<br>・2つの原子の差が大きいほど電子がかたよります。水（H₂O）は酸素が電子を強く引っぱるので、分子の中にプラスとマイナスのかたよりができます。<br>・差がとても大きい（目安 2 くらい以上）と、電子が完全に移って<b>イオン結合</b>になります（例：食塩 NaCl）。<br>・貴ガスはほとんど結合しないので、値がありません。',
+ tip:'グラフでは、各周期の右側（ハロゲン）で高く、左端（アルカリ金属）で低くなります。'},
+ie:{one:'原子から電子を1個むしり取るのに必要なエネルギーです。',
+ body:'電子を1個取られた原子は、プラスの電気を帯びた<b>陽イオン</b>になります。<b>この値が小さいほど電子を手放しやすく、陽イオンになりやすい</b>（＝金属らしい）元素です。単位は eV（電子ボルト）。<br>・<b>いちばん大きいのはヘリウム（約24.6 eV）</b>。貴ガスは電子の並びが安定していて、なかなか電子を手放しません。<br>・<b>アルカリ金属はとても小さい</b>（ナトリウムは約5.1 eV）。だから Na⁺ のような陽イオンになりやすい。<br>・同じ周期では右へ行くほど大きく、同じ族では下へ行くほど小さくなります（電子が原子核から遠くなり、引きとめる力が弱まるため）。',
+ tip:'グラフの「貴ガスで山のてっぺん → 次のアルカリ金属で谷底」のくり返しが、周期表が“周期”表である証拠です。'},
+rad:{one:'原子の大きさ（半径）です。',
+ body:'単位は pm（ピコメートル）。1 pm は 1兆分の1 メートルという、とても小さな長さです。<br>・ここでの値は<b>ファンデルワールス半径</b>：結びついていない原子どうしが、ぶつからずに近づける距離の半分です。教科書によく出る「共有結合半径」とは数値がちがうので注意。<br>・<b>同じ族では下へ行くほど大きい</b>：電子の殻（K殻・L殻・M殻…）が1つずつ増えるから。<br>・<b>同じ周期では右へ行くほど小さくなる傾向</b>：原子核のプラスが増えて、電子を内側へ強く引きよせるから。',
+ tip:'グラフでは、各周期のはじめ（アルカリ金属）が大きな山になります。'},
+mp:{one:'固体がとけて液体になる温度です（1気圧のとき）。',
+ body:'温度の単位は K（ケルビン）。<b>K ＝ ℃ ＋ 273.15</b> で、0 K（−273.15 ℃）はこれ以上冷えない「絶対零度」です。<br>・<b>タングステンはとても高い</b>（約3700 K）ので、昔の電球のフィラメントに使われました。<br>・<b>水銀は約234 K（−39 ℃）</b>でとけるので、ふつうの温度で液体です。<br>・ガリウムは約30 ℃でとけるので、手のひらにのせるととけていきます。<br>・周期表の真ん中（遷移金属）は融点が高く、右端の貴ガスはとても低い。',
+ tip:'元素をクリックすると、右の詳しい表示で ℃ でも見られます。'},
+bp:{one:'液体が沸騰して気体になる温度です（1気圧のとき）。',
+ body:'融点から沸点までのあいだが、その元素が<b>液体でいられる範囲</b>です。単位は K（K ＝ ℃ ＋ 273.15）。<br>・くらべる目安：水（元素ではありません）は 373 K ＝ 100 ℃ で沸騰します。<br>・<b>窒素は約77 K（−196 ℃）</b>。これより冷やすと「液体窒素」になります。<br>・<b>ヘリウムは約4 K</b>で、すべての元素の中でいちばん低い。<br>・金属はたいへん高く、レニウムやタングステンは 5800 K をこえます。',
+ tip:'貴ガスの沸点はとても低く、グラフの谷になります。'},
+den:{one:'1 cm³（1辺 1 cm のサイコロ）あたりの重さ（g）です。',
+ body:'<b>水は約 1 g/cm³</b>。これより大きい固体は水に沈み、小さいものは浮きます。<br>・<b>いちばん重いのはオスミウム（約22.6）</b>。金は19.3、鉄は7.9、アルミニウムは2.7。<br>・<b>リチウムは約0.53</b>で、水に浮く金属です（ただし水と反応します）。<br>・気体はとても軽く、水素は約0.00009 g/cm³。値の差が大きすぎるので、色とグラフは<b>10倍ごとに同じ間隔</b>になる目盛り（対数目盛り）にしています。',
+ tip:'グラフで大きく下にさがっている所は、気体の元素です。'},
+ea:{one:'原子が電子を1個受け取るときに、外へ出すエネルギーです。',
+ body:'電子を1個受け取った原子は、マイナスの電気を帯びた<b>陰イオン</b>になります。<b>この値が大きいほど電子を受け取りやすい</b>元素です。単位は eV。<br>・<b>いちばん大きいのは塩素（約3.6 eV）</b>。ハロゲン（17族）はあと1個で電子の並びが安定するので、とても大きい。だから Cl⁻ のような陰イオンになりやすい。<br>・貴ガスや2族の元素は電子を受け取りにくく、値が0に近いか、データがありません。<br>・<b>イオン化エネルギーとのちがい</b>：イオン化エネルギーは電子を「取られる」とき、電子親和力は電子を「もらう」ときの値です。',
+ tip:'グラフでは、各周期のハロゲンの所が山になります。'},
+state:{one:'その温度で、固体・液体・気体のどれになるかを色で見るモードです。',
+ body:'上の温度スライダーを動かすと、色が変わります。<b>融点より低いと固体、融点と沸点のあいだは液体、沸点より高いと気体</b>です。<br>・はじめの 298 K は 25 ℃（ふつうの部屋の温度）。このとき<b>液体の元素は水銀と臭素の2つだけ</b>です。<br>・温度を上げていくと、金属もとけて液体になり、さらに上げると気体になります。太陽の表面は約5800 K です。<br>・融点・沸点のデータがない元素（原子番号の大きい人工の元素など）は灰色です。',
+ tip:'「状態」には数値がないので、下のグラフは代わりにイオン化エネルギーを表示しています。'}
+};
+function explain(){const x=EX[mode];if(!x)return;$('ex').innerHTML='<h3>'+MODES[mode].n.replace('（温度を変える）','')+'とは</h3><div class="one">'+x.one+'</div><div>'+x.body+'</div>'+(x.tip?'<div class="tip">'+x.tip+'</div>':'');$('ex').scrollTop=0;}
+function row(a,b){return '<tr><td>'+a+'</td><td>'+b+'</td></tr>';}
+const nv=(x,d,u)=>x==null?'—（データなし）':x.toFixed(d)+u;
+function detail(){const e=E[sel-1];if(!e)return;$('ds').textContent=e.s;$('ds').style.color=e.cpk?'#'+(e.cpk==='000000'?'9aa':e.cpk):'#dfe6f5';$('dn').textContent=e.z+'　'+e.jp+'（'+e.en+'）';const sh=shells(e),p=pos(e.z);
+ let h=row('分類',CAT[e.blk]?CAT[e.blk][0]:e.blk)+row('周期・族',(p[0]>=9?(p[0]-3):p[0])+'周期'+(p[0]>=9?'（3族の枠）':'・'+p[1]+'族'))+row('原子量',e.w==null?'—':String(e.w))+row('電子配置',e.cfg.replace('(predicted)','（予想）').replace('(calculated)','（計算）'))+row('殻ごとの電子','KLMNOPQ'.split('').slice(0,sh.length).map((k,i)=>k+sh[i]).join(' '))
+ +row('最外殻の電子',sh[sh.length-1]+' 個')+row('電気陰性度',nv(e.eneg,2,''))+row('イオン化エネルギー',e.ie==null?'—（データなし）':e.ie.toFixed(3)+' eV（'+(e.ie*96.485).toFixed(0)+' kJ/mol）')+row('電子親和力',nv(e.ea,3,' eV'))+row('原子半径',nv(e.rad,0,' pm'))
+ +row('融点',e.mp==null?'—（データなし）':e.mp+' K（'+(e.mp-273.15).toFixed(1)+' ℃）')+row('沸点',e.bp==null?'—（データなし）':e.bp+' K（'+(e.bp-273.15).toFixed(1)+' ℃）')+row('密度',e.den==null?'—（データなし）':e.den+' g/cm³')+row('おもな酸化数',e.ox||'—')+row('常温の状態',ST[e.st]||e.st)+row('発見',e.yr===0?'古代から知られていた':e.yr+'年');
+ $('dt').innerHTML=h;}
+const bc=$('bohr').getContext('2d');
+function bohr(t){const e=E[sel-1];if(!e)return;const sh=shells(e),g=bc,cx=140,cy=140;g.fillStyle='#0b1020';g.fillRect(0,0,280,280);const n=sh.length,r0=20,dr=(128-r0)/Math.max(n,1);
+ const gr=g.createRadialGradient(cx-4,cy-4,2,cx,cy,r0-4);gr.addColorStop(0,'#ffd9a0');gr.addColorStop(1,'#c7524f');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,r0-5,0,7);g.fill();g.fillStyle='#fff';g.font='600 11px Meiryo';g.textAlign='center';g.fillText('+'+e.z,cx,cy+4);
+ sh.forEach((k,i)=>{const r=r0+dr*(i+0.75);g.strokeStyle='#2c3a5e';g.lineWidth=1;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();const sp=(i%2?-1:1)*t*0.0004/(1+i*0.5);for(let j=0;j<k;j++){const a=sp+j/k*Math.PI*2;g.fillStyle=i===n-1?'#ffd76a':'#6fb0ff';g.beginPath();g.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),k>18?2:3,0,7);g.fill();}});
+ g.fillStyle='#6f7fa6';g.font='11px Meiryo';g.fillText('殻ごとの電子数の図（黄色＝最外殻）',cx,274);requestAnimationFrame(bohr);}
+function chart(){const cv=$('chart'),k=(mode==='cat'||mode==='state')?'ie':mode,dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ // 2026-11-22 Hiro: 見やすく（目盛りの数字・周期の帯・太い線と点・貴ガス/アルカリ金属の記号）
+ const L=66,R=14,T=40,B=30,x=z=>L+(z-1)/117*(W-L-R),y=v=>H-B-tnorm(k,v)*(H-T-B),r=rng[k],u=MODES[k].u.trim();
+ const PB=[[1,2],[3,10],[11,18],[19,36],[37,54],[55,86],[87,118]];
+ g.textAlign='center';PB.forEach((p,i)=>{const x0=x(p[0]-0.5),x1=x(p[1]+0.5);if(i%2){g.fillStyle='rgba(120,150,235,0.09)';g.fillRect(x0,T,x1-x0,H-T-B);}
+  g.fillStyle='#9fb2dd';g.font='11px Meiryo';g.fillText(x1-x0>46?'第'+(i+1)+'周期':String(i+1),(x0+x1)/2,T-6);});
+ const ft=v=>Math.abs(v)<0.01&&v!==0?v.toExponential(0):Math.abs(v)<10?v.toFixed(Math.abs(v)<1?2:1):String(Math.round(v));
+ g.font='12px Meiryo';for(let i=0;i<=4;i++){const s=i/4,v=MODES[k].log?Math.exp(Math.log(r[0])+s*(Math.log(r[1])-Math.log(r[0]))):r[0]+s*(r[1]-r[0]),yy=H-B-s*(H-T-B);
+  g.strokeStyle='rgba(170,190,240,0.17)';g.lineWidth=1;g.beginPath();g.moveTo(L,yy);g.lineTo(W-R,yy);g.stroke();g.fillStyle='#cdd8f5';g.textAlign='right';g.fillText(ft(v),L-8,yy+4);}
+ g.textAlign='left';g.font='bold 14px Meiryo';g.fillStyle='#f1f5ff';const ttl=MODES[k].n+(u?'（'+u+'）':'')+'　と　原子番号';g.fillText(ttl,L,18);
+ const tw=g.measureText(ttl).width;g.font='12px Meiryo';g.fillStyle='#aebde6';g.fillText((mode==='cat'||mode==='state')?'※数値がない表示なので、イオン化エネルギーを表示':'周期ごとに同じ形の山と谷がくり返す',L+tw+16,18);
+ g.textAlign='center';g.fillStyle='#cdd8f5';[1,10,18,36,54,86,118].forEach(z=>g.fillText(z,x(z),H-10));g.textAlign='right';g.fillStyle='#8fa3cf';g.fillText('原子番号 →',W-R,H-10);
+ g.strokeStyle='rgba(140,180,255,0.8)';g.lineWidth=2;g.beginPath();let st=false;E.forEach(e=>{const v=e[k];if(v==null||(k==='den'&&v<=0)){st=false;return;}st?g.lineTo(x(e.z),y(v)):g.moveTo(x(e.z),y(v));st=true;});g.stroke();
+ const MARK=new Set([2,10,18,36,54,86,3,11,19,37,55,87]);chart.pts=[];g.textAlign='center';
+ E.forEach(e=>{const v=e[k];if(v==null||(k==='den'&&v<=0))return;const px=x(e.z),py=y(v);chart.pts.push([px,py,e.z]);g.globalAlpha=(e.yr!=null&&e.yr<=year)?1:0.18;g.fillStyle=css(ramp(tnorm(k,v)));g.beginPath();g.arc(px,py,4.5,0,7);g.fill();g.strokeStyle='#0b1020';g.lineWidth=1;g.stroke();
+  if(MARK.has(e.z)&&e.z!==sel){g.font='bold 11px Meiryo';g.fillStyle='#e8eeff';g.fillText(e.s,px,py<T+16?py+16:py-8);}});
+ g.globalAlpha=1;const se=E[sel-1];if(se&&se[k]!=null&&!(k==='den'&&se[k]<=0)){const px=x(se.z),py=y(se[k]);g.beginPath();g.arc(px,py,8,0,7);g.strokeStyle='#ffffff';g.lineWidth=2;g.stroke();g.font='bold 13px Meiryo';g.fillStyle='#ffffff';g.textAlign='left';g.fillText(se.s+'  '+fmtv2(se,k),Math.min(px+11,W-R-90),py<T+20?py+18:py-10);}}
+function fmtv2(e,k){const v=e[k],d=MODES[k].d;return ((k==='den'&&v<0.01)?v.toExponential(1):v.toFixed(d))+MODES[k].u;}
+$('chart').onclick=ev=>{const r=$('chart').getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top;let b=null,bd=400;for(const p of chart.pts||[]){const d=(p[0]-mx)**2+(p[1]-my)**2;if(d<bd){bd=d;b=p[2];}}if(b){sel=b;paint();detail();}};
+$('year').oninput=e=>{year=+e.target.value;paint();};$('temp').oninput=e=>{temp=+e.target.value;paint();};addEventListener('resize',chart);
+// quiz
+let qs={ok:0,n:0};
+function qnext(){const n=+$('qr').value,pool=E.slice(0,n),e=pool[Math.floor(Math.random()*pool.length)],rev=Math.random()<0.5,opts=[e];while(opts.length<4){const o=pool[Math.floor(Math.random()*pool.length)];if(!opts.includes(o))opts.push(o);}opts.sort(()=>Math.random()-0.5);
+ $('qh').textContent=(rev?'この元素の元素記号は？':'この元素記号の元素は？')+'　正解 '+qs.ok+' / '+qs.n;$('qq').textContent=rev?e.jp:e.s;const o=$('qo');o.innerHTML='';opts.forEach(x=>{const b=document.createElement('button');b.textContent=rev?x.s:x.jp;b.onclick=()=>{if(o.dataset.lock)return;o.dataset.lock=1;qs.n++;if(x===e){qs.ok++;b.className='ok';}else{b.className='ng';[...o.children][opts.indexOf(e)].className='ok';}setTimeout(()=>{delete o.dataset.lock;qnext();},x===e?600:1500);};o.appendChild(b);});}
+$('bQuiz').onclick=()=>{qs={ok:0,n:0};$('quiz').style.display='flex';qnext();};$('qx').onclick=()=>{$('quiz').style.display='none';};$('qr').onchange=qnext;
+if(E.length===118&&JP.length===118){build();paint();detail();requestAnimationFrame(bohr);
+ $('note').textContent='数値の出どころ：PubChem（米国国立医学図書館）の周期表データ。空欄は元のデータに値がないもの（手で補っていません）。原子番号104以降などの「予想」は元データの表記のまま。日本語の元素名は日本化学会の表記にならっています。';
+ const q=new URLSearchParams(location.search);if(q.get('mode')&&MODES[q.get('mode')]){mode=q.get('mode');}if(q.get('z')){sel=+q.get('z');}if(q.get('temp')){temp=+q.get('temp');$('temp').value=temp;}paint();detail();
+ if(q.get('check')){const fe=BY.Fe,au=BY.Au;document.title='CHECK n='+E.length+' Fe='+shells(fe).join('-')+' Au='+shells(au).join('-')+' pos26='+pos(26)+' pos72='+pos(72)+' pos118='+pos(118)+' pos71='+pos(71)+' liq298='+E.filter(e=>stateAt(e,298)==='l').map(e=>e.s).join('');}}
+else{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">elements.js が読み込めません。</p>');}
+</script><script>(function(){var b=document.createElement("a");b.href="../";b.textContent="⌂ タイトルに戻る";b.title="入口のページに戻る";b.style.cssText="background:#a8606b;color:#fff;border-radius:8px;padding:6px 14px;font-size:14px;font-weight:bold;text-decoration:none;margin-right:10px;white-space:nowrap";var bar=document.getElementById("bar");if(bar)bar.insertBefore(b,bar.firstChild);else document.body.insertBefore(b,document.body.firstChild)})();</script>
+<script id="hdFitJs">/* FIT-20261201 Hiro「元素が切れずに、その画面の縮尺で見えるように」：画面が狭いときは、全体を同じ割合で小さくして、1画面に収める */
+(function(){var w=document.getElementById("wrap"),s=document.getElementById("side");if(!w)return;var busy=false,last="";
+function fit(){if(busy)return;busy=true;try{
+  w.style.zoom="";w.style.height="";if(s)s.style.maxHeight="";
+  if(window.innerWidth<760)return;
+  document.body.style.boxSizing="border-box";
+  var need=Math.max(w.scrollWidth,document.documentElement.scrollWidth),z=Math.min(1,document.documentElement.clientWidth/need);
+  if(z<1)w.style.zoom=z;
+  var top=w.getBoundingClientRect().top+window.scrollY,h=(window.innerHeight-top)/z;
+  w.style.height=h+"px";if(s)s.style.maxHeight=(h-70)+"px";
+  var k=z.toFixed(3)+"/"+Math.round(h);if(k!==last){last=k;window.dispatchEvent(new Event("resize"))}
+}finally{busy=false}}
+var t=0;function later(){clearTimeout(t);t=setTimeout(fit,120)}
+window.addEventListener("resize",later);window.addEventListener("load",function(){fit();setTimeout(fit,500);setTimeout(fit,1500)});
+document.addEventListener("fullscreenchange",later);document.addEventListener("click",function(){setTimeout(fit,60)},true);
+fit();})();
+</script>
+</body></html>
