@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script>window.HD_PUB_USES_PLACE=1;</script><script src="../pub/pub_nav.js?v=202612020645"></script><title>地球表面シミュレーター</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0b0b0d;--panel:rgba(30,28,26,.82);--fg:#f3efe6;--dim:#a8a296;--acc:#e2373b;--ok:#7cc38f;--warn:#e3b25a;--line:#3b3833}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:"Yu Gothic UI","Meiryo",sans-serif;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}canvas:active{cursor:grabbing}
+.p{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px);font-size:13px;line-height:1.55}
+#info{left:14px;top:14px;width:330px}#lay{right:14px;top:14px;width:230px}#bar{left:14px;right:14px;bottom:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1{font-size:15px;margin:0 0 4px}h1 b{display:inline-block;background:var(--acc);padding:0 7px;border-radius:5px;margin-right:6px}
+.dim{color:var(--dim)}.ok{color:var(--ok)}.warn{color:var(--warn)}
+button,select,input{background:#33302c;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--acc)}button.on{background:var(--acc);border-color:var(--acc)}
+label{display:block;cursor:pointer}input[type=checkbox]{margin-right:6px}
+#time{font-size:20px;font-weight:600;letter-spacing:.5px}
+#click{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+@page{size:landscape;margin:6mm}@media print{#bar,#lay{display:none!important}html,body{background:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#info{position:absolute}}
+#moon{margin-top:2px}#sky{left:14px;bottom:132px;width:250px;padding:6px 10px}#sky canvas{position:static;width:226px;height:226px;cursor:default;display:block;margin:4px auto}#sky.off{display:none}#lay{max-height:calc(100vh - 150px);overflow:auto}#info{max-height:calc(100vh - 420px);overflow:auto}#skyl{font-size:12px}
+body.split canvas:not(#skyc){left:50%;width:50%}
+body.split #sky{left:14px;top:14px;bottom:130px;width:calc(50% - 28px);display:grid;grid-template-columns:min(calc(100vh - 175px),calc(50vw - 340px)) 1fr;grid-template-rows:min-content min-content min-content 1fr;column-gap:10px;overflow:auto;z-index:5}
+body.split #sky.off{display:grid}
+body.split #sky canvas{grid-column:1;grid-row:1 / span 4;width:100%;height:auto;aspect-ratio:1/1;margin:0;align-self:start}
+body.split #sky>*:not(canvas){grid-column:2}
+body.split #sky>.dim:first-child{font-size:14px;color:var(--fg)}
+body.split #skyl{font-size:12px;line-height:1.6}
+body.split #cPick{grid-row:4;align-self:end}
+body.split #info{left:calc(50% + 14px);width:300px}
+body.split #cList{overflow-x:hidden;columns:2;max-height:42vh;min-height:160px}
+body.split #cPick summary{color:var(--fg);font-size:13px;padding:4px 0}
+.fb{padding:2px 9px;font-size:12px;border-radius:6px;white-space:nowrap}
+.fh{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#lay.fold,#info.fold{width:auto}
+#lay.fold>*:not(.fh),#lay.fold .fh span{display:none}
+#info.fold>*:not(.fh):not(#time),#info.fold h1{display:none}
+#info.fold #time{font-size:16px;margin-top:4px}
+#bar.fold{right:auto}
+#bar.fold>*:not(#barF):not(#hdBackBtn){display:none}
+#slpass b{color:var(--fg)}
+#fresh{left:50%;top:14px;transform:translateX(-50%);max-width:560px;padding:6px 12px;font-size:12px;z-index:4}
+#fresh.fold #freshL{display:none}#freshL{margin-top:4px;line-height:1.6}#freshS{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fresh .old{color:var(--warn)}body.split #fresh{display:none}
+#eqtip{display:none;pointer-events:none;z-index:9;padding:6px 10px;font-size:12px;max-width:320px;line-height:1.5}
+#eqst{left:50%;top:60px;transform:translateX(-50%);width:min(640px,92vw);max-height:calc(100vh - 200px);overflow:auto;z-index:6}
+#eqst h4{margin:10px 0 4px;font-size:13px}.hb{display:flex;align-items:center;gap:6px;font-size:12px;margin:1px 0}.hb i{display:block;height:12px;border-radius:2px}
+.dbars{display:flex;align-items:flex-end;gap:2px;height:64px}.dbars i{flex:1;background:#e2373b;min-height:1px;border-radius:2px 2px 0 0}
+
+#lay{width:clamp(300px,22vw,420px);max-height:calc(100vh - 110px);overflow-y:auto;overflow-x:hidden;font-size:13.5px}
+#lay *{overflow-wrap:anywhere}#lay select{max-width:100%}
+#lay .fb{font-size:13px;padding:4px 14px;border-color:var(--acc)}
+#lay.fold{width:auto;overflow:visible}
+
+#lay{top:84px;max-height:calc(100vh - 180px)}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="p" id="info">
+ <div class="fh"><h1><b>地表</b>地球表面シミュレーター</h1><button class="fb" data-f="info" title="情報をたたむ／広げる（地球を広く見る）">たたむ</button></div>
+ <div id="time">--</div><div class="dim" id="utc"></div>
+ <div id="sun" class="dim"></div>
+ <div id="moon" class="dim"></div>
+ <div id="kp" style="margin-top:6px"></div>
+ <div id="eq" class="dim"></div>
+ <div id="iss" class="dim"></div>
+ <div id="ast" class="dim"></div><div id="deb" class="dim"></div><div id="ty" class="dim"></div>
+ <div id="click" class="dim">地球をクリックすると、その地点の情報が出ます</div>
+</div>
+<div class="p fold" id="fresh"><div class="fh"><span id="freshS" class="dim">データの時刻：確認中</span><button class="fb" data-f="fresh" title="各データがいつの時点のものか、一覧を開く／閉じる">詳しく</button></div><div id="freshL" class="dim"></div></div>
+<div class="p" id="lay">
+ <div class="fh" style="margin-bottom:4px"><span class="dim">表示する層</span><button class="fb" data-f="lay" title="表示する層と通過予報をたたむ／広げる">たたむ</button></div>
+ <label><input type="checkbox" id="lQ" checked>地震（M2.5以上・実測）</label>
+ <label><input type="checkbox" id="lS" checked>人工衛星・ISS（実際の軌道）</label>
+ <label><input type="checkbox" id="lL" checked>スターリンク（<span id="slN">0</span>機・実際の軌道）</label>
+ <label><input type="checkbox" id="lD" checked>宇宙ごみ（衝突の破片）</label>
+ <label><input type="checkbox" id="lA" checked>オーロラ帯（Kp連動）</label>
+ <label><input type="checkbox" id="lN" checked>夜の街あかり</label>
+ <label><input type="checkbox" id="lT" checked>この地域</label>
+ <label><input type="checkbox" id="lM" checked>月（真上の地点）</label>
+ <label><input type="checkbox" id="lW">風の流れ（地上10m・<span id="wAt">--</span>）</label>
+ <label><input type="checkbox" id="lO">海流・潮流（海面の流れ・<span id="oAt">--</span>）</label>
+ <div class="dim" style="font-size:11px;line-height:1.5">線＝粒が通った跡。長さ＝その時間に進む距離、色＝速さ<br>風 <select id="wLen" title="風の線の長さ"><option value="3">3時間</option><option value="6" selected>6時間</option><option value="12">12時間</option></select> 海 <select id="oLen" title="潮の満ち引きを見るなら12時間"><option value="12">12時間</option><option value="24">1日</option><option value="72" selected>3日</option></select></div>
+ <div style="margin-top:4px" class="dim">海の色</div>
+ <select id="sstSel" title="海の表面温度。雲がかかると見えにくいので、ひまわりの雲を外すと見やすい"><option value="0">表示しない</option><option value="1">海水温（実測の解析・日ごと）</option><option value="2">海水温の平年との差（温暖化・異常）</option></select>
+ <div id="sstLeg" class="dim" style="font-size:11px"></div>
+ <label><input type="checkbox" id="lK" checked>この地域の空（星図）</label>
+ <label><input type="checkbox" id="lH" checked>ひまわりの雲（最新・実況）</label>
+ <label><input type="checkbox" id="lC" checked>実際の衛星写真（昨日・雲も写る）</label>
+ <div style="margin-top:6px" class="dim">地震の期間</div>
+ <select id="qwin"><option value="1">1日</option><option value="7" selected>7日</option><option value="30">30日</option></select>
+ <div class="dim" style="font-size:11px;line-height:1.5;margin-top:3px">地震：丸の大きさ＝マグニチュード、色＝震源の深さ <span style="color:#ff4d40">●</span>浅い（70km未満）<span style="color:#ffb333">●</span>70〜300km <span style="color:#8c8cff">●</span>300km以上。マウスを当てると詳しく</div>
+ <div id="src" class="dim" style="margin-top:8px;font-size:12px"></div>
+ <div id="pass" class="dim" style="margin-top:8px;font-size:12px"></div>
+ <div id="slpass" class="dim" style="margin-top:8px;font-size:12px">スターリンクの見える時間を計算中…</div>
+</div>
+<div class="p" id="sky"><div class="dim">この地域の空（いまの見え方・上が北・左が東）</div><div id="skyt" style="font-size:15px;font-weight:600"></div><canvas id="skyc" width="600" height="600"></canvas><div id="skyl" class="dim"></div><details id="cPick" style="width:100%;margin-top:4px"><summary class="dim" style="cursor:pointer">星座を選ぶ（チェックした星座を表示。「全部はずす」→見たい星座だけチェック）</summary><div style="margin:4px 0"><button id="cAll">全体表示（全部にチェック）</button> <button id="cNone">全部はずす</button> <button id="cVisB">いま見えている星座だけ</button></div><div id="cList" style="max-height:200px;overflow:auto;columns:2;font-size:12px"></div></details></div>
+<div class="p" id="eqst" style="display:none"><div class="fh"><b>地震の統計</b><span><select id="eqReg"><option value="w">世界</option><option value="j">日本周辺</option></select> <button class="fb" id="eqX">閉じる</button></span></div><div id="eqBody"></div></div>
+<div class="p" id="bar">
+ <button id="barF" class="fb" data-f="bar" title="下のボタン列をたたむ／広げる">ボタンをたたむ</button>
+ <button id="skyBig" title="この地域の空を画面の半分に大きく表示（もう一度押すと戻る）">この地域の空</button><button id="trkB" title="惑星がこの先30日で星座の中をどう動くかを、この地域の空に点の列で表示">惑星の動き</button><button id="skyPrt" title="この地域の星図を白い紙向けに印刷（昼に押すと今夜21時の空）">星図を印刷</button><button id="limB" title="空の暗さによって見える星の数が変わります。押すたびに 街なか→郊外→田舎 と切り替え">見える星：郊外（4.5等まで）</button><button id="predB" title="衛星・宇宙ごみが、この先どこを通るかを表示（押すたびに切り替え）">軌道の予測：なし</button>
+ <button id="now" class="on">いま（実時間）</button>
+ <button data-d="-86400000">−1日</button><button data-d="-3600000">−1時間</button><button data-d="3600000">＋1時間</button><button data-d="86400000">＋1日</button>
+ <span class="dim">早送り</span>
+ <select id="spd"><option value="0">止める</option><option value="60">1分/秒</option><option value="600">10分/秒</option><option value="3600">1時間/秒</option><option value="86400">1日/秒</option></select>
+ <input type="datetime-local" id="dt"><button id="go">この日時へ</button>
+ <button id="home">この地域へ向く</button>
+ <button id="nNew">次の新月</button><button id="nFull">次の満月</button><button id="eSun">次の日食</button><button id="eMoon">次の月食</button>
+ <select id="per" title="期間を通しで再生"><option value="">期間を再生…</option><option value="1">今日（0〜24時）</option><option value="7">1週間</option><option value="30">1か月</option><option value="90">3か月</option><option value="365">12か月</option><option value="900">2〜3年</option></select>
+ <button id="eqB" title="地震の件数・マグニチュード別・深さ・日ごとの数・b値">地震の統計</button><button id="qaB" title="防災科研 K-NET・KiK-net の記録で、日本の地震の揺れが広がるようすを動画で見る（2026-11-30）" onclick="window.open('quake_anim.html','quake_anim')">地震の揺れ（動画）</button>
+ <button id="prt">印刷</button>
+ <span class="dim" id="live" style="margin-left:auto"></span>
+</div>
+<script src="ntp_time.js"></script>
+<script src="earth_tex.js"></script>
+<script src="earth_data.js"></script>
+<script src="satellite.min.js"></script>
+<script src="constellations.js"></script><script src="asteroids.js"></script><script src="earth_debris.js"></script><script src="earth_starlink.js"></script><script src="earth_flow.js"></script>
+<script>
+"use strict";
+const D2R=Math.PI/180, TSU={lat:window.HD_PUB_PLACE.lat,lon:window.HD_PUB_PLACE.lon};
+const $=id=>document.getElementById(id);
+const cv=$("c"), gl=cv.getContext("webgl",{antialias:true,alpha:false,preserveDrawingBuffer:true});
+if(!gl){document.body.innerHTML="<p style='padding:30px'>この画面ではWebGLが使えません。EdgeかChromeで開いてください。</p>";throw 0}
+const DATA=window.EARTH_DATA||{quakes:[],sats:[],notes:["earth_data.js がありません"]};
+let quakes=(DATA.quakes||[]).slice();
+let kp=DATA.kp?{v:DATA.kp.v,at:DATA.kp.at,src:"7API"}:null, wind=Object.assign({},DATA.wind||{});
+const jst=s=>{const d=new Date(new Date(s).getTime()+9*3600000);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")};
+let srcState={eq:"保存データ",kp:"7API記録"+(kp?"（"+jst(kp.at)+"）":""),sw:"7API記録"+(wind.at?"（"+jst(wind.at)+" JST）":"")};
+// ---------- 天文 ----------
+function jd(t){return t/86400000+2440587.5}
+function sunPos(t){const n=jd(t)-2451545,L=(280.460+0.9856474*n)%360,g=((357.528+0.9856003*n)%360)*D2R;
+ const lam=(L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*D2R,eps=(23.439-4e-7*n)*D2R;
+ const dec=Math.asin(Math.sin(eps)*Math.sin(lam)),ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam));
+ const gm=(280.46061837+360.98564736629*n)%360;let lon=ra/D2R-gm;lon=((lon+540)%360)-180;return{lat:dec/D2R,lon}}
+function vec(lat,lon,r){r=r||1;const a=lat*D2R,b=lon*D2R;return[r*Math.cos(a)*Math.sin(b),r*Math.sin(a),r*Math.cos(a)*Math.cos(b)]}
+function sunAlt(lat,lon,s){const a=vec(lat,lon),b=vec(s.lat,s.lon);return Math.asin(a[0]*b[0]+a[1]*b[1]+a[2]*b[2])/D2R}
+// ---------- 月 ----------
+function moonInfo(t){const n=jd(t)-2451545,r=Math.PI/180,L=218.316+13.176396*n,M=(134.963+13.064993*n)*r,F=(93.272+13.229350*n)*r;
+ const D=(297.850+12.190749*n)*r,Ms=(357.529+0.985600*n)*r,lon=(L+6.289*Math.sin(M)+1.274*Math.sin(2*D-M)+0.658*Math.sin(2*D)+0.214*Math.sin(2*M)-0.186*Math.sin(Ms)-0.114*Math.sin(2*F))*r,lat=(5.128*Math.sin(F)+0.281*Math.sin(M+F)+0.278*Math.sin(M-F)+0.173*Math.sin(2*D-F))*r,eps=23.439*r;
+ const ra=Math.atan2(Math.sin(lon)*Math.cos(eps)-Math.tan(lat)*Math.sin(eps),Math.cos(lon)),dec=Math.asin(Math.sin(lat)*Math.cos(eps)+Math.cos(lat)*Math.sin(eps)*Math.sin(lon));
+ const gm=(280.46061837+360.98564736629*n)%360;let sl=ra/r-gm;sl=((sl+540)%360)-180;
+ const g=((357.528+0.9856003*n)%360)*r,sLam=((280.460+0.9856474*n)+1.915*Math.sin(g)+0.020*Math.sin(2*g));
+ const E=(((lon/r-sLam)%360)+360)%360;
+ return{lat:dec/r,lon:sl,E,illum:(1-Math.cos(E*r))/2,age:E/360*29.53,eclLat:lat/r}}
+function moonName(E){return E<8||E>352?"新月":E<80?"三日月（夕方の細い月）":E<100?"上弦の月":E<172?"満ちていく月":E<188?"満月":E<260?"欠けていく月":E<280?"下弦の月":"有明の月（明け方の細い月）"}
+function nextPhase(target,from){let t=from||simT,prev=null;for(let i=0;i<260;i++){const E=moonInfo(t).E,d=((E-target+540)%360)-180;
+ if(prev!==null&&prev<0&&d>=0){let a=t-3*3600000,b=t;for(let k=0;k<30;k++){const m=(a+b)/2,dm=((moonInfo(m).E-target+540)%360)-180;if(dm<0)a=m;else b=m}return b}
+ prev=d;t+=3*3600000}return null}
+// ---------- 惑星・この地域の空 ----------
+const EL={Mercury:[.38709927,.00000037,.20563593,.00001906,7.00497902,-.00594749,252.25032350,149472.67411175,77.45779628,.16047689,48.33076593,-.12534081],
+Venus:[.72333566,.00000390,.00677672,-.00004107,3.39467605,-.00078890,181.97909950,58517.81538729,131.60246718,.00268329,76.67984255,-.27769418],
+Earth:[1.00000261,.00000562,.01671123,-.00004392,-.00001531,-.01294668,100.46457166,35999.37244981,102.93768193,.32327364,0,0],
+Mars:[1.52371034,.00001847,.09339410,.00007882,1.84969142,-.00813131,-4.55343205,19140.30268499,-23.94362959,.44441088,49.55953891,-.29257343],
+Jupiter:[5.20288700,-.00011607,.04838624,-.00013253,1.30439695,-.00183714,34.39644051,3034.74612775,14.72847983,.21252668,100.47390909,.20469106],
+Saturn:[9.53667594,-.00125060,.05386179,-.00050991,2.48599187,.00193609,49.95424423,1222.49362201,92.59887831,-.41897216,113.66242448,-.28867794],
+Uranus:[19.18916464,-.00196176,.04725744,-.00004397,.77263783,-.00242939,313.23810451,428.48202785,170.95427630,.40805281,74.01692503,.04240589],
+Neptune:[30.06992276,.00026291,.00859048,.00005105,1.77004347,.00035372,-55.12002969,218.45945325,44.96476227,-.32241464,131.78422574,-.00508664]};
+const PJ={Mercury:["水星","#b9b0a0",3],Venus:["金星","#fff3c0",7],Mars:["火星","#ff6a4a",5],Jupiter:["木星","#f0d8b0",7],Saturn:["土星","#e2c887",5],Uranus:["天王星","#8fd8e0",3],Neptune:["海王星","#6f8cff",3]};
+function helio(el,T){const r=Math.PI/180,a=el[0]+el[1]*T,e=el[2]+el[3]*T,I=(el[4]+el[5]*T)*r,L=el[6]+el[7]*T,w=el[8]+el[9]*T,O=(el[10]+el[11]*T)*r;
+ let M=(((L-w)%360)+540)%360-180;M*=r;let E=M+e*Math.sin(M);for(let k=0;k<8;k++)E=M+e*Math.sin(E);
+ const xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E),om=w*r-O,co=Math.cos(om),so=Math.sin(om),cO=Math.cos(O),sO=Math.sin(O),cI=Math.cos(I),sI=Math.sin(I);
+ return[(co*cO-so*sO*cI)*xp+(-so*cO-co*sO*cI)*yp,(co*sO+so*cO*cI)*xp+(-so*sO+co*cO*cI)*yp,(so*sI)*xp+(co*sI)*yp]}
+function planetSub(name,t){const r=Math.PI/180,n=jd(t)-2451545,T=n/36525,p=helio(EL[name],T),e=helio(EL.Earth,T),eps=23.43928*r;
+ const gx=p[0]-e[0],gy=p[1]-e[1],gz=p[2]-e[2],y=gy*Math.cos(eps)-gz*Math.sin(eps),z=gy*Math.sin(eps)+gz*Math.cos(eps),ra=Math.atan2(y,gx),dec=Math.atan2(z,Math.hypot(gx,y));
+ const gm=(280.46061837+360.98564736629*n)%360;return{lat:dec/r,lon:(((ra/r-gm)%360)+540)%360-180}}
+function altAz(lat,lon,s){const r=Math.PI/180,H=(lon-s.lon)*r,ph=lat*r,d=s.lat*r;
+ const alt=Math.asin(Math.sin(ph)*Math.sin(d)+Math.cos(ph)*Math.cos(d)*Math.cos(H));
+ let az=Math.atan2(-Math.cos(d)*Math.sin(H),Math.sin(d)*Math.cos(ph)-Math.cos(d)*Math.sin(ph)*Math.cos(H))/r;return{alt:alt/r,az:(az+360)%360}}
+const D8=["北","北東","東","南東","南","南西","西","北西"];
+function jst2(s){const d=new Date(new Date(s).getTime()+9*3600000);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()+" "+String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")+" JST"}
+const SKY_LIM=[{n:"街なか",m:3.0},{n:"郊外",m:4.5},{n:"田舎・暗い空",m:6.0}];window.skyLv=1;
+function cCol(id,wh,a){const M=window.__ci||(window.__ci=Object.fromEntries(SKY.C.map((c,i)=>[c[0],i])));const h=Math.round(((M[id]||0)*137.5)%360);return "hsla("+h+","+(wh?"75%":"70%")+","+(wh?"35%":"72%")+","+a+")"}
+function ntpLine(){const N=window.NTP;if(!N)return "<div class='warn' style='font-size:12px;font-weight:400'>時刻の基準：NTP を確認できていません（PC の時計で表示）</div>";
+ if(!N.ok)return "<div class='warn' style='font-size:12px;font-weight:400'>時刻の基準：NTP に届きませんでした（PC の時計で表示・"+N.checked+"）</div>";
+ const o=N.offset_ms/1000,big=Math.abs(o)>=2;return "<div class='"+(big?"warn":"dim")+"' style='font-size:12px;font-weight:400'>時刻の基準：NTP（"+N.server+"）に合わせて表示。PC の時計のずれ "+(o>=0?"遅れ ":"進み ")+Math.abs(o).toFixed(2)+" 秒"+(big?"（ずれが大きい）":"")+"・"+N.checked.slice(11,16)+" に確認</div>"}
+function skyTime(tm){const d=new Date(tm+9*3600000);return d.getUTCFullYear()+"年"+(d.getUTCMonth()+1)+"月"+d.getUTCDate()+"日 "+String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")+"（日本時間）"}
+function drawSky(tm,P){const WH=!!(P&&P.white),PR=!!P;if(!P){const box=$("sky");box.classList.toggle("off",!$("lK").checked);if(!$("lK").checked)return;}
+ const c=P?P.c:$("skyc"),SC=P?P.scale:3;if(c.width!==600*SC){c.width=600*SC;c.height=600*SC}const x=c.getContext("2d"),W=600,cx=300,cy=300,R=265;x.setTransform(SC,0,0,SC,0,0);x.clearRect(0,0,W,W);if(WH){x.fillStyle="#fff";x.fillRect(0,0,W,W)}
+ const sn=sunPos(tm),sa=altAz(TSU.lat,TSU.lon,sn);
+ const k=P&&P.night?0:Math.max(0,Math.min(1,(sa.alt+12)/24));x.fillStyle=WH?"#ffffff":"rgb("+Math.round(10+30*k)+","+Math.round(12+60*k)+","+Math.round(24+110*k)+")";
+ x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.strokeStyle=WH?"#444":"#4a4640";x.lineWidth=2;x.stroke();
+ x.strokeStyle=WH?"#c8c8c8":"#3b3833";x.lineWidth=1;for(const a of [30,60]){x.beginPath();x.arc(cx,cy,R*(90-a)/90,0,7);x.stroke()}
+ x.beginPath();x.moveTo(cx-R,cy);x.lineTo(cx+R,cy);x.moveTo(cx,cy-R);x.lineTo(cx,cy+R);x.stroke();
+ x.fillStyle=WH?"#222":"#a8a296";x.font="20px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("北",cx,cy-R-18);x.fillText("南",cx,cy+R+18);x.fillText("東",cx-R-20,cy);x.fillText("西",cx+R+20,cy);
+ {const nn=jd(tm)-2451545,gm=(280.46061837+360.98564736629*nn)%360,P={};
+  if(window.SKY){for(const s of SKY.S){const h=altAz(TSU.lat,TSU.lon,{lat:s[2],lon:s[1]-gm});if(h.alt<-1)continue;const rad=(90-h.alt)/90*R;P[s[0]]=[cx-rad*Math.sin(h.az*D2R),cy-rad*Math.cos(h.az*D2R),s[3],s[5]]}
+  x.lineWidth=1.5;x.strokeStyle=WH?"rgba(40,80,160,.75)":"rgba(110,150,210,"+(0.15+0.35*(1-k))+")";x.textAlign="center";const VIS=new Set();for(const c of SKY.C){if(c[2].some(pl=>pl.some(id=>P[id])))VIS.add(c[0])}if(!PR&&window.updVisList)updVisList(VIS);
+  const CN=[],SEL=window.cSel||new Set(SKY.C.map(c=>c[0])),SELM=SEL.size<SKY.C.length;
+  for(const c of SKY.C){if(SELM&&!SEL.has(c[0]))continue;x.strokeStyle=cCol(c[0],WH,SELM?1:(WH?.8:(k<0.7?.7:.45)));x.lineWidth=0.9;x.shadowColor=x.strokeStyle;x.shadowBlur=SELM?3:0;let sx=0,sy=0,cnt=0;for(const pl of c[2]){x.beginPath();let on=false;for(const id of pl){const p=P[id];if(!p){on=false;continue}if(!on){x.moveTo(p[0],p[1]);on=true}else x.lineTo(p[0],p[1]);sx+=p[0];sy+=p[1];cnt++}x.stroke()}
+   x.shadowBlur=0;if(cnt>=2)CN.push([c[1],sx/cnt,sy/cnt,cnt,cCol(c[0],WH,SELM?1:(WH?.95:.85))])}
+  {x.font=(SELM?"bold 14px":"13px")+" sans-serif";x.textAlign="center";const pb=[];CN.sort((a,b)=>b[3]-a[3]);
+   for(const n of CN){if(Math.hypot(n[1]-cx,n[2]-cy)>R-10)continue;const w=x.measureText(n[0]).width;if(pb.some(q=>Math.abs(q[1]-n[2])<15&&Math.abs(q[0]-n[1])<(q[2]+w)/2+8))continue;pb.push([n[1],n[2],w]);x.fillStyle=n[4];x.fillText(n[0],n[1],n[2])}}
+  for(const id in P){const p=P[id];if(p[2]>SKY_LIM[window.skyLv].m)continue;const rr=Math.max(1,(5.6-p[2])*0.85);x.fillStyle=WH?"#000":"rgba(255,255,255,"+(0.25+0.75*(1-k))+")";x.beginPath();x.arc(p[0],p[1],rr,0,7);x.fill();
+   if(p[2]<1.6&&p[3]&&k<0.8){x.fillStyle=WH?"#333":"rgba(230,225,200,.85)";x.font="13px sans-serif";x.textAlign="left";x.fillText(p[3],p[0]+rr+3,p[1]);x.textAlign="center"}}}}
+ const mo=moonInfo(tm),B=[["太陽",sn,"#ffd54a",11],["月",{lat:mo.lat,lon:mo.lon},"#e8e8f0",10]];
+ for(const nm in PJ)B.push([PJ[nm][0],planetSub(nm,tm),PJ[nm][1],PJ[nm][2]]);
+ if(window.skyTrack){const gmOf=t=>(280.46061837+360.98564736629*(jd(t)-2451545))%360,g0=gmOf(tm);
+  for(const nm in PJ){x.fillStyle=PJ[nm][1];
+   for(let d=1;d<=30;d++){const t2=tm+d*86400000,sp=planetSub(nm,t2),h=altAz(TSU.lat,TSU.lon,{lat:sp.lat,lon:sp.lon+gmOf(t2)-g0});if(h.alt<0)continue;
+    const rad=(90-h.alt)/90*R,px=cx-rad*Math.sin(h.az*D2R),py=cy-rad*Math.cos(h.az*D2R);x.globalAlpha=1-d/36;x.beginPath();x.arc(px,py,d%10===0?4:2.2,0,7);x.fill()}
+   x.globalAlpha=1}}
+ const up=[],dn=[],LB=[];
+ for(const b of B){const h=altAz(TSU.lat,TSU.lon,b[1]);const s=D8[Math.round(h.az/45)%8]+" "+Math.round(h.alt)+"°";
+  if(h.alt>=0){const rad=(90-h.alt)/90*R,px=cx-rad*Math.sin(h.az*Math.PI/180),py=cy-rad*Math.cos(h.az*Math.PI/180);
+   x.fillStyle=b[2];x.beginPath();x.arc(px,py,b[3]*0.7,0,7);x.fill();LB.push([b[0],px,py,b[3]*0.7]);up.push(b[0]+" "+s)}else dn.push(b[0])}
+ {const si=issObj();if(si){const l=look(si,tm);if(l&&l.el>=0){const rad=(90-l.el)/90*R,px=cx-rad*Math.sin(l.az*D2R),py=cy-rad*Math.cos(l.az*D2R);x.fillStyle="#ffe66b";x.fillRect(px-5,py-5,10,10);LB.push(["ISS",px,py,5]);up.push("ISS "+D8[Math.round(l.az/45)%8]+" "+Math.round(l.el)+"°")}}}
+ x.font="15px sans-serif";x.textAlign="left";x.textBaseline="middle";const placed=[];LB.sort((a,b)=>a[2]-b[2]);
+ for(const L of LB){const lx=L[1]+L[3]+5,w=x.measureText(L[0]).width;let ly=L[2],n=0;
+  while(n<12&&placed.some(q=>Math.abs(q.y-ly)<18&&lx<q.x+q.w+4&&lx+w+4>q.x)){ly=L[2]+(n%2?-1:1)*18*(Math.floor(n/2)+1);n++}
+  placed.push({x:lx,y:ly,w});if(ly!==L[2]){x.strokeStyle=WH?"#555":"rgba(243,239,230,.65)";x.lineWidth=1;x.beginPath();x.moveTo(L[1]+L[3],L[2]);x.lineTo(lx-2,ly);x.stroke()}
+  x.lineJoin="round";x.lineWidth=3;x.strokeStyle=WH?"#fff":"rgba(8,10,22,.9)";x.strokeText(L[0],lx,ly);x.fillStyle=WH?"#000":"#fff5d6";x.fillText(L[0],lx,ly)}
+ if(P)return;$("skyt").innerHTML=skyTime(tm)+ntpLine();$("skyl").innerHTML="<span class='ok'>見える：</span>"+(up.join("　")||"なし")+"<br>地平線の下："+(dn.join("・")||"なし")+"<br><span class='dim'>見える星："+SKY_LIM[window.skyLv].n+"（"+SKY_LIM[window.skyLv].m+"等星まで。1等星がいちばん明るく、数字が大きいほど暗い）</span><br><span class='dim'>青い線＝星座の形（星をつないだもの）・白い点＝明るい星・色の丸＝太陽・月・惑星"+(window.skyTrack?"・点の列＝惑星がこの先30日で進む道（大きい点は10日ごと）":"")+"</span>"}
+function nextEclipse(kind){const tg=kind==="sun"?0:180,lim=kind==="sun"?1.58:1.15;let t=simT+3600000;
+ for(let i=0;i<1300;i++){const x=nextPhase(tg,t);if(!x)return null;if(Math.abs(moonInfo(x).eclLat)<lim)return x;t=x+20*86400000}return null}
+// ---------- 小惑星・宇宙ごみ ----------
+function orbPos(a,e,I,O,w,M){let E=M+e*Math.sin(M);for(let k=0;k<14;k++)E=M+e*Math.sin(E);
+ const xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E),co=Math.cos(w),so=Math.sin(w),cO=Math.cos(O),sO=Math.sin(O),cI=Math.cos(I),sI=Math.sin(I);
+ return[(co*cO-so*sO*cI)*xp+(-so*cO-co*sO*cI)*yp,(co*sO+so*cO*cI)*xp+(-so*sO+co*cO*cI)*yp,(so*sI)*xp+(co*sI)*yp]}
+function nearAst(tm){const r=Math.PI/180,J=jd(tm),e=helio(EL.Earth,(J-2451545)/36525),L=[];
+ for(const q of (window.AST||[])){const a=q[2],ee=q[3];if(!(ee<1)||!(a>0))continue;let M=((q[7]+0.9856076686/Math.pow(a,1.5)*(J-q[8]))%360+360)%360;if(M>180)M-=360;
+  const p=orbPos(a,ee,q[4]*r,q[5]*r,q[6]*r,M*r);L.push([Math.hypot(p[0]-e[0],p[1]-e[1],p[2]-e[2]),q])}
+ L.sort((u,v)=>u[0]-v[0]);return L.slice(0,3)}
+let astT=0;
+const DEB=[];try{const g=window.EARTH_DEBRIS;if(g)for(const s of g.g){try{DEB.push(satellite.twoline2satrec(s[1],s[2]))}catch(e){}}}catch(e){}
+let debPos=[],debT=0,debReal=-9999;
+function updDeb(tm,now){if(!DEB.length)return;if(now-debReal<1200&&Math.abs(tm-debT)<30000)return;debReal=now;debT=tm;const d=new Date(tm),g=satellite.gstime(d),L=[];
+ for(const s of DEB){try{const pv=satellite.propagate(s,d);if(!pv.position)continue;const ge=satellite.eciToGeodetic(pv.position,g);const v=vec(ge.latitude/D2R,((ge.longitude/D2R+540)%360)-180,1+ge.height/6371);L.push([v[0],v[1],v[2],2.2,1,.55,.25,.75])}catch(e){}}debPos=L}
+// ---------- スターリンク（実際の軌道・CelesTrak）----------
+const SL=[];try{const g=window.EARTH_STARLINK;if(g)for(const s of g.g){try{const r=satellite.twoline2satrec(s[1],s[2]);r.nm=s[0];r.des=s[1].substring(9,14).trim();r.cat=+s[1].substring(2,7);r.mm=+s[2].substring(52,63);SL.push(r)}catch(e){}}}catch(e){}
+let slPos=[],slT=0,slReal=-9999;
+function updSL(tm,now){if(!SL.length)return;if(now-slReal<500)return;if(now-slReal<2500&&Math.abs(tm-slT)<15000)return;slReal=now;slT=tm;const d=new Date(tm),g=satellite.gstime(d),L=[];
+ for(const s of SL){try{const pv=satellite.propagate(s,d);if(!pv.position)continue;const ge=satellite.eciToGeodetic(pv.position,g);const v=vec(ge.latitude/D2R,((ge.longitude/D2R+540)%360)-180,1+ge.height/6371);L.push([v[0],v[1],v[2],1.7,.6,.8,1,.8])}catch(e){}}slPos=L}
+// この地域でスターリンクが見える時間（計算値）。実時間で30分ごとに計算し直す。
+let slBusy=false;
+function fmtJ(tm){const j=new Date(tm+9*3600000),p2=n=>String(n).padStart(2,"0");return (j.getUTCMonth()+1)+"/"+j.getUTCDate()+" "+p2(j.getUTCHours())+":"+p2(j.getUTCMinutes())}
+function calcSL(){if(slBusy||!SL.length)return;slBusy=true;const t0=Math.floor(Date.now()/300000)*300000,k=Math.max(1,Math.ceil(SL.length/900)),slots=[];let i=0;
+ const stepA=()=>{const end=Math.min(i+8,288);
+  for(;i<end;i++){const tm=t0+i*300000,sa=sunAlt(TSU.lat,TSU.lon,sunPos(tm));if(sa>-6){slots.push(0);continue}
+   const se=sunEci(tm);let c=0;for(let n=0;n<SL.length;n+=k){const l=look({rec:SL[n]},tm);if(l&&l.el>=30&&sunlit(l.eci,se))c++}slots.push(c*k)}
+  if(i<288)setTimeout(stepA,0);else slPartB(t0,slots,k)};
+ stepA()}
+function slPartB(t0,slots,k){const win=[];let cur=null;
+ slots.forEach((c,i)=>{const tm=t0+i*300000;if(c){if(!cur)cur={s:tm,e:tm,pk:c,pt:tm};cur.e=tm+300000;if(c>cur.pk){cur.pk=c;cur.pt=tm}}else if(cur){win.push(cur);cur=null}});if(cur)win.push(cur);
+ for(let i=win.length-1;i>0;i--){const a=win[i-1],b=win[i];if(b.s-a.e<=600000){a.e=b.e;if(b.pk>a.pk){a.pk=b.pk;a.pt=b.pt}win.splice(i,1)}}
+ const G={};for(const r of SL){(G[r.des]=G[r.des]||[]).push(r)}
+ const gs=Object.keys(G).map(d=>{const a=G[d].slice().sort((x,y)=>x.mm-y.mm);return{des:d,n:a.length,rep:a[a.length>>1],cat:Math.max.apply(null,a.map(x=>x.cat))}}).sort((a,b)=>b.cat-a.cat).slice(0,12).filter(g=>g.rep.mm>=15.3&&g.n>=5);
+ const tr=[];let gi=0;
+ const stepB=()=>{if(gi<gs.length){const g=gs[gi++];let c=null;
+   for(let tm=t0;tm<t0+48*3600000;tm+=30000){const l=look({rec:g.rep},tm);if(!l)continue;
+    if(l.el>10){if(!c)c={s:tm,azS:l.az,max:-1,g:g};if(l.el>c.max){c.max=l.el;c.tm=tm;c.lit=sunlit(l.eci,sunEci(tm))}c.azE=l.az}
+    else if(c){tr.push(c);c=null}}
+   if(c)tr.push(c);setTimeout(stepB,0);return}
+  const vis=tr.filter(p=>p.lit&&p.max>=20&&sunAlt(TSU.lat,TSU.lon,sunPos(p.tm))<-6).sort((a,b)=>a.tm-b.tm);
+  const f=a=>D8[Math.round(a/45)%8],hm=tm=>fmtJ(tm).split(" ")[1];
+  let h="<b>スターリンクがこの地域で見える時間（計算値・24時間先まで）</b><br>";
+  h+=win.length?win.map(w=>fmtJ(w.s)+"〜"+hm(w.e)+"　同時に最大 約"+w.pk+"機（"+hm(w.pt)+"ごろ）").join("<br>"):"この24時間は、条件に合う時間帯がありません";
+  h+="<br><span style='font-size:11px'>条件：空が暗い（太陽が地平線より6°以上下）・衛星に日光が当たる・高さ30°以上。全"+SL.length+"機から約"+Math.ceil(SL.length/k)+"機を抜き出して数えた目安。運用中の機体は暗く（およそ5〜7等）、街なかでは見えにくい。</span>";
+  h+="<br><b>打ち上げ直後の列（低い軌道＝明るく、並んで見えやすい）48時間先まで</b><br>";
+  h+=!gs.length?"いま、低い軌道にいる打ち上げ直後の群はありません":!vis.length?"新しい群は"+gs.length+"つありますが、暗い空で日が当たる通過はありません":
+   vis.slice(0,8).map(p=>fmtJ(p.tm)+"　最大"+Math.round(p.max)+"°　"+f(p.azS)+"→"+f(p.azE)+"　<span style='font-size:11px'>（20"+p.g.des.slice(0,2)+"年"+(+p.g.des.slice(2))+"番目の打ち上げ・"+p.g.n+"機・高度約"+Math.round(42241.1*Math.pow(p.g.rep.mm,-2/3)-6371)+"km）</span>").join("<br>");
+  let at="";try{at=fmtJ(new Date(window.EARTH_STARLINK.at).getTime())}catch(e){}
+  h+="<br><span style='font-size:11px'>群の中の1機で計算。列は前後数分に分かれて通ります。軌道データ："+at+" 取得（CelesTrak）</span>";
+  $("slpass").innerHTML=h;window.slResult={win:win,vis:vis.length,groups:gs.length};slBusy=false};
+ stepB()}
+// ---------- 軌道の予測（この先どこを通るか）----------
+let predMode=0,predPts=[],predT=-1e15,predReal=-9999,predKey=-1;
+const PRED_MIN=[0,95,180];
+function updPred(tm,now){if(!predMode){predPts=[];return}
+ if(predKey===predMode&&now-predReal<1500&&Math.abs(tm-predT)<20000)return;
+ predKey=predMode;predReal=now;predT=tm;const L=[],len=PRED_MIN[predMode],step=len>100?3:2;
+ for(const s of sats){if(/ISS|ZARYA/i.test(s.name))continue;for(let m=step;m<=len;m+=step){const p=satPos(s,tm+m*60000);if(!p)continue;const v=vec(p.lat,p.lon,1+p.alt/6371);L.push([v[0],v[1],v[2],1.8,.45,.85,1,.65*(1-m/(len+15))])}}
+ const every=Math.max(1,Math.ceil(DEB.length/120));
+ for(let i=0;i<DEB.length;i+=every){const r=DEB[i];for(let m=step;m<=len;m+=step){try{const d=new Date(tm+m*60000),pv=satellite.propagate(r,d);if(!pv.position)continue;const ge=satellite.eciToGeodetic(pv.position,satellite.gstime(d));const v=vec(ge.latitude/D2R,((ge.longitude/D2R+540)%360)-180,1+ge.height/6371);L.push([v[0],v[1],v[2],1.4,1,.6,.3,.45*(1-m/(len+15))])}catch(e){}}}
+ predPts=L}
+// ---------- ISS通過予報（この地域） ----------
+const OBS={longitude:TSU.lon*D2R,latitude:TSU.lat*D2R,height:0.01};
+function issObj(){return sats.find(s=>/ISS|ZARYA/i.test(s.name))}
+function look(s,tm){try{const d=new Date(tm),pv=satellite.propagate(s.rec,d);if(!pv.position)return null;const g=satellite.gstime(d),la=satellite.ecfToLookAngles(OBS,satellite.eciToEcf(pv.position,g));
+ return{el:la.elevation/D2R,az:((la.azimuth/D2R)+360)%360,eci:pv.position,g}}catch(e){return null}}
+function sunEci(tm){const sp=sunPos(tm),g=satellite.gstime(new Date(tm)),ra=sp.lon*D2R+g,dec=sp.lat*D2R;return[Math.cos(dec)*Math.cos(ra),Math.cos(dec)*Math.sin(ra),Math.sin(dec)]}
+function sunlit(e,s){const pr=e.x*s[0]+e.y*s[1]+e.z*s[2];if(pr>=0)return true;return Math.hypot(e.x-pr*s[0],e.y-pr*s[1],e.z-pr*s[2])>6371}
+function issPasses(t0,hours){const s=issObj();if(!s)return[];const out=[];let cur=null;
+ for(let tm=t0;tm<t0+hours*3600000;tm+=20000){const l=look(s,tm);if(!l)continue;
+  if(l.el>10){if(!cur)cur={start:tm,azS:l.az,max:l.el,tmax:tm,azM:l.az,lit:sunlit(l.eci,sunEci(tm))};
+   if(l.el>cur.max){cur.max=l.el;cur.tmax=tm;cur.azM=l.az;cur.lit=sunlit(l.eci,sunEci(tm))}cur.end=tm;cur.azE=l.az}
+  else if(cur){out.push(cur);cur=null}}
+ if(cur)out.push(cur);
+ for(const p of out){p.sunAlt=sunAlt(TSU.lat,TSU.lon,sunPos(p.tmax));p.vis=p.lit&&p.sunAlt<-6&&p.max>=20}
+ return out}
+let passT=-1e12;
+function showPasses(now){if(now-passT<600000)return;passT=now;let L=[];try{L=issPasses(Date.now(),36)}catch(e){}
+ const f=a=>D8[Math.round(a/45)%8],p2=n=>String(n).padStart(2,"0");
+ $("pass").innerHTML="<b style='color:var(--fg)'>ISSがこの地域の空を通る時間（36時間先まで・実時間）</b><br>"+(L.length?L.slice(0,6).map(p=>{const j=new Date(p.tmax+9*3600000);return (j.getUTCMonth()+1)+"/"+j.getUTCDate()+" "+p2(j.getUTCHours())+":"+p2(j.getUTCMinutes())+"　最大"+Math.round(p.max)+"°　"+f(p.azS)+"→"+f(p.azE)+(p.vis?"　<span class='ok'>◎見える</span>":p.lit?"　（明るい空で見えにくい）":"　（影に入り見えない）")}).join("<br>"):"通過なし")+"<br><span style='font-size:11px'>◎＝夜の空で、ISSが日光を受け、最大高度20°以上</span>"}
+// ---------- GL ----------
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
+function prog(v,f){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);return p}
+const PE=prog(`attribute vec3 p;attribute vec2 uv;uniform mat4 M;varying vec2 vuv;varying vec3 vn;
+void main(){vuv=uv;vn=p;gl_Position=M*vec4(p,1.);}`,
+`precision highp float;varying vec2 vuv;varying vec3 vn;uniform sampler2D dayT,nightT,satT,himT,sstT,him2,flowT;uniform float himMix,useFc,fcT;uniform vec3 sun,cam;uniform float city,useSat,useHim,useSst;
+void main(){vec3 n=normalize(vn);float d=dot(n,sun);
+ vec3 day=texture2D(dayT,vuv).rgb,nt=texture2D(nightT,vuv).rgb;
+ vec3 sa=texture2D(satT,vuv).rgb;float okS=step(0.05,max(max(sa.r,sa.g),sa.b))*useSat;day=mix(day,sa*1.08,okS);
+ float lit=smoothstep(-0.10,0.14,d);
+ vec3 dayC=day*(0.30+0.85*max(d,0.0));
+ float tw=smoothstep(0.0,0.35,0.25-abs(d))*0.5; // 夕焼けの帯
+ dayC+=vec3(0.55,0.22,0.05)*tw*0.35*day;
+ vec3 nightC=day*0.035+nt*city*1.35;
+ vec3 c=mix(nightC,dayC,lit);
+ if(useSst>0.5){vec4 q=texture2D(sstT,vuv);c=mix(c,q.rgb*(0.5+0.5*lit),q.a*0.88);}
+ float la=asin(n.y)*57.29578,lo=atan(n.x,n.z)*57.29578;if(lo<0.0)lo+=360.0;
+ vec2 hu=vec2((lo-80.0)/120.0,(60.0-la)/120.0);
+ if(useHim>0.5&&hu.x>0.0&&hu.x<1.0&&hu.y>0.0&&hu.y<1.0){vec2 hq=hu;if(useFc>0.5){vec4 fv=texture2D(flowT,hu);hq=hu-(fv.rg-0.5)*0.06*fcT;}vec4 h=mix(texture2D(himT,hq),texture2D(him2,hq),himMix);float lum=dot(h.rgb,vec3(.3333));float cd=cos(la*0.0174533)*cos((lo-140.7)*0.0174533);float ef=smoothstep(0.30,0.55,cd)*smoothstep(0.0,0.08,hu.x)*smoothstep(0.0,0.08,1.0-hu.x)*smoothstep(0.0,0.08,hu.y)*smoothstep(0.0,0.08,1.0-hu.y);float a=h.a*smoothstep(0.30,0.70,lum)*0.9*ef;c=mix(c,vec3(lum*1.15)*(0.22+0.78*lit),a);}
+ float fr=pow(1.0-max(dot(n,normalize(cam)),0.0),3.0);
+ c+=vec3(0.18,0.38,0.85)*fr*(0.25+0.9*smoothstep(-0.3,0.4,d));
+ gl_FragColor=vec4(c,1.);}`);
+const PP=prog(`attribute vec3 p;attribute float s;attribute vec4 c;uniform mat4 M;uniform vec3 cam;uniform float px;varying vec4 vc;
+void main(){vc=c;float v=dot(p,cam)/length(cam);if(v<1.0/length(cam)*1.0&&dot(p,normalize(cam))<1.0/length(cam)*0.0+0.0){}
+ float vis=step(1.0,dot(p,cam));vc.a*=vis;gl_Position=M*vec4(p,1.);gl_PointSize=s*px;}`,
+`precision mediump float;varying vec4 vc;uniform float soft;
+void main(){vec2 q=gl_PointCoord-.5;float r=length(q)*2.;if(r>1.)discard;float a=soft>0.5?(1.-r*r):(r>.72?.55:1.);gl_FragColor=vec4(vc.rgb,vc.a*a);}`);
+// 球メッシュ
+const NL=96,NM=192,verts=[],idx=[];
+for(let i=0;i<=NL;i++){const lat=90-180*i/NL;for(let j=0;j<=NM;j++){const lon=-180+360*j/NM;const v=vec(lat,lon);verts.push(v[0],v[1],v[2],j/NM,i/NL)}}
+for(let i=0;i<NL;i++)for(let j=0;j<NM;j++){const a=i*(NM+1)+j,b=a+NM+1;idx.push(a,b,a+1,a+1,b,b+1)}
+const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW);
+const pb=gl.createBuffer();
+function tex(src,unit){const t=gl.createTexture(),im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)};im.src=src;return t}
+if(window.EARTH_TEX){tex(EARTH_TEX.day,0);tex(EARTH_TEX.night,1)}else{$("src").textContent="earth_tex.js がありません"}
+let baseImg=null;if(window.EARTH_TEX){baseImg=new Image();baseImg.src=EARTH_TEX.day}
+function fillGaps(im){try{if(!baseImg||!baseImg.complete)return im;const W=2048,H=1024,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});
+ x.drawImage(im,0,0,W,H);const A=x.getImageData(0,0,W,H),a=A.data;x.drawImage(baseImg,0,0,W,H);const b=x.getImageData(0,0,W,H).data;
+ const N=W*H,R=3,D=2*R+1;let m=new Float32Array(N),t=new Float32Array(N);
+ for(let i=0;i<N;i++){const q=i*4;m[i]=Math.max(a[q],a[q+1],a[q+2])<20?1:0}
+ for(let y=0;y<H;y++){const o=y*W;for(let X=0;X<W;X++){let v=0;for(let k=-R;k<=R;k++){const q=X+k;if(q>=0&&q<W&&m[o+q]>v)v=m[o+q]}t[o+X]=v}}
+ for(let y=0;y<H;y++)for(let X=0;X<W;X++){let v=0;for(let k=-R;k<=R;k++){const q=y+k;if(q>=0&&q<H&&t[q*W+X]>v)v=t[q*W+X]}m[y*W+X]=v}
+ for(let y=0;y<H;y++){const o=y*W;for(let X=0;X<W;X++){let v=0;for(let k=-R;k<=R;k++){const q=Math.min(W-1,Math.max(0,X+k));v+=m[o+q]}t[o+X]=v/D}}
+ for(let y=0;y<H;y++)for(let X=0;X<W;X++){let v=0;for(let k=-R;k<=R;k++){const q=Math.min(H-1,Math.max(0,y+k));v+=t[q*W+X]}m[y*W+X]=v/D}
+ for(let i=0;i<N;i++){const f=m[i];if(f<=0)continue;const q=i*4;a[q]=a[q]*(1-f)+b[q]/1.08*f;a[q+1]=a[q+1]*(1-f)+b[q+1]/1.08*f;a[q+2]=a[q+2]*(1-f)+b[q+2]/1.08*f;a[q+3]=255}
+ return A}catch(e){console.log("fillGaps",e);return im}}
+let satOK=0,satDate="";
+function loadSat(back){const d=new Date(Date.now()-back*86400000).toISOString().slice(0,10),im=new Image();im.crossOrigin="anonymous";
+ im.onload=()=>{if(baseImg&&!baseImg.complete){baseImg.addEventListener("load",()=>im.onload(),{once:true});return}const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,fillGaps(im));gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);satOK=1;satDate=d};
+ im.onerror=()=>{if(back<3)loadSat(back+1)};
+ im.src="https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&BBOX=-90,-180,90,180&WIDTH=2048&HEIGHT=1024&FORMAT=image/jpeg&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&TIME="+d}
+loadSat(1);
+let himOK=0,himT="",tyTxt="台風：確認中";
+async function loadHim(){try{const now=new Date();now.setUTCSeconds(0,0);now.setUTCMinutes(now.getUTCMinutes()-now.getUTCMinutes()%10);
+ for(let k=2;k<=12;k++){const ts=new Date(now.getTime()-k*600000).toISOString().slice(0,16)+":00Z";
+  const r=await fetch("https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&BBOX=-60,80,60,200&WIDTH=1024&HEIGHT=1024&FORMAT=image/png&TRANSPARENT=TRUE&LAYERS=Himawari_AHI_Band13_Clean_Infrared&TIME="+ts,{cache:"no-store"});
+  if(!r.ok)continue;const b=await r.blob();if(b.size<30000)continue;const bm=await createImageBitmap(b),tx=gl.createTexture();
+  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bm);gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  himOK=1;himT=ts;return}}catch(e){}}
+let tyPts=[];
+function findPts(o,out,d){if(!o||d>9)return;if(Array.isArray(o)){for(const v of o)findPts(v,out,d+1);return}
+ if(typeof o==="object"){for(const k in o){const v=o[k];if((k==="center"||k==="position"||k==="coordinate")&&Array.isArray(v)&&v.length>=2&&typeof v[0]==="number"&&typeof v[1]==="number"&&Math.abs(v[0])<=90)out.push([v[0],v[1]>180?v[1]-360:v[1]]);else findPts(v,out,d+1)}}}
+async function loadTy(){try{const r=await fetch("https://www.jma.go.jp/bosai/typhoon/data/targetTc.json",{cache:"no-store"});const j=await r.json(),h=hhmm();
+ tyPts=[];for(const x of j){try{const id=x.tropicalCyclone;if(!id)continue;const sp=await (await fetch("https://www.jma.go.jp/bosai/typhoon/data/"+id+"/specifications.json",{cache:"no-store"})).json();const o=[];findPts(sp,o,0);for(const p of o)tyPts.push(p)}catch(e){}}
+ tyTxt=j.length?"台風 "+j.map(x=>x.typhoonNumber?("第"+(+String(x.typhoonNumber).slice(-2))+"号"):(x.tropicalCyclone||"台風")).join("・")+" が発生中（気象庁 "+h+"）"+(tyPts.length?"　位置を赤い印で表示":"　位置データの形式を確認中"):"台風：発生なし（気象庁 "+h+" 確認）"}catch(e){tyTxt="台風：取得できず"}}
+loadHim();setInterval(loadHim,600000);loadTy();setInterval(loadTy,300000);
+// ---------- カメラ ----------
+let vLat=TSU.lat*0.8,vLon=TSU.lon,dist=3.1;
+function mul(a,b){const o=new Array(16).fill(0);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[j*4+i]+=a[k*4+i]*b[j*4+k];return o}
+function camPos(){return vec(vLat,vLon,dist)}
+function matrix(w,h){const C=camPos(),f=[-C[0],-C[1],-C[2]],fl=Math.hypot(...f);f[0]/=fl;f[1]/=fl;f[2]/=fl;
+ let r=[f[1]*0-f[2]*1,f[2]*0-f[0]*0,f[0]*1-f[1]*0];r=[-f[2],0,f[0]];const rl=Math.hypot(...r);r=r.map(x=>x/rl);
+ const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+ const V=[r[0],u[0],-f[0],0, r[1],u[1],-f[1],0, r[2],u[2],-f[2],0, -(r[0]*C[0]+r[1]*C[1]+r[2]*C[2]),-(u[0]*C[0]+u[1]*C[1]+u[2]*C[2]),(f[0]*C[0]+f[1]*C[1]+f[2]*C[2]),1];
+ const fv=1/Math.tan(22*D2R),n=.05,fa=20,P=[fv*h/w,0,0,0, 0,fv,0,0, 0,0,(fa+n)/(n-fa),-1, 0,0,2*fa*n/(n-fa),0];
+ return mul(P,V)}
+let drag=null;
+cv.onmousedown=e=>{if(Date.now()-(window.__hdTouchT||0)<900)return;drag={x:e.clientX,y:e.clientY,m:0}};
+addEventListener("mouseup",e=>{if(drag&&drag.m<4)pick(e);drag=null});
+addEventListener("mousemove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;
+ const k=0.22*dist/3.1;vLon-=dx*k;vLat=Math.max(-85,Math.min(85,vLat+dy*k));vLon=((vLon+540)%360)-180});
+cv.addEventListener("wheel",e=>{e.preventDefault();dist=Math.max(1.4,Math.min(7,dist*(e.deltaY>0?1.08:0.92)))},{passive:false});
+cv.style.touchAction="none";
+(()=>{const P=new Map();let pin=null;
+ const two=()=>{const a=[...P.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1};
+ cv.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;window.__hdTouchT=Date.now();try{cv.setPointerCapture(e.pointerId)}catch(x){}
+  P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)drag={x:e.clientX,y:e.clientY,m:0};else if(P.size===2){pin={d:two(),z:dist};drag=null}});
+ cv.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||!P.has(e.pointerId))return;window.__hdTouchT=Date.now();P.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pin&&P.size>=2){dist=Math.max(1.4,Math.min(7,pin.z*pin.d/two()));return}
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;
+  const k=0.22*dist/3.1;vLon-=dx*k;vLat=Math.max(-85,Math.min(85,vLat+dy*k));vLon=((vLon+540)%360)-180});
+ const up=e=>{if(e.pointerType==="mouse"||!P.has(e.pointerId))return;window.__hdTouchT=Date.now();P.delete(e.pointerId);if(P.size<2)pin=null;
+  if(P.size===0){if(drag&&drag.m<4&&e.type==="pointerup")pick(e);drag=null}else if(P.size===1){const a=[...P.values()][0];drag={x:a[0],y:a[1],m:99}}};
+ cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+})();
+function pick(e){const w=cv.clientWidth,h=cv.clientHeight,C=camPos(),f=[-C[0],-C[1],-C[2]],fl=Math.hypot(...f);for(let i=0;i<3;i++)f[i]/=fl;
+ let r=[-f[2],0,f[0]];const rl=Math.hypot(...r);r=r.map(x=>x/rl);const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+ const x=(e.clientX/w*2-1),y=-(e.clientY/h*2-1),tn=Math.tan(22*D2R);
+ const d=[0,1,2].map(i=>f[i]+r[i]*x*tn*w/h+u[i]*y*tn);const dl=Math.hypot(...d);for(let i=0;i<3;i++)d[i]/=dl;
+ const b=C[0]*d[0]+C[1]*d[1]+C[2]*d[2],c=C[0]*C[0]+C[1]*C[1]+C[2]*C[2]-1,disc=b*b-c;if(disc<0)return;
+ const t=-b-Math.sqrt(disc),p=[C[0]+d[0]*t,C[1]+d[1]*t,C[2]+d[2]*t];
+ const lat=Math.asin(p[1])/D2R,lon=Math.atan2(p[0],p[2])/D2R;clicked={lat,lon};showClick()}
+let clicked=null;
+function fmtLL(lat,lon){return Math.abs(lat).toFixed(2)+"°"+(lat>=0?"N":"S")+" "+Math.abs(lon).toFixed(2)+"°"+(lon>=0?"E":"W")}
+function showClick(){if(!clicked)return;const s=sunPos(simT),alt=sunAlt(clicked.lat,clicked.lon,s);
+ const ls=new Date(simT+clicked.lon/15*3600000),hh=ls.getUTCHours(),mm=ls.getUTCMinutes();
+ let near=null,bd=1e9;for(const q of quakes){const dd=Math.hypot((q[1]-clicked.lat),(q[0]-clicked.lon)*Math.cos(clicked.lat*D2R));if(dd<bd){bd=dd;near=q}}
+ $("click").innerHTML="<b style='color:var(--fg)'>選んだ地点</b> "+fmtLL(clicked.lat,clicked.lon)+"<br>太陽時 "+String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")+"　太陽の高さ "+alt.toFixed(1)+"°（"+(alt>0?"昼":alt>-6?"薄明":"夜")+"）"+
+  (near&&bd<8?"<br>近くの地震 M"+(+near[2]).toFixed(1)+"・深さ"+Math.round(near[3])+"km・"+(qInfo(near).jp||near[5])+"<br>"+fmtS(near[4],qInfo(near).sec):"")}
+// ---------- 時刻 ----------
+let simT=Date.now(),live=true,speed=0,last=performance.now(),period=null;
+function setLive(v){period=null;live=v;$("now").classList.toggle("on",v)}
+$("now").onclick=()=>{setLive(true);$("spd").value="0";speed=0};
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{setLive(false);simT+=+b.dataset.d});
+$("spd").onchange=e=>{speed=+e.target.value;if(speed)setLive(false)};
+$("go").onclick=()=>{const v=$("dt").value;if(!v)return;setLive(false);simT=new Date(v+"+09:00").getTime()};
+$("home").onclick=()=>{vLat=TSU.lat*0.8;vLon=TSU.lon;dist=2.2};
+// ---------- 衛星 ----------
+const sats=[];try{for(const s of DATA.sats||[]){sats.push({name:s[0],rec:satellite.twoline2satrec(s[1],s[2])})}}catch(e){}
+function satPos(s,t){try{const d=new Date(t),pv=satellite.propagate(s.rec,d);if(!pv.position)return null;const g=satellite.gstime(d),ge=satellite.eciToGeodetic(pv.position,g);
+ return{lat:ge.latitude/D2R,lon:((ge.longitude/D2R+540)%360)-180,alt:ge.height}}catch(e){return null}}
+// ---------- オーロラ ----------
+function ovalLoop(poleLat,poleLon,ang,n){const out=[],pl=poleLat*D2R,po=poleLon*D2R,a=ang*D2R;
+ for(let i=0;i<=n;i++){const b=2*Math.PI*i/n,la=Math.asin(Math.sin(pl)*Math.cos(a)+Math.cos(pl)*Math.sin(a)*Math.cos(b));
+ const lo=po+Math.atan2(Math.sin(b)*Math.sin(a)*Math.cos(pl),Math.cos(a)-Math.sin(pl)*Math.sin(la));out.push([la/D2R,((lo/D2R+540)%360)-180])}return out}
+// ---------- 描画 ----------
+function drawPts(list,mode,px){ // list: [x,y,z,size,r,g,b,a]
+ if(!list.length)return;const arr=new Float32Array(list.length*8);list.forEach((v,i)=>arr.set(v,i*8));
+ gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.DYNAMIC_DRAW);
+ const a=gl.getAttribLocation(PP,"p"),s=gl.getAttribLocation(PP,"s"),c=gl.getAttribLocation(PP,"c");
+ gl.enableVertexAttribArray(a);gl.enableVertexAttribArray(s);gl.enableVertexAttribArray(c);
+ gl.vertexAttribPointer(a,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(s,1,gl.FLOAT,false,32,12);gl.vertexAttribPointer(c,4,gl.FLOAT,false,32,16);
+ gl.drawArrays(mode,0,list.length)}
+function frame(now){const dt=now-last;last=now;
+ if(period){const k=((now-period.t0)%period.ms)/period.ms;simT=period.start+k*period.len}else if(live)simT=Date.now()+(window.NTP&&NTP.ok?NTP.offset_ms:0);else simT+=dt*speed;
+ const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(cv.clientWidth*dpr),H=Math.round(cv.clientHeight*dpr);
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ gl.viewport(0,0,W,H);gl.clearColor(.043,.043,.05,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ const M=matrix(W,H),C=camPos(),S=sunPos(simT),sv=vec(S.lat,S.lon);
+ gl.useProgram(PE);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+ const pa=gl.getAttribLocation(PE,"p"),ua=gl.getAttribLocation(PE,"uv");gl.enableVertexAttribArray(pa);gl.enableVertexAttribArray(ua);
+ gl.vertexAttribPointer(pa,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(ua,2,gl.FLOAT,false,20,12);
+ gl.uniformMatrix4fv(gl.getUniformLocation(PE,"M"),false,M);gl.uniform1i(gl.getUniformLocation(PE,"dayT"),0);gl.uniform1i(gl.getUniformLocation(PE,"nightT"),1);gl.uniform1i(gl.getUniformLocation(PE,"satT"),2);gl.uniform1f(gl.getUniformLocation(PE,"useSat"),$("lC").checked&&satOK?1:0);gl.uniform1i(gl.getUniformLocation(PE,"himT"),3);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,sstTex[sstMode]||null);gl.uniform1i(gl.getUniformLocation(PE,"sstT"),4);gl.uniform1f(gl.getUniformLocation(PE,"useSst"),sstMode&&sstTex[sstMode]?1:0);gl.uniform1f(gl.getUniformLocation(PE,"useHim"),$("lH").checked&&himOK?1:0);if(window.HIM_BIND){try{HIM_BIND(gl,PE)}catch(e){}}
+ gl.uniform3fv(gl.getUniformLocation(PE,"sun"),sv);gl.uniform3fv(gl.getUniformLocation(PE,"cam"),C);gl.uniform1f(gl.getUniformLocation(PE,"city"),$("lN").checked?1:0);
+ gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);
+ // 点・線
+ gl.useProgram(PP);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ gl.uniformMatrix4fv(gl.getUniformLocation(PP,"M"),false,M);gl.uniform3fv(gl.getUniformLocation(PP,"cam"),C);
+ const px=dpr*Math.min(1.6,Math.max(.8,3.1/dist));gl.uniform1f(gl.getUniformLocation(PP,"px"),px);
+ if($("lA").checked&&kp){gl.uniform1f(gl.getUniformLocation(PP,"soft"),0);
+  const ang=90-Math.max(50,67-2*kp.v),pulse=.55+.25*Math.sin(now/600);
+  for(const pole of [[80.7,-72.7],[-80.7,107.3]]){const lp=ovalLoop(pole[0],pole[1],ang,120).map(q=>{const v=vec(q[0],q[1],1.004);return[v[0],v[1],v[2],4,.3,1,.55,pulse]});drawPts(lp,gl.LINE_STRIP,px);drawPts(lp,gl.POINTS,px)}}
+ if($("lQ").checked&&!(window.GEOQ&&GEOQ())){gl.uniform1f(gl.getUniformLocation(PP,"soft"),0);const win=+$("qwin").value*86400000,L=[];
+  for(const q of quakes){const age=simT-q[4];if(age<0||age>win)continue;const v=vec(q[1],q[0],1.003),f=1-age/win,rec=age<3600000;
+   const col=q[3]>300?[.55,.55,1]:q[3]>70?[1,.7,.2]:[1,.3,.25];L.push([v[0],v[1],v[2],Math.max(3,Math.pow(q[2],1.9)*.55)*(rec?1.4:1),col[0],col[1],col[2],rec?1:.25+.6*f])}
+  drawPts(L,gl.POINTS,px)}
+ if($("lD").checked){updDeb(simT,now);gl.uniform1f(gl.getUniformLocation(PP,"soft"),0);drawPts(debPos,gl.POINTS,px)}
+ {gl.uniform1f(gl.getUniformLocation(PP,"soft"),0);flowDraw("cur",$("lO").checked);flowDraw("wind",$("lW").checked)}
+ if($("lL").checked){updSL(simT,now);gl.uniform1f(gl.getUniformLocation(PP,"soft"),0);drawPts(slPos,gl.POINTS,px)}
+ if(predMode){updPred(simT,now);gl.uniform1f(gl.getUniformLocation(PP,"soft"),0);drawPts(predPts,gl.POINTS,px)}
+ let issTxt="";
+ if($("lS").checked){gl.uniform1f(gl.getUniformLocation(PP,"soft"),1);const L=[];
+  for(const s of sats){const p=satPos(s,simT);if(!p)continue;const v=vec(p.lat,p.lon,1+p.alt/6371),iss=/ISS|ZARYA/i.test(s.name);
+   L.push([v[0],v[1],v[2],iss?11:5,iss?1:.75,iss?.95:.9,iss?.4:.8,1]);if(iss)issTxt="ISS "+fmtLL(p.lat,p.lon)+"・高度"+p.alt.toFixed(0)+"km"}
+  const iss=sats.find(s=>/ISS|ZARYA/i.test(s.name));if(iss){const tr=[];for(let m=0;m<=95;m+=1){const p=satPos(iss,simT+m*60000);if(p){const v=vec(p.lat,p.lon,1+p.alt/6371);tr.push([v[0],v[1],v[2],2,1,.95,.5,.55*(1-m/110)])}}gl.uniform1f(gl.getUniformLocation(PP,"soft"),0);drawPts(tr,gl.POINTS,px);gl.uniform1f(gl.getUniformLocation(PP,"soft"),1)}
+  drawPts(L,gl.POINTS,px)}
+ if(tyPts.length&&!window.EXTRA_DRAW){gl.uniform1f(gl.getUniformLocation(PP,"soft"),1);drawPts(tyPts.map((p,i)=>{const v=vec(p[0],p[1],1.008);return[v[0],v[1],v[2],i?7:18,1,i?.55:.2,.15,i?.7:1]}),gl.POINTS,px)}
+ if($("lT").checked){gl.uniform1f(gl.getUniformLocation(PP,"soft"),1);const v=vec(TSU.lat,TSU.lon,1.006);drawPts([[v[0],v[1],v[2],13,.2,.9,1,1],[v[0],v[1],v[2],6,1,1,1,1]],gl.POINTS,px)}
+ if($("lM").checked){const mo=moonInfo(simT),v=vec(mo.lat,mo.lon,1.01);gl.uniform1f(gl.getUniformLocation(PP,"soft"),1);drawPts([[v[0],v[1],v[2],15,.85,.88,.95,.55],[v[0],v[1],v[2],8,.97,.97,1,1]],gl.POINTS,px)}
+ if(clicked){const v=vec(clicked.lat,clicked.lon,1.006);gl.uniform1f(gl.getUniformLocation(PP,"soft"),1);drawPts([[v[0],v[1],v[2],9,1,1,1,1]],gl.POINTS,px)}
+ if(window.EXTRA_DRAW){try{EXTRA_DRAW(px,now)}catch(e){}}
+ gl.disable(gl.BLEND);
+ ui(S,issTxt);requestAnimationFrame(frame)}
+let uiT=0;
+function ui(S,issTxt){const n=performance.now();if(n-uiT<250)return;uiT=n;
+ const j=new Date(simT+9*3600000),p=x=>String(x).padStart(2,"0");
+ $("time").textContent=j.getUTCFullYear()+"/"+p(j.getUTCMonth()+1)+"/"+p(j.getUTCDate())+" "+p(j.getUTCHours())+":"+p(j.getUTCMinutes())+":"+p(j.getUTCSeconds())+" JST";
+ $("utc").textContent=(live?"実時間":"シミュレーション時刻")+"　（世界時 "+new Date(simT).toISOString().slice(11,16)+"）";
+ const tsuAlt=sunAlt(TSU.lat,TSU.lon,S);
+ $("sun").textContent="太陽の真下："+fmtLL(S.lat,S.lon)+"　この地域の太陽高度 "+tsuAlt.toFixed(1)+"°（"+(tsuAlt>0?"昼":tsuAlt>-6?"薄明":"夜")+"）";
+ if(kp){const lv=kp.v>=7?"激しい":kp.v>=5?"磁気嵐":kp.v>=4?"やや活発":"静穏";const cl=kp.v>=5?"warn":"ok";
+  $("kp").innerHTML="Kp指数 <b class='"+cl+"'>"+kp.v.toFixed(1)+"</b>（"+lv+"）"+(wind.windspeed?"　太陽風 "+Math.round(wind.windspeed)+" km/s":"")+(wind.bz!=null?"　Bz "+(+wind.bz).toFixed(1)+" nT":"")}
+ const act=quakes.filter(q=>simT-q[4]>=0&&simT-q[4]<86400000),big=quakes.filter(q=>simT-q[4]>=0&&simT-q[4]<7*86400000).sort((a,b)=>b[2]-a[2])[0];
+ $("eq").textContent="直近24時間の地震 "+act.length+"件"+(big?"　7日間の最大 M"+big[2]+"（"+big[5]+"）":"");
+ $("iss").textContent=issTxt;$("ty").textContent=tyTxt;
+ if(n-astT>2000){astT=n;const L=nearAst(simT);$("ast").textContent="地球に近い小惑星："+L.map(q=>{const a=q[1];return (a[1]||a[0])+" "+q[0].toFixed(2)+"AU（月の"+Math.round(q[0]*389.2)+"倍）"+(a[11]?"・地球近傍":"")}).join("　");
+  if(window.EARTH_DEBRIS)$("deb").textContent="宇宙ごみ "+DEB.length+"個　軌道データ "+jst2(window.EARTH_DEBRIS.at)}
+ {const mo=moonInfo(simT),ma=sunAlt(TSU.lat,TSU.lon,{lat:mo.lat,lon:mo.lon});let ec="";
+  if((mo.E<10||mo.E>350)&&Math.abs(mo.eclLat)<1.58)ec="　<span class='warn'>日食の可能性あり</span>";else if(Math.abs(mo.E-180)<10&&Math.abs(mo.eclLat)<1.15)ec="　<span class='warn'>月食の可能性あり</span>";
+  $("moon").innerHTML="月："+moonName(mo.E)+"　月齢 "+mo.age.toFixed(1)+"　輝面 "+Math.round(mo.illum*100)+"%　この地域の月の高さ "+ma.toFixed(0)+"°"+(ma>0?"（見える）":"（地平線の下）")+ec;
+  if(period){const k=(simT-period.start)/period.len;$("utc").textContent="期間再生中　"+Math.round(k*100)+"%（"+$("per").selectedOptions[0].text+"）"}}
+ $("src").innerHTML="データ元（実測）<br>地震："+srcState.eq+"・"+(srcState.jma||"気象庁（読み込み中）")+"・"+(srcState.arc||"保存記録（読み込み中）")+"<br>Kp："+srcState.kp+"<br>太陽風："+srcState.sw+"<br>衛星：軌道要素から計算<br>ひまわり："+(himOK?"赤外 "+jst2(himT)+"（実況・10分毎）":"読み込み中／取得できず")+"<br>衛星写真："+(satOK?"NASA GIBS "+satDate+"（VIIRS）":"読み込み中／取得できず（標準の地図で表示）")+(DATA.notes&&DATA.notes.length?"<br><span class='warn'>"+DATA.notes.join("<br>")+"</span>":"");
+ showPasses(Date.now());drawSky(simT);$("live").textContent=live?"● 常時更新中（1分ごと）":"";if(clicked)showClick()}
+// ---------- 常時取得（画面を開いている間・1分ごと） ----------
+const jt=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const hhmm=()=>{const d=new Date(Date.now()+9*3600000);return String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")};
+async function pullEq(){try{const j=await jt("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson");const have=new Set(quakes.map(q=>q[4]+"_"+q[0]));qReindex();
+ for(const f of j.features){const c=f.geometry.coordinates,p=f.properties;if(p.mag==null)continue;const k=p.time+"_"+Math.round(c[0]*1000)/1000;if(have.has(k))continue;mergeQ(c[0],c[1],p.mag,c[2]||0,p.time,(p.place||"").slice(0,60),{src:"USGS",sec:1})}
+ const cut=Date.now()-31*86400000;quakes=quakes.filter(q=>q[4]>cut);srcState.eq="USGS 実測（"+hhmm()+" 更新）"}catch(e){srcState.eq="保存データ（取得失敗）"}}
+async function pullKp(){try{const j=await jt("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json");const r=j[j.length-1];const v=Array.isArray(r)?+r[1]:+r.Kp??+r.kp_index;if(!isNaN(v)){kp={v,at:Array.isArray(r)?r[0]:r.time_tag,src:"NOAA"};srcState.kp="NOAA 実測（"+hhmm()+" 更新）"}}catch(e){srcState.kp="7API記録"+(kp?"（"+jst(kp.at)+"）":"")}}
+async function pullSw(){try{const a=await jt("https://services.swpc.noaa.gov/products/summary/solar-wind-speed.json"),b=await jt("https://services.swpc.noaa.gov/products/summary/solar-wind-mag-field.json");
+ const ra=Array.isArray(a)?a[0]:a,rb=Array.isArray(b)?b[0]:b;if(!isFinite(+ra.proton_speed))throw 0;wind.windspeed=+ra.proton_speed;wind.bz=+rb.bz_gsm;srcState.sw="NOAA 実測（"+hhmm()+" 更新）"}catch(e){srcState.sw="7API記録"+(wind.at?"（"+jst(wind.at)+" JST）":"")}}
+
+// ---------- 2026-11-25 地震を正確に（気象庁の震源・震度、保存記録のEMSC・P2Pを合わせる。同じ地震は1つに） ----------
+const QIDX=new Map();function qKey(t){return Math.floor(t/60000)}
+function qReindex(){QIDX.clear();for(const q of quakes){const k=qKey(q[4]);if(!QIDX.has(k))QIDX.set(k,[]);QIDX.get(k).push(q)}}
+function mergeQ(lon,lat,mag,dep,t,place,ex){ex=ex||{};
+ for(let d=-2;d<=2;d++){const B=QIDX.get(qKey(t)+d);if(!B)continue;for(const q of B){
+  if(Math.abs(q[4]-t)<=120000&&Math.abs(q[1]-lat)<=0.8&&Math.abs(q[0]-lon)<=0.8){const x=q[6]||(q[6]={src:["USGS"],sec:1});
+   if(ex.src&&x.src.indexOf(ex.src)<0)x.src.push(ex.src);if(ex.mx&&!x.mx)x.mx=ex.mx;if(ex.jp&&!x.jp)x.jp=ex.jp;if(ex.jmag!=null&&x.jmag==null)x.jmag=ex.jmag;
+   if(ex.sec&&!x.sec){q[4]=t;x.sec=1}return q}}}
+ const x={src:[ex.src||"USGS"],sec:ex.sec?1:0,mx:ex.mx||"",jp:ex.jp||"",jmag:ex.jmag};const q=[lon,lat,mag==null?0:mag,dep==null?0:dep,t,place||"",x];
+ quakes.push(q);const k=qKey(t);if(!QIDX.has(k))QIDX.set(k,[]);QIDX.get(k).push(q);return q}
+let jmaT=0,arcT=0;
+function qDM(v,lim){if(Math.abs(v)<=lim)return v;const a=Math.abs(v),d=Math.floor(a/100);return Math.sign(v)*(d+(a-d*100)/60)}
+async function pullJma(){if(Date.now()-jmaT<5*60000)return;jmaT=Date.now();try{const L=await jt("https://www.jma.go.jp/bosai/quake/data/list.json");qReindex();const A=new Map();let n=0;
+ for(const e of L){if(!e.eid||!e.at)continue;let a=A.get(e.eid);if(!a){a={t:Date.parse(e.at),lat:null,lon:null,dep:0,mg:null,mx:"",nm:""};A.set(e.eid,a)}
+  const m=e.cod?/^([+-][\d.]+)([+-][\d.]+)([+-]\d+)?/.exec(e.cod):null;
+  if(m&&a.lat==null){const la=qDM(+m[1],90),lo=qDM(+m[2],180);if(Math.abs(la)<=90&&Math.abs(lo)<=180){a.lat=la;a.lon=lo;a.dep=m[3]?Math.abs(+m[3])/1000:0}}
+  const mg=parseFloat(e.mag);if(a.mg==null&&!isNaN(mg))a.mg=mg;if(!a.mx&&e.maxi)a.mx=e.maxi;if(!a.nm&&e.anm)a.nm=e.anm}
+ for(const a of A.values()){if(a.lat==null||isNaN(a.t))continue;mergeQ(a.lon,a.lat,a.mg,a.dep,a.t,a.nm,{src:"気象庁",sec:0,mx:a.mx,jp:a.nm,jmag:a.mg});n++}
+ const cut=Date.now()-31*86400000;quakes=quakes.filter(q=>q[4]>cut);qReindex();srcState.jma="気象庁 "+n+"件（"+hhmm()+" 更新）"}catch(e){srcState.jma="気象庁（取得失敗）"}}
+async function pullArc(){if(Date.now()-arcT<30*60000)return;arcT=Date.now();try{const j=await jt("quake_recent.json?v=202612020645");qReindex();let n=0;
+ for(const r of j.q){if(!(Math.abs(r[1])<=90&&Math.abs(r[0])<=180))continue;mergeQ(r[0],r[1],r[2],r[3],r[4],r[5],{src:r[6],sec:r[8],mx:r[7],jp:(r[6]==="気象庁"||r[6]==="P2P地震情報")?r[5]:"",jmag:(r[6]==="気象庁"||r[6]==="P2P地震情報")?r[2]:null});n++}
+ const cut=Date.now()-31*86400000;quakes=quakes.filter(q=>q[4]>cut);qReindex();srcState.arc="保存記録 "+j.q.length+"件（"+j.made+" 作成・D）"}catch(e){srcState.arc="保存記録（読めず）"}}
+function fmtS(t,sec){const d=new Date(t+9*3600000),u=new Date(t),p=n=>String(n).padStart(2,"0");
+ return d.getUTCFullYear()+"年"+(d.getUTCMonth()+1)+"月"+d.getUTCDate()+"日 "+p(d.getUTCHours())+":"+p(d.getUTCMinutes())+(sec?":"+p(d.getUTCSeconds()):"")+" 日本時間"+
+  "（世界時 "+u.getUTCFullYear()+"-"+p(u.getUTCMonth()+1)+"-"+p(u.getUTCDate())+" "+p(u.getUTCHours())+":"+p(u.getUTCMinutes())+(sec?":"+p(u.getUTCSeconds()):"")+"）"+(sec?"":"・分まで")}
+function qInfo(q){const x=q[6]||{src:["USGS"],sec:1};return{src:x.src.join("・"),sec:x.sec,mx:x.mx||"",jp:x.jp||"",jmag:x.jmag}}
+function pullAll(){pullEq();pullKp();pullSw();pullJma();pullArc()}
+function reloadData(){const s=document.createElement("script");s.src="earth_data.js?t="+Date.now();s.onload=()=>{const d=window.EARTH_DATA;if(!d)return;
+ if(d.wind&&d.wind.at&&(!wind.at||d.wind.at>wind.at)){wind=Object.assign({},d.wind);if(srcState.sw.indexOf("NOAA")<0)srcState.sw="7API記録（"+jst(wind.at)+" JST）"}
+ if(d.kp&&(!kp||kp.src==="7API")){kp={v:d.kp.v,at:d.kp.at,src:"7API"}}s.remove()};document.head.appendChild(s)}
+$("nNew").onclick=()=>{const x=nextPhase(0);if(x){setLive(false);speed=0;$("spd").value="0";simT=x}};
+$("nFull").onclick=()=>{const x=nextPhase(180);if(x){setLive(false);speed=0;$("spd").value="0";simT=x}};
+$("per").onchange=e=>{const d=+e.target.value;if(!d)return setLive(true);
+ const j=new Date(Date.now()+9*3600000),start=d===1?Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate())-9*3600000:Date.now();
+ setLive(false);live=false;speed=0;period={start,len:d*86400000,ms:d<=1?16000:20000,t0:performance.now()}};
+function jumpEcl(kind){const x=nextEclipse(kind);const nm=kind==="sun"?"日食":"月食";clicked=null;
+ if(!x){$("click").textContent="100年以内に"+nm+"は見つかりませんでした";return}
+ setLive(false);speed=0;$("spd").value="0";simT=x;const j=new Date(x+9*3600000),p=n=>String(n).padStart(2,"0");
+ $("click").innerHTML="<b style='color:var(--fg)'>次の"+nm+"</b>　"+j.getUTCFullYear()+"/"+p(j.getUTCMonth()+1)+"/"+p(j.getUTCDate())+" "+p(j.getUTCHours())+":"+p(j.getUTCMinutes())+" JST頃<br>"+(kind==="sun"?"部分・皆既・金環のいずれか（見える場所は限られます）":"部分・皆既のほか、半影だけの月食を含むことがあります")}
+$("eSun").onclick=()=>jumpEcl("sun");$("eMoon").onclick=()=>jumpEcl("moon");
+$("prt").onclick=()=>{window.print()};
+(function(){const L=$("cList");if(!L||!window.SKY)return;window.cSel=new Set(SKY.C.map(c=>c[0]));let key="";
+ const nm=Object.fromEntries(SKY.C.map(c=>[c[0],c[1]]));
+ const row=(id,dim)=>"<label style='display:block;cursor:pointer;break-inside:avoid;"+(dim?"opacity:.5":"")+"'><input type=checkbox "+(cSel.has(id)?"checked ":"")+"value='"+id+"'><span style='color:"+cCol(id,false,1)+"'>■</span> "+nm[id]+"</label>";
+ window.updVisList=function(VIS){window.cVisNow=VIS;const k=[...VIS].sort().join(",");if(k===key)return;key=k;const st=L.scrollTop;
+  const ids=SKY.C.map(c=>c[0]).sort((a,b)=>nm[a].localeCompare(nm[b],"ja")),v=ids.filter(i=>VIS.has(i)),u=ids.filter(i=>!VIS.has(i));
+  L.innerHTML="<div style='column-span:all;color:var(--ok);font-weight:600;margin:2px 0'>いま見えている星座（"+v.length+"）</div>"+v.map(i=>row(i,false)).join("")+"<div style='column-span:all;color:var(--dim);font-weight:600;margin:8px 0 2px'>いまは地平線の下（見えない・"+u.length+"）</div>"+u.map(i=>row(i,true)).join("");L.scrollTop=st};
+ L.onchange=e=>{const v=e.target.value;if(!v)return;if(e.target.checked)cSel.add(v);else cSel.delete(v);try{drawSky(simT)}catch(_){}};
+ const sync=()=>{L.querySelectorAll("input").forEach(i=>i.checked=cSel.has(i.value));try{drawSky(simT)}catch(_){}};
+ $("cAll").onclick=()=>{SKY.C.forEach(c=>cSel.add(c[0]));sync()};$("cNone").onclick=()=>{cSel.clear();sync()};
+ $("cVisB").onclick=()=>{cSel.clear();(window.cVisNow||new Set()).forEach(i=>cSel.add(i));sync()};
+ try{drawSky(simT)}catch(_){}})();
+$("skyPrt").onclick=()=>{let t=simT,note="";const sa=altAz(TSU.lat,TSU.lon,sunPos(t));
+ if(sa.alt>-6){const d=new Date(t+9*3600000);d.setUTCHours(21,0,0,0);t=d.getTime()-9*3600000;if(t<simT)t+=86400000;note="（昼に印刷したので、今夜21時の空にしています）"}
+ const cv2=document.createElement("canvas");drawSky(t,{c:cv2,scale:4,white:true,night:true});
+ const w=window.open("","_blank");if(!w){console.log("print window blocked");return}
+ w.document.write("<!doctype html><html lang=ja><head><meta charset=utf-8><title>この地域の星図 "+skyTime(t)+"</title><style>@page{size:A4 portrait;margin:10mm}body{font-family:'Yu Gothic UI','Meiryo',sans-serif;color:#000;background:#fff;text-align:center;margin:0}h1{font-size:20px;margin:3mm 0 1mm}p{font-size:12px;margin:1mm 0}img{width:180mm;height:180mm}</style></head><body><h1>この地域の星図　"+skyTime(t)+"</h1><p>"+note+"空を見上げて持つ向き：上が北・下が南・左が東・右が西（真ん中が頭の真上）</p><img src='"+cv2.toDataURL("image/png")+"'><p>"+SKY_LIM[window.skyLv].n+"の空で見える星（"+SKY_LIM[window.skyLv].m+"等星まで）を描いています</p><p>青い線＝星座の形　黒い点＝星（大きいほど明るい）　色の丸＝太陽・月・惑星</p><p>いちばん外の円＝地平線　内側の円＝高さ30°と60°</p></body></html>");
+ w.document.close();setTimeout(()=>{w.focus();w.print()},800)};
+$("limB").onclick=()=>{window.skyLv=(window.skyLv+1)%3;const L=SKY_LIM[window.skyLv];$("limB").textContent="見える星："+L.n+"（"+L.m+"等まで）";$("limB").classList.toggle("on",window.skyLv===2);try{drawSky(simT)}catch(e){}};
+$("trkB").onclick=()=>{window.skyTrack=!window.skyTrack;$("trkB").classList.toggle("on",window.skyTrack);if(window.skyTrack&&!$("lK").checked)$("lK").checked=true;try{drawSky(simT)}catch(e){}};
+$("predB").onclick=()=>{predMode=(predMode+1)%3;predKey=-1;$("predB").textContent="軌道の予測："+["なし","1周（約1時間半）","3時間"][predMode];$("predB").classList.toggle("on",predMode>0)};
+$("skyBig").onclick=()=>{const on=!document.body.classList.contains("split");document.body.classList.toggle("split",on);$("skyBig").classList.toggle("on",on);if(on&&!$("lK").checked){$("lK").checked=true}if(on)$("cPick").open=true};
+// ---------- 海水温・平年差（NASA GIBS / GHRSST MUR、日ごと）----------
+const SST_L=["","GHRSST_L4_MUR_Sea_Surface_Temperature","GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies"],sstTex=[null,null,null],sstDate=["","",""],sstBusy=[0,0,0];let sstMode=0;
+async function loadSST(m){if(!m||sstBusy[m])return;sstBusy[m]=1;try{for(let back=1;back<=7;back++){const d=new Date(Date.now()-back*86400000).toISOString().slice(0,10);
+  const r=await fetch("https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&BBOX=-90,-180,90,180&WIDTH=2048&HEIGHT=1024&FORMAT=image/png&TRANSPARENT=TRUE&LAYERS="+SST_L[m]+"&TIME="+d,{cache:"no-store"});
+  if(!r.ok)continue;const b=await r.blob();if(b.size<60000)continue;const bm=await createImageBitmap(b),tx=gl.createTexture();
+  gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bm);gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  sstTex[m]=tx;sstDate[m]=d;sstGot[m]=Date.now();return}sstDate[m]="取得できず"}catch(e){sstDate[m]="取得できず"}finally{sstBusy[m]=0}}
+const sstGot=[0,0,0];
+// ---------- 風・海流・潮流（1時間ごとの格子。粒が通った跡を線で描く）----------
+const FLOW={wind:null,cur:null};
+function flowLoad(){const f=window.EARTH_FLOW;if(!f)return;for(const k of ["wind","cur"]){const o=f[k];if(o&&o.grids&&o.grids.length){o.grids.sort((a,b)=>a.step-b.step);FLOW[k]=o}}}
+flowLoad();
+function gUV(g,la,lo,ti){let y=(la-g.lat0)/g.step,x=(lo-g.lon0)/g.step;if(y<0||y>g.nlat-1)return null;
+ if(g.glob)x=((x%g.nlon)+g.nlon)%g.nlon;else if(x<0||x>g.nlon-1)return null;
+ const i=Math.floor(y),j=Math.floor(x),fy=y-i,fx=x-j,i2=Math.min(i+1,g.nlat-1),j2=g.glob?(j+1)%g.nlon:Math.min(j+1,g.nlon-1),o=ti*g.nlat*g.nlon;let su=0,sv=0,sw=0;
+ const add=(a,b,w)=>{if(w<=0)return;const k=o+a*g.nlon+b,u=g.u[k];if(u==null)return;su+=u*w;sv+=g.v[k]*w;sw+=w};
+ add(i,j,(1-fy)*(1-fx));add(i,j2,(1-fy)*fx);add(i2,j,fy*(1-fx));add(i2,j2,fy*fx);
+ if(sw<0.35)return null;return[su/sw,sv/sw]}
+function fUV(F,la,lo,t){if(!F)return null;if(t==null)t=simT;
+ for(const g of F.grids){let f=(t-g.t0)/g.dt;f=Math.max(0,Math.min(g.nt-1,f));const i=Math.floor(f),w=f-i,a=gUV(g,la,lo,i);if(!a)continue;
+  if(w>0.01&&i+1<g.nt){const b=gUV(g,la,lo,i+1);if(b)return[a[0]*(1-w)+b[0]*w,a[1]*(1-w)+b[1]*w,g]}return[a[0],a[1],g]}return null}
+const TR=18,SUB=2;   // 1本の線＝最大18点。画面2回の更新で1点記録
+const FCFG={wind:{n:1800,r:1.009,box:[24,46,122,150],boxP:.3,hrs:6},cur:{n:2200,r:1.0035,box:[28,42,128,145],boxP:.33,ise:[33.8,35.2,136,137.4],iseP:.12,hrs:72}};
+const PART={wind:[],cur:[]};
+function flowCol(k,s){if(k==="wind"){const t=Math.min(1,s/20);return t<.5?[.55+.9*t,.85,1-.5*t]:[1,.85-.9*(t-.5),.75-1.2*(t-.5)]}
+ const t=Math.min(1,s/1.2);return[.3+.7*t,.75+.25*t,.9+.1*t]}
+function pushPt(p){p.h=(p.h+1)%TR;p.xyz[p.h*3]=p.hx;p.xyz[p.h*3+1]=p.hy;p.xyz[p.h*3+2]=p.hz;if(p.n<TR)p.n++}
+function spawn(k,p){const F=FLOW[k],c=FCFG[k];for(let t=0;t<15;t++){let la,lo;const r=Math.random(),ip=c.iseP||0;
+  if(c.ise&&r<ip){la=c.ise[0]+Math.random()*(c.ise[1]-c.ise[0]);lo=c.ise[2]+Math.random()*(c.ise[3]-c.ise[2])}
+  else if(r<ip+c.boxP){la=c.box[0]+Math.random()*(c.box[1]-c.box[0]);lo=c.box[2]+Math.random()*(c.box[3]-c.box[2])}
+  else{la=Math.asin(Math.random()*2-1)/D2R*0.97;lo=Math.random()*360-180}
+  const uv=fUV(F,la,lo);if(uv){p.la=la;p.lo=lo;p.n=0;p.h=-1;p.age=0;p.sub=0;p.max=TR*SUB+30+Math.random()*120;p.s=Math.hypot(uv[0],uv[1]);
+   const v=vec(la,lo,c.r);p.hx=v[0];p.hy=v[1];p.hz=v[2];pushPt(p);return}}p.age=0;p.max=0;p.n=0}
+function advect(k,p,dt){const uv=fUV(FLOW[k],p.la,p.lo);if(!uv)return false;const cs=Math.max(.15,Math.cos(p.la*D2R));
+ p.la+=uv[1]*dt/111195;p.lo+=uv[0]*dt/(111195*cs);if(p.la>89||p.la<-89)return false;p.lo=((p.lo+540)%360)-180;p.s=Math.hypot(uv[0],uv[1]);
+ const v=vec(p.la,p.lo,FCFG[k].r);p.hx=v[0];p.hy=v[1];p.hz=v[2];if(++p.sub>=SUB){p.sub=0;pushPt(p)}return true}
+const FGL={wind:{buf:null,n:0,arr:null},cur:{buf:null,n:0,arr:null}};let flowTick=0;
+function flowDraw(k,on){if(k==="cur")flowTick++;const F=FLOW[k];if(!on||!F)return;const c=FCFG[k],A=PART[k],G=FGL[k];if(!G.buf)G.buf=gl.createBuffer();
+ if(flowTick%2===0||!G.n){const dt=c.hrs*3600/((TR-1)*SUB);
+  while(A.length<c.n){const p={xyz:new Float32Array(TR*3)};spawn(k,p);p.age=Math.random()*p.max;A.push(p)}
+  for(const p of A){if(!p.max||p.age++>p.max||!advect(k,p,dt))spawn(k,p)}
+  const need=c.n*TR*2*8;if(!G.arr||G.arr.length<need)G.arr=new Float32Array(need);const B=G.arr;let n=0;
+  const put=(x,y,z,col,a)=>{const o=n*8;B[o]=x;B[o+1]=y;B[o+2]=z;B[o+3]=1;B[o+4]=col[0];B[o+5]=col[1];B[o+6]=col[2];B[o+7]=a;n++};
+  for(const p of A){if(!p.max||p.n<1)continue;const col=flowCol(k,p.s),f=Math.max(0,Math.min(1,p.age/10,(p.max-p.age)/10)),base=(k==="wind"?.85:.95)*f;
+   let px_=p.hx,py_=p.hy,pz_=p.hz;
+   for(let i=0;i<p.n;i++){const q=((p.h-i)%TR+TR)%TR,x=p.xyz[q*3],y=p.xyz[q*3+1],z=p.xyz[q*3+2];
+    put(px_,py_,pz_,col,base*(1-i/TR));put(x,y,z,col,base*(1-(i+1)/TR));px_=x;py_=y;pz_=z}}
+  gl.bindBuffer(gl.ARRAY_BUFFER,G.buf);gl.bufferData(gl.ARRAY_BUFFER,B.subarray(0,n*8),gl.DYNAMIC_DRAW);G.n=n}
+ if(!G.n)return;gl.bindBuffer(gl.ARRAY_BUFFER,G.buf);
+ const a=gl.getAttribLocation(PP,"p"),s=gl.getAttribLocation(PP,"s"),cc=gl.getAttribLocation(PP,"c");
+ gl.enableVertexAttribArray(a);gl.enableVertexAttribArray(s);gl.enableVertexAttribArray(cc);
+ gl.vertexAttribPointer(a,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(s,1,gl.FLOAT,false,32,12);gl.vertexAttribPointer(cc,4,gl.FLOAT,false,32,16);
+ gl.drawArrays(gl.LINES,0,G.n);gl.bindBuffer(gl.ARRAY_BUFFER,pb)}
+setInterval(()=>{const sc=document.createElement("script");sc.src="earth_flow.js?t="+Date.now();sc.onload=()=>{flowLoad();sc.remove()};sc.onerror=()=>sc.remove();document.head.appendChild(sc)},300000);
+// ---------- データの時刻パネル ----------
+let himSeen="",himGot=0;
+function agoTxt(ms){const m=Math.round(ms/60000);return m<1?"たった今":m<90?m+"分前":m<48*60?Math.round(m/60)+"時間前":Math.round(m/1440)+"日前"}
+function updFresh(){const now=Date.now(),R=[],S=[];
+ if(himT!==himSeen){himSeen=himT;himGot=now}
+ const row=(nm,obs,old,txt,short)=>{R.push("<span"+(old?" class='old'":"")+">"+nm+"："+txt+"</span>");if(short)S.push((old?"<span class='old'>":"")+short+(old?"</span>":""))};
+ if(himOK){const ob=new Date(himT).getTime();row("雲（ひまわり9号・赤外）",ob,now-ob>45*60000,"観測 "+fmtJ(ob)+"（"+agoTxt(now-ob)+"）　10分ごとに自動で取り直し・最終取得 "+fmtJ(himGot).split(" ")[1],"雲 "+fmtJ(ob).split(" ")[1])}
+ else row("雲（ひまわり）",0,true,"読み込み中／取得できず","雲 --");
+ row("衛星写真（雲も写る）",0,false,satOK?"撮影日 "+satDate+"（NOAA-20 VIIRS・1日1回・前日分）":"読み込み中／取得できず","");
+ for(const m of [1,2]){const nm=m===1?"海水温":"海水温の平年差";if(sstDate[m])row(nm+"（GHRSST MUR）",0,false,"解析日 "+sstDate[m]+"（1日1回・1〜2日遅れで公開）",m===sstMode?nm.replace("の平年差","差")+" "+sstDate[m].slice(5).replace("-","/"):"")}
+ for(const k of ["wind","cur"]){const F=FLOW[k],nm=k==="wind"?"風（地上10m）":"海流・潮流（海面）",sh=k==="wind"?"風":"海流";
+  if(!F){row(nm,0,true,"データなし（地表ボタンを押すと取得します）",sh+" --");continue}
+  const gs=F.grids,ft=Math.min(...gs.map(g=>new Date(g.fetched).getTime())),t0=Math.max(...gs.map(g=>g.t0)),t1=Math.min(...gs.map(g=>g.t0+(g.nt-1)*g.dt));
+  const out=simT<t0||simT>t1,hr=Math.floor(Math.max(t0,Math.min(t1,simT))/3600000)*3600000,old=now-ft>(k==="wind"?13:25)*3600000;
+  row(nm,hr,old||out,"1時間ごとの値（"+gs.map(g=>g.name).join("・")+"）"+fmtJ(t0)+"〜"+fmtJ(t1)+"　いま表示 <b>"+fmtJ(hr)+"</b>"+(out?"（データの範囲外。一番近い時刻）":"")+"　取得 "+fmtJ(ft)+"（"+agoTxt(now-ft)+"）"+(k==="cur"?"　※潮汐・波の影響を含む。元データの更新は1日1回":""),sh+" "+fmtJ(hr).split(" ")[1]);
+  $(k==="wind"?"wAt":"oAt").textContent=fmtJ(hr)+"の値"}
+ row("地震・Kp・太陽風",0,false,"画面を開いている間、1分ごとに取得（USGS・NOAA）","");
+ try{const at=new Date(window.EARTH_STARLINK.at).getTime();row("スターリンク軌道",at,now-at>2*86400000,"取得 "+fmtJ(at)+"（"+agoTxt(now-at)+"・CelesTrak）　位置は軌道から計算","")}catch(e){}
+ R.push("<span style='font-size:11px'>「観測・時点」＝そのデータが表す時刻。「取得」＝このパソコンが受け取った時刻。黄色＝予定より古い。</span>");
+ $("freshL").innerHTML=R.join("<br>");$("freshS").innerHTML="データの時刻　"+S.join("・")}
+setInterval(updFresh,2000);setTimeout(updFresh,500);
+$("sstSel").onchange=()=>{sstMode=+$("sstSel").value;if(sstMode&&!sstTex[sstMode])loadSST(sstMode);
+ $("sstLeg").innerHTML=sstMode===1?"<span style='color:#9b6bff'>■</span>冷たい(−2℃)→<span style='color:#3fa0ff'>■</span>→<span style='color:#7fdc7f'>■</span>→<span style='color:#ffd84a'>■</span>→<span style='color:#ff4a3a'>■</span>暖かい(32℃)":sstMode===2?"<span style='color:#3a6cff'>■</span>平年より低い　<span style='color:#eee'>■</span>平年並み　<span style='color:#ff3a3a'>■</span>平年より高い":"";updFresh()};
+setInterval(()=>{if(sstMode){const d=new Date(Date.now()-86400000).toISOString().slice(0,10);if(sstDate[sstMode]&&sstDate[sstMode]<d&&now0()-sstGot[sstMode]>3*3600000)loadSST(sstMode)}},1800000);
+function now0(){return Date.now()}
+{const _sc=showClick;showClick=function(){_sc();if(!clicked)return;const D=(u,v)=>{const s=Math.hypot(u,v);return[s,D8[Math.round(((Math.atan2(u,v)/D2R)+360)%360/45)%8]]};let h="";
+ if(FLOW.wind){const w=fUV(FLOW.wind,clicked.lat,clicked.lon);if(w){const d=D(-w[0],-w[1]);h+="<br>風 "+d[0].toFixed(1)+" m/s（"+d[1]+"の風）"}}
+ if(FLOW.cur){const c=fUV(FLOW.cur,clicked.lat,clicked.lon);if(c){const d=D(c[0],c[1]);h+="　海流 "+(d[0]*3.6).toFixed(1)+" km/h（"+d[1]+"へ）"}}
+ if(h)$("click").innerHTML+=h}}
+// ---------- 地震：マウスを当てると詳しく（丸の大きさ＝マグニチュード・色＝震源の深さ）----------
+function rayLL(cx,cy,w,h){const C=camPos(),f=[-C[0],-C[1],-C[2]],fl=Math.hypot(...f);for(let i=0;i<3;i++)f[i]/=fl;
+ let r=[-f[2],0,f[0]];const rl=Math.hypot(...r);r=r.map(x=>x/rl);const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+ const x=(cx/w*2-1),y=-(cy/h*2-1),tn=Math.tan(22*D2R),d=[0,1,2].map(i=>f[i]+r[i]*x*tn*w/h+u[i]*y*tn);const dl=Math.hypot(...d);for(let i=0;i<3;i++)d[i]/=dl;
+ const b=C[0]*d[0]+C[1]*d[1]+C[2]*d[2],c=C[0]*C[0]+C[1]*C[1]+C[2]*C[2]-1,disc=b*b-c;if(disc<0)return null;
+ const t=-b-Math.sqrt(disc),p=[C[0]+d[0]*t,C[1]+d[1]*t,C[2]+d[2]*t];return{lat:Math.asin(p[1])/D2R,lon:Math.atan2(p[0],p[2])/D2R}}
+function angD(a1,o1,a2,o2){const r=D2R,x=Math.sin((a2-a1)*r/2)**2+Math.cos(a1*r)*Math.cos(a2*r)*Math.sin((o2-o1)*r/2)**2;return 2*Math.asin(Math.min(1,Math.sqrt(x)))/r}
+const depthNm=d=>d<70?"浅い":d<300?"やや深い":"深い";
+const eqWin=()=>+$("qwin").value*86400000;
+const eqTip=document.createElement("div");eqTip.id="eqtip";eqTip.className="p";document.body.appendChild(eqTip);
+let tipT=0;
+cv.addEventListener("mousemove",e=>{if(drag&&drag.m>3){eqTip.style.display="none";return}const nw=performance.now();if(nw-tipT<50)return;tipT=nw;
+ if(!$("lQ").checked){eqTip.style.display="none";return}
+ const rc=cv.getBoundingClientRect(),p=rayLL(e.clientX-rc.left,e.clientY-rc.top,rc.width,rc.height);if(!p){eqTip.style.display="none";return}
+ const degPx=2*Math.max(.05,dist-1)*Math.tan(22*D2R)/rc.height/D2R,win=eqWin();let best=null,bs=1;
+ for(const q of quakes){const age=simT-q[4];if(age<0||age>win)continue;const rpx=Math.max(9,Math.max(3,Math.pow(q[2],1.9)*.55)*.6),sc=angD(p.lat,p.lon,q[1],q[0])/(rpx*degPx);if(sc<bs){bs=sc;best=q}}
+ if(!best){eqTip.style.display="none";return}
+ const q=best,ago=simT-q[4];
+ const I=qInfo(q);eqTip.innerHTML="<b style='font-size:15px'>M"+(+q[2]).toFixed(1)+"</b>"+(I.mx?"　<b style='color:#fbbf24'>最大震度 "+I.mx.replace("-","弱").replace("+","強")+"</b>":"")+"　深さ "+Math.round(q[3])+"km（"+depthNm(q[3])+"）<br>"+(I.jp||q[5]||"")+(I.jp&&q[5]&&I.jp!==q[5]?"<br><span class='dim'>"+q[5]+"</span>":"")+"<br><b>"+fmtS(q[4],I.sec)+"</b>（"+agoTxt(ago)+"）<br><span class='dim' style='font-size:11px'>震源 "+fmtLL(q[1],q[0])+"・元："+I.src+(I.jmag!=null&&Math.abs(I.jmag-q[2])>=0.1?"・気象庁M"+(+I.jmag).toFixed(1):"")+"</span>";
+ eqTip.style.display="block";const W=innerWidth,Hh=innerHeight;eqTip.style.left=Math.max(4,Math.min(W-360,e.clientX+16))+"px";eqTip.style.top=Math.max(4,Math.min(Hh-150,e.clientY+16))+"px"});
+cv.addEventListener("mouseleave",()=>eqTip.style.display="none");
+function eqStats(){const reg=$("eqReg").value,win=eqWin(),end=simT,days=Math.round(win/86400000);
+ const L=quakes.filter(q=>{const a=end-q[4];return a>=0&&a<=win&&(reg==="w"||(q[1]>=20&&q[1]<=50&&q[0]>=120&&q[0]<=155))});
+ if(!L.length){$("eqBody").innerHTML="<div class='dim'>この期間・範囲の地震はありません</div>";return}
+ const bins=[[2.5,3],[3,4],[4,5],[5,6],[6,7],[7,10]],bc=bins.map(b=>L.filter(q=>q[2]>=b[0]&&q[2]<b[1]).length),mx=Math.max(...bc,1);
+ const dep=[[0,70,"浅い（70km未満）","#ff4d40"],[70,300,"やや深い（70〜300km）","#ffb333"],[300,1e9,"深い（300km以上）","#8c8cff"]];
+ const dayC=[];for(let i=days-1;i>=0;i--){const t1=end-i*86400000,t0=t1-86400000;dayC.push(L.filter(q=>q[4]>t0&&q[4]<=t1).length)}const dm=Math.max(...dayC,1);
+ const hist={};for(const q of L){const b=Math.round(q[2]*10);hist[b]=(hist[b]||0)+1}let mcB=25,mcN=-1;for(const k in hist)if(hist[k]>mcN){mcN=hist[k];mcB=+k}
+ const Mc=mcB/10+0.2,A=L.filter(q=>q[2]>=Mc-1e-9),bv=A.length>=30?Math.LOG10E/(A.reduce((t,q)=>t+q[2],0)/A.length-(Mc-0.05)):null;
+ const top=L.slice().sort((a,b)=>b[2]-a[2]).slice(0,10);
+ const bar=(lab,n,m,col)=>"<div class='hb'><span style='width:160px'>"+lab+"</span><i style='width:"+Math.max(2,Math.round(n/m*300))+"px;background:"+(col||"#e2373b")+"'></i><span>"+n+"件</span></div>";
+ let h="<div class='dim'>期間 "+days+"日（"+fmtJ(end-win)+" 〜 "+fmtJ(end)+"）・"+(reg==="w"?"世界":"日本周辺（北緯20〜50度・東経120〜155度）")+"　合計 <b style='color:var(--fg)'>"+L.length+"件</b>・最大 <b style='color:var(--fg)'>M"+Math.max(...L.map(q=>q[2])).toFixed(1)+"</b></div>";
+ h+="<h4>マグニチュード別の件数</h4>"+bins.map((b,i)=>bar("M"+b[0]+(b[1]<10?"〜"+b[1]+"未満":"以上"),bc[i],mx)).join("");
+ h+="<h4>震源の深さ</h4>"+dep.map(d=>bar(d[2],L.filter(q=>q[3]>=d[0]&&q[3]<d[1]).length,L.length,d[3])).join("");
+ h+="<h4>1日ごとの件数</h4><div class='dbars'>"+dayC.map((n,i)=>"<i title='"+fmtJ(end-(days-1-i)*86400000).split(" ")[0]+" "+n+"件' style='height:"+Math.round(n/dm*60)+"px'></i>").join("")+"</div><div class='dim' style='font-size:11px'>左が古い日・右が今日（棒にマウスを当てると日付と件数）</div>";
+ h+="<h4>大きい順（上位10件）</h4>"+top.map(q=>"<div class='hb'><b style='width:52px'>M"+q[2].toFixed(1)+"</b><span style='width:260px'>"+fmtS(q[4],qInfo(q).sec)+(qInfo(q).mx?"・震度"+qInfo(q).mx:"")+"</span><span style='width:78px'>深さ"+Math.round(q[3])+"km</span><span>"+(q[5]||"")+"</span></div>").join("");
+ h+="<h4>大きい地震と小さい地震の割合（b値）</h4>"+(bv?"<div>b値 ＝ <b style='color:var(--fg)'>"+bv.toFixed(2)+"</b>（M"+Mc.toFixed(1)+"以上の"+A.length+"件から計算）</div><div class='dim' style='font-size:12px'>マグニチュードが1上がると件数はおよそ10分の1になる（グーテンベルク・リヒターの関係）。b値はその減り方で、ふつう1前後。1より小さいと、大きめの地震の割合が高いことを表します。目安です。</div>":"<div class='dim'>件数が少ないため計算しません（30件以上必要）</div>");
+ h+="<div class='dim' style='font-size:11px;margin-top:8px'>データ：USGS（米国地質調査所・世界のM2.5以上）・気象庁（日本の震源と震度。小さな地震も）・EMSC（欧州地中海地震センター）・P2P地震情報。過去31日分。同じ地震は1つにまとめています（2分以内・0.8度以内）。マグニチュード別の件数はM2.5以上だけを数えます。震度（揺れの強さ）ではなく、マグニチュード（地震そのものの大きさ）です。</div>";
+ $("eqBody").innerHTML=h}
+$("eqB").onclick=()=>{const o=$("eqst").style.display==="none";$("eqst").style.display=o?"":"none";$("eqB").classList.toggle("on",o);if(o)eqStats()};
+$("eqX").onclick=()=>$("eqB").onclick();$("eqReg").onchange=eqStats;$("qwin").addEventListener("change",()=>{if($("eqst").style.display!=="none")eqStats()});
+setInterval(()=>{if($("eqst").style.display!=="none")eqStats()},60000);
+$("wLen").onchange=()=>{FCFG.wind.hrs=+$("wLen").value;PART.wind=[];FGL.wind.n=0};
+$("oLen").onchange=()=>{FCFG.cur.hrs=+$("oLen").value;PART.cur=[];FGL.cur.n=0};
+// ---------- 折りたたみ（左右のパネル・下のボタン列）----------
+const FOLD_LBL={fresh:["詳しく","閉じる"],info:["▸ 情報を広げる","◂ たたむ"],lay:["◂ 表示する層・予報","たたむ ▸"],bar:["▸ 操作ボタン","◂ ボタンをたたむ"]};
+function setFold(id,on,save){$(id).classList.toggle("fold",on);const b=document.querySelector('[data-f="'+id+'"]');if(b)b.textContent=FOLD_LBL[id][on?0:1];if(save){try{localStorage.setItem("earthFold_"+id,on?"1":"0")}catch(e){}}}
+for(const id of ["fresh","info","lay","bar"]){let v=null;try{v=localStorage.getItem("earthFold_"+id)}catch(e){}
+ setFold(id,v===null?id!=="bar":v==="1",false);const b=document.querySelector('[data-f="'+id+'"]');if(b)b.onclick=()=>setFold(id,!$(id).classList.contains("fold"),true)}
+{let lastClk=null;cv.addEventListener("click",()=>setTimeout(()=>{try{if(clicked&&clicked!==lastClk){lastClk=clicked;if($("info").classList.contains("fold"))setFold("info",false,false)}}catch(e){}},60))}
+$("slN").textContent=SL.length;setTimeout(calcSL,3000);setInterval(calcSL,1800000);
+pullAll();setInterval(pullAll,60000);setInterval(reloadData,60000);
+requestAnimationFrame(frame);
+</script><script id="hdBackJs">(function(){var mode="bar";var b=document.createElement("button");b.id="hdBackBtn";
+b.textContent="\u25c0 \u64cd\u4f5c\u76e4";b.title="\u3053\u306e\u7a93\u3092\u9589\u3058\u3066\u64cd\u4f5c\u76e4\u306b\u623b\u308a\u307e\u3059";
+b.style.cssText="background:#b3261e;color:#fff;border:0;border-radius:8px;padding:6px 14px;font-size:14px;font-weight:bold;cursor:pointer;z-index:99;margin-right:10px";
+b.onclick=function(){window.close();setTimeout(function(){b.textContent="\u53f3\u4e0a\u306e \u00d7 \u3067\u9589\u3058\u3066\u304f\u3060\u3055\u3044";},500);};
+var bar=(mode==="bar")?document.getElementById("bar"):null;
+if(bar){bar.insertBefore(b,bar.firstChild);}else{b.style.position="fixed";b.style.top="10px";b.style.left="50%";b.style.transform="translateX(-50%)";b.style.marginRight="0";document.body.appendChild(b);}
+})();</script>
+<script src="earth_geo.js"></script><script src="earth_curg.js"></script><script src="earth_typhoon.js"></script><script src="earth_extra.js"></script>
+<script src="earth_him.js"></script>
+<script src="explain_data.js?v=20261122e"></script><script src="explain_kit.js?v=20261122e"></script>
+</body></html>
+
+<!-- build 202612020645 -->

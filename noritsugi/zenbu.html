@@ -1,0 +1,118 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><script>window.HD_PUB_ROW=1;window.HD_PUB_HOME="../";</script><script src="../pub/pub_nav.js?v=202612020645"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乗りつぎ予報（試作）</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#0e1217;--card:#171d25;--line:#2a3340;--tx:#e8edf3;--mut:#9aa6b5;--ac:#4fc3f7;--ok:#66bb6a;--mid:#ffb74d;--ng:#ef5350}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:1400px;margin:0 auto;padding:10px 12px 60px}
+h1{font-size:21px;margin:6px 0 0}h1 small{display:block;font-size:13px;color:var(--mut);font-weight:normal}
+h2{font-size:17px;margin:18px 0 6px}h2 small{font-size:12px;color:var(--mut);font-weight:normal}
+.sum{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:10px;padding:10px 12px;margin:10px 0}
+.sum b{color:var(--ac)}.u{color:var(--mut);font-size:12px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.kpi b{display:block;font-size:22px;line-height:1.2}.kpi span{font-size:12px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+#map{height:520px;border-radius:10px;border:1px solid var(--line);background:#111}
+.tabs,.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.on{border-color:var(--ac);color:var(--ac);background:#12283a}
+.chips button{padding:4px 10px;font-size:13px;border-radius:16px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:6px 0;cursor:pointer;display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center}
+.row.sel{border-color:var(--ac)}
+.pct{font-size:22px;font-weight:bold;text-align:center;line-height:1.1}.pct small{display:block;font-size:11px;color:var(--mut);font-weight:normal}
+.t{font-weight:bold;overflow-wrap:anywhere}.m{color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.tip{display:inline-block;background:#3a2c12;color:#ffd58a;border-radius:6px;padding:1px 7px;font-size:12px;margin-top:3px}
+.tipok{background:#143a2a;color:#9be7b5}
+.det{background:#101820;border:1px solid var(--ac);border-radius:10px;padding:10px 12px;margin:6px 0}
+.bars{display:flex;gap:3px;align-items:flex-end;height:90px;margin:8px 0 2px}
+.bars div{flex:1;min-width:0;border-radius:3px 3px 0 0;position:relative}
+.bl{display:flex;gap:3px;font-size:10px;color:var(--mut)}.bl span{flex:1;text-align:center;min-width:0}
+dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 8px;margin:6px 0;font-size:14px}dt{color:var(--mut)}dd{margin:0}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:normal}
+.more{display:block;width:100%;margin:10px 0}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0}.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.leaflet-tile{filter:brightness(.72) contrast(1.08) saturate(.9)}.leaflet-container{background:#0b0f14}
+.note{font-size:12px;color:var(--mut);margin-top:18px;border-top:1px solid var(--line);padding-top:8px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}#map{height:340px}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nv{display:inline-block;color:#4fc3f7;border:1px solid #2a3340;border-radius:16px;padding:8px 12px;margin:6px 4px 0 0;text-decoration:none;font-size:14px}
+</style><link rel="stylesheet" href="theme.css"></head><body><div class="wrap">
+<h1>乗りつぎ予報 <small>そのバス、次のバスに乗りつげる確率は何％？ を、実際の走行記録から答える（試作・土台）　<a class="nv" href="index.html">やさしい案内 →</a>　<a class="nv" href="moshimo.html">もしも電車が止まったら →</a>　<a class="nv" href="shindan.html">診断書 →</a>　<a class="nv" href="data.html">データの届き具合 →</a></small></h1>
+<div id="sum" class="sum">読み込んでいます…</div>
+<div id="kpi" class="kpi"></div>
+<div class="cols">
+ <div>
+  <h2>乗りつぎ地点の地図 <small>丸を押すと、右（下）にその場所の中身が出ます</small></h2>
+  <div class="legend"><span><i style="background:#ef5350"></i>半分も間に合わない</span><span><i style="background:#ffb74d"></i>5〜9割</span><span><i style="background:#66bb6a"></i>9割以上間に合う</span></div>
+  <div id="map"></div>
+ </div>
+ <div>
+  <div class="tabs" id="tabs"></div>
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+ </div>
+</div>
+<div class="note" id="note"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>Number(n||0).toLocaleString("ja-JP");
+let D=null,TAB="bad",PREF="",FEED="",SORT="sure",SHOW=30,SEL=-1,map=null,layer=null,FE={};
+const TABS=[["bad","あぶない乗りつぎ"],["good","安心な乗りつぎ"],["ops","事業者ごとの診断"],["stops","遅れやすい停留所"],["data","使ったデータ"]];
+const colr=r=>r<50?"#ef5350":r<90?"#ffb74d":"#66bb6a";
+function conns(){let a=D.conn.map((c,i)=>Object.assign({i},c));if(PREF)a=a.filter(c=>(FE[c.a]||{}).pref===PREF);if(FEED)a=a.filter(c=>c.a===FEED||c.b===FEED);
+ if(TAB==="good")return a.filter(c=>c.rate>=90).sort((x,y)=>y.n-x.n);a=a.filter(c=>c.rate<90);if(SORT==="miss")a.sort((x,y)=>y.miss-x.miss);return a}
+function tipOf(c){if(c.rate>=90)return '<span class="tip tipok">このままで安心</span>';
+ return c.shift?`<span class="tip">乗りつぐ先を ${c.shift}分 遅らせると、9割が間に合う計算</span>`:'<span class="tip">時刻は足りている。遅れのばらつきが原因</span>'}
+function rowHtml(c){const f=FE[c.a]||{};
+ return `<div class="row ${c.i===SEL?"sel":""}" onclick="pick(${c.i})"><div class="pct" style="color:${colr(c.rate)}">${c.rate}%<small>${c.ok}/${c.n}回</small></div><div><div class="t">${esc(c.from)}${c.to!==c.from?" → "+esc(c.to):""}</div><div class="m">${esc(c.ra)} から ${esc(c.rb)} へ ・ ${esc(f.pref||"")} ${esc(f.name||"")}${c.a!==c.b?" → "+esc((FE[c.b]||{}).name||""):""}</div>${tipOf(c)}</div></div>`+(c.i===SEL?detHtml(c):"")}
+function detHtml(c){const hs=Object.keys(c.hours).map(Number).sort((a,b)=>a-b);
+ const bars=hs.map(h=>{const v=c.hours[h],r=Math.round(v[1]/v[0]*100);return `<div title="${h}時台 ${v[1]}/${v[0]}回" style="height:${Math.max(6,r)}%;background:${colr(r)}"></div>`}).join("");
+ return `<div class="det"><b>くわしく</b>
+ <dl><dt>時刻表上の待ち時間</dt><dd>${c.gap}分（真ん中の値）</dd><dt>歩く距離</dt><dd>約${c.dist}m${c.dist<5?"（同じ停留所）":""}</dd>
+ <dt>実際の余裕</dt><dd>真ん中 ${c.m50}分 ／ 悪いとき（下から1割）${c.m10}分</dd><dt>乗りつげる場所</dt><dd>${c.shared}か所（回数がいちばん多い停留所を出しています）</dd><dt>数えた回数</dt><dd>${c.n}回（${c.days}日分）のうち ${c.ok}回 間に合った</dd><dt>確からしさ</dt><dd>回数が少ない分を見込んでも、成功率は多くて ${c.hi}%</dd></dl>
+ <div class="u">時間帯ごとの成功率（棒の高さ＝間に合った割合。棒に指を置くと回数）</div><div class="bars">${bars}</div><div class="bl">${hs.map(h=>`<span>${h}</span>`).join("")}</div>
+ <div class="u" style="margin-top:6px">根拠：バスの位置の記録（30秒ごと）から、停留所にいちばん近づいた時刻を「着いた・出た時刻」とみなしています。歩く速さは秒速${D.meta.rule.walk_mps}m＋降りて探す${D.meta.rule.walk_fix_s}秒。記録が${c.days}日分と少ないので、数字は目安です。</div></div>`}
+function draw(){
+ $("#tabs").innerHTML=TABS.map(t=>`<button class="${t[0]===TAB?"on":""}" onclick="TAB='${t[0]}';SHOW=30;SEL=-1;draw()">${t[1]}</button>`).join("");
+ const prefs=[...new Set(D.meta.feeds.filter(f=>f.gtfs&&f.passes).map(f=>f.pref))].filter(Boolean).sort();
+ $("#chips").innerHTML=(TAB==="data"||TAB==="ops"?"":(FEED?`<button class="on" onclick="FEED='';SHOW=30;draw()">事業者：${esc((FE[FEED]||{}).name||FEED)} ✕</button>`:"")+`<button class="${PREF===""?"on":""}" onclick="PREF='';SHOW=30;draw()">全国</button>`+prefs.map(p=>`<button class="${PREF===p?"on":""}" onclick="PREF='${esc(p)}';SHOW=30;draw()">${esc(p)}</button>`).join(""));
+ let h="";
+ if(TAB==="bad"||TAB==="good"){const a=conns();
+  h+=(TAB==="bad"?`<div class="chips"><button class="${SORT==="sure"?"on":""}" onclick="SORT='sure';SHOW=30;draw()">確かにあぶない順</button><button class="${SORT==="miss"?"on":""}" onclick="SORT='miss';SHOW=30;draw()">直すと効く順（乗りそこねの多い順）</button></div>`:"")+`<div class="u">${TAB==="bad"?"成功率が9割に届かない組":"9割以上間に合う組（回数の多い順）"}：${num(a.length)}組</div>`+a.slice(0,SHOW).map(rowHtml).join("");
+  if(a.length>SHOW)h+=`<button class="more" onclick="SHOW+=30;draw()">次の30組を並べる（残り ${num(a.length-SHOW)}組）</button>`;
+  if(!a.length)h+='<p class="m">この条件に当たる組はまだありません（記録が増えると出てきます）。</p>';paint(a)}
+ else if(TAB==="stops"){let s=D.stops.filter(x=>!PREF||(FE[x.f]||{}).pref===PREF).sort((x,y)=>y.d50-x.d50);
+  h+=`<div class="u">時刻表より遅れて通ることが多い停留所（遅れの真ん中の値が大きい順）：${num(s.length)}か所</div><table><tr><th>停留所</th><th>遅れ（真ん中）</th><th>悪いとき</th><th>回数</th></tr>`+s.slice(0,SHOW*2).map(x=>`<tr><td>${esc(x.name)}<div class="m">${esc((FE[x.f]||{}).pref||"")} ${esc((FE[x.f]||{}).name||"")}</div></td><td>${x.d50}分</td><td>${x.d90}分</td><td>${x.n}</td></tr>`).join("")+"</table>";
+  if(s.length>SHOW*2)h+=`<button class="more" onclick="SHOW+=30;draw()">続きを並べる</button>`;paint([])}
+ else if(TAB==="ops"){const fs=D.meta.feedsum||{},ks=Object.keys(fs).sort((x,y)=>fs[y].miss-fs[x].miss);
+  h+=`<div class="u">事業者ごとの診断（乗りそこねた回数の多い順）。行を押すと、その事業者の「直すと効く順」の一覧に移ります</div><table><tr><th>事業者</th><th>乗りつぎ</th><th>9割以上</th><th>半分未満</th><th>乗りそこね</th></tr>`+ks.map(k=>{const f=fs[k],e=FE[k]||{};return `<tr style="cursor:pointer" onclick="FEED='${esc(k)}';PREF='';TAB='bad';SORT='miss';SHOW=30;SEL=-1;draw()"><td>${esc(e.name||k)}<div class="m">${esc(e.pref||"")}</div></td><td>${num(f.conn)}組</td><td>${f.conn?Math.round(f.good/f.conn*100):0}%</td><td>${num(f.bad)}組</td><td>${num(f.miss)} / ${num(f.n)}回</td></tr>`}).join("")+"</table>";paint([])}
+ else{h+=`<div class="u">走行記録と時刻表が合った事業者。ライセンスの表示つき</div><table><tr><th>事業者</th><th>記録</th><th>時刻表と合った便</th><th>停留所の通過</th><th>ライセンス</th></tr>`+D.meta.feeds.map(f=>`<tr><td>${esc(f.name)}<div class="m">${esc(f.pref||"")}</div></td><td>${f.gtfs?num(f.rows):"—"}</td><td>${f.gtfs?num(f.trips_matched)+" / "+num(f.trips_seen):"時刻表が取れず"}</td><td>${f.gtfs?num(f.passes):"—"}</td><td>${esc(f.license||"")}</td></tr>`).join("")+"</table>";paint([])}
+ $("#list").innerHTML=h}
+function paint(a){if(!map)return;if(layer)layer.remove();layer=L.layerGroup().addTo(map);
+ const src=a.length?a:D.conn.map((c,i)=>Object.assign({i},c)),seen={};
+ src.slice(0,2500).forEach(c=>{const k=c.lat+","+c.lon;if(seen[k])return;seen[k]=1;
+  L.circleMarker([c.lat,c.lon],{radius:6,color:"#0b0f14",weight:1,fillColor:colr(c.rate),fillOpacity:.9}).addTo(layer).on("click",()=>{if(TAB!=="bad"&&TAB!=="good"){TAB=c.rate>=90?"good":"bad"}else if((TAB==="good")!==(c.rate>=90)){TAB=c.rate>=90?"good":"bad"}pick(c.i,true)})})}
+function pick(i,fromMap){SEL=SEL===i&&!fromMap?-1:i;const a=conns(),k=a.findIndex(c=>c.i===i);if(k>=SHOW)SHOW=k+5;draw();
+ const c=D.conn[i];if(c&&map&&!fromMap)map.setView([c.lat,c.lon],Math.max(map.getZoom(),14));
+ const el=document.querySelector(".row.sel");if(el&&fromMap)el.scrollIntoView({block:"center",behavior:"smooth"})}
+// 地図は、いま一覧に出している場所だけに合わせて、はじめから大きく出す（日本全体のままにしない）
+const _draw0=draw;let _fitKey="";
+let _init=0;
+draw=function(){if(!_init&&D){_init=1;if(!PREF&&!FEED){const n={};D.conn.forEach(c=>{const q=(FE[c.a]||{}).pref;if(q)n[q]=(n[q]||0)+1});PREF=Object.keys(n).sort((x,y)=>n[y]-n[x])[0]||""}}_draw0();try{const a=(TAB==="bad"||TAB==="good")?conns().slice(0,SHOW).map(c=>D.conn[c.i]||c):D.conn.filter(c=>!PREF||(FE[c.a]||{}).pref===PREF);const k=TAB+"|"+PREF+"|"+FEED+"|"+SORT+"|"+SHOW;
+ if(map&&a.length&&k!==_fitKey){_fitKey=k;map.fitBounds(a.filter(c=>c&&c.lat).map(c=>[c.lat,c.lon]),{padding:[30,30],maxZoom:15})}}catch(e){}};
+fetch("data/base.json?t="+Date.now()).then(r=>r.json()).then(j=>{D=j;j.meta.feeds.forEach(f=>FE[f.key]=f);const m=j.meta,used=m.feeds.filter(f=>f.gtfs&&f.passes).length;
+ const bad=m.bad,good=m.good,all=m.connections;
+ $("#sum").innerHTML=`<b>${esc(m.from.slice(5))} 〜 ${esc(m.to.slice(5))}</b> の走行記録から、<b>${num(used)}事業者</b>・停留所の通過 <b>${num(m.passes)}回</b> を割り出し、路線から路線への乗りつぎ <b>${num(all)}組</b>（のべ ${num(m.pairs_counted)}回）を調べました。9割以上間に合う組は <b>${num(good)}</b>、半分も間に合わない組は <b>${num(bad)}</b> です。<div class="u">作った日時：${esc(m.made)}　記録はまだ数日分の試作です。日がたつほど確かになります。</div>`;
+ $("#kpi").innerHTML=[[num(all),"調べた乗りつぎ（路線の組）"],[all?Math.round(good/all*100)+"%":"—","9割以上間に合う組"],[num(bad),"半分も間に合わない組"],[num(m.stops),"遅れを出した停留所"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+ map=L.map("map",{zoomControl:true}).setView([36.5,137.5],5);
+ L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{maxZoom:18,attribution:'地図：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>'}).addTo(map);
+ $("#note").innerHTML="出典：バスの位置と時刻表は GTFSデータリポジトリ（各事業者・ライセンスは「使ったデータ」に表示）。地図は国土地理院。数字は、位置の記録から計算した推定で、事業者の公式の遅れ情報ではありません。公共交通オープンデータチャレンジ2026 応募に向けた試作です。";
+ draw()}).catch(e=>{$("#sum").innerHTML='<span style="color:#ff8a80">データが読めませんでした（data/base.json）。分析がまだ終わっていないか、置き場が違います。</span>'});
+</script><script src="theme.js"></script><div style="max-width:1100px;margin:0 auto;padding:10px 12px 28px;color:#9aa6b5;font-size:12px;line-height:1.6;border-top:1px solid #2a3340">本アプリケーションが利用する公共交通データは、公共交通オープンデータセンターにおいて提供されるものです。公共交通事業者により提供されたデータを元にしていますが、必ずしも正確・完全なものとは限りません。本アプリケーションの表示内容について、公共交通事業者への直接の問合せは行わないでください。本アプリケーションに関するお問い合わせは、こちらへお願いします：<a href="../contact/" style="color:inherit">お問い合わせフォーム</a><br>データを取ってまとめた日時：2026年11月30日 07時21分（バスの位置の記録：2026-11-25 19:50 〜 2026-11-30 06:21）<br>このほか、GTFSデータリポジトリ掲載の各社データ（CC BY 4.0／CC0）、国土数値情報（国土交通省）、地理院タイル（国土地理院）を使っています。画面に出しているのは自分たちで集計した結果で、元のデータそのものは配っていません。<br>見に来た回数を数えるために、Cloudflare Web Analytics を使っています。クッキーは使わず、ひとりひとりを追いかけることはしません。数えた結果は作者だけが見ます。</div><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script></body></html>
+
+<!-- build 202612020645 -->

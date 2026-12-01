@@ -1,0 +1,50 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><script>window.HD_PUB_ROW=1;window.HD_PUB_HOME="../";</script><script src="../pub/pub_nav.js?v=202612020645"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>データの届き具合（乗りつぎ予報）</title>
+<style>
+:root{--bg:#0e1217;--card:#171d25;--line:#2a3340;--tx:#e8edf3;--mut:#9aa6b5;--ac:#4fc3f7;--ok:#66bb6a;--mid:#ffb74d;--ng:#ef5350}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:1100px;margin:0 auto;padding:10px 12px 60px}
+h1{font-size:21px;margin:6px 0 0;padding-right:50px}h1 small{display:block;font-size:13px;color:var(--mut);font-weight:normal}
+h2{font-size:17px;margin:18px 0 6px}h2 small{font-size:12px;color:var(--mut);font-weight:normal}a{color:var(--ac)}
+.sum{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:10px;padding:10px 12px;margin:10px 0}.sum b{color:var(--ac)}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.kpi b{display:block;font-size:22px}.kpi span{font-size:12px;color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px 11px;font-size:13px;cursor:pointer}button.on{border-color:var(--ac);color:var(--ac);background:#12283a}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;border-bottom:1px solid var(--line);padding:7px 2px;align-items:center}
+.row .n{overflow-wrap:anywhere}.row .m{color:var(--mut);font-size:12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.bars{display:flex;gap:3px;align-items:flex-end;height:30px}.bars i{display:block;width:14px;background:var(--ac);border-radius:2px 2px 0 0;min-height:1px}.bars i.z{background:#3a4452}
+.u{color:var(--mut);font-size:12px}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><link rel="stylesheet" href="theme.css"></head><body><div class="wrap">
+<h1>データの届き具合 <small>どの会社のバスの位置が、何日分たまっているか。毎朝の計算のときに数え直します　<a href="zenbu.html">← 乗りつぎ予報へ</a></small></h1>
+<div id="sum" class="sum">読み込んでいます…</div>
+<div class="kpi" id="kpi"></div>
+<h2>配信ごとの一覧 <small>棒は1日ごとの記録数（左が古い日）</small></h2>
+<div class="chips" id="prefs"></div>
+<div id="list"></div>
+<div class="u" id="note" style="margin-top:14px"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>Math.round(n||0).toLocaleString("ja-JP");
+let D=null,PREF="すべて";
+const st=f=>{const d=f.days,n=d.length;if(!n||!d.some(x=>x[0]))return 2;return (d[n-1][0]||(n>1&&d[n-2][0]))?0:1};
+const COL=["#66bb6a","#ffb74d","#ef5350"],LAB=["届いている","この2日は届いていない","まだ1件も無い"];
+function draw(){
+ const F=D.feeds.filter(f=>f.used),tot=F.reduce((a,f)=>a+f.days.reduce((b,x)=>b+x[0],0),0),ok=F.filter(f=>st(f)===0).length;
+ $("#sum").innerHTML=`記録の対象は <b>${F.length}配信</b>。そのうち <b>${ok}配信</b> が届いています。たまった位置の記録は <b>${num(tot)}件</b>、<b>${D.dates.length}日分</b>（${esc(D.dates[0])} 〜 ${esc(D.dates[D.dates.length-1])}）。<div class="u">最後に届いた記録：${esc(D.to)}／数え直した日時：${esc(D.made)}</div>`;
+ $("#kpi").innerHTML=[[F.length,"記録の対象"],[ok,"届いている"],[F.length-ok,"届いていない"],[D.dates.length+"日","たまった日数"]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+ const prefs=["すべて",...[...new Set(F.map(f=>f.pref||"そのほか"))].sort()];
+ $("#prefs").innerHTML=prefs.map(p=>`<button class="${p===PREF?"on":""}" onclick="PREF='${esc(p)}';draw()">${esc(p)}</button>`).join("");
+ const mx=Math.max(1,...F.flatMap(f=>f.days.map(x=>x[0])));
+ $("#list").innerHTML=F.filter(f=>PREF==="すべて"||(f.pref||"そのほか")===PREF).sort((a,b)=>st(b)-st(a)||b.days.reduce((s,x)=>s+x[0],0)-a.days.reduce((s,x)=>s+x[0],0)).map(f=>{const s=st(f),n=f.days.reduce((a,x)=>a+x[0],0),v=Math.max(0,...f.days.map(x=>x[1]));
+  return `<div class="row"><div class="n"><span class="dot" style="background:${COL[s]}"></span>${esc(f.name)}<div class="m">${esc(f.pref||"")}・${LAB[s]}・最後 ${esc(f.last||"なし")}・計 ${num(n)}件・多い日で ${num(v)}台</div></div><div class="bars">${f.days.map((x,i)=>`<i class="${x[0]?"":"z"}" title="${esc(D.dates[i])} ${num(x[0])}件" style="height:${Math.max(1,Math.sqrt(x[0]/mx)*30)}px"></i>`).join("")}</div></div>`}).join("");
+ $("#note").innerHTML="バスの位置は、GTFSデータリポジトリ（各社のGTFSリアルタイム）と、公共交通オープンデータセンター（都営バス・横浜市営バス・西武バス）から30秒ごとに記録しています。ここに出しているのは件数だけで、元のデータそのものは配っていません。";
+}
+fetch("data/status.json?t="+Date.now()).then(r=>r.json()).then(j=>{D=j;draw()}).catch(e=>{$("#sum").innerHTML='<span style="color:#ff8a80">データが読めませんでした（data/status.json）。</span>'});
+</script><script src="theme.js"></script><div style="max-width:1100px;margin:0 auto;padding:10px 12px 28px;color:#9aa6b5;font-size:12px;line-height:1.6;border-top:1px solid #2a3340">本アプリケーションが利用する公共交通データは、公共交通オープンデータセンターにおいて提供されるものです。公共交通事業者により提供されたデータを元にしていますが、必ずしも正確・完全なものとは限りません。本アプリケーションの表示内容について、公共交通事業者への直接の問合せは行わないでください。本アプリケーションに関するお問い合わせは、こちらへお願いします：<a href="../contact/" style="color:inherit">お問い合わせフォーム</a><br>データを取ってまとめた日時：2026年11月30日 07時21分（バスの位置の記録：2026-11-25 19:50 〜 2026-11-30 06:21）<br>このほか、GTFSデータリポジトリ掲載の各社データ（CC BY 4.0／CC0）、国土数値情報（国土交通省）、地理院タイル（国土地理院）を使っています。画面に出しているのは自分たちで集計した結果で、元のデータそのものは配っていません。<br>見に来た回数を数えるために、Cloudflare Web Analytics を使っています。クッキーは使わず、ひとりひとりを追いかけることはしません。数えた結果は作者だけが見ます。</div><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script></body></html>
+
+<!-- build 202612020645 -->

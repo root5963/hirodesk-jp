@@ -1,0 +1,15 @@
+
+:root{--bg:#e6ddcf;--card:#f1ebe0;--line:#d3c7b3;--tx:#34363f;--mut:#676a76;--ac:#2a7fc0;--ok:#3f9d5d;--mid:#c9821f;--ng:#d2495b;--alt:#9a5fc0;--on:#c8dcec;--soft:#e1d9cb;--f1:#86b9dc;--f2:#e6aa72;--f3:#e298ad;--f4:#8ec79a;--f5:#bba8d9;--tipb:#ecd8b4;--tipc:#8a5a00;--tokb:#cde4d3;--tokc:#1f7a45;--det:#d9e5ee;--barbg:#d3cabb;--mapf:brightness(.9)}
+:root[data-t=dark]{--bg:#0e1217;--card:#171d25;--line:#2a3340;--tx:#e8edf3;--mut:#9aa6b5;--ac:#4fc3f7;--ok:#66bb6a;--mid:#ffb74d;--ng:#ef5350;--alt:#ba68c8;--on:#12283a;--soft:#0e1217;--f1:#3f7fa8;--f2:#a8743a;--f3:#a85d75;--f4:#4d8f5c;--f5:#7662a6;--tipb:#3a2c12;--tipc:#ffd58a;--tokb:#143a2a;--tokc:#9be7b5;--det:#101820;--barbg:#0b0f14;--mapf:brightness(.72) contrast(1.08) saturate(.9)}
+body{font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif}
+.tip{background:var(--tipb);color:var(--tipc)}.tipok{background:var(--tokb);color:var(--tokc)}
+.det{background:var(--det)}.bar{background:var(--barbg)}.bars i.z{background:var(--barbg)}
+.leaflet-tile{filter:var(--mapf)}.leaflet-container{background:var(--soft)}#map{background:var(--soft)}
+.nv{color:var(--ac);border-color:var(--f1)}
+.sum{border-color:var(--f1);border-left-color:var(--ac)}
+.kpi div{border-width:2px}.kpi div:nth-child(4n+1){border-color:var(--f1)}.kpi div:nth-child(4n+2){border-color:var(--f2)}.kpi div:nth-child(4n+3){border-color:var(--f3)}.kpi div:nth-child(4n+4){border-color:var(--f4)}
+.row{border-color:var(--f1)}.pat{border-color:var(--f2);border-width:2px}.sheet{border-color:var(--f3);border-width:2px}.stat div{border-color:var(--f5)}
+.chips button{border-color:var(--f3)}.tabs button{border-color:var(--f2)}.lines button,.ops button{border-color:var(--f1)}.adj button,.more{border-color:var(--f5)}
+button.on,.pat.on{background:var(--on)!important;border-color:var(--ac)!important}.row.sel{border-color:var(--ac)!important}
+.tsel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:20px 0 0;font-size:13px;color:var(--mut)}.tsel button{border-radius:18px;padding:6px 12px;font-size:13px;border-color:var(--f5)}.tsel button.on{background:var(--ac)!important;color:#fff!important}
+@media print{.tsel{display:none!important}}

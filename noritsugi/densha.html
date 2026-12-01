@@ -1,0 +1,116 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><script>window.HD_PUB_ROW=1;window.HD_PUB_HOME="../";</script><script src="../pub/pub_nav.js?v=202612020645"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>列車の診断書（乗りつぎ予報）</title>
+<style>
+:root{--bg:#0e1217;--card:#171d25;--line:#2a3340;--tx:#e8edf3;--mut:#9aa6b5;--ac:#4fc3f7;--ok:#66bb6a;--mid:#ffb74d;--ng:#ef5350}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:1000px;margin:0 auto;padding:10px 12px 60px}
+h1{font-size:21px;margin:6px 0 0;padding-right:50px}h1 small{display:block;font-size:13px;color:var(--mut);font-weight:normal}
+h2{font-size:17px;margin:18px 0 6px}h2 small{font-size:12px;color:var(--mut);font-weight:normal}a{color:var(--ac)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer}
+.chips button{border-radius:16px;padding:5px 11px;font-size:13px}button.on{border-color:var(--ac);color:var(--ac);background:#12283a}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}.ops button{text-align:left;line-height:1.35}.ops small{display:block;color:var(--mut);font-size:11px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:12px}
+.sheet h2{margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:3px}.sheet h3{font-size:20px;margin:0}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.kpi div{border:1px solid var(--line);border-radius:8px;padding:6px 9px}.kpi b{display:block;font-size:21px}.kpi span{font-size:12px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:5px 5px;text-align:right;vertical-align:top}td:first-child,th:first-child{text-align:left}th{color:var(--mut);font-weight:normal;white-space:nowrap}
+.m{color:var(--mut);font-size:12px;overflow-wrap:anywhere}.u{color:var(--mut);font-size:12px}
+.verdict{border-left:4px solid var(--ac);padding:4px 10px;margin:8px 0}.sheet p{margin:6px 0}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.ops{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:12px}}
+@media print{body{background:#fff;color:#000;font-size:11pt}.noprint{display:none!important}.wrap{max-width:none;padding:0}.sheet{background:#fff;border:0;padding:0;margin:0}
+ .kpi div,td,th,.sheet h2{border-color:#999}.m,.u,th,.kpi span{color:#333}a{color:#000;text-decoration:none}.verdict{border-color:#000}tr{break-inside:avoid}}
+</style><link rel="stylesheet" href="theme.css"></head><body><div class='wrap'>
+<div class='noprint'>
+<h1>列車の診断書 <small>もし電車が止まったら、どれだけの人が困り、どこへ逃げられるかを路線ごとに1枚にまとめる　<a href='zenbu.html'>← 乗りつぎ予報へ</a>　<a href='furikae.html'>振り替えの見立て（どこへ何％流れるか）へ</a></small></h1>
+<h2>路線を選ぶ <small>近畿日本鉄道（利用者の多い順）</small></h2>
+<div class='ops' id='ops'></div>
+<div style='margin-top:12px'><button onclick='window.print()'>この診断書を印刷する</button></div>
+</div>
+<div class='sheet' id='sheet'>読み込んでいます…</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;');
+const num=n=>Math.round(n||0).toLocaleString('ja-JP');
+const man=n=>n>=1e8?(n/1e8).toFixed(1)+'億円':num(n/1e4)+'万円';
+let R=null,DL=null,LINE='名古屋線';
+const PROFILE={5:.02,6:.06,7:.13,8:.12,9:.06,10:.04,11:.04,12:.04,13:.04,14:.04,15:.05,16:.06,17:.09,18:.09,19:.05,20:.03,21:.02,22:.015,23:.005};
+const CAR=140,SPARE=40,BUSCAP=50,RHO=60,VOT=40,TKFEE=1130,TKLO=520,TKHI=1640,TKPAX=200,T0=8;
+// 並んで走る路線（ここに無い路線は、歩いて行ける駅があっても「向きがちがうかもしれない」として参考扱い）
+const PARA={'名古屋線':['関西線','伊勢線'],'山田線':['紀勢線','参宮線'],'鳥羽線':['参宮線']};
+// 受け皿の路線の輸送力（1時間・片道の本数、両数）。時刻表で確かめる前の仮の値
+const ALTCAP=[['関西線',3,3],['伊勢線',2,2],['紀勢線',2,2],['参宮線',2,2],['名松線',0.5,1]];
+const TKN={'名古屋線':6,'大阪線':6};const TKLINES=['名古屋線','大阪線','山田線','鳥羽線','志摩線','奈良線','京都線','橿原線','南大阪線','吉野線','難波線'];
+function altcap(a){if(a.line.indexOf('新幹線')>=0)return null;for(const c of ALTCAP)if(a.line.indexOf(c[0])>=0)return{n:c[1],c:c[2]};
+ if(a.op.indexOf('旅客鉄道')>=0)return{n:4,c:4};if(a.op.slice(-1)==='市'||a.op.indexOf('地下鉄')>=0||a.op.indexOf('メトロ')>=0)return{n:10,c:6};return{n:4,c:3}}
+const perH=c=>c.n*c.c*CAR*SPARE/100*2;
+function dgroup(line){if(!DL)return null;return DL.lines.find(l=>l.line.split('・').indexOf(line)>=0)||null}
+function sim(L,H,mult){const para=PARA[L.line]||null;let P=0,Pt=0;const G={};
+ L.st.forEach(s=>{let p=0;for(let h=T0;h<T0+H;h++)p+=(s.riders||0)/2*(PROFILE[h%24]||0);p*=mult;P+=p;
+  const ok=s.near.filter(a=>altcap(a)&&(!para||para.some(x=>a.line.indexOf(x)>=0)));
+  if(ok.length){Pt+=p;ok.forEach(a=>{const k=a.op+' '+a.line;if(!G[k])G[k]={k,cap:perH(altcap(a)),c:altcap(a),st:[]};G[k].st.push(s.name)})}});
+ const C=Object.values(G).reduce((a,g)=>a+g.cap,0)*H,car=Math.min(Pt,C),over=Pt-car,none=P-Pt,rec=H*RHO/(100-RHO);
+ const lostH=(P-car)*(H/2+rec/2)+car*0.5,tk=TKLINES.indexOf(L.line)>=0?(TKN[L.line]||4)*H*TKPAX*TKFEE:0;
+ return{P,Pt,C,car,over,none,rec,G:Object.values(G),bus:Math.ceil((over+none)/BUSCAP),lostH,yen:lostH*60*VOT,tk}}
+function draw(){
+ const OP=R.ops[0],LS=OP.lines.filter(l=>l.riders>0);
+ $('#ops').innerHTML=LS.map(l=>`<button class='${l.line===LINE?'on':''}' onclick='LINE="${esc(l.line)}";draw()'>${esc(l.line)}<small>${l.n}駅・1日 ${num(l.riders)}人</small></button>`).join('');
+ const L=LS.find(l=>l.line===LINE)||LS[0];LINE=L.line;const A={};[1,2,3].forEach(h=>A[h]=sim(L,h,1));
+ const para=PARA[L.line]||null,tr=L.st.filter(s=>s.near.length).sort((a,b)=>b.riders-a.riders),dg=dgroup(L.line),L2=`style='text-align:left'`;
+ // 実際の遅れの記録
+ let rec='',spread='';
+ if(dg){const D=dg.days,n=D.length,c=t=>D.filter(d=>Math.max(...d.v)>=t).length,B=DL.meta.bands;
+  const big=D.filter(d=>Math.max(...d.v)>=30).slice().reverse();
+  rec=`<h2>くわしい結果① 実際の遅れの記録 <small>${esc(dg.from)} 〜 ${esc(dg.to)} の ${n}日間（近鉄の公式「遅延証明書」より）</small></h2>
+  <p>${esc(dg.line)} では、${n}日のうち <b>${c(5)}日</b> で5分以上の遅れがありました。そのうち 30分以上の遅れが出た日は <b>${c(30)}日</b>、61分以上は <b>${c(61)}日</b> です。</p>
+  <table><tr><th>時間帯</th><th>5分以上遅れた日</th><th>30分以上</th><th>61分以上</th></tr>`+B.map((b,i)=>`<tr><td>${esc(b)}</td><td>${D.filter(d=>d.v[i]>=5).length}日</td><td>${D.filter(d=>d.v[i]>=30).length}日</td><td>${D.filter(d=>d.v[i]>=61).length}日</td></tr>`).join('')+`</table>
+  <div class='u'>遅延証明書は、5分以上の遅れを5分単位に切り上げて出されます。その時間帯のいちばん大きな遅れを表しており、すべての列車が遅れたという意味ではありません。</div>`;
+  spread=`<h2>くわしい結果② 遅れの広がり <small>${esc(dg.line)} が30分以上遅れた日に、ほかの路線はどうだったか</small></h2>`+(big.length?`<table><tr><th>日付</th><th>${esc(dg.line)} の遅れ（いちばん大きい時間帯）</th><th ${L2}>同じ日に30分以上遅れたほかの路線</th></tr>`+big.map(d=>{const o=DL.lines.filter(x=>x!==dg).map(x=>{const y=x.days.find(z=>z.d===d.d);return y&&Math.max(...y.v)>=30?x.line+'（'+(Math.max(...y.v)>=61?'61分以上':Math.max(...y.v)+'分')+'）':null}).filter(Boolean);const m=Math.max(...d.v);return `<tr><td>${esc(d.d)}（${esc(d.w)}）</td><td><b>${m>=61?'61分以上':m+'分'}</b><div class='m'>${B.filter((b,i)=>d.v[i]>=30).map(esc).join('・')}</div></td><td ${L2}>${o.length?esc(o.join('、')):'なし'}</td></tr>`}).join('')+`</table><p>近鉄は路線どうしが直通しているため、1か所の事故が、離れた路線の遅れにつながることがあります。上の表は、その広がりを実際の記録で見たものです。</p>`:`<div class='u'>この期間に30分以上の遅れはありませんでした。</div>`)}
+ const a2=A[2],shortage=a2.over>=1;
+ const stop=`<h2>くわしい結果③ もし止まったら <small>朝${T0}時から全線が止まった場合の推定</small></h2>
+ <table><tr><th style='white-space:nowrap'>止まる長さ</th><th>乗れなくなる人</th><th>乗りかえ駅にいる人</th><th>振り替え先で運べる人</th><th>振り替え先からあふれる人</th><th>乗りかえ駅がない人</th></tr>`+[1,2,3].map(h=>`<tr><td style='white-space:nowrap'>${h}時間（${T0}時〜${T0+h}時）</td><td><b>${num(A[h].P)}人</b></td><td>${num(A[h].Pt)}人</td><td>${num(A[h].car)}人</td><td><b>${num(A[h].over)}人</b></td><td>${num(A[h].none)}人</td></tr>`).join('')+`</table>
+ <p>${a2.G.length?`受け皿になる路線は ${a2.G.map(g=>esc(g.k)+'（1時間に約'+num(g.cap)+'人まで）').join('、')} です。`:`歩いて乗りかえられる、並んで走る路線が見つかりませんでした。`}${shortage?`2時間止まると、乗りかえ駅にいる人のうち約${num(a2.over)}人 が、振り替え先に乗りきれない見込みです。<b>振り替え先の輸送力が足りません。</b>`:''}</p>
+ <p><b>代行バスで補う場合</b>：あふれる人と、乗りかえ駅がない人をすべてバスで運ぶと、1時間でのべ ${num(A[1].bus)}台、2時間で ${num(A[2].bus)}台、3時間で ${num(A[3].bus)}台 が必要です（1台${BUSCAP}人）。6両の電車1本（約${num(6*CAR)}人）を運ぶだけで、バスが約${Math.ceil(6*CAR/BUSCAP)}台いります。すべてをバスで運ぶのは現実的ではなく、多くの人は動き出すのを待つことになります。</p>
+ <p><b>元に戻るまで</b>：動き出してからも、たまった人がはけるまで混雑と遅れが続きます。1時間止まると、その後さらに約${A[1].rec.toFixed(1)}時間、2時間なら約${A[2].rec.toFixed(1)}時間、3時間なら約${A[3].rec.toFixed(1)}時間、乱れが残る見込みです。</p>
+ <table><tr><th>人が多い日（2時間止まった場合）</th><th>乗れなくなる人</th><th>振り替え先からあふれる人</th><th>すべてバスなら</th></tr>`+[[1,'ふだんの日'],[1.5,'ふだんの1.5倍（連休・行事の日）'],[2,'ふだんの2倍（大きな行事の日）']].map(m=>{const x=sim(L,2,m[0]);return `<tr><td>${m[1]}</td><td>${num(x.P)}人</td><td>${num(x.over)}人</td><td>${num(x.bus)}台</td></tr>`}).join('')+`</table>`;
+ const trs=`<h2>くわしい結果④ 歩いて乗りかえられる駅 <small>${R.meta.near_m}m以内に、ほかの会社の駅がある駅</small></h2>`+(tr.length?`<table><tr><th ${L2}>駅</th><th>1日の利用者</th><th ${L2}>乗りかえられる路線（歩く距離）</th></tr>`+tr.map(s=>`<tr><td style='text-align:left;white-space:nowrap'>${esc(s.name)}</td><td style='white-space:nowrap'>${num(s.riders)}人</td><td ${L2}>${s.near.filter(a=>a.line.indexOf('新幹線')<0).map(a=>{const p=!para||para.some(x=>a.line.indexOf(x)>=0);return (p?'<b>':'')+esc(a.op+' '+a.line)+(p?'</b>':'')+'（'+a.dist+'m）'}).join('<br>')}</td></tr>`).join('')+`</table><div class='u'>${para?'太字は、この路線と並んで走る路線（振り替えの受け皿として計算に入れたもの）です。細字は向きがちがう路線で、計算には入れていません。':'この路線は、並んで走る路線の見きわめがまだです。歩いて行ける路線をすべて受け皿として数えているため、向きがちがう路線も含みます。'}「同じ駅でも時刻が合わない」「終電が早い」といった事情は、まだ計算に入っていません。</div>`:`<div class='u'>ありません。</div>`);
+ const loss=`<h2>くわしい結果⑤ 失われるものの大きさ <small>事故1件で、社会全体がどれだけ失うか（推定）</small></h2>
+ <table><tr><th style='white-space:nowrap'>止まる長さ</th><th>利用者が失う時間の合計</th><th>お金に直すと</th>${a2.tk?'<th>特急料金の払い戻し</th>':''}<th>合計</th></tr>`+[1,2,3].map(h=>`<tr><td>${h}時間</td><td>${num(A[h].lostH)}時間（${(A[h].lostH/24/365).toFixed(1)}年分）</td><td>${man(A[h].yen)}</td>${a2.tk?`<td>${man(A[h].tk)}</td>`:''}<td><b>${man(A[h].yen+A[h].tk)}</b></td></tr>`).join('')+`</table>
+ <div class='u'>時間の値段は1分${VOT}円としました（仮の値）。${a2.tk?`近鉄の決まりでは、特急が到着時刻に1時間以上遅れたとき、特急料金の全額が払い戻されます。ここでは、1時間に${TKN[L.line]||4}本（上り下り合計）・1本${TKPAX}人という仮の値で、特急料金は距離ごとの料金（${num(TKLO)}円〜${num(TKHI)}円）のまん中の値 ${num(TKFEE)}円 で計算しました。2時間止まった場合、全員がいちばん安い料金なら ${man(a2.tk*TKLO/TKFEE)}、いちばん高い料金なら ${man(a2.tk*TKHI/TKFEE)} です。`:''}振り替え輸送や代行バスの費用、現場で対応する人の負担、仕事や試験に間に合わなかった人の損失は、この数字に含まれていません。実際の損失は、これより大きくなります。鉄道会社が公表した金額ではありません。</div>`;
+ const intro=`<h2>1. なぜ調べたか</h2>
+ <p>電車が止まると、何千人、何万人もの人が足止めされます。そしてそのたびに、乗務員、駅員、指令、振り替えを受ける側の係員が、現場で重い思いをしながら対応しています。</p>
+ <p>この診断書は、だれかを責めるためのものではありません。<b>止まったときに何が起きるかを数字で見えるようにして、事故そのものを減らす取り組みと、止まったときの備えを後押しする</b>ためのものです。利用する人にとっても、働く人にとっても、つらい出来事が1件でも減ることを願って作りました。</p>
+ <h2>2. 何を、どう調べたか</h2>
+ <p><b>調べた対象</b>：${esc(OP.op)} ${esc(L.line)}（${L.n}駅、1日の利用者 のべ${num(L.riders)}人）。</p>
+ <p><b>調べ方</b>：${DL?'近鉄が公式に出している「遅延証明書」から、実際に遅れた日と時間帯を数えました。あわせて、':''}国の駅のデータ（国土数値情報）から、駅ごとの利用者数と、歩いて乗りかえられるほかの会社の駅を拾い出しました。そのうえで、朝${T0}時から止まったと仮定して、乗れなくなる人数と、振り替え先で運べる人数を比べました。</p>
+ <h2>3. 言葉の意味</h2>
+ <table><tr><th>言葉</th><th ${L2}>意味</th></tr>
+ <tr><td>振り替え輸送</td><td ${L2}>止まった路線のきっぷや定期券で、並んで走るほかの会社の電車に乗れるようにすること</td></tr>
+ <tr><td>代行バス</td><td ${L2}>止まった区間を、電車のかわりにバスで運ぶこと</td></tr>
+ <tr><td>輸送力</td><td ${L2}>1時間に運べる人数。「本数 × 両数 × 1両に乗れる人数」で決まります</td></tr>
+ <tr><td>乗りかえ駅</td><td ${L2}>${R.meta.near_m}m以内に、ほかの会社の駅がある駅。歩いて振り替え先に移れます</td></tr>
+ ${DL?`<tr><td>遅延証明書</td><td ${L2}>電車が5分以上遅れたときに、鉄道会社が出す証明。時間帯ごとのいちばん大きな遅れが載ります</td></tr>`:''}</table>`;
+ const summary=`<p>${esc(L.line)} が朝${T0}時から2時間止まると、<b>約${num(a2.P)}人</b> が電車に乗れなくなります。このうち、歩いて振り替え先に移れる駅にいる人は約${num(a2.Pt)}人（${a2.P?Math.round(a2.Pt/a2.P*100):0}%）で、残りの約${num(a2.none)}人 は、近くに逃げ道がありません。</p>
+ <p>${a2.G.length?`振り替え先が2時間で運べるのは約${num(a2.C)}人 です。${shortage?`乗りかえ駅にいる人の方が多く、約${num(a2.over)}人 があふれます。`:`乗りかえ駅にいる人は、おおむね運べる見込みです。`}`:`並んで走る振り替え先が見つからず、止まると待つしかない路線です。`}動き出したあとも約${a2.rec.toFixed(1)}時間 は乱れが残り、利用者が失う時間は合わせて約${num(a2.lostH)}時間、お金に直すと約${man(a2.yen+a2.tk)} になります。</p>`;
+ const advice=`<h2>5. おすすめしたいこと</h2>
+ <p><b>防ぐことに投資する価値</b>：2時間止まる事故1件で、社会全体が失うものは約${man(a2.yen+a2.tk)} と推定されます。ホームドア、踏切の見守り、駅での声かけ、相談窓口の案内といった「起きる前に防ぐ」取り組みは、事故を1件減らすごとに、これだけの損失と、現場で対応する人のつらい思いを減らします。</p>
+ <p><b>止まったときの備え</b>：${shortage?`振り替え先の輸送力が足りないため、振り替え先の会社と、臨時の増やし方（両数を増やす、臨時に止める駅を増やす）をあらかじめ決めておくと効果があります。`:''}乗りかえ駅がない区間では、「どの駅まで行けば振り替え先に乗れるか」を早く案内することが、待つ人を減らす近道です。</p>
+ <div class='u'>つらい気持ちをかかえているときは、ひとりで抱えず、相談窓口に話してみてください。厚生労働省「まもろうよ こころ」に、電話やSNSの相談先がまとめられています。</div>
+ <h2>6. この診断の限界</h2>
+ <p>人数と金額は、駅の利用者数から計算した推定で、鉄道会社の実際の数字ではありません。振り替え先の本数と両数は、時刻表で確かめる前の仮の値です。全線が同時に止まる想定で、一部の区間だけが止まる場合や、ほかの路線へ遅れが広がる分は、人数の計算に入っていません${DL?'（広がりは「くわしい結果②」の実際の記録でご覧ください）':''}。${DL?'遅れの記録はおよそ45日分で、季節によるちがいまでは分かりません。':''}</p>`;
+ $('#sheet').innerHTML=`<div class='u'>列車の診断書　作成 ${esc(R.meta.made)}${DL?'　遅れの記録 '+esc(DL.meta.made)+' 時点':''}</div>
+ <h3>${esc(OP.op)} ${esc(L.line)}</h3>
+ ${intro}
+ <h2>4. 診断の結果（まとめ）</h2>
+ <div class='verdict'>${summary}</div>
+ <div class='kpi'><div><b>${num(a2.P)}</b><span>2時間で乗れなくなる人</span></div><div><b>${tr.length}</b><span>乗りかえ駅（${L.n}駅のうち）</span></div><div><b>${num(a2.over+a2.none)}</b><span>逃げ道が足りない人</span></div><div><b>${man(a2.yen+a2.tk)}</b><span>2時間で失うもの（推定）</span></div></div>
+ ${rec}${spread}${stop}${trs}${loss}${advice}
+ <div class='u' style='margin-top:12px'>計算の細かい決まり：駅の1日の利用者数の半分を「乗る人」とし、時間帯の割合（朝${T0}時台は1日の${Math.round(PROFILE[T0]*100)}%。仮の値）で分けました。振り替え先の輸送力は「1時間の本数×両数×1両${CAR}人×空き${SPARE}%×上り下り」です。元に戻るまでの時間は「止まった時間×混み具合${RHO}%÷（100−${RHO}）%」です。失う時間は、待つ人が「止まった時間の半分＋元に戻るまでの時間の半分」、振り替えた人が30分としています。出典：国土数値情報（駅別乗降客数データ・国土交通省）${DL?'、近畿日本鉄道 遅延証明書':''}。乗りつぎ予報（公共交通オープンデータチャレンジ2026 応募作品）</div>`;
+}
+fetch('data/rail.json?t='+Date.now()).then(r=>r.json()).then(j=>{R=j;const h=decodeURIComponent(location.hash||''),i=h.indexOf('line=');if(i>=0)LINE=h.slice(i+5).split('&')[0];
+ return fetch('data/rail_delay.json?t='+Date.now()).then(r=>r.json()).then(q=>{DL=q}).catch(()=>{}).then(()=>{draw();if(h.indexOf('print=1')>=0)setTimeout(()=>window.print(),1200)})}).catch(e=>{$('#sheet').innerHTML='データが読めませんでした（data/rail.json）。'});
+</script><script src='theme.js'></script><div style="max-width:1100px;margin:0 auto;padding:10px 12px 28px;color:#9aa6b5;font-size:12px;line-height:1.6;border-top:1px solid #2a3340">本アプリケーションが利用する公共交通データは、公共交通オープンデータセンターにおいて提供されるものです。公共交通事業者により提供されたデータを元にしていますが、必ずしも正確・完全なものとは限りません。本アプリケーションの表示内容について、公共交通事業者への直接の問合せは行わないでください。本アプリケーションに関するお問い合わせは、こちらへお願いします：<a href="../contact/" style="color:inherit">お問い合わせフォーム</a><br>データを取ってまとめた日時：2026年11月30日 07時21分（バスの位置の記録：2026-11-25 19:50 〜 2026-11-30 06:21）<br>このほか、GTFSデータリポジトリ掲載の各社データ（CC BY 4.0／CC0）、国土数値情報（国土交通省）、地理院タイル（国土地理院）を使っています。画面に出しているのは自分たちで集計した結果で、元のデータそのものは配っていません。<br>見に来た回数を数えるために、Cloudflare Web Analytics を使っています。クッキーは使わず、ひとりひとりを追いかけることはしません。数えた結果は作者だけが見ます。</div><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script></body></html>
+
+<!-- build 202612020645 -->

@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="ja"><head><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="HiroDesk"><meta name="theme-color" content="#0b0f14"><meta name="darkreader-lock"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>元素の周期表｜HiroDesk</title><meta name="description" content="元素の周期表。分類・電気陰性度・融点などを色で見くらべられます。クイズつき。"><link rel="canonical" href="https://hirodesk.jp/elements/">
+<html lang="ja"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="../pub/pub_nav.js?v=202612020645"></script><title>元素の周期表</title>
 <style>
+
 html,body{margin:0;height:100%;background:#070a12;color:#dfe6f5;font-family:"Yu Gothic UI","Meiryo",sans-serif}
 #wrap{display:grid;grid-template-columns:1fr 330px;gap:14px;padding:10px 14px;height:100vh;box-sizing:border-box}
 #main{display:flex;flex-direction:column;min-height:0;height:100%}
@@ -19,9 +20,9 @@ button:hover{background:#1e2946}button.on{background:#27407a;border-color:#5b83d
 #ramp{width:220px;height:12px;border-radius:6px;display:inline-block}
 #exwrap{display:flex;gap:10px;flex:0 0 auto;height:31vh;min-height:190px;margin-top:8px}
 #chart{flex:1 1 auto;min-width:0;height:100%;background:#0d1428;border:1px solid #2c3a5e;border-radius:10px;display:block}
-#ex{flex:0 0 36%;box-sizing:border-box;background:#0d1428;border:1px solid #2c3a5e;border-radius:10px;padding:10px 16px;overflow:auto;font-size:14px;line-height:1.65;color:#e6ecfa}
-#ex h3{margin:0 0 2px;font-size:17px;color:#ffd76a}#ex .one{color:#8ff0b5;font-weight:700;margin-bottom:6px}#ex b{color:#ffffff}
-#ex .tip{margin-top:8px;padding:6px 10px;border-radius:8px;background:#16203a;color:#c9d6f5;font-size:13px}
+#ex{flex:0 0 36%;box-sizing:border-box;background:#0d1428;border:1px solid #2c3a5e;border-radius:10px;padding:10px 16px;overflow:auto;font-size:clamp(11px,1.13vh,14px);line-height:1.65;color:#e6ecfa}
+#ex h3{margin:0 0 2px;font-size:clamp(13px,1.38vh,17px);color:#ffd76a}#ex .one{color:#8ff0b5;font-weight:700;margin-bottom:6px}#ex b{color:#ffffff}
+#ex .tip{margin-top:8px;padding:6px 10px;border-radius:8px;background:#16203a;color:#c9d6f5;font-size:clamp(10.5px,1.05vh,13px)}
 #side{background:#0b1020;border:1px solid #2c3a5e;border-radius:12px;padding:12px 14px;align-self:start;margin-top:50px;max-height:calc(100vh - 70px);overflow:auto;box-sizing:border-box}
 #side h2{margin:0;font-size:44px;line-height:1}#side .nm{font-size:18px;margin:2px 0 6px}#side table{width:100%;border-collapse:collapse;font-size:13px}
 #side td{padding:3px 2px;border-bottom:1px solid #1b2440;vertical-align:top}#side td:first-child{color:#8fa3cf;white-space:nowrap;padding-right:8px}
@@ -80,7 +81,6 @@ function paint(){let known=0;E.forEach(e=>{const d=build.cells[e.z],c=colorOf(e)
  else if(mode==='state'){const n={s:0,l:0,g:0};E.forEach(e=>{const s=stateAt(e,temp);if(s)n[s]++;});h='<span><i style="background:'+css(SC.s)+'"></i>固体 '+n.s+'</span><span><i style="background:'+css(SC.l)+'"></i>液体 '+n.l+'</span><span><i style="background:'+css(SC.g)+'"></i>気体 '+n.g+'</span><span><i style="background:#282c38"></i>データなし</span>';}
  else{const r=rng[mode];h='<span>'+r[0]+MODES[mode].u+'</span><span id="ramp" style="background:linear-gradient(90deg,'+RAMP.map(css).join(',')+')"></span><span>'+r[1]+MODES[mode].u+'</span><span><i style="background:#282c38"></i>値なし</span>';}
  $('legend').innerHTML=h+'<span style="color:#c3cff0">　'+HELP[mode]+'</span>';chart();explain();}
-// 2026-11-22 Hiro: 高校生が読んでわかる説明（ボタンを押すとグラフの右に出る）
 const EX={
 cat:{one:'元素を「性質の似たなかま」に分けた色分けです。',
  body:'周期表は、<b>縦の列（族）が同じ元素どうしは性質がよく似る</b>ように並んでいます。いちばん外側の電子（最外殻電子）の数が同じだからです。<br>・<b>アルカリ金属</b>（1族）… ナトリウム・カリウムなど。水と激しく反応する。<br>・<b>アルカリ土類金属</b>（2族）… マグネシウム・カルシウムなど。骨や石灰の成分。<br>・<b>遷移金属</b>（3〜12族）… 鉄・銅・金など、身近な金属の多く。<br>・<b>その他の金属</b> … アルミニウム・スズ・鉛など。<br>・<b>半金属</b> … ケイ素など。金属と非金属の中間で、半導体に使われる。<br>・<b>非金属</b> … 水素・炭素・窒素・酸素など。生き物の体の主な材料。<br>・<b>ハロゲン</b>（17族）… フッ素・塩素など。電子を1個受け取りやすく、反応しやすい。<br>・<b>貴ガス</b>（18族）… ヘリウム・ネオンなど。ほとんど反応しない。<br>・<b>ランタノイド・アクチノイド</b> … 下の2段。ネオジム（強力な磁石）、ウラン（原子力）など。',
@@ -124,7 +124,6 @@ function bohr(t){const e=E[sel-1];if(!e)return;const sh=shells(e),g=bc,cx=140,cy
  sh.forEach((k,i)=>{const r=r0+dr*(i+0.75);g.strokeStyle='#2c3a5e';g.lineWidth=1;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();const sp=(i%2?-1:1)*t*0.0004/(1+i*0.5);for(let j=0;j<k;j++){const a=sp+j/k*Math.PI*2;g.fillStyle=i===n-1?'#ffd76a':'#6fb0ff';g.beginPath();g.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),k>18?2:3,0,7);g.fill();}});
  g.fillStyle='#6f7fa6';g.font='11px Meiryo';g.fillText('殻ごとの電子数の図（黄色＝最外殻）',cx,274);requestAnimationFrame(bohr);}
 function chart(){const cv=$('chart'),k=(mode==='cat'||mode==='state')?'ie':mode,dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
- // 2026-11-22 Hiro: 見やすく（目盛りの数字・周期の帯・太い線と点・貴ガス/アルカリ金属の記号）
  const L=66,R=14,T=40,B=30,x=z=>L+(z-1)/117*(W-L-R),y=v=>H-B-tnorm(k,v)*(H-T-B),r=rng[k],u=MODES[k].u.trim();
  const PB=[[1,2],[3,10],[11,18],[19,36],[37,54],[55,86],[87,118]];
  g.textAlign='center';PB.forEach((p,i)=>{const x0=x(p[0]-0.5),x1=x(p[1]+0.5);if(i%2){g.fillStyle='rgba(120,150,235,0.09)';g.fillRect(x0,T,x1-x0,H-T-B);}
@@ -153,8 +152,14 @@ if(E.length===118&&JP.length===118){build();paint();detail();requestAnimationFra
  const q=new URLSearchParams(location.search);if(q.get('mode')&&MODES[q.get('mode')]){mode=q.get('mode');}if(q.get('z')){sel=+q.get('z');}if(q.get('temp')){temp=+q.get('temp');$('temp').value=temp;}paint();detail();
  if(q.get('check')){const fe=BY.Fe,au=BY.Au;document.title='CHECK n='+E.length+' Fe='+shells(fe).join('-')+' Au='+shells(au).join('-')+' pos26='+pos(26)+' pos72='+pos(72)+' pos118='+pos(118)+' pos71='+pos(71)+' liq298='+E.filter(e=>stateAt(e,298)==='l').map(e=>e.s).join('');}}
 else{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">elements.js が読み込めません。</p>');}
-</script><script>(function(){var b=document.createElement("a");b.href="../";b.textContent="⌂ タイトルに戻る";b.title="入口のページに戻る";b.style.cssText="background:#a8606b;color:#fff;border-radius:8px;padding:6px 14px;font-size:14px;font-weight:bold;text-decoration:none;margin-right:10px;white-space:nowrap";var bar=document.getElementById("bar");if(bar)bar.insertBefore(b,bar.firstChild);else document.body.insertBefore(b,document.body.firstChild)})();</script>
-<script id="hdFitJs">/* FIT-20261201 Hiro「元素が切れずに、その画面の縮尺で見えるように」：画面が狭いときは、全体を同じ割合で小さくして、1画面に収める */
+</script><script id="hdBackJs">(function(){var mode="bar";var b=document.createElement("button");b.id="hdBackBtn";
+b.textContent="\u25c0 \u64cd\u4f5c\u76e4";b.title="\u3053\u306e\u7a93\u3092\u9589\u3058\u3066\u64cd\u4f5c\u76e4\u306b\u623b\u308a\u307e\u3059";
+b.style.cssText="background:#b3261e;color:#fff;border:0;border-radius:8px;padding:6px 14px;font-size:14px;font-weight:bold;cursor:pointer;z-index:99;margin-right:10px";
+b.onclick=function(){window.close();setTimeout(function(){b.textContent="\u53f3\u4e0a\u306e \u00d7 \u3067\u9589\u3058\u3066\u304f\u3060\u3055\u3044";},500);};
+var bar=(mode==="bar")?document.getElementById("bar"):null;
+if(bar){bar.insertBefore(b,bar.firstChild);}else{b.style.position="fixed";b.style.top="10px";b.style.left="50%";b.style.transform="translateX(-50%)";b.style.marginRight="0";document.body.appendChild(b);}
+})();</script>
+<script id="hdFitJs">
 (function(){var w=document.getElementById("wrap"),s=document.getElementById("side");if(!w)return;var busy=false,last="";
 function fit(){if(busy)return;busy=true;try{
   w.style.zoom="";w.style.height="";if(s)s.style.maxHeight="";
@@ -172,3 +177,5 @@ document.addEventListener("fullscreenchange",later);document.addEventListener("c
 fit();})();
 </script>
 </body></html>
+
+<!-- build 202612020645 -->

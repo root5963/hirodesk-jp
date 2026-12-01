@@ -1,0 +1,140 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><script>window.HD_PUB_ROW=1;window.HD_PUB_HOME="../";</script><script src="../pub/pub_nav.js?v=202612020645"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乗りつぎ診断書（乗りつぎ予報）</title>
+<style>
+:root{--bg:#0e1217;--card:#171d25;--line:#2a3340;--tx:#e8edf3;--mut:#9aa6b5;--ac:#4fc3f7;--ok:#66bb6a;--mid:#ffb74d;--ng:#ef5350}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:1000px;margin:0 auto;padding:10px 12px 60px}
+h1{font-size:21px;margin:6px 0 0;padding-right:50px}h1 small{display:block;font-size:13px;color:var(--mut);font-weight:normal}
+h2{font-size:17px;margin:18px 0 6px}h2 small{font-size:12px;color:var(--mut);font-weight:normal}a{color:var(--ac)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer}
+.chips button{border-radius:16px;padding:5px 11px;font-size:13px}button.on{border-color:var(--ac);color:var(--ac);background:#12283a}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}.ops button{text-align:left;line-height:1.35}.ops small{display:block;color:var(--mut);font-size:11px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:12px}
+.sheet h2{margin-top:14px;border-bottom:1px solid var(--line);padding-bottom:3px}.sheet h3{font-size:20px;margin:0}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.kpi div{border:1px solid var(--line);border-radius:8px;padding:6px 9px}.kpi b{display:block;font-size:21px}.kpi span{font-size:12px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:5px 5px;text-align:right;vertical-align:top}td:first-child,th:first-child{text-align:left}th{color:var(--mut);font-weight:normal;white-space:nowrap}
+.m{color:var(--mut);font-size:12px;overflow-wrap:anywhere}.u{color:var(--mut);font-size:12px}
+.verdict{border-left:4px solid var(--ac);padding:4px 10px;margin:8px 0}.sheet p{margin:6px 0}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.ops{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:12px}}
+@media print{body{background:#fff;color:#000;font-size:11pt}.noprint{display:none!important}.wrap{max-width:none;padding:0}.sheet{background:#fff;border:0;padding:0;margin:0}
+ .kpi div,td,th,.sheet h2{border-color:#999}.m,.u,th,.kpi span{color:#333}a{color:#000;text-decoration:none}.verdict{border-color:#000}tr{break-inside:avoid}}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.tabs2 a{border:1px solid var(--line);border-radius:8px;padding:7px 12px;text-decoration:none;background:var(--card);color:var(--tx)}.tabs2 a.on{border-color:var(--ac);color:var(--ac);font-weight:bold}button.pbtn{background:var(--ac);color:#06202e;border-color:var(--ac);font-weight:bold;font-size:16px;padding:10px 18px}
+</style><link rel="stylesheet" href="theme.css"></head><body><div class="wrap">
+<div class="noprint">
+<div class="tabs2"><a href="index.html">← 入口へ</a><a class="on" href="shindan.html">バス向けの診断書</a><a href="furikae.html">鉄道向けの診断書</a></div>
+<h1>バス向けの診断書 <small>バス会社・自治体ごとに、あぶない乗りつぎと直し方を1枚にまとめる。そのまま印刷できます　<a href="zenbu.html">← 乗りつぎ予報へ</a></small></h1>
+<h2>会社・自治体を選ぶ <small>乗りつぎの記録がある配信を、あぶない組の多い順に並べています</small></h2>
+<div class="chips" id="prefs"></div>
+<div class="ops" id="ops"></div>
+<div style="margin-top:12px"><button class="pbtn" onclick="window.print()">この診断書を印刷する</button></div>
+</div>
+<div class="sheet" id="sheet">読み込んでいます…</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>Math.round(n||0).toLocaleString("ja-JP");
+let D=null,PREF="すべて",KEY="";
+// 1日の乗る人を時間帯に分ける割合（仮の値。朝と夕方に山。合計1）
+const PROFILE={5:.02,6:.06,7:.13,8:.12,9:.06,10:.04,11:.04,12:.04,13:.04,14:.04,15:.05,16:.06,17:.09,18:.09,19:.05,20:.03,21:.02,22:.015,23:.005};
+const MID=[.5,1.5,2.5,3.5,4.5,5.5,7,9,12.5,17.5,25,40,60];   // 距離の区切りごとの代表の距離（km・直線）
+const DEFDD=[0,0,0,0,0,0,0,0,0,1,0,0,0];
+const WAITSH={1:.25,2:.10,3:.05};   // なりゆきで「それでも列車を待つ」人の割合（アンケートからの仮の値）
+const TRAIN=35,BUSV=15,DETOUR=1.3,BUSMAX=15,WALKMAX=10,ALTNEAR=1000;
+const CAP=60,SPARE=50,WS=4,ALT=50;let MO=null;
+function calc(LN,t0,H,mode){
+ const R=H/2+0.2;   // 列車を待つ人が失う時間の平均（止まる長さの半分＋動き出してからの混雑）
+ const T={P:0,walk:0,busn:0,alt:0,wait:0,stuck:0,lost:0,worst:null};
+ const rows=LN.st.map(s=>{const board=(s.riders||0)/2;let P=0,C=0,bus=0;
+  for(let h=t0;h<t0+H;h++){const hh=h%24;P+=board*(PROFILE[hh]||0);C+=(s.dep[hh]||0)*CAP*SPARE/100;bus+=(s.dep[hh]||0)}
+  const dd=s.dd||DEFDD,alt=s.alt&&s.alt[2]<=ALTNEAR?s.alt:null,altD=alt?alt[2]*DETOUR/1000/WS+0.33:99;
+  const o={s,P,C,bus,walk:0,busn:0,alt:0,wait:0,stuck:0,lost:0},cand=[],seek=[];
+  const ds=dd.reduce((a,b)=>a+(b||0),0)||1;
+  MID.forEach((d,k)=>{let n=P*(dd[k]||0)/ds;if(!n)return;
+   const wd=d*DETOUR<=WALKMAX?Math.max(0,d*DETOUR/WS-d/TRAIN):99;
+   const bd=(C>0&&d<=BUSMAX)?0.25+d*DETOUR/BUSV-d/TRAIN:99;
+   if(alt&&altD<Math.min(wd,R)){const na=n*ALT/100;o.alt+=na;o.lost+=na*altD;n-=na}
+   if(mode==="best")cand.push({n,wd,bd,g:Math.min(wd,R)-bd});
+   else if(d*DETOUR/WS<=0.5){o.walk+=n;o.lost+=n*wd}
+   else if(bd<99){const w=n*WAITSH[H];o.wait+=w;o.lost+=w*R;seek.push({n:n-w,bd})}
+   else{o.wait+=n;o.lost+=n*R}});
+  if(mode==="best"){let cap=C;cand.sort((a,b)=>b.g-a.g).forEach(c=>{let b=0;if(c.g>0&&cap>0){b=Math.min(c.n,cap);cap-=b;o.busn+=b;o.lost+=b*c.bd}
+    const r=c.n-b;if(r>0){if(c.wd<R){o.walk+=r;o.lost+=r*c.wd}else{o.wait+=r;o.lost+=r*R}}})}
+  else{const B=seek.reduce((a,x)=>a+x.n,0),f=B?Math.min(1,C/B):0;seek.forEach(x=>{const b=x.n*f;o.busn+=b;o.lost+=b*x.bd;o.stuck+=x.n-b;o.lost+=(x.n-b)*(R+0.5)})}
+  ["P","walk","busn","alt","wait","stuck","lost"].forEach(k=>T[k]+=o[k]);
+  if(!T.worst||o.wait+o.stuck>T.worst.wait+T.worst.stuck)T.worst=o;return o});
+ T.rows=rows;return T}
+function draw(){
+ const FS=D.meta.feedsum||{},F=D.meta.feeds.filter(f=>FS[f.key]&&FS[f.key].conn).map(f=>Object.assign({},f,FS[f.key])).sort((a,b)=>b.bad-a.bad||b.conn-a.conn);
+ const prefs=["すべて",...[...new Set(F.map(f=>f.pref||"そのほか"))].sort()];
+ $("#prefs").innerHTML=prefs.map(p=>`<button class="${p===PREF?"on":""}" onclick="PREF='${esc(p)}';KEY='';draw()">${esc(p)}</button>`).join("");
+ const L=F.filter(f=>PREF==="すべて"||(f.pref||"そのほか")===PREF);
+ if(!L.length){$("#ops").innerHTML="";$("#sheet").innerHTML="乗りつぎの記録がまだありません。";return}
+ if(!L.find(f=>f.key===KEY))KEY=L[0].key;
+ $("#ops").innerHTML=L.map(f=>`<button class="${f.key===KEY?"on":""}" onclick="KEY='${esc(f.key)}';draw()">${esc(f.name)}<small>${esc(f.pref||"")}・乗りつぎ ${num(f.conn)}組・あぶない ${num(f.bad)}組</small></button>`).join("");
+ const f=L.find(x=>x.key===KEY),C=D.conn.filter(c=>c.a===KEY||c.b===KEY),rate=f.n?Math.round((1-f.miss/f.n)*100):0;
+ const bad=C.filter(c=>c.rate<50).sort((a,b)=>a.hi-b.hi||b.n-a.n).slice(0,12),fix=C.filter(c=>c.rate<90&&c.shift!=null&&c.shift>0&&c.shift<=5).sort((a,b)=>b.miss-a.miss).slice(0,8);
+ const S=D.stops.filter(s=>s.f===KEY).sort((a,b)=>b.d50-a.d50).slice(0,8);
+ const other=c=>{const k=c.a===KEY?c.b:c.a;if(k===KEY)return "自社どうし";const o=D.meta.feeds.find(x=>x.key===k);return "相手："+(o?o.name:k)};
+ const verdict=f.bad===0?"あぶない乗りつぎ（成功率50%未満）は見つかりませんでした。":`あぶない乗りつぎが ${num(f.bad)}組 あります。そのうち発車を5分以内ずらせば直る見込みのものが ${fix.length}組 あります。`;
+ const days=Math.max(1,Math.round((new Date(D.meta.to.replace(" ","T"))-new Date(D.meta.from.replace(" ","T")))/864e5)),mid=Math.max(0,f.conn-f.good-f.bad);
+ const grade=rate>=95?"とても良い状態です":rate>=85?"おおむね良い状態です":rate>=70?"見直す余地があります":"早めの見直しをおすすめします";
+ const L2='style="text-align:left"';
+ let mosh="";if(MO){const st=[];MO.lines.forEach(l=>l.st.forEach(x=>{if((x.ops||[]).includes(f.name)&&x.riders)st.push(Object.assign({},x,{_l:l.op+" "+l.line}))}));
+  if(st.length){st.sort((a,b)=>b.riders-a.riders);const A={};[1,2,3].forEach(h=>A[h]=calc({st},8,h,"asis"));
+   const top=A[2].rows.slice().sort((a,b)=>(b.busn+b.stuck)-(a.busn+a.stuck)).slice(0,6),w=A[2].rows.slice().sort((a,b)=>b.stuck-a.stuck)[0];
+   mosh=`<h2>くわしい結果④ もし電車が止まったら <small>駅のそばのバスに、どれだけの人が向かうか（朝8時から止まった場合の推定）</small></h2>
+   <p>${esc(f.name)} のバスがそばを走る駅は ${st.length}駅 あります。電車が止まると、行き先の近い人は歩き、遠い人は電車を待ち、その間の人がバスに向かいます。止まる時間が長いほど、バスに向かう人は増えます。</p>
+   <table><tr><th>止まる長さ</th><th>電車に乗れなくなる人</th><th>バスに向かう人</th><th>今の本数で乗れる人</th><th>乗りきれない人</th></tr>`+[1,2,3].map(h=>`<tr><td>${h}時間（8時〜${8+h}時）</td><td>${num(A[h].P)}人</td><td><b>${num(A[h].busn+A[h].stuck)}人</b></td><td>${num(A[h].busn)}人</td><td>${num(A[h].stuck)}人</td></tr>`).join("")+`</table>
+   <table style="margin-top:8px"><tr><th>駅（バスに向かう人の多い順）</th><th>1時間</th><th>2時間</th><th>3時間</th><th>2時間のとき乗りきれない人</th></tr>`+top.map(x=>{const g=h=>{const r=A[h].rows.find(y=>y.s===x.s);return num(r.busn+r.stuck)+"人"};return `<tr><td>${esc(x.s.name)}駅<div class="m">${esc(x.s._l)}・バス ${esc((x.s.routes||[]).slice(0,3).join("・"))}</div></td><td>${g(1)}</td><td>${g(2)}</td><td>${g(3)}</td><td>${num(x.stuck)}人</td></tr>`}).join("")+`</table>
+   <p>${w&&w.stuck>=1?`いちばんきびしいのは ${esc(w.s.name)}駅 で、2時間止まると約${num(w.busn+w.stuck)}人 がバスに向かい、今の本数では約${num(w.stuck)}人 が乗りきれない見込みです。あらかじめ、臨時の便や案内の出し方を決めておくと安心です。`:`今の本数で、バスに向かう人をおおむね運べる見込みです。`}</p>
+   <div class="u">この表は推定です。駅で乗る人の数（国土数値情報）を時間帯に分け、行き先までの距離の統計から「バスに向かう人」を出しました。「乗れる人」は、駅から${MO.meta.near_m}m以内を実際に走ったバスの本数（ほかの会社の便も含む）に、1台あたり${CAP}人・空き${SPARE}%を掛けたものです。時間帯ごとの割合は仮の値です。止まる時間が長くなると、電車を待つ人や歩く人が増える計算のため、「乗りきれない人」は時間に比例して増えるとはかぎりません。実際の人数ではありません。</div>`}}
+ const intro=`<h2>1. なぜ調べたか</h2>
+ <p>バスからバスへの乗りつぎは、時刻表の上では間に合うように組まれています。けれども実際の道路では、バスが数分おくれるだけで、次のバスに乗れないことがあります。本数の少ない地域では、1本のがすと次のバスまで1時間以上待つことも珍しくありません。</p>
+ <p>そこで、公開されている「バスの今いる場所」のデータを記録し、<b>時刻表ではなく、実際に間に合ったかどうか</b>を数えました。この診断書は、責任を問うためのものではありません。少しの工夫で利用者の待ち時間を減らせる場所を、見つけるためのものです。</p>
+ <h2>2. 何を、どう調べたか</h2>
+ <p><b>調べた対象</b>：${esc(f.name)} のバスが関わる乗りつぎ ${num(f.conn)}組（実際に起きた乗りつぎの場面は、のべ ${num(f.n)}回）。</p>
+ <p><b>調べた期間</b>：${esc(D.meta.from)} 〜 ${esc(D.meta.to)}（およそ${days}日分）。</p>
+ <p><b>調べ方</b>：バスの位置を30秒ごとに記録し、それぞれの停留所を実際に通った時刻を割り出しました。${D.meta.rule.pair_m}m以内にある停留所どうしで、時刻表の間が1〜20分の組み合わせを「乗りつぎ」と数えています。前のバスが実際に着いた時刻に、歩く時間を足して、それまでに次のバスが出てしまった回を「間に合わなかった」としました。</p>
+ <h2>3. 言葉の意味</h2>
+ <table><tr><th>言葉</th><th ${L2}>意味</th></tr>
+ <tr><td>成功率</td><td ${L2}>乗りつぎの場面のうち、実際に間に合った回の割合</td></tr>
+ <tr><td>安心な乗りつぎ</td><td ${L2}>成功率が90%以上の組。10回のうち9回以上、間に合っています</td></tr>
+ <tr><td>気をつけたい乗りつぎ</td><td ${L2}>成功率が50%以上90%未満の組。日によって間に合わないことがあります</td></tr>
+ <tr><td>あぶない乗りつぎ</td><td ${L2}>成功率が50%未満の組。2回に1回以上、間に合っていません</td></tr>
+ <tr><td>少しずらせば直る乗りつぎ</td><td ${L2}>次のバスの発車を5分以内おくらせれば、9割以上が間に合うようになる組</td></tr>
+ <tr><td>実際の余裕</td><td ${L2}>前のバスが実際に着き、歩いてから、次のバスが実際に出るまでに残った時間（まん中の値）。マイナスは間に合っていないこと</td></tr>
+ <tr><td>ふつうの遅れ／ひどいときの遅れ</td><td ${L2}>時刻表より何分おくれて停留所を通るか。まん中の値と、10回に1回はそれ以上になる値</td></tr></table>`;
+ const w3=bad.slice(0,3).map(c=>`「${esc(c.from)}」での ${esc(c.ra)} から ${esc(c.rb)} への乗りかえ（成功率${num(c.rate)}%）`).join("、");
+ const summary=`<p>${esc(f.name)} の乗りつぎは、全体として<b>成功率 ${rate}%</b>で、${grade}。のべ ${num(f.n)}回 の乗りつぎの場面のうち、${num(f.miss)}回 は次のバスに間に合いませんでした。</p>
+ <p>調べた ${num(f.conn)}組 の内訳は、安心な乗りつぎが ${num(f.good)}組、気をつけたい乗りつぎが ${num(mid)}組、あぶない乗りつぎが ${num(f.bad)}組 です。</p>
+ ${f.bad?`<p>とくに気になるのは、${w3} です。くわしくは下の表「あぶない乗りつぎ」をご覧ください。</p>`:`<p>あぶない乗りつぎ（成功率50%未満）は見つかりませんでした。</p>`}
+ ${fix.length?`<p>一方で、次のバスの発車を5分以内おくらせるだけで直る見込みの組が ${fix.length}組 あります。大きなダイヤの組みかえをしなくても、改善できる可能性があります。</p>`:""}
+ ${S.length&&S[0].d50>=2?`<p>遅れのもとになりやすい停留所としては、「${esc(S[0].name)}」（ふつうで ${S[0].d50}分、ひどいときで ${S[0].d90}分 の遅れ）が目立ちます。</p>`:""}`;
+ const advice=`<h2>5. おすすめしたいこと</h2>
+ <p>${fix.length?`まず「少しずらせば直る乗りつぎ」の表にある組から、次のバスの発車時刻を数分おくらせることを検討してみてください。費用をかけずに効果が出やすい方法です。`:`今回の記録では、数分の調整だけで直る組は見つかりませんでした。`}${f.bad?`あぶない乗りつぎのうち、時刻の調整がむずかしい場所では、停留所の案内に「乗りつぎには1本早いバスがおすすめです」と書き添えるだけでも、利用者の助けになります。`:""}</p>
+ <h2>6. この診断の限界</h2>
+ <p>記録はまだおよそ${days}日分で、曜日や天気によるちがいまでは分かりません。数字は、公開されている位置のデータから計算した推定で、事業者の公式の遅れ情報ではありません。回数の少ない組は、参考としてご覧ください。記録がたまるほど、確かな診断になります。</p>`;
+ $("#sheet").innerHTML=`<div class="u">乗りつぎ診断書　${esc(D.meta.from)} 〜 ${esc(D.meta.to)} の走行記録より（作成 ${esc(D.meta.made)}）</div>
+ <h3>${esc(f.name)} <span class="m">${esc(f.pref||"")}</span></h3>
+ ${intro}
+ <h2>4. 診断の結果（まとめ）</h2>
+ <div class="verdict">${summary}</div>
+ <div class="kpi"><div><b>${num(f.conn)}</b><span>調べた乗りつぎの組</span></div><div><b>${num(f.good)}</b><span>安心（成功率90%以上）</span></div><div><b>${num(f.bad)}</b><span>あぶない（50%未満）</span></div><div><b>${rate}%</b><span>全体の成功率</span></div></div>
+ <h2>くわしい結果① あぶない乗りつぎ <small>確かにあぶない順</small></h2>
+ ${bad.length?`<table><tr><th>乗りかえる場所と路線</th><th>成功率</th><th>回数</th><th>時刻表の間</th><th>実際の余裕</th></tr>`+bad.map(c=>`<tr><td>${esc(c.from)}${c.to!==c.from?" → "+esc(c.to):""}<div class="m">${esc(c.ra)} → ${esc(c.rb)}（${esc(other(c))}・歩き ${num(c.dist)}m）</div></td><td><b>${num(c.rate)}%</b></td><td>${num(c.n)}</td><td>${c.gap}分</td><td>${c.m50>0?"+":""}${c.m50}分</td></tr>`).join("")+`</table><div class="u">「実際の余裕」＝実際に着いてから、歩いて、次のバスが実際に出るまでの残り時間（まん中の値）。マイナスは間に合っていないこと。</div>`:`<div class="u">ありません。</div>`}
+ <h2>くわしい結果② 少しずらせば直る乗りつぎ <small>次のバスの発車を何分おくらせれば、9割が間に合うか</small></h2>
+ ${fix.length?`<table><tr><th>乗りかえる場所と路線</th><th>今の成功率</th><th>逃した回数</th><th>ずらす時間</th></tr>`+fix.map(c=>`<tr><td>${esc(c.from)}${c.to!==c.from?" → "+esc(c.to):""}<div class="m">${esc(c.ra)} → ${esc(c.rb)}（${esc(other(c))}）</div></td><td>${num(c.rate)}%</td><td>${num(c.miss)}</td><td><b>${c.shift}分</b></td></tr>`).join("")+`</table>`:`<div class="u">5分以内で直る組は見つかりませんでした。</div>`}
+ <h2>くわしい結果③ 遅れやすい停留所 <small>時刻表より何分おくれて通るか</small></h2>
+ ${S.length?`<table><tr><th>停留所</th><th>通過の回数</th><th>ふつうの遅れ</th><th>ひどいときの遅れ</th></tr>`+S.map(s=>`<tr><td>${esc(s.name)}</td><td>${num(s.n)}</td><td>${s.d50}分</td><td>${s.d90}分</td></tr>`).join("")+`</table>`:`<div class="u">記録がありません。</div>`}
+ ${mosh}
+ ${advice}
+ <div class="u" style="margin-top:12px">計算の細かい決まり：バスの位置を30秒ごとに記録し、停留所を実際に通った時刻を割り出しました。${D.meta.rule.pair_m}m以内の停留所どうしで、時刻表の間が1〜20分の組を「乗りつぎ」とし、実際に着いた時刻＋歩く時間（秒速${D.meta.rule.walk_mps}m＋${D.meta.rule.walk_fix_s}秒）までに次のバスが出てしまった回を「間に合わず」と数えています。記録の日数がまだ少ないため、参考としてご覧ください。出典：GTFSデータリポジトリ、公共交通オープンデータセンター。乗りつぎ予報（公共交通オープンデータチャレンジ2026 応募作品）</div>`;
+}
+fetch("data/base.json?t="+Date.now()).then(r=>r.json()).then(j=>{D=j;const h=decodeURIComponent(location.hash||""),m=h.match(/op=([^&]+)/);if(m){KEY=m[1];PREF="すべて"}draw();fetch("data/moshimo.json?t="+Date.now()).then(r=>r.json()).then(q=>{MO=q;draw()}).catch(()=>{}).then(()=>{if(h.indexOf("print=1")>=0)setTimeout(()=>window.print(),1200)})}).catch(e=>{$("#sheet").innerHTML='<span style="color:#ff8a80">データが読めませんでした（data/base.json）。</span>'});
+</script><script src="theme.js"></script><div style="max-width:1100px;margin:0 auto;padding:10px 12px 28px;color:#9aa6b5;font-size:12px;line-height:1.6;border-top:1px solid #2a3340">本アプリケーションが利用する公共交通データは、公共交通オープンデータセンターにおいて提供されるものです。公共交通事業者により提供されたデータを元にしていますが、必ずしも正確・完全なものとは限りません。本アプリケーションの表示内容について、公共交通事業者への直接の問合せは行わないでください。本アプリケーションに関するお問い合わせは、こちらへお願いします：<a href="../contact/" style="color:inherit">お問い合わせフォーム</a><br>データを取ってまとめた日時：2026年11月30日 07時21分（バスの位置の記録：2026-11-25 19:50 〜 2026-11-30 06:21）<br>このほか、GTFSデータリポジトリ掲載の各社データ（CC BY 4.0／CC0）、国土数値情報（国土交通省）、地理院タイル（国土地理院）を使っています。画面に出しているのは自分たちで集計した結果で、元のデータそのものは配っていません。<br>見に来た回数を数えるために、Cloudflare Web Analytics を使っています。クッキーは使わず、ひとりひとりを追いかけることはしません。数えた結果は作者だけが見ます。</div><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script></body></html>
+
+<!-- build 202612020645 -->

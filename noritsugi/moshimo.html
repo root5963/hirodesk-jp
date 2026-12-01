@@ -1,0 +1,134 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><script>window.HD_PUB_ROW=1;window.HD_PUB_HOME="../";</script><script src="../pub/pub_nav.js?v=202612020645"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>もしも電車が止まったら（乗りつぎ予報・試作）</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#0e1217;--card:#171d25;--line:#2a3340;--tx:#e8edf3;--mut:#9aa6b5;--ac:#4fc3f7;--ok:#66bb6a;--mid:#ffb74d;--ng:#ef5350;--alt:#ba68c8}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:1400px;margin:0 auto;padding:10px 12px 60px}
+h1{font-size:21px;margin:6px 0 0;padding-right:50px}h1 small{display:block;font-size:13px;color:var(--mut);font-weight:normal}
+h2{font-size:17px;margin:18px 0 6px}h2 small{font-size:12px;color:var(--mut);font-weight:normal}
+a{color:var(--ac)}
+.sum{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:10px;padding:10px 12px;margin:10px 0}
+.sum b{color:var(--ac)}.u{color:var(--mut);font-size:12px}
+button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.on{border-color:var(--ac);color:var(--ac);background:#12283a}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{padding:5px 11px;font-size:13px;border-radius:16px}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.lines button{text-align:left;line-height:1.35;padding:7px 10px}.lines small{display:block;color:var(--mut);font-size:11px}
+.pats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.pat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.pat.on{border-color:var(--ac);background:#12283a}
+.pat h3{margin:0 0 4px;font-size:16px}.pat .big{font-size:24px;font-weight:bold;line-height:1.15}
+.pat dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;margin:6px 0 0;font-size:13px}.pat dt{color:var(--mut)}.pat dd{margin:0;text-align:right}
+.pat dt i,.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0 2px;background:#0b0f14}.bar span{display:block;height:100%}
+.gain{margin-top:8px;padding-top:6px;border-top:1px solid var(--line);font-size:13px}.gain b{color:var(--ok)}.gain .ng{color:var(--ng)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+#map{height:480px;border-radius:10px;border:1px solid var(--line);background:#111}
+.leaflet-tile{filter:brightness(.72) contrast(1.08) saturate(.9)}.leaflet-container{background:#0b0f14}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:5px 5px;text-align:right;vertical-align:top}
+td:first-child,th:first-child{text-align:left}th{color:var(--mut);font-weight:normal}
+.m{color:var(--mut);font-size:12px;overflow-wrap:anywhere}
+.adj{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}.adj button{padding:4px 12px}.adj b{min-width:4em;text-align:center}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0}
+.note{font-size:12px;color:var(--mut);margin-top:18px;border-top:1px solid var(--line);padding-top:8px}
+.stat{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.stat div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}.stat b{display:block;color:var(--tx)}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}#map{height:320px}.pats{grid-template-columns:minmax(0,1fr)}.lines{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:12px}td,th{padding:5px 3px}}
+</style><link rel="stylesheet" href="theme.css"></head><body><div class="wrap">
+<h1>もしも電車が止まったら <small>動けなくなった人を「歩く・バス・別の路線・列車を待つ」に分けて、いちばん時間を失わない分け方を出す。1時間・2時間・3時間で比べる（試作）　<a href="zenbu.html">← 乗りつぎ予報へ</a></small></h1>
+<div id="sum" class="sum">読み込んでいます…</div>
+<h2>路線を選ぶ <small>そばのバスの走行記録がある路線だけを並べています</small></h2>
+<div class="chips" id="prefs"></div>
+<div class="lines" id="lines"></div>
+<h2>止まり始める時刻</h2>
+<div class="chips" id="times"></div>
+<h2>止まる長さで比べる <small>札の中身は「おすすめの分け方」。札を押すと、下の地図と表がその長さに切り替わります</small></h2>
+<div class="pats" id="pats"></div>
+<h2>駅ごとの内わけ</h2>
+<div class="chips" id="modes"></div>
+<div class="cols">
+ <div><div class="legend"><span><i style="background:#66bb6a"></i>ほとんどの人が動ける</span><span><i style="background:#ffb74d"></i>半分ほどは待つしかない</span><span><i style="background:#ef5350"></i>ほとんどが待つしかない</span><span><i style="background:#78838f"></i>人数が非公開</span></div><div id="map"></div></div>
+ <div id="tbl"></div>
+</div>
+<h2>計算の仮定 <small>数字を変えると、すぐ計算し直します</small></h2>
+<div class="sum" id="assume"></div>
+<h2>もとにした統計 <small>何が実測で、何が仮の値か</small></h2>
+<div class="stat" id="stat"></div>
+<div class="note" id="note"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>Math.round(n||0).toLocaleString("ja-JP");
+// 1日の乗る人を時間帯に分ける割合（仮の値。朝と夕方に山。合計1）
+const PROFILE={5:.02,6:.06,7:.13,8:.12,9:.06,10:.04,11:.04,12:.04,13:.04,14:.04,15:.05,16:.06,17:.09,18:.09,19:.05,20:.03,21:.02,22:.015,23:.005};
+const MID=[.5,1.5,2.5,3.5,4.5,5.5,7,9,12.5,17.5,25,40,60];   // 距離の区切りごとの代表の距離（km・直線）
+const DEFDD=[0,0,0,0,0,0,0,0,0,1,0,0,0];
+const WAITSH={1:.25,2:.10,3:.05};   // なりゆきで「それでも列車を待つ」人の割合（アンケートからの仮の値）
+const TRAIN=35,BUSV=15,DETOUR=1.3,BUSMAX=15,WALKMAX=10,ALTNEAR=1000;
+const C_WALK="#66bb6a",C_BUS="#4fc3f7",C_ALT="#ba68c8",C_WAIT="#ffb74d",C_STUCK="#ef5350";
+let D=null,PREF="",LI=0,T0=8,PAT=3,MODE="best",CAP=60,SPARE=50,WS=4,ALT=50,map=null,layer=null;
+// mode: "best"=おすすめの分け方（止まる長さが早く知らされ、失う時間が最小になるよう分かれる） "asis"=なりゆき
+function calc(LN,t0,H,mode){
+ const R=H/2+0.2;   // 列車を待つ人が失う時間の平均（止まる長さの半分＋動き出してからの混雑）
+ const T={P:0,walk:0,busn:0,alt:0,wait:0,stuck:0,lost:0,worst:null};
+ const rows=LN.st.map(s=>{const board=(s.riders||0)/2;let P=0,C=0,bus=0;
+  for(let h=t0;h<t0+H;h++){const hh=h%24;P+=board*(PROFILE[hh]||0);C+=(s.dep[hh]||0)*CAP*SPARE/100;bus+=(s.dep[hh]||0)}
+  const dd=s.dd||DEFDD,alt=s.alt&&s.alt[2]<=ALTNEAR?s.alt:null,altD=alt?alt[2]*DETOUR/1000/WS+0.33:99;
+  const o={s,P,C,bus,walk:0,busn:0,alt:0,wait:0,stuck:0,lost:0},cand=[],seek=[];
+  const ds=dd.reduce((a,b)=>a+(b||0),0)||1;
+  MID.forEach((d,k)=>{let n=P*(dd[k]||0)/ds;if(!n)return;
+   const wd=d*DETOUR<=WALKMAX?Math.max(0,d*DETOUR/WS-d/TRAIN):99;
+   const bd=(C>0&&d<=BUSMAX)?0.25+d*DETOUR/BUSV-d/TRAIN:99;
+   if(alt&&altD<Math.min(wd,R)){const na=n*ALT/100;o.alt+=na;o.lost+=na*altD;n-=na}
+   if(mode==="best")cand.push({n,wd,bd,g:Math.min(wd,R)-bd});
+   else if(d*DETOUR/WS<=0.5){o.walk+=n;o.lost+=n*wd}
+   else if(bd<99){const w=n*WAITSH[H];o.wait+=w;o.lost+=w*R;seek.push({n:n-w,bd})}
+   else{o.wait+=n;o.lost+=n*R}});
+  if(mode==="best"){let cap=C;cand.sort((a,b)=>b.g-a.g).forEach(c=>{let b=0;if(c.g>0&&cap>0){b=Math.min(c.n,cap);cap-=b;o.busn+=b;o.lost+=b*c.bd}
+    const r=c.n-b;if(r>0){if(c.wd<R){o.walk+=r;o.lost+=r*c.wd}else{o.wait+=r;o.lost+=r*R}}})}
+  else{const B=seek.reduce((a,x)=>a+x.n,0),f=B?Math.min(1,C/B):0;seek.forEach(x=>{const b=x.n*f;o.busn+=b;o.lost+=b*x.bd;o.stuck+=x.n-b;o.lost+=(x.n-b)*(R+0.5)})}
+  ["P","walk","busn","alt","wait","stuck","lost"].forEach(k=>T[k]+=o[k]);
+  if(!T.worst||o.wait+o.stuck>T.worst.wait+T.worst.stuck)T.worst=o;return o});
+ T.rows=rows;return T}
+const hold=x=>x.wait+x.stuck;
+const colr=x=>x.s.riders==null||!x.P?"#78838f":hold(x)/x.P<.3?"#66bb6a":hold(x)/x.P<.7?"#ffb74d":"#ef5350";
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function bar(r){const seg=(v,c)=>v>0?`<span style="width:${v/r.P*100}%;background:${c}"></span>`:"";return r.P?`<div class="bar">${seg(r.walk,C_WALK)}${seg(r.busn,C_BUS)}${seg(r.alt,C_ALT)}${seg(r.wait,C_WAIT)}${seg(r.stuck,C_STUCK)}</div>`:""}
+function draw(){
+ const prefs=[...new Set(D.lines.map(l=>l.pref))].sort();if(!PREF||!prefs.includes(PREF))PREF=prefs.includes("三重")?"三重":prefs[0];
+ $("#prefs").innerHTML=prefs.map(p=>`<button class="${p===PREF?"on":""}" onclick="PREF='${esc(p)}';LI=-1;draw()">${esc(p||"そのほか")}</button>`).join("");
+ const ls=D.lines.map((l,i)=>Object.assign({i},l)).filter(l=>l.pref===PREF).sort((a,b)=>b.riders-a.riders);
+ if(LI<0||!ls.find(l=>l.i===LI))LI=ls[0].i;
+ $("#lines").innerHTML=ls.map(l=>`<button class="${l.i===LI?"on":""}" onclick="LI=${l.i};draw()">${esc(l.line)}<small>${esc(l.op)}・${l.n}駅・1日 約${num(l.riders)}人</small></button>`).join("");
+ $("#times").innerHTML=[[7,"朝7時"],[8,"朝8時"],[12,"昼12時"],[17,"夕方17時"],[18,"夕方18時"],[21,"夜21時"]].map(t=>`<button class="${t[0]===T0?"on":""}" onclick="T0=${t[0]};draw()">${t[1]}</button>`).join("");
+ const LN=D.lines[LI],B={},A={};[1,2,3].forEach(h=>{B[h]=calc(LN,T0,h,"best");A[h]=calc(LN,T0,h,"asis")});
+ const cut=h=>A[h].lost?Math.round((1-B[h].lost/A[h].lost)*100):0;
+ $("#pats").innerHTML=[1,2,3].map(h=>{const r=B[h],a=A[h];return `<div class="pat ${h===PAT?"on":""}" onclick="PAT=${h};draw()"><h3>${h}時間 止まる <span class="m">（${T0}時〜${(T0+h)%24}時）</span></h3><div class="big">${num(r.P)}人</div><div class="m">この間に電車に乗れなくなる人</div>${bar(r)}<dl><dt><i style="background:${C_WALK}"></i>歩く（近い人）</dt><dd>${num(r.walk)}人</dd><dt><i style="background:${C_BUS}"></i>バスに乗る</dt><dd>${num(r.busn)}人</dd><dt><i style="background:${C_ALT}"></i>別の路線へ回る</dt><dd>${num(r.alt)}人</dd><dt><i style="background:${C_WAIT}"></i>列車が動くのを待つ</dt><dd>${num(r.wait)}人</dd></dl><div class="gain">失う時間の合計　なりゆき のべ${num(a.lost)}時間 → 分けると のべ${num(r.lost)}時間（<b>${cut(h)}%減</b>）<br>バスに並んだのに乗れない人　なりゆき <span class="ng">${num(a.stuck)}人</span> → 0人</div></div>`}).join("");
+ const r=(MODE==="best"?B:A)[PAT],b=B[PAT],a=A[PAT];
+ $("#sum").innerHTML=`<b>${esc(LN.op)} ${esc(LN.line)}</b>が <b>${T0}時から${PAT}時間</b> 止まると、約<b>${num(b.P)}人</b> が電車に乗れなくなります。いちばん時間を失わない分け方は、<b>歩く ${num(b.walk)}人</b>・<b>バス ${num(b.busn)}人</b>・<b>別の路線 ${num(b.alt)}人</b>・<b>列車を待つ ${num(b.wait)}人</b>。なりゆきに任せるより、失う時間の合計が <b>${cut(PAT)}%</b> 減ります（1人あたり平均 ${Math.round(a.lost/(a.P||1)*60)}分 → ${Math.round(b.lost/(b.P||1)*60)}分）。<div class="u">${cut(PAT)>=5?"決め手は「あと何時間止まるか」を早く知らせること。止まる長さが分かれば、近い人は歩き、バスの席は中くらいの距離の人に回り、遠い人は待つ、と分かれられます。":"この路線は行き先の遠い人が多く、歩きやバスでは届かないため、分け方を工夫しても差は小さくなります。効くのは、別の路線への案内と、運転再開の見通しを早く出すことです。"}${b.P&&b.wait/b.P>.5?"待つしかない人が "+pct(b.wait,b.P)+"% を占めます。":""}これは公開データからの推定で、実際の人数ではありません（仮定と統計は下に出しています）。作った日時：${esc(D.meta.made)}</div>`;
+ $("#modes").innerHTML=[["best","おすすめの分け方"],["asis","なりゆきの場合"]].map(m=>`<button class="${m[0]===MODE?"on":""}" onclick="MODE='${m[0]}';draw()">${m[1]}</button>`).join("");
+ $("#tbl").innerHTML=`<table><tr><th>駅</th><th>乗れない人</th><th style="color:${C_WALK}">歩く</th><th style="color:${C_BUS}">バス</th><th style="color:${C_ALT}">別路線</th><th style="color:${C_WAIT}">待つ</th></tr>`+r.rows.map(x=>`<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${colr(x)};margin-right:5px"></span>${esc(x.s.name)}<div class="m">${x.s.routes.length?"バス "+Math.round(x.bus*10)/10+"本："+esc(x.s.routes.join("・")):"そばにバスの記録なし"}${x.s.alt?"<br>別の路線："+esc(x.s.alt[1])+" "+esc(x.s.alt[0])+"駅（"+num(x.s.alt[2])+"m）":""}</div></td><td>${x.s.riders==null?"非公開":num(x.P)}</td><td>${num(x.walk)}</td><td>${num(x.busn)}</td><td>${num(x.alt)}</td><td style="font-weight:bold">${num(x.wait)}${x.stuck>=.5?`<div style="color:${C_STUCK};font-weight:normal">＋バスに乗れず ${num(x.stuck)}</div>`:""}</td></tr>`).join("")+`</table><div class="u">「バス」の本数＝駅から${D.meta.near_m}m以内の停留所を、止まっている時間に実際に出た本数（${esc(D.meta.days.join("・"))} の平均）。</div>`;
+ const adj=(label,val,dn,up)=>`<div class="adj">${label} <button onclick="${dn};draw()">−</button><b>${val}</b><button onclick="${up};draw()">＋</button></div>`;
+ $("#assume").innerHTML=adj("バス1台に乗れる人数",CAP+"人","CAP=Math.max(20,CAP-10)","CAP=Math.min(120,CAP+10)")+adj("そのうち空いている割合",SPARE+"%","SPARE=Math.max(10,SPARE-10)","SPARE=Math.min(100,SPARE+10)")+adj("歩く速さ","時速"+WS+"km","WS=Math.max(3,WS-0.5)","WS=Math.min(5,WS+0.5)")+adj("別の路線で目的地へ行ける人の割合",ALT+"%","ALT=Math.max(0,ALT-10)","ALT=Math.min(100,ALT+10)")+`<div class="u">・乗れなくなる人＝1日の乗降客数の半分（乗る人）×時間帯の割合。時間帯の割合は「朝7〜8時に合わせて25%」などの仮の値。<br>・失う時間：歩く＝歩く時間−いつもの電車の時間（道のりは直線の1.3倍、10kmを超える人は歩かない）。バス＝待ち15分＋バス（時速15km）−電車（時速35km）、15kmまで。別の路線＝${ALTNEAR}m以内に別の路線の駅がある駅だけ、歩き＋回り道20分。列車を待つ＝止まる長さの半分＋12分。<br>・おすすめの分け方：ひとりひとりが失う時間のいちばん少ない手段を選び、バスの席は「乗ると得が大きい人」から順に埋める。<br>・なりゆき：止まる長さが分からない前提。歩いて30分以内の人だけ歩き、残りは ${WAITSH[1]*100}%（1時間）・${WAITSH[2]*100}%（2時間）・${WAITSH[3]*100}%（3時間）が列車を待ち、ほかはバス停に並ぶ。席が足りなければ乗れずに残る。<br>・止まった電車の中にいる人、タクシー、迎えの車、臨時バスは数えていません。</div>`;
+ if(map){if(layer)layer.remove();layer=L.layerGroup().addTo(map);const g=[];r.rows.forEach(x=>{const rad=6+Math.min(18,Math.sqrt(hold(x))/3);L.circleMarker([x.s.lat,x.s.lon],{radius:rad,color:"#0b0f14",weight:1,fillColor:colr(x),fillOpacity:.9}).addTo(layer).bindPopup(`<b>${esc(x.s.name)}</b><br>乗れない人 ${num(x.P)}人<br>歩く ${num(x.walk)}／バス ${num(x.busn)}／別路線 ${num(x.alt)}／待つ ${num(hold(x))}`);g.push([x.s.lat,x.s.lon])});if(g.length&&map._li!==LI){map.fitBounds(g,{padding:[25,25]});map._li=LI}}}
+fetch("data/moshimo.json?t="+Date.now()).then(r=>r.json()).then(j=>{D=j;LI=-1;
+ map=L.map("map").setView([34.72,136.51],10);
+ L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{maxZoom:18,attribution:'地図：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>'}).addTo(map);
+ $("#stat").innerHTML=[
+  ["実測","駅ごとの乗降客数","国土数値情報 駅別乗降客数（国土交通省）。全国の駅。"],
+  ["実測","駅のそばを走るバスの本数","自分たちで30秒ごとに記録したバスの位置から、時間帯ごとに数えたもの。"],
+  ["実測","歩いて行ける別の路線の駅","同じ国土数値情報の駅の位置から、"+(j.meta.alt_m||1500)+"m以内でいちばん近い別路線の駅。"],
+  ["推定","行き先までの距離の割合","同じ路線の中で、乗り降りの多い駅ほど行き先になりやすいと置いた推定。駅から駅への本当の人数は「大都市交通センサス」（国土交通省・首都圏/中京圏/近畿圏）にあり、置き換える予定。"],
+  ["目安","歩ける距離","内閣府・東京都の帰宅困難者の推計式（10kmまでは全員歩ける、1km増えるごとに1割ずつ減り、20kmで全員が歩けない）から、10kmを上限にした。"],
+  ["仮の値","待つ人・回り道する人の割合","運転見合わせのときの行動アンケート（運輸総合研究所ほか）を参考にした仮の値。「1時間なら待つ」は約2割、「2時間でも待つ」は数%。"],
+  ["仮の値","時間帯ごとの人の割合","朝夕に山を置いた仮の値。パーソントリップ調査・大都市交通センサスの時間帯別の値に置き換える予定。"]
+ ].map(x=>`<div><b>${x[1]} <span class="u">［${x[0]}］</span></b>${x[2]}</div>`).join("");
+ $("#note").innerHTML=`出典：駅ごとの乗降客数・駅の位置は「国土数値情報（駅別乗降客数データ）」（国土交通省・CC BY 4.0、${esc(j.meta.src)}）。バスの本数は GTFSデータリポジトリの位置情報を自分たちで記録したもの。地図は国土地理院。公共交通オープンデータチャレンジ2026 応募に向けた試作です。`;
+ draw()}).catch(e=>{$("#sum").innerHTML='<span style="color:#ff8a80">データが読めませんでした（data/moshimo.json）。</span>'});
+</script><script src="theme.js"></script><div style="max-width:1100px;margin:0 auto;padding:10px 12px 28px;color:#9aa6b5;font-size:12px;line-height:1.6;border-top:1px solid #2a3340">本アプリケーションが利用する公共交通データは、公共交通オープンデータセンターにおいて提供されるものです。公共交通事業者により提供されたデータを元にしていますが、必ずしも正確・完全なものとは限りません。本アプリケーションの表示内容について、公共交通事業者への直接の問合せは行わないでください。本アプリケーションに関するお問い合わせは、こちらへお願いします：<a href="../contact/" style="color:inherit">お問い合わせフォーム</a><br>データを取ってまとめた日時：2026年11月30日 07時21分（バスの位置の記録：2026-11-25 19:50 〜 2026-11-30 06:21）<br>このほか、GTFSデータリポジトリ掲載の各社データ（CC BY 4.0／CC0）、国土数値情報（国土交通省）、地理院タイル（国土地理院）を使っています。画面に出しているのは自分たちで集計した結果で、元のデータそのものは配っていません。<br>見に来た回数を数えるために、Cloudflare Web Analytics を使っています。クッキーは使わず、ひとりひとりを追いかけることはしません。数えた結果は作者だけが見ます。</div><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script></body></html>
+
+<!-- build 202612020645 -->

@@ -1,0 +1,269 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><script>window.HD_PUB_ROW=1;window.HD_PUB_HOME="../";</script><script src="../pub/pub_nav.js?v=202612020645"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乗りつぎ案内（乗りつぎ予報）</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#e6ddcf;--card:#f1ebe0;--line:#d3c7b3;--tx:#34363f;--mut:#676a76;--ac:#2a7fc0;--ok:#7bc48e;--mid:#eab475;--ng:#e88591;--okt:#23824c;--midt:#b86a00;--ngt:#d23f5a;--soft:#e1d9cb;--on:#c8dcec;--dot:#d3cabb;--sky1:#9cc4e3;--sky2:#e8e3d8;--cl:#efeadf;--h1c:#1c6bb0;--mapf:brightness(.9);--f1:#86b9dc;--f2:#e6aa72;--f3:#e298ad;--f4:#8ec79a;--f5:#bba8d9;--s1:#d9e5ee;--s2:#ecdfcc;--s3:#ecd9df;--s4:#d9e7db}
+:root[data-t=dark]{--bg:#0e1217;--card:#171d25;--line:#2a3340;--tx:#f1f4f8;--mut:#a6b1bf;--ac:#4fc3f7;--soft:#0e1217;--on:#12283a;--dot:#3a4452;--sky1:#12283a;--sky2:#171d25;--cl:rgba(255,255,255,.07);--h1c:#f1f4f8;--mapf:brightness(.78) contrast(1.08);--ok:#66bb6a;--mid:#ffb74d;--ng:#ef5350;--okt:#66bb6a;--midt:#ffb74d;--ngt:#ef5350;--f1:#3f7fa8;--f2:#a8743a;--f3:#a85d75;--f4:#4d8f5c;--f5:#7662a6;--s1:#0e1217;--s2:#0e1217;--s3:#0e1217;--s4:#0e1217}
+.tsel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:12px}.tsel .tbtn.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;font-size:18px;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:10px 14px 70px}
+h1{font-size:24px;margin:6px 0 2px;padding-right:50px}.lead{color:var(--mut);font-size:15px;margin:0 0 6px}
+h2{font-size:20px;margin:22px 0 8px;display:flex;align-items:center;gap:8px}h2 i{font-style:normal;background:var(--ac);color:#06202e;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;font-weight:bold;flex:none}
+a{color:var(--ac)}
+button{font:inherit;color:var(--tx);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;width:100%;display:block;margin:0 0 8px;line-height:1.45}
+button.on{border-color:var(--ac);background:var(--on)}
+button small{display:block;color:var(--mut);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chips button{width:auto;margin:0;padding:8px 16px;border-radius:22px;font-size:16px}
+.gps{background:var(--on);border-color:var(--ac);color:var(--ac);text-align:center;font-weight:bold}
+.row{display:flex;gap:12px;align-items:center}.mk{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;color:#0e1217}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.ans{border:3px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.ans .big{font-size:30px;font-weight:bold;line-height:1.3;display:flex;gap:12px;align-items:center}.ans .mk{width:60px;height:60px;font-size:36px}
+.ans .ten{font-size:22px;margin:10px 0 2px}.dots{display:flex;gap:5px;margin:6px 0 10px}.dots span{width:22px;height:22px;border-radius:50%;background:var(--dot)}
+.do{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}.do b{display:block;color:var(--ac);font-size:16px}.do p{margin:2px 0 0;font-size:20px;font-weight:bold;line-height:1.5}
+.why{color:var(--mut);font-size:15px;margin-top:12px}
+.tools{display:flex;gap:8px;margin-top:12px}.tools button{text-align:center;margin:0;font-size:16px;padding:10px}
+.u{color:var(--mut);font-size:14px}.more{text-align:center;color:var(--ac)}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:10px;font-size:14px;color:var(--mut)}
+.two{display:block}#map,#tmap{height:240px;border-radius:14px;border:1px solid var(--line);margin:16px 0 0;background:#111}
+.leaflet-tile{filter:var(--mapf)}.leaflet-container{background:var(--soft);font:inherit}.leaflet-tooltip{font-size:14px;font-weight:bold}.leaflet-touch .leaflet-bar a,.leaflet-bar a{width:42px;height:42px;line-height:42px;font-size:24px}.leaflet-control-attribution a{display:inline-block;padding:6px 4px}
+.dg{display:flex;align-items:stretch;gap:6px;margin:12px 0 4px}.dg .st{flex:1;min-width:0;background:var(--soft);border-radius:12px;padding:10px;text-align:center;overflow-wrap:anywhere}
+.dg .st i{font-style:normal;font-size:30px;display:block;line-height:1.2}.dg .st b{display:block;font-size:15px;color:var(--ac)}.dg .st em{font-style:normal;display:block;font-size:17px;font-weight:bold}.dg .st span{display:block;font-size:13px;color:var(--mut)}
+.dg .wk{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:var(--mut);text-align:center}.dg .wk i{font-style:normal;font-size:24px}.dg .wk u{text-decoration:none;display:block;width:100%;border-top:3px dotted var(--mut);margin:4px 0}
+@media(min-width:1000px){.wrap{max-width:1360px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}.colR{position:sticky;top:8px}#map,#tmap{height:360px;margin-top:22px}}
+.hero{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--sky1),var(--sky2));border-radius:20px;padding:12px 16px;margin:4px 0 12px;overflow:hidden}
+.hero .ht{flex:1;min-width:0}.hero h1{padding-right:0}.hero .hi{flex:none;width:46%;max-width:330px}.hero .hi img,.hero .hi svg{display:block;width:100%;height:auto;border-radius:14px}
+button,.ans,.do,.dg .st{box-shadow:0 1px 2px rgba(0,0,0,.06)}.ans{border-radius:22px}.do{border-radius:16px}
+.tbtn{width:auto;display:inline-block;font-size:14px;padding:8px 14px;border-radius:18px;margin-top:8px}
+@media(max-width:520px){.hero{padding-right:10px}.hero .hi{width:42%}}
+.ic{width:1.6em;height:1.6em;vertical-align:-.42em;margin-right:2px}.mk img{width:76%;height:76%}.dg .st i img{width:58px;height:58px;display:block;margin:0 auto}.dg .wk i img{width:44px;height:44px}
+.hero{flex-direction:column;align-items:stretch;padding:0}.hero .hi{width:100%;max-width:none;order:-1}.hero .hi img{width:100%;height:150px;object-fit:cover;object-position:50% 62%;border-radius:20px 20px 0 0}.hero .ht{padding:10px 16px 12px}
+@media(min-width:1000px){.hero{flex-direction:row;align-items:center}.hero .hi{order:0;width:44%;max-width:520px}.hero .hi img{height:230px;border-radius:0 20px 20px 0}.hero .ht{padding:16px 28px}.hero h1{font-size:32px}.hero .lead{font-size:18px}}
+.do .s{font-size:15px;font-weight:normal;color:var(--mut);margin:4px 0 0;line-height:1.5}
+.tt,.tt2{border-collapse:collapse;width:100%;font-weight:normal}.tt{font-size:16px}.tt th{width:3.4em;text-align:right;padding:4px 10px 4px 0;color:var(--ac);vertical-align:top;white-space:nowrap}.tt td{padding:4px 0;border-bottom:1px solid var(--line)}
+.tt2 td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top;font-size:19px;font-weight:bold}.tt2 td .s{margin:0}
+details{margin-top:6px}summary{cursor:pointer;color:var(--ac);font-size:16px;padding:9px 0;font-weight:bold}
+/* 2026-11-28 23: パステルの色とカラフルな枠、ふりがな */
+h2 i{background:var(--f1);color:#34363f}#h2 i,#t2 i{background:var(--f2)}#h3 i,#t3 i{background:var(--f3)}
+.hero{border:3px solid var(--f1)}
+#places button,#tsts button{border-color:var(--f1)}#conns button{border-color:var(--f2)}
+.chips button{border-color:var(--f3)}#tlines .chips button{border-color:var(--f5)}#tdist button{border-color:var(--f2)}#thour button{border-color:var(--f4)}
+.gps{border-color:var(--f4);background:var(--s4);color:var(--okt)}
+.more,.tools button,.tbtn{border-color:var(--f5)}
+button.on{border-color:var(--ac)!important;background:var(--on)!important;border-width:3px}
+.tsel .tbtn.on{background:var(--ac)!important;color:#fff}
+.do{border:2px solid var(--f2);background:var(--s2)}.ans .do:nth-of-type(4n+1){border-color:var(--f1);background:var(--s1)}.ans .do:nth-of-type(4n+2){border-color:var(--f3);background:var(--s3)}.ans .do:nth-of-type(4n+3){border-color:var(--f4);background:var(--s4)}
+.dg .st{border:2px solid var(--f1);background:var(--s1)}.dg .st:last-child{border-color:var(--f2);background:var(--s2)}
+.mk{color:#34363f}
+rt{font-size:.5em;color:var(--mut);font-weight:normal;user-select:none}html[data-furi="1"] body{line-height:2}html[data-furi="1"] button{line-height:1.8}
+
+.hero{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 100%)}
+.hero .ht{background:radial-gradient(62px 24px at 84% 26%,var(--cl) 97%,transparent),radial-gradient(40px 22px at 76% 20%,var(--cl) 97%,transparent),radial-gradient(44px 20px at 92% 34%,var(--cl) 97%,transparent),radial-gradient(54px 20px at 60% 84%,var(--cl) 97%,transparent),radial-gradient(34px 18px at 67% 76%,var(--cl) 97%,transparent),radial-gradient(40px 16px at 50% 90%,var(--cl) 97%,transparent)}
+.hero h1{color:var(--h1c)}
+.biz{border:2px solid var(--ac);border-radius:14px;padding:12px 14px;margin:10px 0 6px;background:var(--card)}.biz b{display:block;font-size:18px}.biz span{display:block;color:var(--mut);font-size:15px}.bizb{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.bizb a{flex:1 1 220px;display:flex;align-items:center;gap:8px;justify-content:center;background:var(--ac);color:var(--card);font-weight:bold;text-decoration:none;border-radius:12px;padding:12px 10px}.biz2{font-weight:bold;margin:16px 0 0}
+.nk{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:6px 0 4px;background:var(--card);color:var(--tx);text-decoration:none;font-weight:bold}
+/* 2026-12-01 24: おでかけの絵（ChatGPT の追加画像 NRY-ART-20261201-01） */
+.odk{max-width:960px;margin:22px auto 6px;border:2px solid var(--line);border-radius:18px;background:var(--card);padding:12px 14px}
+.odkh{display:flex;align-items:center;gap:12px}.odkh img{width:84px;height:auto;flex:none}.odkh .fam{margin-left:auto;width:92px}
+.odkh b{display:block;font-size:19px}.odkh span{display:block;color:var(--mut);font-size:15px}
+.odkp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.odkp figure{margin:0}
+.odkp img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.odkp figcaption{text-align:center;font-size:14px;color:var(--mut);margin-top:3px}
+@media (max-width:520px){.odkh .fam{display:none}.odkh img{width:66px}.odkp{gap:6px}.odkp figcaption{font-size:12.5px}}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="ht"><h1>乗りつぎ案内</h1>
+<p class="lead">その乗りかえ、間に合う？<br>じっさいの バスの走りの 記録から、やさしく 答えます。</p></div><div class="hi"><img id="heroimg" src="img/hero_morning.jpg" alt="バス停で バスを待つ人たちの絵" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 330 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="バス停とバスの絵"><rect width="330" height="190" rx="14" fill="#bfe4fb"/><circle cx="272" cy="42" r="22" fill="#ffd96b"/><g fill="#fff"><ellipse cx="70" cy="40" rx="30" ry="13"/><ellipse cx="96" cy="34" rx="22" ry="12"/><ellipse cx="190" cy="62" rx="24" ry="9"/></g>
+<g fill="#a9dca5"><ellipse cx="60" cy="150" rx="90" ry="34"/><ellipse cx="270" cy="152" rx="100" ry="30"/></g><rect y="146" width="330" height="44" fill="#8f9aa6"/><g fill="#fff"><rect x="20" y="166" width="34" height="4"/><rect x="90" y="166" width="34" height="4"/><rect x="160" y="166" width="34" height="4"/><rect x="230" y="166" width="34" height="4"/><rect x="300" y="166" width="30" height="4"/></g>
+<g><rect x="96" y="84" width="170" height="70" rx="14" fill="#ff9d4d"/><rect x="96" y="124" width="170" height="14" fill="#fff" opacity=".9"/><g fill="#e9f6ff"><rect x="108" y="94" width="30" height="24" rx="5"/><rect x="144" y="94" width="30" height="24" rx="5"/><rect x="180" y="94" width="30" height="24" rx="5"/><rect x="218" y="94" width="38" height="24" rx="5"/></g><rect x="256" y="130" width="8" height="8" rx="2" fill="#fff3a6"/><g fill="#33404d"><circle cx="134" cy="156" r="13"/><circle cx="228" cy="156" r="13"/></g><g fill="#d5dde4"><circle cx="134" cy="156" r="5"/><circle cx="228" cy="156" r="5"/></g></g>
+<g><rect x="46" y="86" width="5" height="64" fill="#5d6b78"/><circle cx="48.5" cy="78" r="15" fill="#1487cf"/><rect x="40" y="73" width="17" height="10" rx="2" fill="#fff"/><rect x="38" y="100" width="21" height="26" rx="3" fill="#fff" stroke="#5d6b78" stroke-width="2"/></g>
+<g><circle cx="76" cy="112" r="8" fill="#ffd9b8"/><rect x="68" y="121" width="16" height="24" rx="6" fill="#5bbf6a"/><rect x="69" y="143" width="5" height="10" fill="#33404d"/><rect x="78" y="143" width="5" height="10" fill="#33404d"/></g></svg></div></div>
+<div class="biz"><b>会社・自治体の かたへ</b><span>路線ごとの 診断書を 用意しています。えらんで、そのまま 印刷できます。</span><div class="bizb"><a href="shindan.html"><img class="ic" src="img/bus.png" alt="">バス向けの 診断書</a><a href="furikae.html"><img class="ic" src="img/train.png" alt="">鉄道向けの 診断書</a></div></div>
+<div class="biz2">バスや 電車を つかう かたへ</div>
+<div class="chips" id="modes"><button class="on" id="mb" onclick="mode(0)"><img class="ic" src="img/bus.png" alt="">バスの 乗りかえ</button><button id="mt" onclick="mode(1)"><img class="ic" src="img/train.png" alt="">電車が 止まったとき</button></div>
+<a class="nk" href="norikae.html"><img class="ic" src="img/train.png" alt="">電車から 電車への 乗りかえ（関東のJR・私鉄）を 見る →</a>
+<div id="busmode">
+<div class="two"><div>
+<h2><i>1</i>いま、どこにいますか</h2>
+<button class="gps" id="gps" onclick="locate()">📍 いまいる場所の近くから さがす</button>
+<div class="chips" id="prefs"></div>
+<div id="places"></div>
+<h2 id="h2"><i>2</i>どのバスに 乗りかえますか</h2>
+<div id="conns"></div>
+</div><div class="colR"><div id="map"></div>
+<h2 id="h3"><i>3</i>こたえ</h2>
+<div id="ans"></div>
+</div></div>
+</div>
+<div id="trainmode" style="display:none">
+<div class="two"><div>
+<h2><i>1</i>どの駅に いますか</h2>
+<button class="gps" id="gps2" onclick="locate2()">📍 いまいる場所の近くの駅を さがす</button>
+<div class="chips" id="tprefs"></div>
+<div id="tlines"></div>
+<div id="tsts"></div>
+<h2 id="t2"><i>2</i>行き先は どのくらい 先ですか</h2>
+<div class="chips" id="tdist"></div>
+<div class="u">電車は あと どのくらい 止まりそうですか</div>
+<div class="chips" id="thour"></div>
+</div><div class="colR"><div id="tmap"></div>
+<h2 id="t3"><i>3</i>こたえ</h2>
+<div id="tans"></div>
+</div></div>
+</div>
+<div class="odk"><div class="odkh"><img src="img/card_driver.png" alt="手を ふる 運転士さんの絵" loading="lazy"><div><b>ゆとりを もって、おでかけください</b><span>バスや 電車で 行ける ところは、たくさん あります。</span></div><img class="fam" src="img/card_family.png" alt="地図を 見て 相談する 家族の絵" loading="lazy"></div><div class="odkp"><figure><img src="img/sc_park.jpg" alt="バスで 公園に ついた 絵" loading="lazy"><figcaption>公園へ</figcaption></figure><figure><img src="img/sc_market.jpg" alt="バスを おりて 商店街へ むかう 絵" loading="lazy"><figcaption>お買いものへ</figcaption></figure><figure><img src="img/sc_rural.jpg" alt="田んぼの 中の バス停に バスが 来る 絵" loading="lazy"><figcaption>いつもの バス停から</figcaption></figure></div></div>
+<div class="foot">くわしく見たい人へ：<a href="zenbu.html">全部の乗りつぎ</a>・<a href="moshimo.html">電車が止まったら</a>・<a href="norikae.html">電車の乗りつぎ（関東）</a>・<a href="shindan.html">バス向けの診断書</a>・<a href="furikae.html">鉄道向けの診断書</a>・<a href="data.html">データの届き具合</a><br>「いまいる場所」は、近い順に ならべるために この端末の中だけで 使います。どこにも 送りません。<br><span id="src"></span><br>絵は AI（ChatGPT）で 作りました。<br><div class="tsel" role="group" aria-label="画面の色"><span>画面の色</span><button class="tbtn" id="tm-auto" onclick="theme('auto')">🕒 じどう（昼は白・夜は黒）</button><button class="tbtn" id="tm-light" onclick="theme('light')">☀ 明るい</button><button class="tbtn" id="tm-dark" onclick="theme('dark')">🌙 くらい</button></div><div class="tsel" role="group" aria-label="ふりがな"><span>ふりがな</span><button class="tbtn" id="fr-1" onclick="furiSet(1)">あり</button><button class="tbtn" id="fr-0" onclick="furiSet(0)">なし</button></div></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let D=null,P=[],PREF="",PI=-1,CI=0,ME=null,SHOW=8,SAY="";
+const ten=r=>Math.max(0,Math.min(10,Math.round(r/10)));
+const LV=r=>ten(r)>=9?0:ten(r)>=6?1:2,MK=["◯","△","×"],COL=["var(--ok)","var(--mid)","var(--ng)"],TC=["var(--okt)","var(--midt)","var(--ngt)"],MC=["#7fd396","#ffbf73","#ff8d9c"],WORD=["安心です","だいたい 間に合います","間に合えば いいかな、くらいです"];
+const km=(a,b,c,d)=>{const x=(d-b)*111.32*Math.cos((a+c)/2*Math.PI/180),y=(c-a)*110.574;return Math.hypot(x,y)};
+function build(){const pf={};D.meta.feeds.forEach(f=>pf[f.key]=f);const m=new Map();
+ D.conn.forEach(c=>{const k=c.from+"|"+Math.round(c.lat*300)+"|"+Math.round(c.lon*300);let p=m.get(k);
+  if(!p){p={name:c.from,lat:c.lat,lon:c.lon,pref:(pf[c.a]||{}).pref||"そのほか",c:[]};m.set(k,p)}p.c.push(c)});
+ P=[...m.values()];P.forEach(p=>{p.c.sort((a,b)=>b.n-a.n);p.n=p.c.reduce((a,c)=>a+c.n,0);p.worst=Math.max(...p.c.map(c=>LV(c.rate)))});
+ D.pf=pf}
+function locate(){const b=$("#gps");if(!navigator.geolocation){b.textContent="この端末では 場所を使えません。下から えらんでください";return}
+ b.textContent="場所を しらべています…";navigator.geolocation.getCurrentPosition(g=>{ME=[g.coords.latitude,g.coords.longitude];PREF="近く";PI=-1;SHOW=8;b.textContent="📍 近い順に ならべました";draw()},
+  ()=>{b.textContent="場所が わかりませんでした。下から えらんでください"},{timeout:10000,maximumAge:60000})}
+function list(){let L=P;if(PREF==="近く"&&ME){L=P.map(p=>Object.assign(p,{d:km(ME[0],ME[1],p.lat,p.lon)})).sort((a,b)=>a.d-b.d)}else L=P.filter(p=>p.pref===PREF).sort((a,b)=>b.n-a.n);return L}
+function draw(){
+ const prefs=[...new Set(P.map(p=>p.pref))].sort();if(!PREF)PREF=prefs.includes("三重")?"三重":prefs[0];
+ $("#prefs").innerHTML=(ME?["近く"]:[]).concat(prefs).map(p=>`<button class="${p===PREF?"on":""}" onclick="PREF='${esc(p)}';PI=-1;SHOW=8;draw()">${esc(p)}</button>`).join("");
+ const L=list();if(PI<0||!L.includes(P[PI])){PI=P.indexOf(L[0]);CI=0}
+ $("#places").innerHTML=L.slice(0,SHOW).map(p=>`<button class="${P.indexOf(p)===PI?"on":""}" onclick="PI=${P.indexOf(p)};CI=0;draw();go('#h2')"><span class="row"><span class="mk" style="background:${COL[p.worst]}">${MK[p.worst]}</span><span class="grow">${esc(p.name)}<small>${esc(p.pref)}${p.d!=null&&PREF==="近く"?"・ここから "+(p.d<1?Math.round(p.d*1000)+"m":p.d.toFixed(1)+"km"):""}・乗りかえ ${p.c.length}通り</small></span></span></button>`).join("")+(L.length>SHOW?`<button class="more" onclick="SHOW+=12;draw()">ほかの場所も見る（あと ${L.length-SHOW}か所）</button>`:"");
+ const p=P[PI];if(!p){$("#conns").innerHTML=$("#ans").innerHTML="";return}
+ $("#conns").innerHTML=`<div class="u">${esc(p.name)} での乗りかえ</div>`+p.c.slice(0,12).map((c,i)=>{const l=LV(c.rate);return `<button class="${i===CI?"on":""}" onclick="CI=${i};draw();go('#h3')"><span class="row"><span class="mk" style="background:${COL[l]}">${MK[l]}</span><span class="grow">${esc(c.ra)}<br>→ ${esc(c.rb)}<small>10回に ${ten(c.rate)}回 間に合う${c.to!==c.from?"・のりばは「"+esc(c.to)+"」":""}</small></span></span></button>`}).join("")+(p.c.length>12?`<div class="u">ほかに ${p.c.length-12}通りあります（「全部の乗りつぎ」で見られます）</div>`:"");
+ const c=p.c[CI],l=LV(c.rate),t=ten(c.rate);
+ const hs=Object.entries(c.hours||{}).filter(h=>h[1][0]>=3).map(h=>[+h[0],h[1][1]/h[1][0]]).sort((a,b)=>a[1]-b[1]);
+ const badH=hs.length&&hs[0][1]<.5&&l>0?hs[0][0]:null,goodH=hs.length&&hs[hs.length-1][1]>=.9&&l>0?hs[hs.length-1][0]:null;
+ const act=l===0?"そのまま 乗りかえて だいじょうぶです。":l===1?"急ぐ日は、1本 早いバスにすると 安心です。":"1本 早いバスにすると 安心です。むずかしいときは、1本 あとのバスになっても いいように、ゆとりを もって お出かけください。";
+ const walk=c.dist>=60?`のりばまで 歩いて ${Math.max(1,Math.round(c.dist/60+1))}分ほど（${Math.round(c.dist)}m）。`:"のりばは すぐ近くです。";
+ const short=c.m50<0?`時刻表では ${c.gap}分の間がありますが、じっさいは ${Math.abs(c.m50)<1?"あと少し（1分たらず）":Math.round(Math.abs(c.m50))+"分ほど"} 足りないことが多いです。`:`時刻表の間は ${c.gap}分。じっさいの よゆうは ${c.m50<1?"1分たらず":Math.round(c.m50)+"分ほど"}です。`;
+ SAY=`${p.name}。${c.ra}から、${c.rb}への乗りかえ。${WORD[l].replace(/ /g,"")}。10回のうち${t}回、間に合います。${act.replace(/ /g,"")}`;
+ $("#ans").innerHTML=`<div class="ans" style="border-color:${COL[l]}"><div class="big"><span class="mk" style="background:${COL[l]}">${MK[l]}</span><span>${WORD[l]}</span></div>
+ <div class="ten">10回のうち <b style="font-size:34px;color:${TC[l]}">${t}回</b> 間に合います</div><div class="dots">${Array.from({length:10},(_,i)=>`<span style="${i<t?"background:"+COL[l]:""}"></span>`).join("")}</div>
+ <div class="dg"><div class="st"><i><img src="img/bus.png" alt=""></i><b>${esc(c.ra)}</b><em>${esc(c.from)}</em><span>ここで おりる</span></div><div class="wk"><i><img src="img/walk.png" alt=""></i><u></u>${c.dist>=60?"歩いて "+Math.max(1,Math.round(c.dist/60+1))+"分":"すぐ近く"}<br>${Math.round(c.dist)}m</div><div class="st"><i><img src="img/bus.png" alt=""></i><b>${esc(c.rb)}</b><em>${esc(c.to)}</em><span>ここから のる</span></div></div>
+ <div class="do"><b>こうしましょう</b><p>${act}</p></div>
+ ${badH!=null?`<div class="do"><b>とくに気をつける時間</b><p>${badH}時台は 間に合いにくいです。</p></div>`:""}${goodH!=null&&goodH!==badH?`<div class="do"><b>だいじょうぶな時間</b><p>${goodH}時台なら ほぼ間に合います。</p></div>`:""}
+ <div class="do" id="ttbox"></div>
+ <div class="why">${walk}${short}${c.m10!=null&&c.m10<0&&l<2?"<br>事故や 道がこむ日は、"+(Math.abs(c.m10)<1?"あと少し":Math.round(Math.abs(c.m10))+"分ほど")+" 足りなくなることが あります。":""}<br>${c.days}日間・${c.n}回の記録から。${c.n<20?"まだ記録が少ないので、目安として見てください。":""}</div>
+ <div class="tools"><button onclick="speak()">🔊 読み上げる</button><button onclick="location.href='zenbu.html'">くわしいデータ</button></div></div>`;
+ fillTT(c);showMap(p);
+ $("#src").textContent=`${D.meta.from} 〜 ${D.meta.to} のバスの走りの記録より（${D.meta.made} に計算）。じっさいの運行は 日によって変わります。`}
+// ---- 地図：えらんだ場所のまわりだけを、はじめから大きく出す ----
+let MAP=null,MLY=null,TMAP=null,TLY=null;
+function mkmap(id){const m=L.map(id,{zoomControl:true,scrollWheelZoom:false});m.attributionControl.setPrefix(false);L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{maxZoom:18,attribution:'地図：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>'}).addTo(m);return m}
+function showMap(p){if(!window.L||!p)return;try{if(!MAP)MAP=mkmap("map");if(MLY)MLY.remove();MLY=L.layerGroup().addTo(MAP);
+ P.forEach(q=>{if(q===p||Math.abs(q.lat-p.lat)>.03||Math.abs(q.lon-p.lon)>.04)return;L.circleMarker([q.lat,q.lon],{radius:8,color:"#0e1217",weight:1,fillColor:MC[q.worst],fillOpacity:.9}).addTo(MLY).bindTooltip(q.name).on("click",()=>{PI=P.indexOf(q);CI=0;if(PREF!=="近く")PREF=q.pref;SHOW=Math.max(SHOW,8);draw()})});
+ L.circleMarker([p.lat,p.lon],{radius:14,color:"#fff",weight:3,fillColor:MC[p.worst],fillOpacity:1}).addTo(MLY).bindTooltip(p.name,{permanent:true,direction:"top",offset:[0,-12]});
+ if(ME)L.circleMarker(ME,{radius:7,color:"#fff",weight:2,fillColor:"#4fc3f7",fillOpacity:1}).addTo(MLY).bindTooltip("いまここ");
+ MAP.invalidateSize();MAP.setView([p.lat,p.lon],16)}catch(e){}}
+function showTMap(x){if(!window.L||!x)return;try{if(!TMAP)TMAP=mkmap("tmap");if(TLY)TLY.remove();TLY=L.layerGroup().addTo(TMAP);
+ M.lines[TL].st.forEach(y=>{if(y!==x)L.circleMarker([y.lat,y.lon],{radius:6,color:"#0e1217",weight:1,fillColor:"#9aa6b5",fillOpacity:.9}).addTo(TLY).bindTooltip(y.name+"駅")});
+ L.circleMarker([x.lat,x.lon],{radius:14,color:"#fff",weight:3,fillColor:"#4fc3f7",fillOpacity:1}).addTo(TLY).bindTooltip(x.name+"駅",{permanent:true,direction:"top",offset:[0,-12]});
+ if(ME2)L.circleMarker(ME2,{radius:7,color:"#fff",weight:2,fillColor:"#66bb6a",fillOpacity:1}).addTo(TLY).bindTooltip("いまここ");
+ TMAP.invalidateSize();TMAP.setView([x.lat,x.lon],15)}catch(e){}}
+const SUN=[[7,17],[6.5,17.5],[6,18],[5.25,18.5],[4.75,18.75],[4.5,19],[4.75,19],[5.25,18.5],[5.5,17.75],[6,17],[6.5,16.5],[6.75,16.5]]; // 月ごとの 日の出・日の入り(およそ・東京)
+function themeNow(m){if(m==="light"||m==="dark")return m;const d=new Date(),h=d.getHours()+d.getMinutes()/60,s=SUN[d.getMonth()];return h>=s[0]&&h<s[1]?"light":"dark"}
+function theme(m){if(m){try{localStorage.setItem("noritsugiMode",m)}catch(e){}}else{try{m=localStorage.getItem("noritsugiMode")}catch(e){}}m=m||"auto";if(!arguments.length){if(location.hash.indexOf("light")>=0)m="light";if(location.hash.indexOf("dark")>=0)m="dark"}document.documentElement.dataset.t=themeNow(m);["auto","light","dark"].forEach(k=>{const b=document.getElementById("tm-"+k);if(b){b.classList.toggle("on",k===m);b.setAttribute("aria-pressed",k===m?"true":"false")}})}
+theme();setInterval(()=>theme(),60000);
+const FD="乗:の;りつぎ案内:あんない;|乗:の;りつぎ|乗:の;りかえ|乗:の;りおくれ|乗:の;る|間:ま;に合:あ;|の間:あいだ;|安心:あんしん;|急:いそ;ぐ日:ひ;|急:いそ;ぐ|こむ日:ひ;|早:はや;い|早:はや;そう|記録:きろく;|答:こた;えます|走:はし;り|走:はし;って|走:はし;った|場所:ばしょ;|すぐ近:ちか;|近:ちか;く|近:ちか;い|順:じゅん;に|電車:でんしゃ;|止:と;ま|駅員:えきいん;さん|駅:えき;|行:い;き先:さき;|行:い;けそう|行:い;くバス|行:い;き|先:さき;ですか|より先:さき;|遠:とお;い|少:すこ;し|少:すく;ない|となり町:まち;|歩:ある;い|歩:ある;く|時刻表:じこくひょう;|時刻:じこく;|時間:じかん;|今日:きょう;|今:いま;の|着:つ;く|着:つ;き|出:で;る|出:だ;して|お出:で;かけ|読:よ;み上:あ;げる|読:よ;んで|見:み;送:おく;る|見:み;つかり|見:み;る|見:み;たい|見:み;て|見:み;られ|全部:ぜんぶ;|方法:ほうほう;|別:べつ;の路線:ろせん;|通:とお;って|動:うご;く|動:うご;き|待:ま;つ|案内:あんない;|目安:めやす;|事故:じこ;|道:みち;が|足:た;りな|多:おお;い|気:き;をつける|使:つか;え|使:つか;い|送:おく;りません|端末:たんまつ;|中:なか;だけ|絵:え;は|作:つく;りました|画面:がめん;の色:いろ;|昼:ひる;は白:しろ;・夜:よる;は黒:くろ;|明:あか;るい|運行:うんこう;|日:ひ;によって|変:か;わります|計算:けいさん;|バス会社:がいしゃ;|診断書:しんだんしょ;|届:とど;き具合:ぐあい;|人:ひと;へ|以内:いない;|以上:いじょう;|本数:ほんすう;|長:なが;さ|場合:ばあい;|便:びん;は|下:した;から|時台:じだい;".split("|");
+const frb=(k,y)=>"<ruby>"+k+"<rt>"+y+"</rt></ruby>",FM={};FD.forEach(w=>{FM[w.replace(/:[^;]*;/g,"")]=w.replace(/([一-龠々]+):([^;]*);/g,(m,k,y)=>frb(k,y))});
+const FC={"時間":frb("時間","じかん"),"時台":frb("時台","じだい"),"日間":frb("日間","にちかん"),"日分":frb("日分","にちぶん"),"通り":frb("通","とお")+"り","か所":"か"+frb("所","しょ"),"回":frb("回","かい"),"分":frb("分","ふん"),"本":frb("本","ほん"),"時":frb("時","じ"),"駅":frb("駅","えき")};
+const FRE=new RegExp("([0-9])(時間|時台|日間|日分|通り|か所|回|分|本|時|駅)|間(?= ?[0-9])|("+Object.keys(FM).sort((a,b)=>b.length-a.length).join("|")+")","g");
+const FCB=(m,d,c,w)=>d!==undefined?d+FC[c]:w!==undefined?FM[w]:frb("間","あいだ");
+let FON=1,FOBS=null;try{if(localStorage.getItem("noritsugiFuri")==="0")FON=0}catch(e){}if(location.hash.indexOf("nofuri")>=0)FON=0;
+function furiRun(){const W=$(".wrap");if(!W)return;if(FOBS)FOBS.disconnect();
+ if(FON){const tw=document.createTreeWalker(W,NodeFilter.SHOW_TEXT),ns=[];let x;while(x=tw.nextNode()){const pe=x.parentElement;if(!pe||pe.closest("ruby,script,style,.leaflet-container"))continue;FRE.lastIndex=0;if(FRE.test(x.nodeValue))ns.push(x)}
+  ns.forEach(x=>{const t=document.createElement("template");FRE.lastIndex=0;t.innerHTML=esc(x.nodeValue).replace(FRE,FCB);x.replaceWith(t.content)})}
+ else W.querySelectorAll("ruby").forEach(r=>{r.querySelectorAll("rt").forEach(y=>y.remove());r.replaceWith(document.createTextNode(r.textContent))});
+ document.documentElement.dataset.furi=FON?"1":"0";[1,0].forEach(k=>{const b=document.getElementById("fr-"+k);if(b){b.classList.toggle("on",k===FON);b.setAttribute("aria-pressed",k===FON?"true":"false")}});
+ if(!FOBS)FOBS=new MutationObserver(()=>{clearTimeout(furiRun.t);furiRun.t=setTimeout(furiRun,30)});FOBS.observe(W,{childList:true,subtree:true,characterData:true})}
+function furiSet(v){FON=v?1:0;try{localStorage.setItem("noritsugiFuri",String(FON))}catch(e){}furiRun()}
+furiRun();
+// ---- バス停の時刻表（予定の時刻。今日の運行日のもの） ----
+const TT={};let EKI=null;
+function loadTT(k){return TT[k]||(TT[k]=fetch("data/tt/"+encodeURIComponent(k)+".json?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null))}
+const hm=m=>(Math.floor(m/60)%24)+":"+String(m%60).padStart(2,"0");
+const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+function dayIdx(t){const d=new Date(),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),i=t.dates.indexOf(k);return i<0?0:i}
+function times(t,stop,route,arr){const st=t&&t.stops&&t.stops[stop];if(!st)return [];const i=dayIdx(t);let o=[];
+ st.r.forEach(r=>{if(route!=null&&r.n!==route)return;const k=r.d[i];o=o.concat(r.t[k].map(m=>[m,r.n,r.h]));if(arr)o=o.concat(r.a[k].map(m=>[m,r.n,r.h]))});return o.sort((a,b)=>a[0]-b[0])}
+function grid(list){const by={};list.forEach(v=>{const h=Math.floor(v[0]/60)%24;(by[h]=by[h]||[]).push(String(v[0]%60).padStart(2,"0"))});
+ return `<table class="tt">`+Object.keys(by).map(Number).sort((a,b)=>a-b).map(h=>`<tr><th>${h}時</th><td>${[...new Set(by[h])].join("　")}</td></tr>`).join("")+`</table>`}
+function wait(m){const w=m-nowM();return w<=0?"まもなく":w<60?"あと "+w+"分":"あと "+Math.floor(w/60)+"時間"+(w%60?w%60+"分":"")}
+function fillTT(c){const box=$("#ttbox");if(!box)return;box.innerHTML=`<b>バスの時刻</b><p class="s">時刻表を 読んでいます…</p>`;
+ Promise.all([loadTT(c.a),loadTT(c.b)]).then(([ta,tb])=>{if($("#ttbox")!==box||!box.innerHTML)return;
+  const A=times(ta,c.from,c.ra,true),B=times(tb,c.to,c.rb,false),n=nowM();
+  if(!A.length&&!B.length){box.innerHTML=`<b>バスの時刻</b><p class="s">今日の 時刻表は 見つかりませんでした。</p>`;return}
+  const rows=A.filter(v=>v[0]>=n).slice(0,3).map(v=>{const d=B.find(y=>y[0]>=v[0]+Math.max(1,Math.ceil(c.dist/60+1)));return `<tr><td>${hm(v[0])} に着く<div class="s">${esc(c.ra)}・${wait(v[0])}</div></td><td>→</td><td>${d?hm(d[0])+` に出る<div class="s">`+esc(c.rb)+"・間 "+(d[0]-v[0])+"分</div>":`<span class="s">今日は もう ありません</span>`}</td></tr>`}).join("");
+  let miss="";{const v0=A.filter(v=>v[0]>=n)[0];if(v0){const i=B.findIndex(y=>y[0]>=v0[0]+Math.max(1,Math.ceil(c.dist/60+1)));if(i>=0){const nx=B[i+1],st='class="s" style="color:var(--tx);font-size:17px;font-weight:bold;margin-top:8px"';miss=nx?`<p ${st}>もし 乗りおくれると、つぎは ${nx[0]-B[i][0]}分 あと（${hm(nx[0])}）です。</p>`:`<p ${st}>もし 乗りおくれると、今日は もう バスが ありません。</p>`}}}
+  const nb=B.filter(v=>v[0]>=n)[0];
+  box.innerHTML=`<b>これからの バスの時刻（時刻表）</b>`+(rows?`<table class="tt2">${rows}</table>`:`<p class="s">${esc(c.ra)} は、今日は もう ありません。</p>`)
+   +miss
+   +(nb?`<p class="s">${esc(c.to)} の ${esc(c.rb)}：つぎは ${hm(nb[0])}（${wait(nb[0])}）・${esc(nb[2])} 行き</p>`:"")
+   +(B.length?`<details><summary>のる バス停「${esc(c.to)}」${esc(c.rb)} の 時刻表</summary>${grid(B)}</details>`:"")
+   +(A.length?`<details><summary>おりる バス停「${esc(c.from)}」${esc(c.ra)} の 時刻表</summary>${grid(A)}</details>`:"")
+   +`<p class="s">時刻は 時刻表のものです。じっさいは おくれることが あります。</p>`})}
+function fillEki(L,x){const box=$("#ekibox");if(!box)return;box.innerHTML=`<b>駅のそばの バス停</b><p class="s">しらべています…</p>`;
+ (EKI?Promise.resolve(EKI):fetch("data/ekibus.json?t="+Date.now()).then(r=>r.json()).then(j=>EKI=j)).then(E=>{const lst=E.st[L.op+"|"+L.line+"|"+x.name]||[];
+  if(!lst.length){if($("#ekibox")===box)box.innerHTML=`<b>駅のそばの バス停</b><p class="s">${E.near_m}m以内に、時刻表のある バス停は 見つかりませんでした。</p>`;return}
+  return Promise.all(lst.map(b=>loadTT(b[0]).then(t=>({b,all:times(t,b[1],null,false)})))).then(R=>{if($("#ekibox")!==box)return;const n=nowM(),nx=[];
+   const near={};R.forEach(r=>r.all.forEach(v=>{const k=v[1]+"|"+v[2];if(near[k]==null||r.b[2]<near[k])near[k]=r.b[2]}));R.forEach(r=>r.all.filter(v=>v[0]>=n&&near[v[1]+"|"+v[2]]===r.b[2]).slice(0,4).forEach(v=>nx.push([v,r.b])));nx.sort((a,b)=>a[0][0]-b[0][0]);
+   const wk=m=>Math.max(1,Math.round(m*1.3/67));
+   box.innerHTML=`<b>駅のそばの バス停と、つぎのバス</b>`+(nx.length?`<table class="tt2">`+nx.slice(0,6).map(([v,b])=>`<tr><td>${hm(v[0])}<div class="s">${wait(v[0])}</div></td><td>${esc(v[1])}　${esc(v[2])} 行き<div class="s">バス停「${esc(b[1])}」歩いて ${wk(b[2])}分・${esc(E.names[b[0]]||"")}</div></td></tr>`).join("")+`</table>`:`<p class="s">今日は もう バスが ありません。</p>`)
+    +`<p class="s">そばの バス停（${R.length}か所）</p>`+R.map(r=>{const g={};r.all.forEach(v=>{const k=v[1]+"　"+v[2]+" 行き";(g[k]=g[k]||[]).push(v)});
+     return `<details><summary>バス停「${esc(r.b[1])}」（${r.b[2]}m・歩いて ${wk(r.b[2])}分）</summary><div class="s">${esc(E.names[r.b[0]]||"")}</div>`+(r.all.length?Object.keys(g).map(k=>`<div class="s" style="margin-top:8px;color:var(--tx)">${esc(k)}</div>`+grid(g[k])).join(""):`<p class="s">今日の 便は ありません。</p>`)+`</details>`}).join("")
+    +`<p class="s">時刻は 時刻表のものです。行き先に 行くバスか、のりばで たしかめてください。</p>`})}).catch(()=>{if($("#ekibox")===box)box.innerHTML=""})}
+function go(q){if(window.innerWidth>=1000)return;const e=$(q);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})}
+function speak(){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(SAY);u.lang="ja-JP";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+// ---- 電車が止まったとき（1人分の案内） ----
+let M=null,TP="",TL=-1,TS=-1,TD=1,TH=2,ME2=null,TSHOW=10;
+const DIST=[["歩いて 行けそう","〜2km",1.2],["となり町 くらい","〜5km",3.5],["少し 遠い","〜10km",7.5],["遠い","10kmより先",20]],HOUR=[[1,"1時間 くらい"],[2,"2時間 くらい"],[3,"3時間 以上"],[2,"わからない"]];
+let THI=1;
+const PROF={5:.02,6:.06,7:.13,8:.12,9:.06,10:.04,11:.04,12:.04,13:.04,14:.04,15:.05,16:.06,17:.09,18:.09,19:.05,20:.03,21:.02,22:.015,23:.005};
+const mins=m=>m<60?Math.round(m/5)*5+"分":Math.floor(m/60)+"時間"+(Math.round(m%60/10)*10?Math.round(m%60/10)*10+"分":"");
+function mode(n){$("#busmode").style.display=n?"none":"";$("#trainmode").style.display=n?"":"none";$("#mb").className=n?"":"on";$("#mt").className=n?"on":"";try{$("#heroimg").src=n?"img/hero_station.jpg":"img/hero_morning.jpg"}catch(e){}
+ if(n&&!M)fetch("data/moshimo.json?t="+Date.now()).then(r=>r.json()).then(j=>{M=j;M.all=[];j.lines.forEach((L,i)=>L.st.forEach((x,k)=>M.all.push({L:i,S:k,x})));tdraw()}).catch(e=>{$("#tans").textContent="データが読めませんでした。"});else if(n)tdraw()}
+function locate2(){const b=$("#gps2");if(!navigator.geolocation){b.textContent="この端末では 場所を使えません。下から えらんでください";return}
+ b.textContent="場所を しらべています…";navigator.geolocation.getCurrentPosition(g=>{ME2=[g.coords.latitude,g.coords.longitude];TP="近く";b.textContent="📍 近い順に ならべました";tdraw()},()=>{b.textContent="場所が わかりませんでした。下から えらんでください"},{timeout:10000,maximumAge:60000})}
+function tdraw(){if(!M)return;
+ const prefs=[...new Set(M.lines.map(l=>l.pref))].sort();if(!TP)TP=prefs.includes("三重")?"三重":prefs[0];
+ $("#tprefs").innerHTML=(ME2?["近く"]:[]).concat(prefs).map(p=>`<button class="${p===TP?"on":""}" onclick="TP='${esc(p)}';TL=-1;TS=-1;TSHOW=10;tdraw()">${esc(p||"そのほか")}</button>`).join("");
+ let sts=[];
+ if(TP==="近く"&&ME2){$("#tlines").innerHTML="";sts=M.all.map(a=>Object.assign(a,{d:km(ME2[0],ME2[1],a.x.lat,a.x.lon)})).sort((a,b)=>a.d-b.d).slice(0,8)}
+ else{const ls=M.lines.map((l,i)=>Object.assign({i},l)).filter(l=>l.pref===TP).sort((a,b)=>b.riders-a.riders);if(TL<0||!ls.find(l=>l.i===TL)){TL=ls[0].i;TS=-1}
+  $("#tlines").innerHTML=`<div class="chips">`+ls.map(l=>`<button class="${l.i===TL?"on":""}" onclick="TL=${l.i};TS=-1;TSHOW=10;tdraw()">${esc(l.line)}</button>`).join("")+`</div>`;
+  sts=M.lines[TL].st.map((x,k)=>({L:TL,S:k,x})).sort((a,b)=>(b.x.riders||0)-(a.x.riders||0))}
+ if(TS<0||!sts.find(a=>a.L===TL&&a.S===TS)){TL=sts[0].L;TS=sts[0].S}
+ $("#tsts").innerHTML=sts.slice(0,TSHOW).map(a=>`<button class="${a.L===TL&&a.S===TS?"on":""}" onclick="TL=${a.L};TS=${a.S};tdraw();go('#t2')">${esc(a.x.name)}駅<small>${esc(M.lines[a.L].op)} ${esc(M.lines[a.L].line)}${a.d!=null&&TP==="近く"?"・ここから "+(a.d<1?Math.round(a.d*1000)+"m":a.d.toFixed(1)+"km"):""}</small></button>`).join("")+(sts.length>TSHOW?`<button class="more" onclick="TSHOW+=20;tdraw()">ほかの駅も見る（あと ${sts.length-TSHOW}駅）</button>`:"");
+ $("#tdist").innerHTML=DIST.map((d,i)=>`<button class="${i===TD?"on":""}" onclick="TD=${i};tdraw();go('#t3')">${d[0]}<small>${d[1]}</small></button>`).join("");
+ $("#thour").innerHTML=HOUR.map((h,i)=>`<button class="${i===THI?"on":""}" onclick="THI=${i};tdraw();go('#t3')">${h[1]}</button>`).join("");
+ const x=M.lines[TL].st[TS],d=DIST[TD][2],H=HOUR[THI][0],hh=new Date().getHours(),ride=d/35*60,O=[];
+ const dep=x.dep[hh]||0,P=(x.riders||0)/2*(PROF[hh]||0),C=dep*60*.5,crowd=dep>0&&P>C*1.2;
+ if(d*1.3<=10)O.push({k:"歩く",ic:'<img class="ic" src="img/walk.png" alt="">',t:d*1.3/4*60,note:`歩いて ${mins(d*1.3/4*60)}ほどです。`});
+ if(dep>0&&d<=15)O.push({k:"バスに 乗る",ic:'<img class="ic" src="img/bus.png" alt="">',t:15+d*1.3/15*60+(crowd?20:0),note:`駅のそばを 今の時間 ${Math.round(dep)}本ほど 走っています（${esc((x.routes||[]).slice(0,2).join("・"))}）。${crowd?"こみあって、1本 見送ることが あるかもしれません。":""}行き先に 行くバスか、のりばで たしかめてください。`});
+ O.push({k:"電車が 動くのを 待つ",ic:'<img class="ic" src="img/wait.png" alt="">',t:H*60+ride,note:`動きだしてからも、しばらくは こみます。${THI===3?"（止まる長さが わからないので、2時間として 計算しました）":""}`});
+ O.sort((a,b)=>a.t-b.t);const b=O[0];
+ const alt=x.alt&&x.alt[2]<=1000?x.alt:null,altT=alt?alt[2]*1.3/4000*60+20+ride:null;
+ showTMap(x);
+ SAY=`${x.name}駅。${b.k.replace(/ /g,"")}のが、いちばん早そうです。およそ${mins(b.t)}で着きます。`;
+ $("#tans").innerHTML=`<div class="ans" style="border-color:var(--ac)"><div class="big"><span class="mk" style="background:var(--ac)">${b.ic}</span><span>${b.k}のが いちばん 早そうです</span></div>
+ <div class="ten">およそ <b style="font-size:34px;color:var(--ac)">${mins(b.t)}</b> で着きます</div><div class="u">${esc(x.name)}駅から・${DIST[TD][0]}（${DIST[TD][1]}）・${HOUR[THI][1]}止まる場合</div>
+ ${O.map((o,i)=>`<div class="do"><b>${i===0?"いちばん 早い":"ほかの 方法"}：${o.ic} ${o.k}（およそ ${mins(o.t)}）</b><p style="font-size:17px;font-weight:normal">${o.note}</p></div>`).join("")}
+ ${alt?`<div class="do"><b>行き先に 通っていれば：<img class="ic" src="img/transfer.png" alt="">別の路線（およそ ${mins(altT)}）</b><p style="font-size:17px;font-weight:normal">歩いて ${Math.max(1,Math.round(alt[2]*1.3/67))}分の ところに、${esc(alt[1])} の ${esc(alt[0])}駅が あります。</p></div>`:""}
+ <div class="do" id="ekibox"></div>
+ <div class="why">時間は 目安です。バスの本数は、じっさいに走った記録（${esc(M.meta.days.join("・"))}）から 出しています。むりを せず、駅員さんの 案内も たしかめてください。</div>
+ <div class="tools"><button onclick="speak()">🔊 読み上げる</button><button onclick="location.href='moshimo.html'">くわしいデータ</button></div></div>`;fillEki(M.lines[TL],x)}
+if(location.hash.indexOf("train")>=0)setTimeout(()=>{mode(1);setTimeout(()=>{if(M&&location.hash.indexOf("tsu")>=0){const i=M.lines.findIndex(l=>l.line==="名古屋線"),k=i<0?-1:M.lines[i].st.findIndex(z=>z.name==="津");if(k>=0){TP=M.lines[i].pref;TL=i;TS=k;TSHOW=99;TD=1;tdraw()}}const e=$(location.hash.indexOf("tt")>=0?"#ekibox":"#t3");if(e&&location.hash.indexOf("ans")>=0)e.scrollIntoView()},1500)},200);
+fetch("data/base.json?t="+Date.now()).then(r=>r.json()).then(j=>{D=j;build();
+ if(location.hash.indexOf("demo")>=0){const p=P.filter(p=>p.pref==="三重"&&p.worst===2).sort((a,b)=>b.n-a.n)[0];if(p){PREF="三重";PI=P.indexOf(p);CI=p.c.findIndex(c=>LV(c.rate)===2)}}
+ draw();if(location.hash.indexOf("demo")>=0&&window.innerWidth<1000)setTimeout(()=>$(location.hash.indexOf("tt")>=0?"#ttbox":"#h3").scrollIntoView(),300)}).catch(e=>{$("#places").innerHTML='<span style="color:#ff8a80">データが読めませんでした。</span>'});
+</script><div style="max-width:1100px;margin:0 auto;padding:10px 12px 28px;color:#9aa6b5;font-size:12px;line-height:1.6;border-top:1px solid #2a3340">本アプリケーションが利用する公共交通データは、公共交通オープンデータセンターにおいて提供されるものです。公共交通事業者により提供されたデータを元にしていますが、必ずしも正確・完全なものとは限りません。本アプリケーションの表示内容について、公共交通事業者への直接の問合せは行わないでください。本アプリケーションに関するお問い合わせは、こちらへお願いします：<a href="../contact/" style="color:inherit">お問い合わせフォーム</a><br>データを取ってまとめた日時：2026年11月30日 07時21分（バスの位置の記録：2026-11-25 19:50 〜 2026-11-30 06:21）<br>このほか、GTFSデータリポジトリ掲載の各社データ（CC BY 4.0／CC0）、国土数値情報（国土交通省）、地理院タイル（国土地理院）を使っています。画面に出しているのは自分たちで集計した結果で、元のデータそのものは配っていません。<br>見に来た回数を数えるために、Cloudflare Web Analytics を使っています。クッキーは使わず、ひとりひとりを追いかけることはしません。数えた結果は作者だけが見ます。</div><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script></body></html>
+
+<!-- build 202612020645 -->

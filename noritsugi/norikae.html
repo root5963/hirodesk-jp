@@ -1,0 +1,91 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><script>window.HD_PUB_ROW=1;window.HD_PUB_HOME="../";</script><script src="../pub/pub_nav.js?v=202612020645"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電車の乗りつぎ（乗りつぎ予報）</title>
+<style>
+:root{--bg:#0e1217;--card:#171d25;--line:#2a3340;--tx:#e8edf3;--mut:#9aa6b5;--ac:#4fc3f7;--ok:#66bb6a;--mid:#ffb74d;--ng:#ef5350}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:1000px;margin:0 auto;padding:10px 12px 60px}
+h1{font-size:21px;margin:6px 0 0;padding-right:50px}h1 small{display:block;font-size:13px;color:var(--mut);font-weight:normal}
+h2{font-size:17px;margin:18px 0 6px}h2 small{font-size:12px;color:var(--mut);font-weight:normal}a{color:var(--ac)}
+h2 i{font-style:normal;background:var(--ac);color:#06202e;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;margin-right:6px}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.tabs2 a{border:1px solid var(--line);border-radius:8px;padding:7px 12px;text-decoration:none;background:var(--card);color:var(--tx)}.tabs2 a.on{border-color:var(--ac);color:var(--ac);font-weight:bold}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer}
+.chips button{border-radius:16px;padding:5px 11px;font-size:13px}button.on{border-color:var(--ac);color:var(--ac)}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.ops button{text-align:left;line-height:1.35}.ops small{display:block;color:var(--mut);font-size:11px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:12px}
+.sheet h3{font-size:20px;margin:0 0 4px}.grp{font-weight:bold;margin:16px 0 6px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.cd{display:flex;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.mk{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;color:#0e1217}
+.cd b.t{font-size:16px}.cd .w{font-size:15px;font-weight:bold;margin-top:2px}.cd p{margin:3px 0}.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:5px;text-align:right;vertical-align:top}td:first-child,th:first-child{text-align:left}th{color:var(--mut);font-weight:normal;white-space:nowrap}
+.m{color:var(--mut);font-size:12px;overflow-wrap:anywhere}.u{color:var(--mut);font-size:12px}
+@media(max-width:700px){.ops{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:12px}}
+@media print{body{background:#fff;color:#000;font-size:11pt}.noprint{display:none!important}.wrap{max-width:none;padding:0}.sheet{background:#fff;border:0;padding:0}td,th,.cd,.grp{border-color:#999}.m,.u,th{color:#333}.cd{break-inside:avoid}.mk{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><link rel="stylesheet" href="theme.css"></head><body><div class="wrap">
+<div class="noprint">
+<div class="tabs2"><a href="index.html">← 入口へ</a><a class="on" href="norikae.html">電車の乗りつぎ</a><a href="shindan.html">バス向けの診断書</a><a href="furikae.html">鉄道向けの診断書</a></div>
+<h1>電車の乗りつぎ <small>電車から電車へ乗りかえるとき、どのくらい歩いて、どのくらい待つか。時刻表と歩く速さから計算して、どうすると安心かを一覧にします。</small></h1>
+<h2>地域</h2><div class="chips" id="rgc"></div>
+<h2><i>1</i>乗ってきた会社</h2><div class="chips" id="opc"></div>
+<h2><i>2</i>乗ってきた路線</h2><div class="ops" id="lnc"></div>
+<h2><i>3</i>乗りかえる駅 <small>利用者の多い順</small></h2><div class="ops" id="stc"></div>
+<h2><i>4</i>歩く速さと時間帯</h2><div class="chips" id="spc"></div><div class="chips" id="bdc"></div>
+<div style="margin-top:10px"><button onclick="window.print()">この一覧を印刷する</button></div>
+</div>
+<div class="sheet" id="sheet">読み込んでいます…</div>
+<div class="sheet" id="rank"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;');
+const num=n=>Math.round(n||0).toLocaleString('ja-JP');
+const hm=m=>{m=Math.round(m);const h=Math.floor(m/60)%24,x=m%60;return (m>=1440?'翌':'')+h+':'+String(x).padStart(2,'0')};
+const SPN=['ゆっくり','ふつう','はやい'],MK=['◯','△','×'],COL=['var(--ok)','var(--mid)','var(--ng)'];
+let D=null,OP='',LN='',ST=-1,SP=1,BD=0,REG='kanto';
+const REGS=[['kanto','関東（時刻表と照らした計算）','data/norikae.json'],['kansai','関西・東海（歩く時間と本数の目安）','data/norikae_kansai.json']];
+function load(g){REG=g;OP='';LN='';ST=-1;D=null;$('#sheet').innerHTML='読み込んでいます…';$('#rank').innerHTML='';fetch(REGS.find(x=>x[0]===g)[2]+'?t='+Date.now()).then(r=>r.json()).then(j=>{D=j;draw()}).catch(e=>{$('#sheet').innerHTML='データが読めませんでした。'})}
+function level(r,b,s){if(r.nt)return r.hw[b]&&r.hw[b]<=6?0:-2;const x=r.s[b][s],hw=r.hw[b];if(!x[0])return -1;if(hw&&hw<=6)return 0;if(x[2]>=30||x[3]<50)return 2;if(x[2]>=10||x[3]<80)return 1;return 0}
+function advice(r,b,s){if(r.nt){const h=r.hw[b];return [h?(h<=6?'次の電車が すぐ来ます':'本数は 少なめです'):'歩く時間の 目安です',h?`朝は およそ${h}分おき（本数は目安）で、待ちは 平均 約${Math.round(h/2*10)/10}分 です。${h>6?'時間に決まりのある日は、駅の時刻表で 次の電車を確かめておくと安心です。':'いそがなくて大丈夫です。'}`:'この路線の本数の目安は、まだ入っていません。','']}const x=r.s[b][s],hw=r.hw[b],lv=level(r,b,s);
+ if(lv<0)return ['','この時間帯は、この組み合わせの電車がありません。',''];
+ const head=lv===0?(hw&&hw<=6?'次の電車が すぐ来ます':'ゆとりを持って 乗りかえられます'):lv===1?'ときどき きわどい 乗りかえに なります':'きわどい 乗りかえが 多いです';
+ let how='';
+ if(lv===0&&hw&&hw<=6)how=`およそ${hw}分おきに来るので、1本見送っても 待ちは 約${hw}分です。いそがなくて大丈夫です。`;
+ else if(lv===0)how=`ホームに着いてから、平均 ${x[1]}分 の待ちで乗れます。電車が2分おくれても、10本のうち ${Math.round(x[3]/10)}本 は同じ電車に乗れます。`;
+ else{how=`10本のうち およそ${Math.max(1,Math.round(x[2]/10))}本は、ホームに着いてから 1分以内に電車が出ます。乗りそこねると、次の電車まで 約${hw}分 です。`;
+  const f=s<2?r.s[b][s+1]:null;
+  if(f&&f[0]&&f[2]<x[2])how+=`${SPN[s+1]}歩くと、きわどい割合は ${x[2]}％ から ${f[2]}％ に下がります。`;
+  how+=`時間に決まりのある日は、1本前の電車で着いておくと安心です。`}
+ const l=r.last[s],last=l[0]?`最終の乗りつぎ：${hm(l[0])} までに着けば、${hm(l[1])} 発の最終に乗れます。`:'';
+ return [head,how,last]}
+function draw(){
+ const R=D.rows,S=D.st;
+ const ops=[...new Set(R.map(r=>r.a[0]))];if(!ops.includes(OP))OP=ops[0];
+ $('#opc').innerHTML=ops.map(o=>`<button class="${o===OP?'on':''}" onclick="OP='${esc(o)}';LN='';ST=-1;draw()">${esc(o)}</button>`).join('');
+ const lm=new Map();R.forEach(r=>{if(r.a[0]!==OP)return;const k=r.a[1];if(!lm.has(k))lm.set(k,{n:new Set(),r:0});const o=lm.get(k);o.n.add(r.c);o.r=Math.max(o.r,r.r)});
+ const lines=[...lm.entries()].sort((a,b)=>b[1].r-a[1].r);if(!lm.has(LN))LN=lines[0][0];
+ $('#lnc').innerHTML=lines.map(l=>`<button class="${l[0]===LN?'on':''}" onclick="LN='${esc(l[0])}';ST=-1;draw()">${esc(l[0])}<small>乗りかえ駅 ${l[1].n.size}</small></button>`).join('');
+ const sm=new Map();R.forEach(r=>{if(r.a[0]!==OP||r.a[1]!==LN)return;if(!sm.has(r.c))sm.set(r.c,{r:0,n:0});const o=sm.get(r.c);o.r=Math.max(o.r,r.r);o.n++});
+ const sts=[...sm.entries()].sort((a,b)=>b[1].r-a[1].r);if(!sm.has(ST))ST=sts[0][0];
+ $('#stc').innerHTML=sts.map(x=>`<button class="${x[0]===ST?'on':''}" onclick="ST=${x[0]};draw()">${esc(S[x[0]].name)}<small>乗りかえ先 ${new Set(R.filter(r=>r.c===x[0]&&r.a[0]===OP&&r.a[1]===LN).map(r=>r.b[0]+r.b[1])).size}路線</small></button>`).join('');
+ $('#spc').innerHTML=SPN.map((n,i)=>`<button class="${i===SP?'on':''}" onclick="SP=${i};draw()">${n}歩く<span class="m">（1分${D.meta.speed[i]}m）</span></button>`).join('');
+ $('#bdc').innerHTML=D.meta.bands.map((n,i)=>`<button class="${i===BD?'on':''}" onclick="BD=${i};draw()">${esc(n)}</button>`).join('');
+ const L=R.filter(r=>r.c===ST&&r.a[0]===OP&&r.a[1]===LN),g=new Map();L.forEach(r=>{if(!g.has(r.a[2]))g.set(r.a[2],[]);g.get(r.a[2]).push(r)});
+ $('#sheet').innerHTML=`<div class="u">電車の乗りつぎ　${D.meta.nt?'駅の場所から計算（時刻表なし）':esc(D.meta.cal)+'の時刻表から計算'}（作成 ${esc(D.meta.made)}）　${D.meta.nt?'':esc(D.meta.bands[BD])+'・'}${SPN[SP]}歩く場合</div>
+ <h3>${esc(S[ST].name)}駅 <span class="m">${esc(OP)} ${esc(LN)} から乗りかえる</span></h3>`+
+ [...g.entries()].map(e=>`<div class="grp">${esc(LN)}${e[0]?'（'+esc(e[0])+'）':''}で着いたとき</div>`+e[1].sort((a,b)=>level(b,BD,SP)-level(a,BD,SP)||b.r-a.r).map(r=>{const lv=level(r,BD,SP),A=advice(r,BD,SP),x=r.nt?[0,0,0,0]:r.s[BD][SP];
+  return `<div class="cd"><div class="mk" style="background:${lv<0?'var(--line)':COL[lv]}">${lv<0?'－':MK[lv]}</div><div><b class="t"><span class="sw" style="background:${esc(r.b[3]||'#888')}"></span>${esc(r.b[0])} ${esc(r.b[1])}${r.b[2]?'（'+esc(r.b[2])+'）':''}</b>${r.b[4]!==S[ST].name?` <span class="m">${esc(r.b[4])}駅</span>`:''}
+  <div class="w">${esc(A[0])}</div>
+  ${r.nt?`<p class="m">歩いて 約${r.w[SP]}分${r.d>30?`（まっすぐ測って ${r.d}m）`:'（同じ駅の中）'}</p>`:lv<0?'':`<p class="m">歩いて 約${r.w[SP]}分${r.d>30?`（まっすぐ測って ${r.d}m）`:'（同じ駅の中）'}・ホームに着いてから 平均 ${x[1]}分 待ち・この路線は およそ${r.hw[BD]}分おき</p>`}
+  <p>${esc(A[1])}</p>${A[2]?`<p class="m">${esc(A[2])}</p>`:''}</div></div>`}).join('')).join('')+
+ `<div class="u" style="margin-top:12px">この一覧は、時刻表の上での計算です。歩く時間は「階段や改札の分（同じ会社 ${D.meta.base_min[0]}分・別の会社 ${D.meta.base_min[1]}分）＋道のり（まっすぐ測った長さの${D.meta.detour}倍）÷歩く速さ」で置いた目安で、駅の中の実際の通路とはちがうことがあります。終点に着く時刻は、1つ手前の駅を出た時刻から推定しています。実際の遅れは、まだ入れていません（11月29日から、関東の電車の遅れを記録しています）。東京メトロ・都営など、時刻表が配られていない会社は入っていません。出典：${esc(D.meta.src)}。乗りつぎ予報（公共交通オープンデータチャレンジ2026 応募作品）</div>`;
+ $('#rgc').innerHTML=REGS.map(g=>`<button class="${g[0]===REG?'on':''}" onclick="load('${g[0]}')">${g[1]}</button>`).join('');
+ if(D.meta.nt){$('#sheet').innerHTML=$('#sheet').innerHTML.replace(/<div class="u" style="margin-top:12px">[\s\S]*$/,'<div class="u" style="margin-top:12px">この一覧は、駅の場所から計算した目安です。歩く時間は「階段や改札の分＋道のり÷歩く速さ」で置いていて、駅の中の実際の通路とはちがうことがあります。本数は、朝の1時間のおおよその値で、時刻表を1本ずつ数えたものではありません。出典：'+esc(D.meta.src)+'。乗りつぎ予報（公共交通オープンデータチャレンジ2026 応募作品）</div>');$('#rank').innerHTML='<div class="u">関西・東海の会社（近鉄・阪急・阪神・京阪・南海・JR西日本・JR東海・大阪メトロなど）は、時刻表がオープンデータとして配られていません。このため、ここで出しているのは「どの路線へ・歩いて何分か」と「本数の目安」までです。きわどい乗りかえの割合と、最終の乗りつぎは、時刻表が手に入ったときに足します。</div>';return}
+ const K=R.filter(r=>r.hw[BD]>=8&&r.s[BD][SP][0]>=3&&level(r,BD,SP)===2).sort((a,b)=>b.r-a.r).slice(0,40);
+ $('#rank').innerHTML=`<h3>気をつけたい乗りつぎ <span class="m">${esc(D.meta.bands[BD])}・${SPN[SP]}歩く場合。本数が少なめの路線へ、きわどい乗りかえが多い組を、利用者の多い駅から順に</span></h3>`+(K.length?`<table><tr><th>駅と乗りかえ</th><th>歩く</th><th>きわどい割合</th><th>逃すと次まで</th><th>2分遅れでも乗れる</th></tr>`+K.map(r=>`<tr><td>${esc(S[r.c].name)}駅<div class="m">${esc(r.a[0])} ${esc(r.a[1])}（${esc(r.a[2])}）→ ${esc(r.b[0])} ${esc(r.b[1])}（${esc(r.b[2])}）</div></td><td>${r.w[SP]}分</td><td><b>${r.s[BD][SP][2]}％</b></td><td>約${r.hw[BD]}分</td><td>${r.s[BD][SP][3]}％</td></tr>`).join('')+'</table>':'<div class="u">この条件では見つかりませんでした。</div>');
+}
+load('kanto');
+</script><script src="theme.js"></script><div style="max-width:1100px;margin:0 auto;padding:10px 12px 28px;color:#9aa6b5;font-size:12px;line-height:1.6;border-top:1px solid #2a3340">本アプリケーションが利用する公共交通データは、公共交通オープンデータセンターにおいて提供されるものです。公共交通事業者により提供されたデータを元にしていますが、必ずしも正確・完全なものとは限りません。本アプリケーションの表示内容について、公共交通事業者への直接の問合せは行わないでください。本アプリケーションに関するお問い合わせは、こちらへお願いします：<a href="../contact/" style="color:inherit">お問い合わせフォーム</a><br>データを取ってまとめた日時：2026年11月30日 07時21分（バスの位置の記録：2026-11-25 19:50 〜 2026-11-30 06:21）<br>このほか、GTFSデータリポジトリ掲載の各社データ（CC BY 4.0／CC0）、国土数値情報（国土交通省）、地理院タイル（国土地理院）を使っています。画面に出しているのは自分たちで集計した結果で、元のデータそのものは配っていません。<br>見に来た回数を数えるために、Cloudflare Web Analytics を使っています。クッキーは使わず、ひとりひとりを追いかけることはしません。数えた結果は作者だけが見ます。</div><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script></body></html>
+
+<!-- build 202612020645 -->

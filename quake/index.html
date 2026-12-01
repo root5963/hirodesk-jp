@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="../pub/pub_nav.js?v=202612020645"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地震と大地のつながり</title>
+
+<link rel="stylesheet" href="quake_anim/lib/leaflet.css">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1020;color:#dfe6f5;font:14px/1.45 "Yu Gothic UI","Meiryo",sans-serif}
+#wrap{display:flex;height:100%}
+#main{flex:1;position:relative;min-width:0}
+#map{position:absolute;inset:0;background:#0b1020}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.5)}
+.leaflet-container{font:inherit}
+.leaflet-control-attribution{background:rgba(10,16,32,.75)!important;color:#9fb0d6!important}
+.leaflet-control-attribution a{color:#cfe0ff!important}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:450}
+#info{position:absolute;left:12px;top:10px;z-index:1000;background:rgba(10,16,32,.85);padding:10px 16px;border-radius:10px;pointer-events:none}
+#info .t{font-size:26px;font-weight:bold;color:#ffd36b}
+#info .s{font-size:15px}
+#lay{position:absolute;left:12px;bottom:14px;z-index:1000;display:flex;gap:6px;background:rgba(10,16,32,.85);padding:6px 8px;border-radius:8px}
+#panel{width:480px;min-width:480px;background:#111830;border-left:1px solid #243052;padding:54px 14px 8px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px}
+button{background:#1f2b4d;color:#dfe6f5;border:1px solid #33467a;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer;white-space:nowrap}
+button.on{background:#3a5bb0;border-color:#7c9bea;color:#fff}
+.rowb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rowb .lab{color:#9fb0d6;font-size:13px;width:100%}
+#scope button{font-size:16px;font-weight:bold;padding:6px 16px}
+#card{flex:1;min-height:0;display:flex;flex-direction:column;background:#0d1428;border:1px solid #243052;border-radius:10px;padding:10px 12px;overflow:hidden}
+#ct{font-size:18px;font-weight:bold;margin-bottom:6px}
+#say{font-size:16px;line-height:1.6;color:#fff;background:#18244a;border-left:4px solid #ffd36b;padding:8px 10px;border-radius:6px;margin:6px 0}
+#note{font-size:12.5px;color:#9fb0d6;line-height:1.6}
+.colh{display:flex;gap:14px;font-size:13px;margin:2px 0 6px}
+.colh i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.r{display:grid;grid-template-columns:150px 1fr 54px;gap:8px;align-items:center;margin:5px 0}
+.r .l{font-size:13.5px}
+.r .bars div{height:11px;border-radius:3px;margin:2px 0;min-width:2px;position:relative}
+.r .bars span{position:absolute;left:100%;margin-left:5px;top:-4px;font-size:12px;white-space:nowrap;color:#dfe6f5}
+.b1{background:#ff6b5a}.b2{background:#6f86c9}
+.x{font-weight:bold;text-align:center;border-radius:6px;padding:2px 0;font-size:14px}
+#secc{flex:1;min-height:0;width:100%}
+#leg{font-size:12.5px;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;background:#0d1428;border:1px solid #243052;border-radius:10px;padding:8px 10px}
+#leg b{grid-column:1/3;font-size:13px}
+#leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#leg i.ln{border-radius:0;height:3px;width:20px;vertical-align:3px}
+#credit{font-size:11.5px;color:#8fa0c6;line-height:1.5}
+
+#hl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:460;animation:hlblink 1.1s ease-in-out infinite}
+@keyframes hlblink{0%,100%{opacity:1}50%{opacity:.12}}
+#cv{transition:opacity .3s}#cv.dim{opacity:.34}
+#hlcap{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);z-index:1000;max-width:calc(100% - 24px);box-sizing:border-box;text-align:center;background:rgba(10,16,32,.92);border:2px solid #ffd36b;color:#fff;font-size:17px;font-weight:bold;padding:6px 16px;border-radius:16px;pointer-events:none;display:none}
+#hlcap i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:8px;vertical-align:3px}
+#hlcap small{font-weight:normal;color:#cfe0ff}
+.hint{font-size:12.5px;color:#ffd36b;margin:0 0 4px}
+.r.pk{cursor:pointer;border-radius:6px;padding:2px 4px;margin-left:-4px;margin-right:-4px}.r.pk:hover{background:#18244a}.r.sel{background:#25356b;outline:1px solid #7c9bea}
+#msg{position:absolute;left:50%;top:45%;z-index:1000;transform:translate(-50%,-50%);font-size:18px;color:#9fb0d6}
+
+@media (max-width:759px){
+html,body{height:auto;overflow:auto}
+#wrap{display:block;height:auto}
+#main{height:60vh;min-height:320px}
+#panel{width:auto;min-width:0;border-left:0;border-top:1px solid #243052;padding:10px 10px 18px}
+#card{flex:none;overflow:visible}
+#secc{flex:none;height:260px}
+#info{padding:6px 10px;max-width:calc(100% - 150px)}#info .t{font-size:17px}#info .s{font-size:12px}
+#lay{flex-wrap:wrap;right:12px}
+#hlcap{font-size:14px;bottom:96px}
+.r{grid-template-columns:104px 1fr 48px}
+}
+</style></head><body>
+<div id="wrap">
+ <div id="main">
+  <div id="map"></div><canvas id="cv"></canvas><canvas id="hl"></canvas><div id="hlcap"></div>
+  <div id="info"><div class="t">地震と大地のつながり</div><div class="s" id="sub"></div></div>
+  <div id="lay"><button id="lq" class="on">地震</button><button id="lp" class="on">プレートの境目</button><button id="lf">活断層</button><button id="lb" class="on" title="光って知らせる点滅を、止める／動かす">点滅</button></div>
+  <div id="msg">読み込み中…</div>
+ </div>
+ <div id="panel">
+  <div class="rowb" id="scope"><span class="lab">見る範囲（まず地球全体、つぎに日本）</span></div>
+  <div class="rowb" id="tabs"><span class="lab">何とのつながりを見るか</span></div>
+  <div id="card"><div id="ct"></div><div id="body" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>
+  <div id="leg"></div>
+  <div id="credit"></div>
+ </div>
+</div>
+<script src="quake_anim/lib/leaflet.js"></script>
+<script src="earth_geo.js"></script>
+<script src="quake_geo/data.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const S=window.QG,GEO=window.EARTH_GEO||{plates:[],faults:[]};
+const DC=[[30,"#ff5a4d","0〜30km（浅い）"],[70,"#ff9f40","30〜70km"],[150,"#ffe14d","70〜150km"],[300,"#5ad16a","150〜300km"],[9999,"#5b93ff","300kmより深い"]];
+const PC={s:["#ff5ad2","沈み込む境界（海溝）"],r:["#35e0ff","広がる境界（海嶺）"],t:["#b6ff5a","すれ違う境界"],c:["#9aa3b5","その他の境界"]};
+const dci=d=>{for(let i=0;i<DC.length;i++)if(d<DC[i][0])return i;return DC.length-1};
+let scope="world",tab=0,sec=0,moving=false,W=0,H=0,DPR=1,box=null;
+const cv=$("cv"),cx=cv.getContext("2d");
+const hl=$("hl"),hx=hl.getContext("2d");let pick=null,step=0;
+const map=L.map("map",{zoomSnap:.25,zoomDelta:.5,minZoom:2,maxZoom:12,worldCopyJump:false});
+L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>（国土地理院）'}).addTo(map);
+map.zoomControl.setPosition("topright");
+map.on("movestart zoomstart",()=>{moving=true;cx.clearRect(0,0,W,H);hx.clearRect(0,0,W,H)});
+map.on("moveend zoomend",()=>{moving=false;draw()});
+const nx=lon=>scope==="world"&&lon<-30?lon+360:lon;      // 世界は太平洋をまん中に（西経30度で切る）
+const PX=(lo,la)=>map.latLngToContainerPoint([la,lo]);
+function size(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);hl.width=W*DPR;hl.height=H*DPR;hx.setTransform(DPR,0,0,DPR,0,0)}
+function lines(list,first,style){
+  for(const p of list){style(p);cx.beginPath();let prev=null;
+    for(let i=first;i<p.length;i+=2){const lo=nx(p[i]);const q=PX(lo,p[i+1]);
+      if(prev===null||Math.abs(lo-prev)>180)cx.moveTo(q.x,q.y);else cx.lineTo(q.x,q.y);prev=lo}
+    cx.stroke()}
+}
+function draw(){
+  if(moving)return;size();cx.clearRect(0,0,W,H);
+  const z=map.getZoom();
+  if($("lf").classList.contains("on")){cx.lineWidth=z<5?0.6:1.1;lines(GEO.faults,2,()=>{cx.strokeStyle="rgba(255,190,90,.75)"})}
+  if($("lp").classList.contains("on")){lines(GEO.plates,1,p=>{cx.strokeStyle=PC[p[0]][0];cx.lineWidth=p[0]==="s"?2.6:1.6})}
+  if($("lq").classList.contains("on")){
+    const P=S.scopes[scope].pts,mm=S.scopes[scope].minmag,k=1+Math.max(0,z-(scope==="world"?2.5:5))*0.28;let last=-1;
+    cx.globalAlpha=.8;
+    for(let i=0;i<P.length;i+=4){const q=PX(nx(P[i]/100),P[i+1]/100);if(q.x<-5||q.y<-5||q.x>W+5||q.y>H+5)continue;
+      const c=dci(P[i+2]);if(c!==last){cx.fillStyle=DC[c][1];last=c}
+      const r=Math.max(.9,(P[i+3]/10-mm+.5)*.95*k);
+      if(r<1.6)cx.fillRect(q.x-r,q.y-r,r*2,r*2);else{cx.beginPath();cx.arc(q.x,q.y,r,0,7);cx.fill()}}
+    cx.globalAlpha=1;
+  }
+  drawHL();
+}
+// HL-BLINK-20261201：いま選んでいる「つながり」に合うもの（線・点・枠）だけを、上の紙（#hl）に太く描いて点滅させる。下の紙（#cv）は少し暗くする。
+const PK={type:1,depth:1,moho:1};
+function focusId(){const cs=S.scopes[scope].cards;return tab>=cs.length?"sec":cs[tab].id}
+function focusLayers(id){if(id==="fault")$("lf").classList.add("on");if(id==="plate"||id==="type"||id==="sea")$("lp").classList.add("on");if(id==="depth"||id==="moho")$("lq").classList.add("on")}
+function hlPlan(){const id=focusId();
+  if(id==="plate")return[{k:"p",t:null,label:"プレートの境目（地球の表面の、板と板のさかい目）",color:"#ffffff"}];
+  if(id==="type")return Object.keys(PC).map(t=>({k:"p",t:t,label:PC[t][1],color:PC[t][0]}));
+  if(id==="depth")return DC.map((d,i)=>({k:"q",c:[i],label:"深さ "+d[2]+" の地震",color:d[1],trench:1}));
+  if(id==="fault")return[{k:"f",label:"活断層（これからも動くかもしれない、地面のずれ）",color:"#ffbe5a"}];
+  if(id==="moho")return[{k:"q",c:[0],label:"浅い地震（30kmより浅い。地殻の中が多い）",color:DC[0][1]},{k:"q",c:[1,2,3,4],label:"深い地震（30kmより深い。マントルの中が多い）",color:DC[4][1]}];
+  if(id==="sea")return[{k:"p",t:"s",label:"海溝（いちばん深い海）＝沈み込む境界の線",color:PC.s[0]}];
+  return[{k:"b",label:"横から見るために切った場所（白い枠）",color:"#ffffff"}];
+}
+function drawHL(){
+  hx.clearRect(0,0,W,H);if(moving)return;
+  const F=hlPlan(),f=F[pick!==null&&pick<F.length?pick:step%F.length],z=map.getZoom();
+  hx.lineCap="round";hx.lineJoin="round";
+  const glow=(list,first,ok,col,w)=>{for(const ps of [[w*2.6,.28],[w,1]]){hx.globalAlpha=ps[1];hx.lineWidth=ps[0];
+    for(const p of list){if(!ok(p))continue;hx.strokeStyle=col(p);hx.beginPath();let prev=null;
+      for(let i=first;i<p.length;i+=2){const lo=nx(p[i]);const q=PX(lo,p[i+1]);if(prev===null||Math.abs(lo-prev)>180)hx.moveTo(q.x,q.y);else hx.lineTo(q.x,q.y);prev=lo}
+      hx.stroke()}}hx.globalAlpha=1};
+  if(f.k==="p")glow(GEO.plates,1,p=>f.t===null||p[0]===f.t,p=>PC[p[0]][0],4);
+  else if(f.k==="f")glow(GEO.faults,2,()=>true,()=>"#ffd27a",z<5?1.4:2.4);
+  else if(f.k==="q"){if(f.trench)glow(GEO.plates,1,p=>p[0]==="s",()=>PC.s[0],2.5);
+    const P=S.scopes[scope].pts,mm=S.scopes[scope].minmag,k=1+Math.max(0,z-(scope==="world"?2.5:5))*0.28;hx.strokeStyle="rgba(255,255,255,.85)";hx.lineWidth=.6;
+    for(let i=0;i<P.length;i+=4){const c=dci(P[i+2]);if(f.c.indexOf(c)<0)continue;const q=PX(nx(P[i]/100),P[i+1]/100);if(q.x<-5||q.y<-5||q.x>W+5||q.y>H+5)continue;
+      const r=Math.max(1.6,(P[i+3]/10-mm+.5)*1.25*k+.8);hx.fillStyle=DC[c][1];hx.beginPath();hx.arc(q.x,q.y,r,0,7);hx.fill();if(r>3)hx.stroke()}}
+  else{const s=S.sections[sec],a=PX(nx(s.lon[0]),s.lat[1]),b=PX(nx(s.lon[1]),s.lat[0]);hx.fillStyle="rgba(255,255,255,.22)";hx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);hx.strokeStyle="#fff";hx.lineWidth=4;hx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y)}
+  cv.classList.add("dim");
+  const cap=$("hlcap");cap.innerHTML=`<i style="background:${f.color}"></i>いま光っているのは：${f.label}`+(F.length>1?(pick===null?"　<small>（順番に光ります）</small>":"　<small>（もう一度押すと、順番にもどります）</small>"):"");cap.style.display="block";
+}
+function setScope(s,fit){
+  scope=s;document.querySelectorAll("#scope button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));
+  const o=S.scopes[s];$("sub").textContent=`${o.name}　${S.y0}年〜　マグニチュード${o.minmag}以上　${o.n.toLocaleString()}回の地震`;
+  $("lf").classList.toggle("on",s==="japan");
+  if(fit!==false){if(s==="world")map.fitBounds([[-58,-30],[72,330]],{animate:false});else map.fitBounds([[25,123],[46,149]],{animate:false})}
+  tabsUI();card();draw();
+}
+function tabsUI(){
+  const cs=S.scopes[scope].cards;
+  $("tabs").innerHTML='<span class="lab">何とのつながりを見るか</span>'+cs.map((c,i)=>`<button data-i="${i}">${c.tab}</button>`).join("")+`<button data-i="${cs.length}">断面（横から見る）</button>`;
+  if(tab>cs.length)tab=0;
+  document.querySelectorAll("#tabs button").forEach(b=>{b.classList.toggle("on",+b.dataset.i===tab);b.onclick=()=>{tab=+b.dataset.i;tabsUI();card()}});
+}
+function card(){
+  const cs=S.scopes[scope].cards;if(box){map.removeLayer(box);box=null}
+  if(tab>=cs.length)return secCard();
+  const c=cs[tab];$("ct").textContent=c.title;
+  const mx=Math.max(...c.rows.map(r=>Math.max(r[1],r[2]||0)),1);
+  $("body").innerHTML=`<div class="colh"><span><i class="b1"></i>${c.cols[0]}</span><span><i class="b2"></i>${c.cols[1]}</span>${c.rows.some(r=>r[3]!=null)?"<span>右の数字＝面積あたり何倍</span>":""}</div>`+
+    (PK[c.id]?`<div class="hint">▼ 下の行を押すと、地図でそこだけ光ります</div>`:"")+
+    c.rows.map((r,ri)=>{const x=r[3];const col=x==null?"":x>=2?"background:#b8322a;color:#fff":x>=1.2?"background:#8a5a1c;color:#fff":x<=.5?"background:#1d3a66;color:#cfe0ff":"background:#2a3558;color:#dfe6f5";
+      return `<div class="r${PK[c.id]?" pk":""}" data-i="${ri}"><div class="l">${r[0]}</div><div class="bars"><div class="b1" style="width:${r[1]/mx*72}%"><span>${r[1]}%</span></div><div class="b2" style="width:${(r[2]||0)/mx*72}%"><span>${r[2]==null?"":r[2]+"%"}</span></div></div><div class="x" style="${col}">${x==null?"":"×"+x}</div></div>`}).join("")+
+    `<div id="say">${c.say}</div><div id="note">${c.note}</div>`;
+  pick=null;step=0;focusLayers(c.id);
+  document.querySelectorAll("#body .r.pk").forEach(el=>el.onclick=()=>{const i=+el.dataset.i;pick=pick===i?null:i;document.querySelectorAll("#body .r").forEach(x=>x.classList.toggle("sel",pick!==null&&+x.dataset.i===pick));drawHL()});
+  draw();
+}
+function secCard(){
+  const L_=S.sections;{const s0=L_[sec];if(scope==="japan"&&!(s0.lon[0]>=120&&s0.lon[1]<=150)){setScope("world");return}}
+  $("ct").textContent="地面を切って、横から見る";
+  $("body").innerHTML=`<div class="rowb" style="margin-bottom:4px">${L_.map((s,i)=>`<button data-k="${i}" class="${i===sec?"on":""}">${s.name.split("（")[0]}</button>`).join("")}</div><canvas id="secc"></canvas><div id="say"></div><div id="note"></div>`;
+  document.querySelectorAll("#body button").forEach(b=>b.onclick=()=>{sec=+b.dataset.k;secCard()});
+  const s=L_[sec];$("say").textContent=s.note;
+  $("note").textContent=`${s.name}の帯の中の地震 ${s.n.toLocaleString()}回。上の帯＝地形（高さを強調。青＝海）。緑の点線＝地殻の底（モホ面）。地図の白い枠が切った場所です。`;
+  const lo0=s.lon[0],lo1=s.lon[1];box=L.rectangle([[s.lat[0],nx(lo0)],[s.lat[1],nx(lo1)]],{color:"#fff",weight:2,fill:false,dashArray:"6 4"}).addTo(map);
+  if(!map.getBounds().contains(box.getBounds()))map.fitBounds(box.getBounds().pad(1.5),{animate:false});
+  const c=$("secc"),g=c.getContext("2d"),r=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*r;c.height=h*r;g.setTransform(r,0,0,r,0,0);
+  const ml=40,mr=8,th=54,mt=16,mb=22,x0=ml,x1=w-mr,y0=mt+th+6,y1=h-mb;
+  const dmax=Math.max(200,Math.ceil(Math.max(...s.d,100)/100)*100);
+  const X=lo=>x0+(lo-lo0)/(lo1-lo0)*(x1-x0),Y=d=>y0+d/dmax*(y1-y0),E=e=>mt+(5-e)/14*th;
+  g.fillStyle="#0a1022";g.fillRect(x0,mt,x1-x0,y1-mt);
+  // 地形の帯
+  g.fillStyle="#1d4f8f";g.beginPath();g.moveTo(X(s.px[0]),E(0));for(let i=0;i<s.px.length;i++)g.lineTo(X(s.px[i]),E(Math.min(0,s.elev[i])));g.lineTo(X(s.px[s.px.length-1]),E(0));g.fill();
+  g.fillStyle="#6b5a3c";g.beginPath();g.moveTo(X(s.px[0]),mt+th);for(let i=0;i<s.px.length;i++)g.lineTo(X(s.px[i]),E(s.elev[i]));g.lineTo(X(s.px[s.px.length-1]),mt+th);g.fill();
+  g.strokeStyle="#9fb0d6";g.lineWidth=1;g.strokeRect(x0,mt,x1-x0,th);g.strokeRect(x0,y0,x1-x0,y1-y0);
+  g.fillStyle="#9fb0d6";g.font="11px sans-serif";g.textAlign="right";g.fillText("地形",ml-4,mt+th/2+4);
+  for(let d=0;d<=dmax;d+=dmax>400?100:50){g.strokeStyle="rgba(159,176,214,.18)";g.beginPath();g.moveTo(x0,Y(d));g.lineTo(x1,Y(d));g.stroke();g.fillText(d+"km",ml-4,Y(d)+4)}
+  g.textAlign="center";for(let lo=Math.ceil(lo0/2)*2;lo<=lo1;lo+=2){const v=lo>180?360-lo:lo<0?-lo:lo;g.fillText((lo>180||lo<0?"西経":"東経")+v+"°",X(lo),h-6)}
+  g.textAlign="left";g.fillText("← 西",x0+4,y1-6);g.textAlign="right";g.fillText("東 →",x1-4,y1-6);
+  g.setLineDash([5,4]);g.strokeStyle="#5ad16a";g.lineWidth=1.5;g.beginPath();for(let i=0;i<s.px.length;i++){const y=Y(s.moho[i]);i?g.lineTo(X(s.px[i]),y):g.moveTo(X(s.px[i]),y)}g.stroke();g.setLineDash([]);
+  g.globalAlpha=.85;for(let i=0;i<s.x.length;i++){g.fillStyle=DC[dci(s.d[i])][1];const rr=Math.max(1.2,(s.m[i]/10-3.6)*.9);g.beginPath();g.arc(X(s.x[i]),Y(s.d[i]),rr,0,7);g.fill()}g.globalAlpha=1;
+  pick=null;step=0;draw();
+}
+$("scope").innerHTML+=Object.keys(S.scopes).map(k=>`<button data-s="${k}">${S.scopes[k].name}</button>`).join("");
+document.querySelectorAll("#scope button").forEach(b=>b.onclick=()=>setScope(b.dataset.s));
+for(const id of ["lq","lp","lf"])$(id).onclick=e=>{e.target.classList.toggle("on");draw()};
+$("leg").innerHTML="<b>地震の深さ（点の色）</b>"+DC.map(d=>`<span><i style="background:${d[1]}"></i>${d[2]}</span>`).join("")+"<b style='margin-top:4px'>プレートの境目（線の色）</b>"+Object.values(PC).map(p=>`<span><i class="ln" style="background:${p[0]}"></i>${p[1]}</span>`).join("")+`<span><i class="ln" style="background:#ffbe5a;height:2px"></i>活断層</span>`;
+$("credit").textContent="出典　"+S.src+"　｜　数字が示すのは「重なり方」です。原因の説明は、プレートの動き（プレートテクトニクス）によります。作成 "+S.made.slice(0,10);
+window.addEventListener("resize",()=>{map.invalidateSize();draw();if(tab>=S.scopes[scope].cards.length)secCard()});
+const Q=new URLSearchParams(location.search);if(Q.get("tab"))tab=+Q.get("tab");if(Q.get("sec"))sec=+Q.get("sec");
+$("lb").onclick=e=>{e.target.classList.toggle("on");hl.style.animation=e.target.classList.contains("on")?"":"none"};
+setInterval(()=>{if(pick===null&&!moving&&hlPlan().length>1){step++;drawHL()}},2200);
+$("msg").style.display="none";size();setScope(Q.get("scope")==="japan"?"japan":"world");
+</script>
+</body></html>
+
+<!-- build 202612020645 -->
