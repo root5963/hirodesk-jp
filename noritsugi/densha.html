@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><script>window.HD_PUB_ROW=1;window.HD_PUB_HOME="../";</script><script src="../pub/pub_nav.js?v=202612020645"></script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><script>window.HD_PUB_ROW=1;window.HD_PUB_HOME="../";</script><script src="../pub/pub_nav.js?v=202612022127"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>列車の診断書（乗りつぎ予報）</title>
 <style>
@@ -111,6 +111,6 @@ function draw(){
 }
 fetch('data/rail.json?t='+Date.now()).then(r=>r.json()).then(j=>{R=j;const h=decodeURIComponent(location.hash||''),i=h.indexOf('line=');if(i>=0)LINE=h.slice(i+5).split('&')[0];
  return fetch('data/rail_delay.json?t='+Date.now()).then(r=>r.json()).then(q=>{DL=q}).catch(()=>{}).then(()=>{draw();if(h.indexOf('print=1')>=0)setTimeout(()=>window.print(),1200)})}).catch(e=>{$('#sheet').innerHTML='データが読めませんでした（data/rail.json）。'});
-</script><script src='theme.js'></script><div style="max-width:1100px;margin:0 auto;padding:10px 12px 28px;color:#9aa6b5;font-size:12px;line-height:1.6;border-top:1px solid #2a3340">本アプリケーションが利用する公共交通データは、公共交通オープンデータセンターにおいて提供されるものです。公共交通事業者により提供されたデータを元にしていますが、必ずしも正確・完全なものとは限りません。本アプリケーションの表示内容について、公共交通事業者への直接の問合せは行わないでください。本アプリケーションに関するお問い合わせは、こちらへお願いします：<a href="../contact/" style="color:inherit">お問い合わせフォーム</a><br>データを取ってまとめた日時：2026年11月30日 07時21分（バスの位置の記録：2026-11-25 19:50 〜 2026-11-30 06:21）<br>このほか、GTFSデータリポジトリ掲載の各社データ（CC BY 4.0／CC0）、国土数値情報（国土交通省）、地理院タイル（国土地理院）を使っています。画面に出しているのは自分たちで集計した結果で、元のデータそのものは配っていません。<br>見に来た回数を数えるために、Cloudflare Web Analytics を使っています。クッキーは使わず、ひとりひとりを追いかけることはしません。数えた結果は作者だけが見ます。</div><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script></body></html>
+</script><script src='theme.js'></script><div style="max-width:1100px;margin:0 auto;padding:10px 12px 28px;color:#9aa6b5;font-size:12px;line-height:1.6;border-top:1px solid #2a3340">本アプリケーションが利用する公共交通データは、公共交通オープンデータセンターにおいて提供されるものです。公共交通事業者により提供されたデータを元にしていますが、必ずしも正確・完全なものとは限りません。本アプリケーションの表示内容について、公共交通事業者への直接の問合せは行わないでください。本アプリケーションに関するお問い合わせは、こちらへお願いします：<a href="../contact/" style="color:inherit">お問い合わせフォーム</a><br>データを取ってまとめた日時：2026年12月02日 16時17分（バスの位置の記録：2026-11-25 19:50 〜 2026-12-02 12:00）<br>このほか、GTFSデータリポジトリ掲載の各社データ（CC BY 4.0／CC0）、国土数値情報（国土交通省）、地理院タイル（国土地理院）を使っています。画面に出しているのは自分たちで集計した結果で、元のデータそのものは配っていません。<br>見に来た回数を数えるために、Cloudflare Web Analytics を使っています。クッキーは使わず、ひとりひとりを追いかけることはしません。数えた結果は作者だけが見ます。</div><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script></body></html>
 
-<!-- build 202612020645 -->
+<!-- build 202612022127 -->
