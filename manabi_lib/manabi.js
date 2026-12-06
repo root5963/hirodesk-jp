@@ -39,7 +39,10 @@
   function render(html, title) { app.innerHTML = html + foot(); wire(); math(app); document.title = (title ? title + "｜" : "") + CFG.title + "｜HiroDesk"; window.scrollTo(0, 0); }
 
   function home() {
-    var all = units(), s = '<header class="hero"><h1>🌳 ' + esc(CFG.title) + '</h1><p class="lead">' + CFG.lead + '</p></header>' +
+    var all = units(), s = '<section class="forest"><img class="forest-img" src="../manabi_lib/forest.svg?v=1" alt="" aria-hidden="true">' +
+      '<div class="forest-txt"><h1>' + esc(CFG.title) + '</h1><p class="forest-sub">小学生から高校生まで、わかりやすく作っています。</p></div></section>' +
+      '<div class="forest-floor"><p><span class="nb">わからないところ・むずかしいところがあれば、もっとやさしいページを作ります。</span><span class="nb">どしどしメッセージをください。そのつど更新していきます。</span></p>' +
+      '<a class="btn msgbtn" href="../contact/">✉️ メッセージを送る</a></div><p class="lead">' + CFG.lead + '</p>' +
       '<div class="bar">' + modeBox() + '<input class="search" id="q" type="search" placeholder="全教科をことばで探す"><button class="btn" id="rnd" type="button">🎲 ランダムに1問</button></div>';
     s += '<h2 class="sh">📚 教科から</h2><div class="tiles">' + CFG.subjects.map(function (x) {
       var n = 0; x.courses.forEach(function (c) { n += (DATA[c.id] || []).length; });
