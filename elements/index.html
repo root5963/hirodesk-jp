@@ -1,5 +1,16 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="../pub/pub_nav.js?v=202612030654"></script><title>元素の周期表</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="../pub/pub_nav.js?v=202612030654"></script><title>元素の周期表｜石や水は何からできている？｜HiroDesk</title>
+<meta name="description" content="118の元素を周期表で見られます。身のまわりの物が何からできているかを、やさしい言葉で説明しています。">
+<link rel="canonical" href="https://hirodesk.jp/elements/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HiroDesk">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="元素の周期表｜石や水は何からできている？｜HiroDesk">
+<meta property="og:description" content="118の元素を周期表で見られます。身のまわりの物が何からできているかを、やさしい言葉で説明しています。">
+<meta property="og:url" content="https://hirodesk.jp/elements/">
+<meta property="og:image" content="https://hirodesk.jp/img/door_element.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
 <style>
 
 html,body{margin:0;height:100%;background:#070a12;color:#dfe6f5;font-family:"Yu Gothic UI","Meiryo",sans-serif}
@@ -31,6 +42,31 @@ button:hover{background:#1e2946}button.on{background:#27407a;border-color:#5b83d
 #qb{background:#0b1020;border:1px solid #2c3a5e;border-radius:14px;padding:22px 26px;width:420px;text-align:center}
 #qq{font-size:40px;font-weight:700;margin:10px 0 14px}#qo button{display:block;width:100%;margin:6px 0;font-size:16px;padding:9px}
 #qo button.ok{background:#1f6b45;border-color:#3fbf7f}#qo button.ng{background:#7a2b2b;border-color:#d86b6b}
+
+/* ELEM-MOBILE-20261206 携帯用 */
+@media (max-width:760px){
+ html,body{height:auto}
+ #wrap{display:flex;flex-direction:column;height:auto;padding:52px 8px 14px;gap:0}
+ #main{display:contents}
+ #bar{order:1}.sl{order:2}#legend{order:3}#grid{order:4}#side{order:5}#exwrap{order:6}#note{order:7}  /* ELEM-MOBILE2-20261206 */
+ #bar h1{font-size:19px;margin-right:6px}
+ #bar button,#bar select{font-size:13px;padding:6px 9px}
+ .sl{font-size:12.5px}.sl b{min-width:0;flex:0 0 auto;max-width:58%;font-size:12.5px}
+ #legend{font-size:12px;gap:6px}#ramp{width:150px}
+ #legend::after{content:"表は横に動かせます ⇆";flex-basis:100%;color:#8fa3cf;font-size:12px}
+ #grid{display:grid;grid-template-columns:repeat(18,50px);grid-template-rows:repeat(7,58px) 6px repeat(2,58px);gap:3px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;height:auto;flex:none}
+ .c:hover{transform:none}
+ .c .z{font-size:9px}.c .s{font-size:16px}.c .j{font-size:8.5px;white-space:normal;line-height:1.1;word-break:break-all}.c .v{font-size:8.5px}
+ .lab{font-size:9px}
+ #exwrap{display:flex;flex-direction:column;height:auto;min-height:0}
+ #chart{height:230px;flex:none;width:100%}
+ #ex{flex:none;font-size:13.5px;max-height:none}
+ #ex h3{font-size:15px}#ex .tip{font-size:12.5px}
+ #note{white-space:normal;font-size:12px}
+ #side{margin-top:12px;max-height:none}
+ #side h2{font-size:38px}
+ #qb{width:min(420px,92vw);box-sizing:border-box;padding:18px}
+}
 </style></head><body>
 <div id="wrap"><div id="main">
  <div id="bar"><h1>元素の周期表</h1><span id="modes"></span><button id="bQuiz">クイズ</button></div>

@@ -93,7 +93,7 @@
   var RULES = [
     { re: /\/stars\//, viewport: "width=device-width,initial-scale=1", drawer: ["#bar", "#foot"], wrap: ["#bar"] },
     { re: /\/earth\//, drawer: ["#info", "#fresh", "#lay", "#bar", "#sky"] },
-    { re: /\/elements\//, viewport: "width=1480" },
+    { re: /\/elements\//, viewport: "width=device-width,initial-scale=1" },
     { re: /\/hub\/near/, css: "@media (max-width:759px){#list{overflow-y:auto!important;grid-auto-rows:46px!important}}" },
   ];
   var rule = null; RULES.forEach(function (r) { if (r.re.test(path)) rule = r; });
