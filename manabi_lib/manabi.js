@@ -25,7 +25,7 @@
   function modeBox() { return '<div class="mode" role="group" aria-label="見かたをえらぶ"><button type="button" class="kid" data-k="1">やさしく（小・中学生）</button><button type="button" data-k="0">高校生</button></div>'; }
   function top(sub) {
     return '<header><a class="home" href="#">🌳 ' + esc(CFG.title) + '</a>' + (sub ? '<span class="hsub">' + sub + '</span>' : "") + '</header>' +
-      '<div class="bar">' + modeBox() + '<input class="search" id="q" type="search" placeholder="全教科をことばで探す（例：三角比）"></div>';
+      '<div class="bar">' + modeBox() + '<input class="search" id="q" type="search" placeholder="全教科をことばで探す"></div>';
   }
   function card(u) {
     var c = CMAP[u.course], d = countDone(u);
@@ -38,7 +38,7 @@
 
   function home() {
     var all = units(), s = '<header class="hero"><h1>🌳 ' + esc(CFG.title) + '</h1><p class="lead">' + CFG.lead + '</p></header>' +
-      '<div class="bar">' + modeBox() + '<input class="search" id="q" type="search" placeholder="全教科をことばで探す（例：三角比）"><button class="btn" id="rnd" type="button">🎲 ランダムに1問</button></div>';
+      '<div class="bar">' + modeBox() + '<input class="search" id="q" type="search" placeholder="全教科をことばで探す"><button class="btn" id="rnd" type="button">🎲 ランダムに1問</button></div>';
     s += '<h2 class="sh">📚 教科から</h2><div class="tiles">' + CFG.subjects.map(function (x) {
       var n = 0; x.courses.forEach(function (c) { n += (DATA[c.id] || []).length; });
       return '<a class="tile" href="#s=' + x.id + '" style="--c:' + x.color + '"><span class="ic">' + x.icon + '</span><b>' + esc(x.name) + '</b><small>' + (n ? n + " 単元" : "じゅんび中") + '</small></a>';

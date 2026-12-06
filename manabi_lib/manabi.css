@@ -93,7 +93,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 ol.tl{list-style:none;padding:0;margin:8px 0}
 ol.tl li{display:flex;gap:10px;padding:7px 10px;border-left:4px solid var(--c,#555);background:var(--card);margin:4px 0;border-radius:0 10px 10px 0}
 ol.tl li.cen{background:none;border:0;color:var(--head);font-weight:800;padding:12px 0 2px}
-ol.tl .yr{flex:none;width:58px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+ol.tl .yr{flex:none;width:66px;white-space:nowrap;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
 ol.tl .tx{flex:1;min-width:0}
 .mini-tl{padding-left:1.1em}
-@media (max-width:640px){header.hero h1{font-size:25px}.tiles{grid-template-columns:repeat(2,1fr)}ol.tl .yr{width:48px}}
+@media (max-width:640px){header.hero h1{font-size:25px}.tiles{grid-template-columns:repeat(2,1fr)}ol.tl .yr{width:58px;font-size:14px}}
