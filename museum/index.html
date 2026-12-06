@@ -1,0 +1,221 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script>window.HD_PUB_ROW=1;</script><script src="../pub/pub_nav.js?v=202612062232"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="darkreader-lock">
+<title>美術館・博物館</title>
+
+<style>
+html,body{height:100%;margin:0;overflow:hidden}body{background:#13161c;color:#ece8f0;font:15px 'Yu Gothic UI','Hiragino Sans','Noto Sans JP',sans-serif}
+main{box-sizing:border-box;height:100%;padding:58px 16px 8px;display:flex;flex-direction:column}
+.top{display:flex;align-items:baseline;gap:14px;white-space:nowrap;overflow:hidden;flex:none}.top h1{font-size:21px;margin:0}.sub{color:#9aa4b2;font-size:13px;overflow:hidden;text-overflow:ellipsis}a{color:#9fd8f5}
+.sec{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;margin-top:5px;border-radius:12px;background:#191d25;border:1px solid #2a313b;border-left:5px solid var(--ac,#9fd8f5);cursor:pointer;white-space:nowrap;flex:none}
+.sec:hover,.sec.open{border-color:var(--ac,#9fd8f5)}.sec.open{background:#1f2430}.sec i{font-style:normal;color:var(--ac,#9fd8f5);width:14px}.sec b{color:#f3eef7}.sec em{font-style:normal;flex:1;text-align:right;color:#c9d6e3;font-size:13.5px;overflow:hidden;text-overflow:ellipsis}
+.body{flex:1;min-height:0;overflow:hidden;padding:6px 4px 0 8px;margin-top:4px;border-left:2px dashed #2a313b;border-radius:0 0 0 10px;display:flex;flex-direction:column}
+.bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 2px;min-height:30px;padding-bottom:4px;border-bottom:2px solid #3a4250;font-size:13px}
+.bar .scope{font-size:16px;color:var(--ac,#fff);margin-right:8px}.hint{color:#9aa4b2;margin-left:10px}.pg{margin-left:auto;display:flex;align-items:center;gap:6px}.pg b{color:#f3eef7;min-width:64px;text-align:center}
+.grid{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:18px;overflow:hidden;align-content:start}
+.row{height:27px;line-height:27px;display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden;font-size:14px;border-bottom:1px solid #262d38}
+.row.k{cursor:pointer}.row.k:hover{background:#1c232c}.row .n{flex:1;overflow:hidden;text-overflow:ellipsis}.row small{color:#8d98a8;font-size:12px;margin-left:6px}
+.row .v{flex:none;text-align:right;font-size:13px}.row .v.w{width:84px}.row .v.a{width:86px;color:#f5b3d0}.row .v.w2{width:132px;color:#a7b0bf;overflow:hidden;text-overflow:ellipsis}
+.c{flex:none;width:40px;text-align:center;border-radius:9px;font-weight:700;font-size:12px;color:#1b1e26;line-height:19px;height:19px}
+.btn{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:3px 11px;border-radius:12px;background:#1d222b;border:1px solid #39414d;margin-left:4px;color:#dcd6e4}.btn:hover{border-color:var(--ac,#9fd8f5)}.btn.on{background:#24283a;border-color:var(--ac,#9fd8f5);color:#fff}.btn[disabled]{opacity:.35;cursor:default}
+.card{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;overflow:hidden;padding-top:4px}
+.kv{overflow:hidden}.kv .row{font-size:14.5px}.kv .l{flex:none;width:7.5em;color:var(--ac,#9aa4b2);font-size:12.5px}.kv .n a{margin-right:14px}
+.pic{min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center}.pic img{max-width:100%;max-height:calc(100% - 22px);object-fit:contain;border-radius:10px;background:#0e1116}.pic span{font-size:11.5px;color:#8d98a8;line-height:22px}.pic span.cr{line-height:1.5;padding:4px 6px 0;text-align:center;overflow-wrap:anywhere}.pic span a{color:#9cc3ff}.pic img{max-height:calc(100% - 46px)}
+.note{font-size:13px;line-height:1.6;color:#b6c1cf;column-width:480px;column-gap:28px;padding-top:6px;overflow:hidden;flex:1;min-height:0}.note b{color:var(--ac,#f3eef7)}.note p{margin:0 0 8px;break-inside:avoid}
+@media screen and (max-width:760px){main{padding:58px 8px 6px}.card{grid-template-columns:1fr}.pic{display:none}.sub{display:none}.row .v.w2{width:84px}.hint{display:none}}
+</style></head><body><main id="main">
+<div class="top"><h1>🏛 美術館・博物館</h1><span class="sub" id="sub">読み込み中…</span><span style="flex:1"></span></div>
+<div id="secs" style="display:contents"></div>
+</main><script>
+(function () {
+  "use strict";
+  var D = null, C = {}, DET = {}, F = [], open = "world", region = "", iso = "JP", pref = -2, kind = "all", page = 0, wpage = 0, jpage = 0, sel = -1;
+  var KN = { a: ["美術館", "美術", "#f5b3d0"], h: ["歴史・郷土", "歴史", "#ffd08a"], s: ["科学・自然", "科学", "#8fd3f4"], t: ["乗り物・産業", "産業", "#b7e39a"], p: ["人物・文学", "人物", "#d6b8ff"], o: ["野外", "野外", "#9be0c8"], m: ["総合・その他", "博物", "#c9d0da"] };
+  var KO = ["a", "h", "s", "t", "p", "o", "m"];
+  var PAL = { world: "#8fd3f4", jp: "#ffbe8a", list: "#c4b5fd", card: "#8fe0b0", about: "#a7b0bf" };
+  // 開いた状態を URL の # で指定できる（例：#open=list&iso=FR&kind=a ／ #open=list&iso=JP&pref=23）
+  (location.hash || "").replace(/^#/, "").split("&").forEach(function (kv) {
+    var p = kv.split("="), v = decodeURIComponent(p[1] || "");
+    if (p[0] === "open" && v) open = v; else if (p[0] === "iso" && v) iso = v; else if (p[0] === "kind" && v) kind = v;
+    else if (p[0] === "pref" && v !== "") pref = +v; else if (p[0] === "sel" && v !== "") sel = +v; else if (p[0] === "region" && v) region = v;
+  });
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function num(v) { return (v || 0).toLocaleString("ja-JP"); }
+  function get(u, cb) { fetch(u + "?t=" + Math.floor(Date.now() / 120000)).then(function (r) { return r.ok ? r.json() : null; }).then(cb).catch(function () { cb(null); }); }
+  function loadC(k, cb) { get("data/c/" + k + ".json", function (j) { C[k] = j || { name: k, rows: [], per: 500 }; cb(); }); }
+  function jpTotal(i) { var n = 0; D.jp.forEach(function (x) { n += x[i]; }); return n; }
+  function scopeName() { var c = C[iso], s = c ? c.name : iso; if (iso === "JP" && pref >= 0 && D.jp[pref]) s += "・" + D.jp[pref][0]; return s; }
+  function calcF() {
+    var rows = C[iso].rows, cnt = { all: 0 }; F = [];
+    for (var i = 0; i < rows.length; i++) { var r = rows[i]; if (pref !== -2 && r[4] !== pref) continue; cnt.all++; cnt[r[2]] = (cnt[r[2]] || 0) + 1; if (kind === "all" || r[2] === kind) F.push(i); }
+    return cnt;
+  }
+  var SECS = [
+    { k: "world", t: "🌏 世界から選ぶ", em: function () { return "世界 " + num(D.total) + " 館・" + D.countries + " の国と地域（うち美術館 " + num(D.kinds.a) + "）" + (D.done ? "" : "　※" + D.stage); } },
+    { k: "jp", t: "🗾 日本（都道府県から選ぶ）", em: function () { return "日本 " + num(jpTotal(1)) + " 館（うち美術館 " + num(jpTotal(2)) + "）"; } },
+    { k: "list", t: "📋 館の一覧", em: function () { return C[iso] ? scopeName() + "：" + num(calcF().all) + " 館" + (kind !== "all" ? "（" + KN[kind][0] + " " + num(F.length) + "）" : "") : "国か県を選ぶと開きます"; } },
+    { k: "card", t: "🏛 館のカード", em: function () { return sel >= 0 && C[iso] && C[iso].rows[sel] ? C[iso].rows[sel][0] : "一覧で館を押すと開きます"; } },
+    { k: "about", t: "ℹ この台帳について", em: function () { return "更新 " + D.made + "・" + (D.done ? "毎日、新しい館と変わった所を足します" : D.stage); } }
+  ];
+  function zoom() {   // 大きい画面では全体を拡大（文字を大きく・余白を減らす）
+    var z = innerWidth > 1700 ? Math.min(1.8, innerWidth / 1500) : 1, m = $("main");
+    document.body.style.zoom = z; m.style.height = (innerHeight / z) + "px";
+  }
+  function render() {
+    if (!D) return;
+    zoom();
+    $("sub").textContent = "世界中の美術館・博物館の名簿（APIが無い館もふくむ）。一覧から選んで、くわしく見ます";
+    var h = "";
+    SECS.forEach(function (s) {
+      var o = open === s.k;
+      h += '<div class="sec' + (o ? " open" : "") + '" data-k="' + s.k + '" style="--ac:' + PAL[s.k] + '"><i>' + (o ? "▼" : "▶") + "</i><b>" + s.t + "</b><em>" + esc(s.em()) + "</em></div>";
+      if (o) h += '<div class="body" style="--ac:' + PAL[s.k] + '"><div class="bar" id="bar"></div>' + (s.k === "card" ? '<div class="card" id="card"></div>' : s.k === "about" ? '<div class="note" id="note"></div>' : '<div class="grid" id="grid"></div>') + "</div>";
+    });
+    $("secs").innerHTML = h;
+    ({ world: fillWorld, jp: fillJp, list: fillList, card: fillCard, about: fillAbout })[open]();
+  }
+  function fit(minW) {
+    var g = $("grid"), rows = Math.max(3, Math.floor(g.clientHeight / 28)), cols = Math.max(1, Math.floor(g.clientWidth / minW));
+    g.style.gridTemplateRows = "repeat(" + rows + ",28px)"; g.style.gridTemplateColumns = "repeat(" + cols + ",minmax(0,1fr))";
+    return { rows: rows, cols: cols, cap: rows * cols };
+  }
+  function pager(p, total, cap) {
+    var n = Math.max(1, Math.ceil(total / cap));
+    return n < 2 ? "" : '<span class="pg"><button class="btn" data-p="-1"' + (p <= 0 ? " disabled" : "") + ">◀ 前</button><b>" + (p + 1) + " / " + n + '</b><button class="btn" data-p="1"' + (p >= n - 1 ? " disabled" : "") + ">次 ▶</button></span>";
+  }
+  function fillWorld() {
+    var R = D.regions, r = R.filter(function (x) { return x.name === region; })[0] || R[0];
+    if (!r) { $("bar").innerHTML = '<span class="hint">まだ集めている途中です。少し待つと出てきます</span>'; return; }
+    region = r.name;
+    $("bar").innerHTML = R.map(function (x) { return '<button class="btn' + (x.name === region ? " on" : "") + '" data-reg="' + esc(x.name) + '">' + esc(x.name) + " " + num(x.n) + "</button>"; }).join("") + '<span class="hint">国を押すと、その国の館の一覧が開きます（桃色＝うち美術館）</span><span id="pg" style="display:contents"></span>';
+    var f = fit(300), n = Math.max(1, Math.ceil(r.c.length / f.cap)); if (wpage >= n) wpage = n - 1;
+    $("pg").innerHTML = pager(wpage, r.c.length, f.cap);
+    $("grid").innerHTML = r.c.slice(wpage * f.cap, (wpage + 1) * f.cap).map(function (c) { return '<div class="row k" data-iso="' + esc(c[0]) + '"><span class="n">' + esc(c[1]) + '</span><span class="v w">' + num(c[2]) + ' 館</span><span class="v a">美術 ' + num(c[3]) + "</span></div>"; }).join("");
+  }
+  function fillJp() {
+    $("bar").innerHTML = '<button class="btn" data-pref="-2">日本ぜんぶの一覧</button><span class="hint">県を押すと、その県の館の一覧が開きます（桃色＝うち美術館）</span>';
+    var f = fit(250), n = Math.max(1, Math.ceil(D.jp.length / f.cap)); if (jpage >= n) jpage = n - 1; if (jpage < 0) jpage = 0;
+    $("bar").insertAdjacentHTML("beforeend", pager(jpage, D.jp.length, f.cap));
+    $("grid").innerHTML = D.jp.slice(jpage * f.cap, (jpage + 1) * f.cap).map(function (p, i0) { var i = i0 + jpage * f.cap; return p[1] || i < 47 ? '<div class="row k" data-pref="' + i + '"><span class="n">' + esc(p[0]) + '</span><span class="v w">' + num(p[1]) + ' 館</span><span class="v a">美術 ' + num(p[2]) + "</span></div>" : ""; }).join("");
+  }
+  function fillList() {
+    if (!C[iso]) { $("bar").innerHTML = '<span class="hint">読み込み中…</span>'; loadC(iso, render); return; }
+    var cnt = calcF();
+    $("bar").innerHTML = '<b class="scope">' + esc(scopeName()) + '</b><button class="btn' + (kind === "all" ? " on" : "") + '" data-kind="all">すべて ' + num(cnt.all) + "</button>" +
+      KO.map(function (k) { return cnt[k] ? '<button class="btn' + (kind === k ? " on" : "") + '" data-kind="' + k + '"><span style="color:' + KN[k][2] + '">●</span> ' + KN[k][0] + " " + num(cnt[k]) + "</button>" : ""; }).join("") +
+      '<span class="hint">有名な順。館を押すとカードが開きます</span><span id="pg" style="display:contents"></span>';
+    var f = fit(400), n = Math.max(1, Math.ceil(F.length / f.cap)); if (page >= n) page = n - 1;
+    $("pg").innerHTML = pager(page, F.length, f.cap);
+    var rows = C[iso].rows;
+    $("grid").innerHTML = F.slice(page * f.cap, (page + 1) * f.cap).map(function (i) {
+      var r = rows[i], k = KN[r[2]] || KN.m;
+      return '<div class="row k" data-i="' + i + '"><span class="c" style="background:' + k[2] + '">' + k[1] + '</span><span class="n">' + esc(r[0]) + (r[1] ? "<small>" + esc(r[1]) + "</small>" : "") + '</span><span class="v w2">' + esc(r[3]) + "</span></div>";
+    }).join("") || '<div class="row"><span class="n hint">この分け方の館は、まだありません</span></div>';
+  }
+  function link(u, t) { return /^https?:\/\//.test(u || "") ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + "</a>" : ""; }
+  function fillCard() {
+    if (sel < 0 || !C[iso] || !C[iso].rows[sel]) {
+      if (sel >= 0 && !C[iso]) { loadC(iso, render); return; }
+      $("bar").innerHTML = '<span class="hint">「館の一覧」で館を押すと、ここにカードが開きます</span>'; return;
+    }
+    var per = C[iso].per || 500, ck = iso + "_" + Math.floor(sel / per);
+    if (!DET[ck]) { $("bar").innerHTML = '<span class="hint">読み込み中…</span>'; get("data/d/" + ck + ".json", function (j) { DET[ck] = j || []; render(); }); return; }
+    var r = C[iso].rows[sel], d = DET[ck][sel % per] || [], k = KN[r[2]] || KN.m;
+    if (!F.length) calcF();
+    var pos = F.indexOf(sel);
+    $("bar").innerHTML = '<span class="c" style="background:' + k[2] + '">' + k[1] + '</span><b class="scope" style="margin-left:6px">' + esc(r[0]) + '</b><span class="pg"><button class="btn" data-go="-1"' + (pos <= 0 ? " disabled" : "") + '>◀ 前の館</button><button class="btn" data-go="1"' + (pos < 0 || pos >= F.length - 1 ? " disabled" : "") + '>次の館 ▶</button><button class="btn" data-back="1">一覧へ戻る</button></span>';
+    var L = [];
+    function add(l, v) { if (v) L.push('<div class="row"><span class="l">' + l + '</span><span class="n">' + v + "</span></div>"); }
+    var alt = [d[17], d[18]].filter(function (x, i, a) { return x && x !== r[0] && a.indexOf(x) === i; });
+    add("別の名前", esc(alt.join(" ／ ")));
+    add("種類", esc(k[0]));
+    add("場所", esc([C[iso].name, iso === "JP" && r[4] >= 0 && D.jp[r[4]] ? D.jp[r[4]][0] : "", r[3]].filter(Boolean).join("・")));
+    add("住所", esc(d[8]));
+    add("開館した年", d[5] ? esc(d[5]) + " 年" : "");
+    add("来館者", d[6] ? "年間 " + num(d[6]) + " 人" + (d[7] ? "（" + d[7] + " 年）" : "") : "");
+    add("所蔵", d[14] ? num(d[14]) + " 点" : "");
+    add("開いている時間", esc(d[10]));
+    add("電話", esc(d[9]));
+    add("公式サイト", link(d[3], d[3]));
+    var maps = "";
+    if (d[1] !== null && d[1] !== undefined) maps = link("https://www.google.com/maps/search/?api=1&query=" + d[1] + "," + d[2], "Googleマップ") + link("https://www.openstreetmap.org/?mlat=" + d[1] + "&mlon=" + d[2] + "#map=16/" + d[1] + "/" + d[2], "OpenStreetMap");
+    add("地図", maps);
+    var ref = (d[11] ? link("https://ja.wikipedia.org/wiki/" + encodeURIComponent(d[11]), "ウィキペディア（日本語）") : "") + (d[12] ? link("https://en.wikipedia.org/wiki/" + encodeURIComponent(d[12]), "Wikipedia（英語）") : "");
+    add("事典", ref);
+    var om = /^osm:([nwr])(\d+)$/.exec(d[16] || "");
+    add("出典", (d[15] ? link("https://www.wikidata.org/wiki/" + d[15], "Wikidata") : "") + (om ? link("https://www.openstreetmap.org/" + { n: "node", w: "way", r: "relation" }[om[1]] + "/" + om[2], "OpenStreetMap") : ""));
+    $("card").innerHTML = '<div class="kv">' + (L.join("") || '<div class="row"><span class="n hint">くわしい中身は、まだありません</span></div>') + "</div>" +
+      '<div class="pic" id="picBox">' + (d[4] ? '<span>写真を読み込み中…</span>' : '<span>写真は、まだありません</span>') + "</div>";
+    if (d[4]) loadPhoto(d[4]);
+  }
+  // MUSEUM-CREDIT-20261206：写真は Wikimedia Commons から、撮った人と使ってよい条件を確かめてから出す（確かめられない写真は出さない）
+  var PHOTO_TOKEN = 0;
+  function loadPhoto(file) {
+    var my = ++PHOTO_TOKEN;
+    var u = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=900&titles=" + encodeURIComponent("File:" + file);
+    function plain(h) { var t = document.createElement("div"); t.innerHTML = String(h || ""); return (t.textContent || "").replace(/\s+/g, " ").trim(); }
+    function fail() {
+      if (my !== PHOTO_TOKEN) return; var b = document.getElementById("picBox"); if (!b) return;
+      b.innerHTML = '<span>写真は <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file) + '" target="_blank" rel="noopener">Wikimedia Commons</a> で見られます</span>';
+    }
+    fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      if (my !== PHOTO_TOKEN) return;
+      var pg = j && j.query && j.query.pages, k = pg && Object.keys(pg)[0], ii = k && pg[k].imageinfo && pg[k].imageinfo[0];
+      var m = (ii && ii.extmetadata) || {}, lic = plain(m.LicenseShortName && m.LicenseShortName.value);
+      if (!ii || !ii.thumburl || !lic) return fail();
+      var who = plain(m.Artist && m.Artist.value) || plain(m.Credit && m.Credit.value) || "作者の名前なし";
+      if (who.length > 80) who = who.slice(0, 78) + "…";
+      var lurl = m.LicenseUrl && m.LicenseUrl.value, b = document.getElementById("picBox"); if (!b) return;
+      b.innerHTML = "";
+      var img = document.createElement("img"); img.alt = ""; img.src = ii.thumburl; b.appendChild(img);
+      var cap = document.createElement("span"); cap.className = "cr";
+      cap.appendChild(document.createTextNode("写真：" + who + "／"));
+      var a1 = document.createElement(lurl ? "a" : "span"); a1.textContent = lic; if (lurl) { a1.href = lurl; a1.target = "_blank"; a1.rel = "noopener"; } cap.appendChild(a1);
+      cap.appendChild(document.createTextNode("／"));
+      var a2 = document.createElement("a"); a2.textContent = "元の写真（Wikimedia Commons）"; a2.href = ii.descriptionurl || ("https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(file)); a2.target = "_blank"; a2.rel = "noopener"; cap.appendChild(a2);
+      b.appendChild(cap);
+    }).catch(fail);
+  }
+  function fillAbout() {
+    var s = D.src || {}, k = D.kinds || {};
+    $("bar").innerHTML = '<span class="hint" style="margin-left:0">世界中の美術館・博物館を、APIが無い館もふくめて1つの名簿に積み上げています</span>';
+    $("note").innerHTML =
+      "<p><b>いまの数</b>　合計 " + num(D.total) + " 館（" + D.countries + " の国と地域）。日本 " + num(jpTotal(1)) + " 館。<br>" + KO.map(function (x) { return KN[x][0] + " " + num(k[x]); }).join("・") + "</p>" +
+      "<p><b>いまの状態</b>　" + esc(D.stage || "") + "<br>画面の更新：" + esc(D.made) + (D.wait ? "　中身をこれから取る館：" + num(D.wait) : "") + "</p>" +
+      "<p><b>どこから集めているか</b>　①Wikidata（世界の事典のデータ）②OpenStreetMap（世界の地図のデータ）。どちらも無料・鍵なし。<br>事典だけにある館 " + num(s.wd) + "・地図だけにある館 " + num(s.osm) + "・両方にある館 " + num(s["wd+osm"]) + "</p>" +
+      "<p><b>積み上げ（1日1行）</b><br>" + (D.hist || []).map(function (h) { return esc(h[0]) + "　合計 " + num(h[1]) + "・日本 " + num(h[2]); }).join("<br>") + "</p>" +
+      "<p><b>知っておくこと</b>　・同じ館が2回出ることがあります（事典と地図で名前がちがうとき）。<br>・閉館した館（" + num(D.closed) + "）は出していません。<br>・日本語の名前が無い館は、英語か現地の言葉の名前で出ます。<br>・動物園・水族館・植物園と、絵を売る画廊は入れていません。<br>・種類（美術・歴史など）は、館の登録と名前から機械で分けた目安です。</p>" +
+      "<p><b>出典</b>　Wikidata（CC0）／© OpenStreetMap contributors（ODbL）／写真：Wikimedia Commons（写真ごとに、撮った人と使ってよい条件を写真の下に出しています）<br>この名簿のデータのうち OpenStreetMap から作った部分は、ODbL 1.0 で提供します</p>";
+  }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest ? ev.target.closest("[data-k],[data-reg],[data-iso],[data-pref],[data-kind],[data-p],[data-i],[data-go],[data-back]") : null;
+    if (!t || t.disabled) return;
+    var a = t.dataset;
+    if (a.reg !== undefined) { region = a.reg; wpage = 0; }
+    else if (a.iso !== undefined) { iso = a.iso; pref = -2; kind = "all"; page = 0; sel = -1; F = []; open = "list"; }
+    else if (a.pref !== undefined) { iso = "JP"; pref = +a.pref; kind = "all"; page = 0; sel = -1; F = []; open = "list"; }
+    else if (a.kind !== undefined) { kind = a.kind; page = 0; }
+    else if (a.p !== undefined) { if (open === "world") wpage += +a.p; else if (open === "jp") jpage += +a.p; else page += +a.p; }
+    else if (a.i !== undefined) { sel = +a.i; open = "card"; }
+    else if (a.go !== undefined) { var pos = F.indexOf(sel) + (+a.go); if (pos >= 0 && pos < F.length) sel = F[pos]; }
+    else if (a.back !== undefined) { open = "list"; }
+    else if (a.k !== undefined) { open = a.k; }
+    render();
+  });
+  document.addEventListener("keydown", function (ev) {
+    var d = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+    var b = document.querySelector(open === "card" ? '[data-go="' + d + '"]' : '[data-p="' + d + '"]'); if (b && !b.disabled) b.click();
+  });
+  var rt = 0; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(render, 150); });
+  function boot(first) {
+    get("data/index.json", function (j) {
+      if (!j) { if (first) $("sub").textContent = "まだデータがありません（集めている途中です）"; return; }
+      var changed = !D || D.made !== j.made; D = j;
+      if (changed) { if (!first && open !== "list" && open !== "card") { C = {}; DET = {}; } render(); }
+    });
+  }
+  boot(true);
+  setInterval(function () { boot(false); }, 180000);   // 集めている途中は、3分ごとに新しい数に入れかえる
+})();
+</script></body></html>
+
+<!-- build 202612062232 -->
