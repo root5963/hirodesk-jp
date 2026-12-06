@@ -97,3 +97,7 @@ ol.tl .yr{flex:none;width:66px;white-space:nowrap;font-weight:800;color:#fff;fon
 ol.tl .tx{flex:1;min-width:0}
 .mini-tl{padding-left:1.1em}
 @media (max-width:640px){header.hero h1{font-size:25px}.tiles{grid-template-columns:repeat(2,1fr)}ol.tl .yr{width:58px;font-size:14px}}
+.hints{margin-top:6px}
+.hint{background:#2a2410;border:1px solid #6b5a1e;border-radius:10px;padding:8px 12px;margin:6px 0;color:#ffe9a8}
+.hintbtn{background:#3a3214;border:1px solid #8a7426;color:#ffe08a;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:36px;margin:4px 0}
+.hintbtn:disabled{opacity:.7;cursor:default}

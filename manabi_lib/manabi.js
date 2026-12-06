@@ -9,6 +9,8 @@
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   var done = lsGet(KEY + "_done", {}), kid = lsGet(KEY + "_kid", false);
   window.STUDY_DATA = function (cid, units) { DATA[cid] = units; units.forEach(function (u) { u.course = cid; }); };
+  var HINTS = {};
+  window.STUDY_HINTS = function (m) { for (var k in m) HINTS[k] = m[k]; };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function units() { var a = []; COURSES.forEach(function (c) { (DATA[c.id] || []).forEach(function (u) { a.push(u); }); }); return a; }
   function findUnit(uid) { var l = DATA, c, i; for (c in l) for (i = 0; i < l[c].length; i++) if (l[c][i].id === uid) return { c: c, i: i, u: l[c][i] }; return null; }
@@ -104,6 +106,11 @@
     var h = '<div class="ex' + cls + '" id="' + kind + i + '"><div class="q">' + (kind === "e" ? "例題" : "問題") + " " + (i + 1) +
       (kind === "p" ? '<span class="lv">' + ["", "★ 基本", "★★ 標準", "★★★ 発展"][lv] + "</span>" : "") + '</div><div>' + e.q + '</div>';
     if (e.en) h += '<div class="en">' + esc(e.en) + '<button class="say" type="button" data-say="' + esc(e.en) + '" aria-label="読み上げ">🔊</button></div>';
+    var hs = e.hint || (HINTS[u.id] && HINTS[u.id][kind + i]);
+    if (hs && hs.length) {
+      h += '<div class="hints">' + hs.map(function (x, j) { return '<div class="hint" hidden><b>💡 ヒント' + (j + 1) + '</b>　' + x + '</div>'; }).join("") +
+        '<button class="hintbtn" type="button" data-hint="1">💡 ヒントを見る（1/' + hs.length + '）</button></div>';
+    }
     h += '<details class="ans"' + (kind === "e" ? " open" : "") + '><summary>' + (kind === "e" ? "解き方" : "答えと解き方を見る") + '</summary><div class="body">' + e.a +
       (e.ans ? '<div class="final">答え：' + e.ans + '</div>' : "") + '</div></details>';
     if (kind === "p") h += '<button class="done' + (done[id] ? " on" : "") + '" type="button" data-done="' + esc(id) + '">' + (done[id] ? "✓ できた" : "できたら押す") + '</button>';
@@ -127,6 +134,8 @@
     if (u.timeline) s += '<section class="sec"><h3>🕰 年表</h3><ul class="mini-tl">' + u.timeline.map(function (e) { return '<li><b>' + (e[0] < 0 ? "前" + (-e[0]) : e[0]) + '</b>　' + e[1] + '</li>'; }).join("") + '</ul><a href="#y">全教科の年表で見る →</a></section>';
     if (u.examples) s += '<section class="sec"><h3>✏️ 例題</h3>' + u.examples.map(function (e, i) { return exBlock(u, e, i, "e"); }).join("") + '</section>';
     if (u.practice) s += '<section class="sec"><h3>📝 練習問題</h3><p class="note kidonly">★の問題から、ちょうせんしてみよう。</p>' + u.practice.map(function (e, i) { return exBlock(u, e, i, "p"); }).join("") + '</section>';
+    var pre = (HINTS[u.id] && HINTS[u.id].pre) || u.pre;
+    if (pre && pre.length) s += '<section class="sec"><h3>🧭 わからない時は、先にこちら</h3><p class="note">この単元の問題は、次の単元の考え方を使います。行きづまったら、のぞいてから戻ってきてください。</p>' + grid(pre.map(function (id) { var f2 = findUnit(id); return f2 && f2.u; }).filter(Boolean)) + '</section>';
     if (u.mistakes) s += '<section class="sec hs"><h3>⚠️ よくあるまちがい</h3><ul class="mis">' + u.mistakes.map(function (z) { return "<li>" + z + "</li>"; }).join("") + '</ul></section>';
     if (u.more) s += '<section class="sec hs"><h3>🔭 もっと先へ</h3><div>' + u.more + '</div></section>';
     // つながり：同じテーマの、ほかの教科の単元
@@ -156,6 +165,15 @@
     var tf = document.querySelectorAll("[data-tlf]"); for (i = 0; i < tf.length; i++) tf[i].onclick = function () { lsSet(KEY + "_tlf", this.dataset.tlf); timeline(); };
   }
   document.addEventListener("click", function (e) {
+    var hb = e.target.closest && e.target.closest("[data-hint]");
+    if (hb) {
+      var box = hb.parentNode, hl = box.querySelectorAll(".hint"), n = 0;
+      for (var q = 0; q < hl.length; q++) if (!hl[q].hidden) n++;
+      if (n < hl.length) { hl[n].hidden = false; math(hl[n]); n++; }
+      hb.textContent = n < hl.length ? "💡 次のヒント（" + (n + 1) + "/" + hl.length + "）" : "答えは下の「答えと解き方を見る」で";
+      if (n >= hl.length) hb.disabled = true;
+      return;
+    }
     var t = e.target.closest && e.target.closest("[data-say],[data-done]"); if (!t) return;
     if (t.dataset.say) return say(t.dataset.say, t.dataset.lang);
     var id = t.dataset.done; if (done[id]) delete done[id]; else done[id] = 1; lsSet(KEY + "_done", done);
@@ -172,7 +190,12 @@
     home();
   }
   window.addEventListener("hashchange", route);
-  var left = COURSES.length;
+  var HF = CFG.hintFiles || [], left = COURSES.length + HF.length;
+  HF.forEach(function (f) {
+    var sc = document.createElement("script"); sc.src = f + "?v=" + (CFG.v || 1);
+    sc.onload = sc.onerror = function () { if (--left === 0) route(); };
+    document.head.appendChild(sc);
+  });
   COURSES.forEach(function (c) {
     if (!c.file) { if (--left === 0) route(); return; }
     var sc = document.createElement("script"); sc.src = c.file + "?v=" + (CFG.v || 1);

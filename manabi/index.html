@@ -15,13 +15,14 @@
 
 <script src="../pub/pub_nav.js"></script>
 <link rel="stylesheet" href="../manabi_lib/katex/katex.min.css">
-<link rel="stylesheet" href="../manabi_lib/manabi.css?v=2">
+<link rel="stylesheet" href="../manabi_lib/manabi.css?v=3">
 </head><body>
 <main id="app"><p class="empty">読み込み中…</p></main>
 <script>
 window.MANABI = {
- title: "まなびの森", v: 2,
- lead: "高校で習うことを、全教科まとめて1つの森にしました。教科から、テーマから、年表から、好きな入口で歩いてみてください。小学生・中学生は「やさしく」を押すと、やさしい説明とさわって遊べる道具が中心になります。",
+ title: "まなびの森", v: 3,
+ hintFiles: ["data/hints_math.js", "data/hints_eng.js", "data/hints_other.js"],
+ lead: "高校で習うことを、全教科まとめて1つの森にしました。どの問題にも「💡ヒント」があるので、つまずいても一歩ずつ進めます。教科から、テーマから、年表から、好きな入口で歩いてみてください。小学生・中学生は「やさしく」を押すと、やさしい説明とさわって遊べる道具が中心になります。",
  subjects: [
   { id: "math", name: "数学", icon: "📐", color: "#4f8cff", courses: [
     { id: "m1", name: "数学I", grade: "高1", file: "data/m1.js", about: "数と式・集合と命題・2次関数・図形と計量・データの分析" },
@@ -70,5 +71,5 @@ window.MANABI = {
 <script src="../manabi_lib/katex/katex.min.js"></script>
 <script src="../manabi_lib/katex/auto-render.min.js"></script>
 <script src="../manabi_lib/toys.js?v=1"></script>
-<script src="../manabi_lib/manabi.js?v=2"></script>
+<script src="../manabi_lib/manabi.js?v=3"></script>
 </body></html>
