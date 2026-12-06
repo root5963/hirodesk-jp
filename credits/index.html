@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出典とライセンス・個人情報｜HiroDesk</title>
+<meta name="description" content="HiroDesk で使っているデータの出典とライセンス、個人情報の扱い。">
+<link rel="canonical" href="https://hirodesk.jp/credits/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#B9D0E2;--card:#D2E1ED;--text:#3A444E;--head:#22313F;--sub:#526475;--line:#B3CDDF;--accent:#A8606B;--accent2:#3F7896;--ok:#3F6E55;--warn:#8A6A2A;--shadow:0 1px 6px rgba(70,60,40,.10)}
+[data-theme=dark]{--bg:#111926;--card:#1A2433;--text:#D9DEE5;--head:#F0F2F5;--sub:#A3ADBA;--line:#34435A;--accent:#D39AA5;--accent2:#8FB7BD;--ok:#8FD3AE;--warn:#E3C77E;--shadow:none}
+html[data-theme=light] body{background:
+ radial-gradient(ellipse 380px 90px at 12% 16%,rgba(255,255,255,.30),transparent 70%),
+ radial-gradient(ellipse 460px 100px at 82% 34%,rgba(255,255,255,.28),transparent 70%),
+ radial-gradient(ellipse 420px 90px at 30% 68%,rgba(255,255,255,.25),transparent 70%),
+ linear-gradient(180deg,#A6C2D9 0%,#B6CEE1 45%,#C4D8E7 100%);background-attachment:fixed}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 "Noto Sans JP","Yu Gothic UI","Hiragino Sans","Meiryo",sans-serif}
+a{color:var(--accent2);font-weight:600}
+.min{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+#bar{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
+#bar .wrap{display:flex;align-items:center;gap:10px;height:48px}
+#bar .logo{font-size:22px;font-weight:800;color:var(--head);letter-spacing:.5px;text-decoration:none;flex:1}
+#bar .logo b{color:var(--accent)}
+#bar .home{background:#a8606b;color:#fff;border:1px solid #f3c9d0;border-radius:8px;padding:5px 13px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+#bar .home:hover{background:#bb6f7b}
+#theme{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#theme button{white-space:nowrap;border:0;background:transparent;color:var(--text);font:inherit;font-size:13px;padding:4px 10px;cursor:pointer}
+#theme button.on{background:var(--accent2);color:#fff;font-weight:700}
+[data-theme=dark] #theme button.on{color:#10202a}
+#hero{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center;padding-top:16px}
+#hero .pic{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--line);box-shadow:var(--shadow)}
+#hero .pic img{width:100%;height:100%;object-fit:cover;display:block}
+[data-theme=dark] #hero .pic img{filter:brightness(.82) saturate(.9)}
+.en{font-size:12px;letter-spacing:.28em;color:var(--accent2);font-weight:700}
+h1{margin:4px 0 8px;font-size:30px;line-height:1.45;color:var(--head);font-weight:600}
+h1 em{font-style:normal;color:var(--accent)}
+#hero p{margin:0 0 6px;color:var(--sub)}
+.kid{margin-top:10px;padding:10px 14px;border-radius:12px;border:1px dashed var(--accent2);background:var(--card);color:var(--head);font-size:15.5px}
+.kid b{color:var(--accent)}
+h2{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;color:var(--head);margin:22px 0 8px}
+h2 small{font:700 11px/1 "Yu Gothic UI","Meiryo",sans-serif;letter-spacing:.22em;color:var(--accent2)}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 4px;font-size:16.5px;color:var(--head)}
+.card p{margin:0;font-size:14.5px;color:var(--sub);line-height:1.65}
+.card .ic{font-size:22px;margin-right:6px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center;box-shadow:var(--shadow)}
+.flow .box b{display:block;color:var(--head);font-size:16px}
+.flow .box span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block}
+.flow .box.me{border-color:var(--accent);border-width:2px}
+.flow .ar{align-self:center;font-size:22px;color:var(--accent2);font-weight:800}
+.note{font-size:14px;color:var(--sub);margin:8px 0 0}
+ul.safe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+ul.safe li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:9px 14px;font-size:14.5px;color:var(--sub);line-height:1.65}
+ul.safe li b{display:block;color:var(--head);font-size:15.5px}
+.honest{margin-top:10px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:9px 14px;font-size:14.5px;color:var(--sub)}
+.honest b{color:var(--head)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px 12px;font-size:14.5px;color:var(--sub);line-height:1.65;box-shadow:var(--shadow)}
+.steps li::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:800;margin-right:8px}
+.steps li b{color:var(--head)}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.now .card h3{font-size:16px}
+.btn{display:inline-block;margin-top:8px;background:var(--accent2);color:#fff;border-radius:999px;padding:8px 22px;font-weight:700;text-decoration:none}
+[data-theme=dark] .btn{color:#10202a}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:8px 0}
+details.q summary{cursor:pointer;font-weight:700;color:var(--head);padding:10px 0;list-style:none}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::before{content:"Q　";color:var(--accent)}
+details.q summary::after{content:"ひらく";float:right;font-size:12.5px;font-weight:600;color:var(--sub)}
+details.q[open] summary::after{content:"とじる"}
+details.q p{margin:0 0 12px;font-size:15px;color:var(--sub)}
+#foot{margin-top:22px;padding:12px 0 24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
+#foot .home2{margin-left:auto}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.flow .ar{transform:rotate(90deg);justify-self:center}}
+@media (max-width:640px){.wrap{padding:0 12px}#hero{grid-template-columns:1fr;gap:10px}h1{font-size:23px}.grid,.steps,.now,ul.safe{grid-template-columns:1fr}#bar .wrap{gap:6px}#bar .logo{font-size:18px}#theme button{padding:4px 6px;font-size:12px}#bar .home{padding:5px 8px;font-size:12.5px}}
+@media print{#bar{position:static}#theme,.home,.btn{display:none}}
+#lead{margin:14px 0 10px;color:var(--sub)}#lead b{color:var(--head)}
+#formbox{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+#formbox iframe{display:block;width:100%;height:900px;border:0}
+.alt{font-size:14px;color:var(--sub);margin:10px 0 0}
+#bar .logo{color:#E0711C}#bar .logo b{color:#22313F}[data-theme=dark] #bar .logo{color:#FFA54D}[data-theme=dark] #bar .logo b{color:#FFFFFF}
+
+
+html[data-theme=light] #hero .pic img,html[data-theme=light] .door .pic img,html[data-theme=light] #hero>.pic img{filter:brightness(.93) saturate(.95)}
+</style></head><body>
+<div id="bar"><div class="wrap">
+ <a class="logo" href="../">Hiro<b>Desk</b></a>
+ <div id="theme"><button data-t="light">明るい</button><button data-t="dark">暗い</button><button data-t="auto">自動</button></div>
+ <a class="home" href="../" title="入口のページ（タイトル）に戻る">⌂ タイトルに戻る</a>
+</div></div>
+<div class="wrap">
+<div class="en" style="margin-top:16px">CREDITS &amp; PRIVACY</div>
+<h1 class="min">出典とライセンス、個人情報の扱い</h1>
+<p id="lead">このサイトは、国や研究機関などが公開しているデータを、それぞれの利用条件に従って使っています。くわしい出典は各ページにも書いています。</p>
+<h2>使っているデータ</h2>
+<ul>
+<li><b>地震の揺れ</b>：防災科学技術研究所 (2019) 防災科研K-NET・KiK-net, doi:<a href="https://doi.org/10.17598/NIED.0004" target="_blank" rel="noopener">10.17598/NIED.0004</a> をもとに揺れの強さを計算。震度は加速度からの概算で、気象庁の発表する震度ではありません。震源の名前：気象庁。陸の形：Natural Earth（パブリックドメイン）。</li>
+<li><b>地震と地球・世界の地図</b>：米国地質調査所（USGS）、気象庁、EMSC（欧州地中海地震センター）、P2P地震情報、プレート境界 Bird (2003) PB2002、地殻 CRUST1.0（Laske ほか 2013）、海と陸の高さ NOAA ETOPO1、雲 NASA GIBS（気象庁ひまわり9号）、人工衛星の軌道 CelesTrak。<br>活断層は GEM Global Active Faults（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）。<b>これをもとに作った活断層の線のデータも、同じ CC BY-SA 4.0 で提供します。</b></li>
+<li><b>星と惑星</b>：NASA／JPL-Caltech／USGS／Space Science Institute、NASA Earth Observatory（Blue Marble）、NASA SDO、NOAA SWPC、CelesTrak。</li>
+<li><b>元素</b>：PubChem（米国国立衛生研究所）。</li>
+<li><b>乗りつぎ予報</b>：GTFSデータリポジトリ掲載の各社データ（CC BY 4.0／CC0。事業者ごとの表示は各ページ）、公共交通オープンデータセンター、国土数値情報（国土交通省）。近畿日本鉄道が公開している時刻表・遅延証明書も参考にしています。</li>
+<li><b>地図</b>：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（国土地理院）</a>。表示の部品は Leaflet（BSD-2）、軌道の計算は satellite.js（MIT）。</li>
+<li><b>絵</b>：扉や見出しの絵は ChatGPT で作りました。</li>
+</ul>
+<h2>個人情報の扱い</h2>
+<ul>
+<li>入口では、見ている方のおおよその地域（都道府県ぐらい）に合わせて表示を変えるため、外部のサービス（GeoJS）に IP アドレスから地域をたずねます。その結果をこのサイトで保存することはありません。</li>
+<li>見に来た回数を数えるため、Cloudflare Web Analytics を使っているページがあります（クッキーを使わない方式です）。</li>
+<li>お問い合わせは Google フォームで受け付け、いただいた内容はお返事のためだけに使います。</li>
+<li>画面の明るさの好みは、お使いのブラウザの中だけに記録します。</li>
+</ul>
+<p>出典の書きもらしやまちがいにお気づきのときは、<a href="../contact/">お問い合わせ</a>からお知らせください。すぐに直します。</p>
+<div id="foot"><span>個人が趣味で作り、無料で公開しています。広告はありません。</span><a class="home2" href="../">⌂ タイトルに戻る</a></div>
+</div>
+<script>
+"use strict";
+(function(){
+  const R=document.documentElement,B=[...document.querySelectorAll("#theme button")];
+  let t="light";try{t=localStorage.getItem("hd_theme")||"light"}catch(e){}
+  function apply(v){t=v;const dark=v==="dark"||(v==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+    R.dataset.theme=dark?"dark":"light";B.forEach(b=>b.classList.toggle("on",b.dataset.t===v));try{localStorage.setItem("hd_theme",v)}catch(e){}}
+  B.forEach(b=>b.onclick=()=>apply(b.dataset.t));apply(t);
+})();
+</script>
+</body></html>
+
+<!-- build 202612030654 -->
