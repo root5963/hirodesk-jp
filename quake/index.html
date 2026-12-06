@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="../pub/pub_nav.js?v=202612030654"></script>
+<html lang="ja"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="../pub/pub_nav.js?v=202612061831"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>地震と大地のつながり</title>
 
@@ -65,6 +65,27 @@ html,body{height:auto;overflow:auto}
 #hlcap{font-size:14px;bottom:96px}
 .r{grid-template-columns:104px 1fr 48px}
 }
+
+@media (max-width:759px){
+#main{height:62vh}
+#hlcap{left:8px;right:8px;bottom:74px;transform:none;max-width:none;font-size:12px;line-height:1.45;padding:4px 10px;border-width:1px;border-radius:10px;text-align:left;opacity:.94}
+#hlcap i{width:16px;height:4px;margin-right:6px;vertical-align:2px}
+#hlcap small{display:none}
+.leaflet-control-attribution{font-size:9px!important;line-height:1.3}
+.leaflet-top.leaflet-right{top:52px}   /* MOBILE-QUAKE2-20261206 拡大ボタンが右上の丸いメニューに隠れないように */
+}
+/* MOBILE-QUAKE3-20261206 携帯を横にしたとき：説明の欄を細く、文字を小さく、光っている物の札も小さく */
+@media (max-height:500px) and (min-width:760px){
+#panel{width:330px;min-width:330px;padding:50px 10px 6px;gap:5px;overflow:auto}
+#scope button{font-size:13px;padding:4px 10px}button{padding:3px 8px;font-size:12.5px}
+#ct{font-size:15px}#say{font-size:13px;padding:5px 8px}#note,#credit,#leg{font-size:11px}
+.r{grid-template-columns:96px 1fr 44px}.r .l{font-size:12px}
+#info{padding:5px 9px}#info .t{font-size:16px}#info .s{font-size:11px}
+#hlcap{font-size:12px;padding:3px 10px;border-width:1px;bottom:62px}#hlcap small{display:none}
+#card{flex:none;overflow:visible}#secc{flex:none;height:200px}#leg{padding:5px 8px;gap:1px 8px}   /* MOBILE-QUAKE4-20261206 */
+.leaflet-top.leaflet-right{top:52px}
+.leaflet-control-attribution{font-size:9px!important}
+}
 </style></head><body>
 <div id="wrap">
  <div id="main">
@@ -73,7 +94,7 @@ html,body{height:auto;overflow:auto}
   <div id="lay"><button id="lq" class="on">地震</button><button id="lp" class="on">プレートの境目</button><button id="lf">活断層</button><button id="lb" class="on" title="光って知らせる点滅を、止める／動かす">点滅</button></div>
   <div id="msg">読み込み中…</div>
  </div>
- <div id="panel">
+ <div id="panel"><a href="../shake/" style="display:block;text-align:center;padding:11px 12px;border-radius:10px;background:#3a1f24;border:1px solid #e2373b;color:#fff;font-weight:bold;text-decoration:none">▶ 地震の揺れを動画で見る（防災科研の観測記録から）</a>
   <div class="rowb" id="scope"><span class="lab">見る範囲（まず地球全体、つぎに日本）</span></div>
   <div class="rowb" id="tabs"><span class="lab">何とのつながりを見るか</span></div>
   <div id="card"><div id="ct"></div><div id="body" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></div>
@@ -87,6 +108,7 @@ html,body{height:auto;overflow:auto}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+const LWM=matchMedia("(max-width:759px), (max-height:500px)").matches?0.55:1;   /* MOBILE-QUAKE4-20261206 横にした携帯も細く */   // MOBILE-QUAKE-20261206 携帯の幅では線を細く（地図が隠れないように）
 const S=window.QG,GEO=window.EARTH_GEO||{plates:[],faults:[]};
 const DC=[[30,"#ff5a4d","0〜30km（浅い）"],[70,"#ff9f40","30〜70km"],[150,"#ffe14d","70〜150km"],[300,"#5ad16a","150〜300km"],[9999,"#5b93ff","300kmより深い"]];
 const PC={s:["#ff5ad2","沈み込む境界（海溝）"],r:["#35e0ff","広がる境界（海嶺）"],t:["#b6ff5a","すれ違う境界"],c:["#9aa3b5","その他の境界"]};
@@ -112,7 +134,7 @@ function draw(){
   if(moving)return;size();cx.clearRect(0,0,W,H);
   const z=map.getZoom();
   if($("lf").classList.contains("on")){cx.lineWidth=z<5?0.6:1.1;lines(GEO.faults,2,()=>{cx.strokeStyle="rgba(255,190,90,.75)"})}
-  if($("lp").classList.contains("on")){lines(GEO.plates,1,p=>{cx.strokeStyle=PC[p[0]][0];cx.lineWidth=p[0]==="s"?2.6:1.6})}
+  if($("lp").classList.contains("on")){lines(GEO.plates,1,p=>{cx.strokeStyle=PC[p[0]][0];cx.lineWidth=(p[0]==="s"?2.6:1.6)*LWM})}
   if($("lq").classList.contains("on")){
     const P=S.scopes[scope].pts,mm=S.scopes[scope].minmag,k=1+Math.max(0,z-(scope==="world"?2.5:5))*0.28;let last=-1;
     cx.globalAlpha=.8;
@@ -141,7 +163,7 @@ function drawHL(){
   hx.clearRect(0,0,W,H);if(moving)return;
   const F=hlPlan(),f=F[pick!==null&&pick<F.length?pick:step%F.length],z=map.getZoom();
   hx.lineCap="round";hx.lineJoin="round";
-  const glow=(list,first,ok,col,w)=>{for(const ps of [[w*2.6,.28],[w,1]]){hx.globalAlpha=ps[1];hx.lineWidth=ps[0];
+  const glow=(list,first,ok,col,w)=>{w*=LWM;for(const ps of [[w*(LWM<1?1.8:2.6),.28],[w,1]]){hx.globalAlpha=ps[1];hx.lineWidth=ps[0];
     for(const p of list){if(!ok(p))continue;hx.strokeStyle=col(p);hx.beginPath();let prev=null;
       for(let i=first;i<p.length;i+=2){const lo=nx(p[i]);const q=PX(lo,p[i+1]);if(prev===null||Math.abs(lo-prev)>180)hx.moveTo(q.x,q.y);else hx.lineTo(q.x,q.y);prev=lo}
       hx.stroke()}}hx.globalAlpha=1};
@@ -221,4 +243,4 @@ $("msg").style.display="none";size();setScope(Q.get("scope")==="japan"?"japan":"
 </script>
 </body></html>
 
-<!-- build 202612030654 -->
+<!-- build 202612061831 -->
