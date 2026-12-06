@@ -120,3 +120,30 @@ ol.tl .tx{flex:1;min-width:0}
  .msgbtn{width:100%;text-align:center}
 }
 .forest-floor .nb{display:inline-block}
+/* 絵の入れ物（2026-12-07）：絵が届くまでは大きな絵文字、届いたら絵に自動で変わる */
+.tiles{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.tile{padding:0;overflow:hidden;gap:0;min-height:0;align-items:stretch;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.tpic{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 45%,#1c2a33),#131c24 75%)}
+.tpic .em{font-size:60px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.tpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .tl{display:flex;flex-direction:column;gap:1px;padding:9px 12px 11px}
+.tiles.th .tpic .em{font-size:46px}
+.tiles.th .tile b{font-size:15.5px}
+figure.art{margin:12px 0 14px;border-radius:16px;overflow:hidden;background:#131c24}
+figure.art img{display:block;width:100%;height:100%;object-fit:cover}
+figure.art.banner{aspect-ratio:16/5}
+figure.art.cover{aspect-ratio:12/5}
+figure.art.tban{aspect-ratio:16/6}
+figure.art.rest{max-width:560px;aspect-ratio:4/3;margin:18px auto}
+.sec.kid figure.art.scene{float:right;width:min(42%,360px);aspect-ratio:4/3;margin:0 0 10px 16px}
+.sec.kid::after{content:"";display:block;clear:both}
+.crumb figure.art.cthumb{float:left;width:96px;aspect-ratio:4/3;margin:0 12px 4px 0;border-radius:10px}
+.crumb::after{content:"";display:block;clear:both}
+@media (max-width:640px){
+ .tiles{grid-template-columns:repeat(2,1fr);gap:10px}
+ .tpic .em{font-size:50px}.tiles.th .tpic .em{font-size:40px}
+ .sec.kid figure.art.scene{float:none;width:100%;margin:0 0 12px}
+ figure.art.banner{aspect-ratio:16/7}figure.art.cover{aspect-ratio:16/8}
+}
+@media print{figure.art,.tpic img{display:none}}

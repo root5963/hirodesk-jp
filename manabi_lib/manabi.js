@@ -25,6 +25,9 @@
     var b = document.querySelectorAll(".mode button"); for (var i = 0; i < b.length; i++) b[i].classList.toggle("on", (b[i].dataset.k === "1") === kid);
   }
   function modeBox() { return '<div class="mode" role="group" aria-label="見かたをえらぶ"><button type="button" class="kid" data-k="1">やさしく（小・中学生）</button><button type="button" data-k="0">高校生</button></div>'; }
+  var ART = "../manabi_lib/art/";
+  function pic(path, cls) { return '<figure class="art ' + (cls || "") + '"><img src="' + ART + path + '" alt="" loading="lazy" onerror="this.parentNode.remove()"></figure>'; }
+  function tpic(path, icon) { return '<span class="tpic"><span class="em" aria-hidden="true">' + icon + '</span><img src="' + ART + path + '" alt="" loading="lazy" onerror="this.remove()"></span>'; }
   function top(sub) {
     return '<header><a class="home" href="#">🌳 ' + esc(CFG.title) + '</a>' + (sub ? '<span class="hsub">' + sub + '</span>' : "") + '</header>' +
       '<div class="bar">' + modeBox() + '<input class="search" id="q" type="search" placeholder="全教科をことばで探す"></div>';
@@ -39,18 +42,18 @@
   function render(html, title) { app.innerHTML = html + foot(); wire(); math(app); document.title = (title ? title + "｜" : "") + CFG.title + "｜HiroDesk"; window.scrollTo(0, 0); }
 
   function home() {
-    var all = units(), s = '<section class="forest"><img class="forest-img" src="../manabi_lib/forest.svg?v=1" alt="" aria-hidden="true">' +
+    var all = units(), s = '<section class="forest"><img class="forest-img" src="' + ART + 'hero/manabi_hero.jpg" alt="" aria-hidden="true" onerror="this.onerror=null;this.src=\'../manabi_lib/forest.svg?v=1\'">' +
       '<div class="forest-txt"><h1>' + esc(CFG.title) + '</h1><p class="forest-sub">小学生から高校生まで、わかりやすく作っています。</p></div></section>' +
       '<div class="forest-floor"><p><span class="nb">わからないところ・むずかしいところがあれば、もっとやさしいページを作ります。</span><span class="nb">どしどしメッセージをください。そのつど更新していきます。</span></p>' +
       '<a class="btn msgbtn" href="../contact/">✉️ メッセージを送る</a></div><p class="lead">' + CFG.lead + '</p>' +
       '<div class="bar">' + modeBox() + '<input class="search" id="q" type="search" placeholder="全教科をことばで探す"><button class="btn" id="rnd" type="button">🎲 ランダムに1問</button></div>';
     s += '<h2 class="sh">📚 教科から</h2><div class="tiles">' + CFG.subjects.map(function (x) {
       var n = 0; x.courses.forEach(function (c) { n += (DATA[c.id] || []).length; });
-      return '<a class="tile" href="#s=' + x.id + '" style="--c:' + x.color + '"><span class="ic">' + x.icon + '</span><b>' + esc(x.name) + '</b><small>' + (n ? n + " 単元" : "じゅんび中") + '</small></a>';
+      return '<a class="tile" href="#s=' + x.id + '" style="--c:' + x.color + '">' + tpic("subjects/subj_" + x.id + ".jpg", x.icon) + '<span class="tl"><b>' + esc(x.name) + '</b><small>' + (n ? n + " 単元" : "じゅんび中") + '</small></span></a>';
     }).join("") + '</div>';
-    s += '<h2 class="sh">🧭 テーマから（教科をまたいで）</h2><div class="chips wrap">' + CFG.themes.map(function (t) {
+    s += '<h2 class="sh">🧭 テーマから（教科をまたいで）</h2><div class="tiles th">' + CFG.themes.map(function (t) {
       var n = all.filter(function (u) { return (u.tags || []).indexOf(t.id) >= 0; }).length;
-      return '<a class="chip" href="#t=' + t.id + '">' + t.icon + " " + esc(t.name) + (n ? '<small>' + n + '</small>' : "") + '</a>';
+      return '<a class="tile" href="#t=' + t.id + '" style="--c:#5f9f7a">' + tpic("themes/theme_" + t.id + ".jpg", t.icon) + '<span class="tl"><b>' + esc(t.name) + '</b><small>' + (n ? n + " 単元" : "じゅんび中") + '</small></span></a>';
     }).join("") + '</div>';
     s += '<h2 class="sh">🕰 年表から</h2><p class="note">日本史・世界史・科学の発見を1本の年表に。同じころ、世界で何が起きていた？</p><a class="btn" href="#y">年表を開く</a>';
     var rec = lsGet(KEY + "_recent", []).map(function (id) { var f = findUnit(id); return f && f.u; }).filter(Boolean);
@@ -61,15 +64,15 @@
     var x = subj(sid); if (!x) return home();
     cid = cid && CMAP[cid] ? cid : lsGet(KEY + "_c_" + sid, x.courses[0].id); if (!CMAP[cid] || CMAP[cid].subject !== x) cid = x.courses[0].id;
     lsSet(KEY + "_c_" + sid, cid);
-    var c = CMAP[cid], s = top(x.icon + " " + esc(x.name));
+    var c = CMAP[cid], s = top(x.icon + " " + esc(x.name)) + pic("banners/banner_" + sid + ".jpg", "banner");
     s += '<div class="chips">' + x.courses.map(function (k) { return '<a class="chip' + (k.id === cid ? " on" : "") + '" href="#s=' + sid + '&c=' + k.id + '">' + esc(k.name) + '<small>' + esc(k.grade || "") + '</small></a>'; }).join("") + '</div>';
-    s += '<div class="crumb">' + esc(c.name) + (c.about ? "　" + esc(c.about) : "") + '</div>' + grid(DATA[cid] || []);
+    s += '<div class="crumb">' + (x.courses.length > 1 ? pic("courses/course_" + cid + ".jpg", "cthumb") : "") + esc(c.name) + (c.about ? "　" + esc(c.about) : "") + '</div>' + grid(DATA[cid] || []);
     if ((DATA[cid] || []).some(function (u) { return u.practice; })) s += '<div class="bar"><button class="btn" id="rnd" type="button" data-c="' + cid + '">🎲 ' + esc(c.name) + 'からランダムに1問</button></div>';
     render(s, c.name + "｜" + x.name);
   }
   function themeView(tid) {
     var t = theme(tid); if (!t) return home();
-    var s = top("🧭 テーマ：" + t.icon + " " + esc(t.name)) + '<p class="note">' + (t.about || "") + '</p>';
+    var s = top("🧭 テーマ：" + t.icon + " " + esc(t.name)) + pic("themes/theme_" + tid + ".jpg", "tban") + '<p class="note">' + (t.about || "") + '</p>';
     var all = units().filter(function (u) { return (u.tags || []).indexOf(tid) >= 0; });
     CFG.subjects.forEach(function (x) {
       var l = all.filter(function (u) { return CMAP[u.course].subject === x; });
@@ -82,7 +85,7 @@
     var ev = [];
     units().forEach(function (u) { (u.timeline || []).forEach(function (e) { ev.push({ y: e[0], t: e[1], u: u }); }); });
     ev.sort(function (a, b) { return a.y - b.y; });
-    var f = lsGet(KEY + "_tlf", ""), s = top("🕰 年表（日本史・世界史・科学）");
+    var f = lsGet(KEY + "_tlf", ""), s = top("🕰 年表（日本史・世界史・科学）"); s += pic("hero/timeline.jpg", "banner");
     s += '<div class="chips"><button class="chip' + (!f ? " on" : "") + '" data-tlf="">ぜんぶ</button>' + CFG.subjects.filter(function (x) { return x.timeline; }).map(function (x) {
       return '<button class="chip' + (f === x.id ? " on" : "") + '" data-tlf="' + x.id + '">' + x.icon + " " + esc(x.name) + '</button>';
     }).join("") + '</div>';
@@ -122,9 +125,9 @@
   function unit(uid) {
     var f = findUnit(uid), u = f.u, c = CMAP[f.c], x = c.subject, list = DATA[f.c];
     var rec = lsGet(KEY + "_recent", []).filter(function (z) { return z !== uid; }); rec.unshift(uid); lsSet(KEY + "_recent", rec.slice(0, 12));
-    var s = top('<a href="#s=' + x.id + '&c=' + c.id + '">' + x.icon + " " + esc(x.name) + " ＞ " + esc(c.name) + '</a>') + '<article class="unit"><div class="no">' + esc(u.no || "") + '</div><h2>' + esc(u.title) + '</h2>';
+    var s = top('<a href="#s=' + x.id + '&c=' + c.id + '">' + x.icon + " " + esc(x.name) + " ＞ " + esc(c.name) + '</a>') + '<article class="unit"><div class="no">' + esc(u.no || "") + '</div><h2>' + esc(u.title) + '</h2>' + pic("units/" + x.id + "/" + u.id + "_cover.jpg", "cover");
     if (u.tags && u.tags.length) s += '<div class="tags">' + u.tags.map(function (t) { var th = theme(t); return th ? '<a class="tag" href="#t=' + t + '">' + th.icon + " " + esc(th.name) + '</a>' : ""; }).join("") + '</div>';
-    if (u.kidsLong || u.kids) s += '<section class="sec kid"><h3>🌱 やさしく言うと</h3><div>' + (u.kidsLong || u.kids) + '</div></section>';
+    if (u.kidsLong || u.kids) s += '<section class="sec kid">' + pic("units/" + x.id + "/" + u.id + "_scene.jpg", "scene") + '<h3>🌱 やさしく言うと</h3><div>' + (u.kidsLong || u.kids) + '</div></section>';
     if (u.toy && window.TOYS && window.TOYS[u.toy]) s += '<section class="toy" id="toy"></section>';
     if (u.points) s += '<section class="sec"><h3>📌 ここが大事</h3><ul>' + u.points.map(function (z) { return "<li>" + z + "</li>"; }).join("") + '</ul></section>';
     if (u.form) s += '<section class="sec"><h3>🧩 形</h3>' + u.form + '</section>';
@@ -135,6 +138,7 @@
       return '<div class="ex"><div class="en">' + esc(z[0]) + '<button class="say" type="button" data-lang="' + lang + '" data-say="' + esc(z[0]) + '" aria-label="読み上げ">🔊</button></div><div class="ja">' + esc(z[1]) + '</div>' + (z[2] ? '<div class="note">' + z[2] + '</div>' : "") + '</div>';
     }).join("") + '</section>';
     if (u.timeline) s += '<section class="sec"><h3>🕰 年表</h3><ul class="mini-tl">' + u.timeline.map(function (e) { return '<li><b>' + (e[0] < 0 ? "前" + (-e[0]) : e[0]) + '</b>　' + e[1] + '</li>'; }).join("") + '</ul><a href="#y">全教科の年表で見る →</a></section>';
+    s += pic("units/" + x.id + "/" + u.id + "_use.jpg", "rest");
     if (u.examples) s += '<section class="sec"><h3>✏️ 例題</h3>' + u.examples.map(function (e, i) { return exBlock(u, e, i, "e"); }).join("") + '</section>';
     if (u.practice) s += '<section class="sec"><h3>📝 練習問題</h3><p class="note kidonly">★の問題から、ちょうせんしてみよう。</p>' + u.practice.map(function (e, i) { return exBlock(u, e, i, "p"); }).join("") + '</section>';
     var pre = (HINTS[u.id] && HINTS[u.id].pre) || u.pre;
