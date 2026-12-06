@@ -120,8 +120,9 @@
     if (u.form) s += '<section class="sec"><h3>🧩 形</h3>' + u.form + '</section>';
     if (u.body) s += '<section class="sec"><h3>📖 くわしく</h3>' + u.body + '</section>';
     if (u.steps) s += '<section class="sec hs"><h3>🛠 解き方の型</h3><ol>' + u.steps.map(function (z) { return "<li>" + z + "</li>"; }).join("") + '</ol></section>';
-    if (u.sentences) s += '<section class="sec"><h3>💬 例文（🔊で読み上げ）</h3>' + u.sentences.map(function (z) {
-      return '<div class="ex"><div class="en">' + esc(z[0]) + '<button class="say" type="button" data-say="' + esc(z[0]) + '" aria-label="読み上げ">🔊</button></div><div class="ja">' + esc(z[1]) + '</div>' + (z[2] ? '<div class="note">' + z[2] + '</div>' : "") + '</div>';
+    var lang = x.id === "jpn" ? "ja-JP" : "en-US";
+    if (u.sentences) s += '<section class="sec"><h3>' + (x.id === "jpn" ? "📜 原文と訳（🔊で読み上げ）" : "💬 例文（🔊で読み上げ）") + '</h3>' + u.sentences.map(function (z) {
+      return '<div class="ex"><div class="en">' + esc(z[0]) + '<button class="say" type="button" data-lang="' + lang + '" data-say="' + esc(z[0]) + '" aria-label="読み上げ">🔊</button></div><div class="ja">' + esc(z[1]) + '</div>' + (z[2] ? '<div class="note">' + z[2] + '</div>' : "") + '</div>';
     }).join("") + '</section>';
     if (u.timeline) s += '<section class="sec"><h3>🕰 年表</h3><ul class="mini-tl">' + u.timeline.map(function (e) { return '<li><b>' + (e[0] < 0 ? "前" + (-e[0]) : e[0]) + '</b>　' + e[1] + '</li>'; }).join("") + '</ul><a href="#y">全教科の年表で見る →</a></section>';
     if (u.examples) s += '<section class="sec"><h3>✏️ 例題</h3>' + u.examples.map(function (e, i) { return exBlock(u, e, i, "e"); }).join("") + '</section>';

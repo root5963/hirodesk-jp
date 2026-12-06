@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>まなびの森｜高校の全教科（数学・英語・国語・歴史・地理・理科）をやさしく｜HiroDesk</title>
-<meta name="description" content="高校で習う全教科を1つにまとめた無料の学習ページ。数学I・Aから英文法まで、要点・解き方・例題・練習問題（答えつき）。小学生・中学生向けのやさしい説明と、さわって遊べるグラフもあります。">
+<title>まなびの森｜高校の全教科をやさしく（数学・英語・国語・日本史・世界史・地理・公共・物理・化学・生物・地学・情報）｜HiroDesk</title>
+<meta name="description" content="高校で習う全教科を1つにまとめた無料の学習ページ。単元ごとに要点・解き方・例題・練習問題（答えつき）。テーマや年表から教科をまたいで学べます。小学生・中学生向けのやさしい説明と、さわって遊べるグラフもあります。">
 <link rel="canonical" href="https://hirodesk.jp/manabi/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HiroDesk">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="まなびの森｜高校の全教科（数学・英語・国語・歴史・地理・理科）をやさしく｜HiroDesk">
-<meta property="og:description" content="高校で習う全教科を1つにまとめた無料の学習ページ。数学I・Aから英文法まで、要点・解き方・例題・練習問題（答えつき）。小学生・中学生向けのやさしい説明と、さわって遊べるグラフもあります。">
+<meta property="og:title" content="まなびの森｜高校の全教科をやさしく（数学・英語・国語・日本史・世界史・地理・公共・物理・化学・生物・地学・情報）｜HiroDesk">
+<meta property="og:description" content="高校で習う全教科を1つにまとめた無料の学習ページ。単元ごとに要点・解き方・例題・練習問題（答えつき）。テーマや年表から教科をまたいで学べます。小学生・中学生向けのやさしい説明と、さわって遊べるグラフもあります。">
 <meta property="og:url" content="https://hirodesk.jp/manabi/">
 <meta property="og:image" content="https://hirodesk.jp/img/head_light.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,36 +20,37 @@
 <main id="app"><p class="empty">読み込み中…</p></main>
 <script>
 window.MANABI = {
- title: "まなびの森", v: 1,
+ title: "まなびの森", v: 2,
  lead: "高校で習うことを、全教科まとめて1つの森にしました。教科から、テーマから、年表から、好きな入口で歩いてみてください。小学生・中学生は「やさしく」を押すと、やさしい説明とさわって遊べる道具が中心になります。",
  subjects: [
   { id: "math", name: "数学", icon: "📐", color: "#4f8cff", courses: [
     { id: "m1", name: "数学I", grade: "高1", file: "data/m1.js", about: "数と式・集合と命題・2次関数・図形と計量・データの分析" },
-    { id: "ma", name: "数学A", grade: "高1", about: "場合の数と確率・図形の性質・整数の性質" },
-    { id: "m2", name: "数学II", grade: "高2", about: "いろいろな式・図形と方程式・指数関数と対数関数・三角関数・微分と積分" },
+    { id: "ma", name: "数学A", grade: "高1", file: "data/ma.js", about: "場合の数と確率・図形の性質・整数の性質" },
+    { id: "m2", name: "数学II", grade: "高2", file: "data/m2.js", about: "いろいろな式・図形と方程式・指数関数と対数関数・三角関数・微分と積分" },
     { id: "mb", name: "数学B", grade: "高2", about: "数列・統計的な推測" },
     { id: "m3", name: "数学III", grade: "高3", about: "極限・微分法・積分法" },
     { id: "mc", name: "数学C", grade: "高2〜3", about: "ベクトル・平面上の曲線と複素数平面" } ] },
   { id: "eng", name: "英語", icon: "🔤", color: "#3fbf9f", courses: [
     { id: "eg", name: "文法", grade: "高1〜3", file: "data/eg.js", about: "文の形・時制・完了形・助動詞・受け身・不定詞・動名詞・分詞・関係詞・比較・仮定法・話法" },
-    { id: "er", name: "読む", grade: "高1〜3", about: "長い英文の読み方・段落のつかみ方" },
+    { id: "er", name: "読む", grade: "高1〜3", file: "data/en.js", about: "長い英文の読み方・段落のつかみ方" },
     { id: "ew", name: "書く・話す", grade: "高1〜3", about: "英作文の型・意見の言い方" },
     { id: "ev", name: "単語", grade: "高1〜3", about: "覚え方・語源（パーツ）で広げる" } ] },
   { id: "jpn", name: "国語", icon: "📜", color: "#e0a050", courses: [
-    { id: "jg", name: "現代文の読み方", grade: "高1〜3" }, { id: "jk", name: "古文", grade: "高1〜3" }, { id: "jc", name: "漢文", grade: "高1〜3" }, { id: "jw", name: "書く力", grade: "高1〜3" } ] },
-  { id: "jh", name: "日本史", icon: "🏯", color: "#e06a6a", timeline: true, courses: [ { id: "jh1", name: "日本史探究", grade: "高2〜3" } ] },
-  { id: "wh", name: "世界史", icon: "🌍", color: "#c58af0", timeline: true, courses: [ { id: "wh1", name: "世界史探究", grade: "高2〜3" }, { id: "hs1", name: "歴史総合", grade: "高1" } ] },
-  { id: "geo", name: "地理", icon: "🗺", color: "#5fbf6a", courses: [ { id: "g1", name: "地理総合", grade: "高1" }, { id: "g2", name: "地理探究", grade: "高2〜3" } ] },
-  { id: "civ", name: "公共・政治経済", icon: "⚖️", color: "#d0b04a", courses: [ { id: "c1", name: "公共", grade: "高1" }, { id: "c2", name: "政治・経済", grade: "高2〜3" }, { id: "c3", name: "倫理", grade: "高2〜3" } ] },
-  { id: "phy", name: "物理", icon: "⚛️", color: "#58b8e8", timeline: true, courses: [ { id: "p1", name: "物理基礎・物理", grade: "高1〜3" } ] },
-  { id: "chem", name: "化学", icon: "🧪", color: "#f08a5d", timeline: true, courses: [ { id: "k1", name: "化学基礎・化学", grade: "高1〜3" } ] },
-  { id: "bio", name: "生物", icon: "🧬", color: "#7ad07a", timeline: true, courses: [ { id: "b1", name: "生物基礎・生物", grade: "高1〜3" } ] },
+    { id: "jg", name: "現代文・書く力", grade: "高1〜3", file: "data/jp.js" }, { id: "jk", name: "古文", grade: "高1〜3" }, { id: "jc", name: "漢文", grade: "高1〜3" } ] },
+  { id: "jh", name: "日本史", icon: "🏯", color: "#e06a6a", timeline: true, courses: [ { id: "jh1", name: "日本史探究", grade: "高2〜3", file: "data/jh1.js" } ] },
+  { id: "wh", name: "世界史", icon: "🌍", color: "#c58af0", timeline: true, courses: [ { id: "wh1", name: "世界史探究・歴史総合", grade: "高1〜3", file: "data/wh1.js" } ] },
+  { id: "geo", name: "地理", icon: "🗺", color: "#5fbf6a", courses: [ { id: "g1", name: "地理総合・地理探究", grade: "高1〜3", file: "data/g1.js" } ] },
+  { id: "civ", name: "公共・政治経済", icon: "⚖️", color: "#d0b04a", courses: [ { id: "c1", name: "公共・政治経済・倫理", grade: "高1〜3" } ] },
+  { id: "phy", name: "物理", icon: "⚛️", color: "#58b8e8", timeline: true, courses: [ { id: "p1", name: "物理基礎・物理", grade: "高1〜3", file: "data/p1.js" } ] },
+  { id: "chem", name: "化学", icon: "🧪", color: "#f08a5d", timeline: true, courses: [ { id: "k1", name: "化学基礎・化学", grade: "高1〜3", file: "data/k1.js" } ] },
+  { id: "bio", name: "生物", icon: "🧬", color: "#7ad07a", timeline: true, courses: [ { id: "b1", name: "生物基礎・生物", grade: "高1〜3", file: "data/b1.js" } ] },
   { id: "earth", name: "地学", icon: "🌋", color: "#b0906a", timeline: true, courses: [ { id: "e1", name: "地学基礎・地学", grade: "高1〜3" } ] },
   { id: "info", name: "情報", icon: "💻", color: "#8a9bff", courses: [ { id: "i1", name: "情報I・II", grade: "高1〜3" } ] }
  ],
  themes: [
   { id: "number", name: "数とかたち", icon: "🔢", about: "数・式・図形。ほかの教科の「ものさし」になる考え方。" },
   { id: "lang", name: "ことば", icon: "💬", about: "日本語・英語・古文・漢文、そして数学や論理の「ことばのきまり」。" },
+  { id: "food", name: "食べもの", icon: "🍙", about: "米づくり・農業・栄養・食料問題。" },
   { id: "water", name: "水", icon: "💧", about: "水は化学でも、生物でも、地理でも、歴史でも主役になります。" },
   { id: "energy", name: "エネルギー", icon: "⚡", about: "力・熱・電気、そして資源と社会。" },
   { id: "space", name: "宇宙と地球", icon: "🪐", about: "星・惑星・地球のなりたち。" },
