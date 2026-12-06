@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="../pub/pub_nav.js?v=202612062213"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>都道府県くらべ（統計）</title>
+<style>
+:root{--bg:#0f1418;--card:#18212a;--card2:#1f2b36;--line:#2a3742;--tx:#e6edf3;--sub:#a9b8c6;--ac:#ffd36b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Yu Gothic UI","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1300px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 64px) max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{margin:0;font-size:26px;color:var(--ac)}
+.lead{margin:4px 0 12px;color:var(--sub);font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.seg button{border:1px solid #33467a;background:#1f2b4d;border-radius:11px;padding:8px 13px;min-height:44px;font-weight:700}
+.seg button[aria-pressed=true]{background:#3a5bb0;border-color:#7c9bea;color:#fff}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 12px}
+.pick label{color:var(--sub);font-size:14px}
+select{min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);padding:6px 12px}
+#head{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:14px}
+#head b{font-size:20px}
+#head .big{font-size:30px;font-weight:800;color:var(--ac);margin:4px 0}
+#head .s{color:var(--sub);font-size:13.5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:17px}
+#tiles{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}
+.t{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font-size:clamp(8px,1.1vw,12px);font-weight:700;color:#0b1020;cursor:pointer;border:2px solid transparent;padding:0;line-height:1.05;text-align:center;overflow:hidden}
+.t.me{border-color:#fff;box-shadow:0 0 0 2px var(--ac)}
+.scale{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--sub)}
+.scale i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#2b4d7a,#4f8fc0,#9fd3a0,#f0d070,#ff8a5c)}
+#rank{max-height:620px;overflow:auto;-webkit-overflow-scrolling:touch}
+.r{display:grid;grid-template-columns:30px 76px 1fr;gap:6px;align-items:center;padding:3px 0;font-size:13.5px}
+.r.me{background:#2a3550;border-radius:8px}
+.r .n{color:var(--sub);text-align:right}
+.r .bar{position:relative;height:18px}
+.r .bar div{position:absolute;left:0;top:3px;height:12px;border-radius:4px;background:#4f8fc0}
+.r.me .bar div{background:var(--ac)}
+.r .bar span{position:absolute;right:0;top:0;font-size:12.5px;white-space:nowrap;background:var(--card);padding-left:4px}
+.r.me .bar span{background:#2a3550}
+#trend svg{width:100%;height:auto;display:block}
+#credit{font-size:12px;color:#8fa0c6;line-height:1.75;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+#credit a{color:#9fd3ff}
+@media (max-width:860px){.grid{grid-template-columns:1fr}#rank{max-height:none}h1{font-size:21px}#head .big{font-size:24px}}
+</style></head><body>
+<div class="wrap">
+ <h1>都道府県くらべ</h1>
+ <p class="lead">国の統計（統計ダッシュボード）の数字で、47都道府県をくらべます。地図の四角は1つが1つの都道府県です。</p>
+ <div class="seg" id="ind" role="group" aria-label="くらべるもの"></div>
+ <div class="pick"><label for="sel">わたしの都道府県</label><select id="sel"></select><span id="msg" role="status" aria-live="polite"></span></div>
+ <div id="head"></div>
+ <div class="grid">
+  <div>
+   <div class="card"><h2>日本の地図（色が濃い順に大きい）</h2><div id="tiles" aria-label="都道府県のタイル地図"></div><div class="scale"><span>小さい</span><i></i><span>大きい</span></div></div>
+   <div class="card" style="margin-top:14px"><h2 id="trendT">うつりかわり</h2><div id="trend"></div></div>
+  </div>
+  <div class="card"><h2 id="rankT">順位</h2><div id="rank"></div></div>
+ </div>
+ <div id="credit">このサービスは、統計ダッシュボードのAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。<br>出典：<a href="https://dashboard.e-stat.go.jp/" target="_blank" rel="noopener">統計ダッシュボード（総務省統計局）</a>。数字をもとに、このページで順位・色分け・グラフを作っています（加工して作成）。いちばん新しい年の数字を出しています。統計によって年がちがいます。</div>
+</div>
+<script src="pref.js"></script>
+<script>
+"use strict";
+(function(){
+const $=id=>document.getElementById(id);
+const API="https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=JP&RegionalRank=3&MetaGetFlg=Y&IndicatorCode=";
+// くらべるもの（系列コード, 周期 3=年 4=年度, 見出し, ひとこと）
+const IND=[
+ ["0201010000000010000","3","人口","住んでいる人の数"],["0201010000000030010","3","人口の増え方","1年で何%増えたか（－は減った）"],
+ ["0203010010000020010","3","子どもの生まれ方","合計特殊出生率（1人の女性が一生に産む子どもの数のめやす）"],["0203070000000020010","3","結婚","人口1000人あたりの結婚の数"],
+ ["0705100400020110010","4","1人あたりの所得","1人当たり県民所得（2015年基準）"],["0102010000000010010","3","平均気温","1年の平均の気温（県庁所在地など）"],
+ ["0102020300000010010","3","雨の量","1年に降った雨や雪の量"],["0101010200000010030","3","森の広さ","森林の面積"],
+ ["1505020000000010000","3","病院の数","病院の数"],["1201010800000010000","3","大学の数","大学の数"],
+ ["1001040101000010010","3","乗用車の数","持っている乗用車の数"],["0701010000000010000","3","事業所の数","会社やお店などの事業所の数"]];
+// タイル地図の並び（列, 行）13×11
+const POS={"北海道":[12,0],"青森県":[11,2],"秋田県":[10,3],"岩手県":[11,3],"山形県":[10,4],"宮城県":[11,4],"新潟県":[9,4],"福島県":[11,5],
+ "石川県":[7,4],"富山県":[8,4],"群馬県":[9,5],"栃木県":[10,5],"茨城県":[11,6],"福井県":[7,5],"長野県":[8,5],"埼玉県":[9,6],"東京都":[10,6],"千葉県":[11,7],
+ "岐阜県":[7,6],"山梨県":[8,6],"神奈川県":[10,7],"静岡県":[9,7],"愛知県":[8,7],"滋賀県":[6,6],"京都府":[5,6],"三重県":[7,7],"奈良県":[6,7],"大阪府":[5,7],"和歌山県":[6,8],"兵庫県":[4,6],
+ "鳥取県":[3,6],"岡山県":[3,7],"島根県":[2,6],"広島県":[2,7],"山口県":[1,7],"香川県":[4,8],"徳島県":[4,9],"愛媛県":[3,8],"高知県":[3,9],
+ "福岡県":[0,8],"大分県":[1,8],"佐賀県":[0,9],"熊本県":[1,9],"宮崎県":[1,10],"長崎県":[-1,9],"鹿児島県":[0,10],"沖縄県":[-1,10]};
+let me=HD_PICK_PREF(),ind=0,DATA=null;
+try{const v=+localStorage.getItem("hd_toukei_ind");if(v>=0&&v<IND.length)ind=v}catch(e){}
+HD_FILL_PREFS($("sel"),me);$("sel").onchange=()=>{me=$("sel").value;HD_SAVE_PREF(me);paint()};
+IND.forEach((x,i)=>{const b=document.createElement("button");b.type="button";b.textContent=x[2];b.title=x[3];b.onclick=()=>{ind=i;try{localStorage.setItem("hd_toukei_ind",i)}catch(e){}load()};$("ind").appendChild(b)});
+const SHORT=n=>n.replace(/[都府県]$/,"").replace("北海道","北海道");
+function col(t){const st=[[43,77,122],[79,143,192],[159,211,160],[240,208,112],[255,138,92]];const x=Math.max(0,Math.min(1,t))*(st.length-1),i=Math.min(st.length-2,Math.floor(x)),f=x-i;const c=st[i].map((v,k)=>Math.round(v+(st[i+1][k]-v)*f));return `rgb(${c})`}
+function fmt(v,u){if(v==null)return"—";const a=Math.abs(v);let s=a>=1e4?Math.round(v).toLocaleString("ja-JP"):(Math.round(v*100)/100).toLocaleString("ja-JP");return s+(u?" "+u:"")}
+function load(){
+ [...$("ind").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===ind?"true":"false"));
+ const x=IND[ind];$("msg").textContent="読み込み中…";
+ fetch(API+x[0]+"&Cycle="+x[1]).then(r=>r.json()).then(j=>{
+  const st=j.GET_STATS.STATISTICAL_DATA,cls=st.CLASS_INF.CLASS_OBJ;const find=id=>[].concat((cls.find(c=>c["@id"]===id)||{}).CLASS||[]);
+  const regs={};find("regionCode").forEach(c=>regs[c["@code"]]=c["@name"]);
+  const units={};find("unit").forEach(c=>units[c["@code"]]=c["@name"]||c["$"]);
+  const times={};find("time").forEach(c=>times[c["@code"]]=c["@name"]);
+  const by={};let unit="";
+  [].concat(st.DATA_INF.DATA_OBJ||[]).forEach(o=>{const v=o.VALUE;if(v["$"]===""||v["$"]==null)return;const n=regs[v["@regionCode"]];if(!n)return;unit=units[v["@unit"]]||unit;(by[v["@time"]]=by[v["@time"]]||{})[n]=+v["$"]});
+  const keys=Object.keys(by).sort();const latest=[...keys].reverse().find(k=>Object.keys(by[k]).length>=40);
+  if(!latest)throw 0;
+  DATA={x,unit,by,keys,latest,tname:times[latest]||latest};$("msg").textContent="";paint();
+ }).catch(()=>{$("msg").textContent="統計ダッシュボードにつながりませんでした。少し待ってから、もう一度押してください。"});
+}
+function paint(){
+ if(!DATA)return;const {x,unit,by,keys,latest,tname}=DATA,cur=by[latest];
+ const list=Object.keys(cur).map(n=>[n,cur[n]]).sort((a,b)=>b[1]-a[1]);
+ const vals=list.map(a=>a[1]),mx=Math.max(...vals),mn=Math.min(...vals);
+ const rk=list.findIndex(a=>a[0]===me);const mv=cur[me];
+ const avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+ $("head").innerHTML=`<b>${me}の「${x[2]}」</b><div class="big">${fmt(mv,unit)}</div><div class="s">${tname}・47都道府県の中で <b style="color:#fff">${rk>=0?rk+1:"—"} 位</b>（大きい順）・平均 ${fmt(avg,unit)}<br>${x[3]}</div>`;
+ const t=$("tiles");t.innerHTML="";
+ Object.keys(POS).forEach(n=>{const p=POS[n],v=cur[n];const b=document.createElement("button");b.type="button";b.className="t"+(n===me?" me":"");b.style.gridColumn=(p[0]+2);b.style.gridRow=(p[1]+1);
+  const f=v==null?null:(mx===mn?.5:(v-mn)/(mx-mn));b.style.background=f==null?"#333":col(f);b.textContent=SHORT(n).slice(0,3);b.title=`${n}：${fmt(v,unit)}`;b.setAttribute("aria-label",`${n} ${fmt(v,unit)}`);
+  b.onclick=()=>{me=n;$("sel").value=n;HD_SAVE_PREF(n);paint()};t.appendChild(b)});
+ $("rankT").textContent=`順位（${tname}・大きい順）`;
+ $("rank").innerHTML=list.map((a,i)=>{const w=mx>0&&mn>=0?a[1]/mx*100:((a[1]-mn)/((mx-mn)||1))*100;return `<div class="r${a[0]===me?" me":""}"><span class="n">${i+1}</span><span>${a[0]}</span><span class="bar"><div style="width:${Math.max(1,w*.62).toFixed(1)}%"></div><span>${fmt(a[1],unit)}</span></span></div>`}).join("");
+ // うつりかわり（わたしの都道府県と全国の平均）
+ const ys=keys.filter(k=>by[k][me]!=null).slice(-30);$("trendT").textContent=`${me}のうつりかわり`;
+ if(ys.length<2){$("trend").innerHTML="<div style='color:var(--sub)'>くらべられる年が足りません</div>";return}
+ const W=640,H=240,L=64,R=16,T=14,Bm=34,pts=ys.map(k=>by[k][me]),avs=ys.map(k=>{const v=Object.values(by[k]);return v.reduce((a,b)=>a+b,0)/v.length});
+ const all=pts.concat(avs),lo=Math.min(...all),hi=Math.max(...all),sp=(hi-lo)||1;
+ const X=i=>L+(W-L-R)*i/(ys.length-1),Y=v=>T+(H-T-Bm)*(1-(v-lo)/sp);
+ const line=a=>a.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join("");
+ const yl=[lo,lo+sp/2,hi].map(v=>`<text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#a9b8c6">${fmt(v)}</text><line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a3742"/>`).join("");
+ const xl=[0,Math.floor((ys.length-1)/2),ys.length-1].map(i=>`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="12" fill="#a9b8c6">${(DATA.tname&&ys[i].slice(0,4))}</text>`).join("");
+ $("trend").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${me}と全国平均のうつりかわり">${yl}${xl}<path d="${line(avs)}" fill="none" stroke="#7c9bea" stroke-width="2" stroke-dasharray="5 4"/><path d="${line(pts)}" fill="none" stroke="#ffd36b" stroke-width="3"/></svg><div class="scale"><span style="color:#ffd36b">━ ${me}</span><span style="color:#7c9bea">┅ 47都道府県の平均</span><span>（単位：${unit||"—"}）</span></div>`;
+}
+load();
+})();
+</script>
+</body></html>
+
+<!-- build 202612062213 -->

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="../pub/pub_nav.js?v=202612062213"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>天気予報（気象庁の発表）</title>
+<style>
+:root{--bg:#0f1418;--card:#18212a;--card2:#1f2b36;--line:#2a3742;--tx:#e6edf3;--sub:#a9b8c6;--ac:#ffd36b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Yu Gothic UI","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit}
+a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 64px) max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{margin:0;font-size:26px;color:var(--ac)}
+.lead{margin:4px 0 12px;color:var(--sub);font-size:14px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.pick label{color:var(--sub);font-size:14px}
+select{min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);padding:6px 12px;max-width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;min-width:0}
+.card h2{margin:0 0 8px;font-size:18px}
+.card h2 small{color:var(--sub);font-weight:400;font-size:13px;margin-left:8px}
+.warn{border-color:#6b5a2a;background:#231f14}
+.warn p{margin:0 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:11px;border:1px solid #e3b25a;background:#3a3020;color:#fff3d6;text-decoration:none;font-weight:700}
+.btns a.sub{border-color:#33467a;background:#1f2b4d;color:#e6edf3}
+#gaikyo{white-space:pre-wrap;font-size:14.5px;line-height:1.85;color:#dfe6f5}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.day{display:grid;grid-template-columns:64px 52px 1fr;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0}
+.day .d{font-weight:700}
+.day .i{font-size:30px;text-align:center;line-height:1}
+.day .w{font-weight:700;overflow-wrap:anywhere}
+.day .x{grid-column:2/4;color:var(--sub);font-size:13px;overflow-wrap:anywhere}
+.pops{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pops span{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:2px 8px;font-size:13px}
+.week{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.week table{border-collapse:collapse;min-width:560px;width:100%}
+.week th,.week td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center;white-space:nowrap}
+.week th{color:var(--sub);font-weight:400;font-size:13px}
+.week td.i{font-size:26px}
+.hi{color:#ff9f80;font-weight:700}.lo{color:#8fc1ff;font-weight:700}
+.scroll-hint{color:var(--sub);font-size:12.5px;margin-top:6px}
+#credit{font-size:12px;color:#8fa0c6;line-height:1.75;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+#credit a{color:#9fd3ff}
+#msg{color:#dfe6f5}
+@media (max-width:600px){h1{font-size:21px}.day{grid-template-columns:56px 44px 1fr}}
+</style></head><body>
+<div class="wrap">
+ <h1>天気予報</h1>
+ <p class="lead">気象庁が発表した天気予報を、そのまま見やすく並べています。</p>
+ <div class="pick"><label for="sel">地域</label><select id="sel"></select><span id="msg" role="status" aria-live="polite">読み込み中…</span></div>
+
+ <div class="card warn">
+  <h2>警報・注意報、キキクル（危険度分布）</h2>
+  <p>防災のための情報は、気象庁のページでいちばん新しいものを必ず確かめてください（このページでは警報・注意報を作ったり書き換えたりしていません）。</p>
+  <div class="btns"><a id="lnkWarn" href="https://www.jma.go.jp/bosai/warning/" target="_blank" rel="noopener">気象庁の警報・注意報を見る</a><a class="sub" href="https://www.jma.go.jp/bosai/risk/" target="_blank" rel="noopener">キキクル（危険度分布）</a><a class="sub" id="lnkFc" href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">気象庁の天気予報のページ</a></div>
+ </div>
+
+ <div class="card"><h2>天気のようす（天気概況）<small id="gaiT"></small></h2><div id="gaikyo">読み込み中…</div></div>
+ <h2 style="font-size:18px;margin:18px 0 10px">きょう・あす・あさって<small id="fcT" style="color:var(--sub);font-weight:400;font-size:13px;margin-left:8px"></small></h2>
+ <div class="areas" id="areas"></div>
+ <div class="card"><h2>1週間の予報<small id="wkT"></small></h2><div class="week"><table id="week"></table></div><div class="scroll-hint">表は横に動かせます。☂の数字は雨や雪の降る確率（%）、気温は℃です。</div></div>
+
+ <div id="credit">出典：<a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">気象庁ホームページ（天気予報）</a>。気象庁が発表した予報の文章・数値を、このページで見やすく並べ直して表示しています（気象庁の予報をもとに表示用に加工。気象庁が作ったページではありません）。天気のマーク（☀☁☂❄）は、このページで付けた目印です。<br>このページで独自の予報はしていません。発表の時刻より新しい情報があることがあります。</div>
+</div>
+<script src="pref.js"></script>
+<script>
+"use strict";
+(function(){
+const $=id=>document.getElementById(id);
+const B="https://www.jma.go.jp/bosai/";
+const WD="日月火水木金土";
+const OFFICE_ALIAS={"北海道":"016000","沖縄県":"471000"};   // 北海道は石狩・空知・後志地方、沖縄は沖縄本島地方を最初に出す
+let OFF={};
+function icon(code){const c=String(code||"")[0];return {"1":"☀️","2":"☁️","3":"☂️","4":"❄️"}[c]||"・"}
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function dlab(s){const d=new Date(s);return `${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`}
+function tlab(s){const d=new Date(s);return `${d.getMonth()+1}月${d.getDate()}日 ${d.getHours()}時${d.getMinutes()?d.getMinutes()+"分":""}`}
+function clean(t){return String(t||"").replace(/　/g," ").replace(/\s+/g," ").trim()}
+fetch(B+"common/const/area.json").then(r=>r.json()).then(a=>{
+ OFF=a.offices||{};const sel=$("sel");const centers=a.centers||{};
+ Object.keys(centers).forEach(ck=>{const g=document.createElement("optgroup");g.label=centers[ck].name;(centers[ck].children||[]).forEach(oc=>{if(!OFF[oc])return;const o=document.createElement("option");o.value=oc;o.textContent=OFF[oc].name;g.appendChild(o)});sel.appendChild(g)});
+ let start=null;try{start=localStorage.getItem("hd_tenki_office")}catch(e){}
+ if(!start||!OFF[start]){const pref=HD_PICK_PREF();start=OFFICE_ALIAS[pref]||Object.keys(OFF).find(k=>OFF[k].name===pref)||"130000"}
+ sel.value=start;sel.onchange=()=>{try{localStorage.setItem("hd_tenki_office",sel.value)}catch(e){}load(sel.value)};load(start);
+}).catch(()=>{$("msg").textContent="気象庁につながりませんでした"});
+function load(code){
+ $("msg").textContent="読み込み中…";
+ $("lnkWarn").href=B+"warning/#area_type=offices&area_code="+code;$("lnkFc").href=B+"forecast/#area_type=offices&area_code="+code;
+ fetch(B+"forecast/data/overview_forecast/"+code+".json").then(r=>r.json()).then(o=>{$("gaikyo").textContent=String(o.text||"").replace(/\\n/g,"\n").replace(/\n\s*\n+/g,"\n").trim()||"（発表がありません）";$("gaiT").textContent=o.publishingOffice?`${o.publishingOffice}・${tlab(o.reportDatetime)}発表`:""}).catch(()=>{$("gaikyo").textContent="読めませんでした"});
+ fetch(B+"forecast/data/forecast/"+code+".json").then(r=>r.json()).then(f=>{draw(f);$("msg").textContent=""}).catch(()=>{$("msg").textContent="予報を読めませんでした"});
+}
+function draw(f){
+ const a=f[0],w=f[1];
+ $("fcT").textContent=`${a.publishingOffice}・${tlab(a.reportDatetime)}発表`;
+ const ts=a.timeSeries,box=$("areas");box.innerHTML="";
+ const pops={};(ts[1]&&ts[1].areas||[]).forEach(x=>pops[x.area.code]=x.pops);
+ const temps=(ts[2]&&ts[2].areas)||[];
+ ts[0].areas.forEach(ar=>{
+  const c=document.createElement("div");c.className="card";
+  let h=`<h2>${esc(ar.area.name)}</h2>`;
+  ts[0].timeDefines.forEach((t,i)=>{h+=`<div class="day"><span class="d">${dlab(t)}</span><span class="i" aria-hidden="true">${icon(ar.weatherCodes&&ar.weatherCodes[i])}</span><span class="w">${esc(clean(ar.weathers&&ar.weathers[i]))}</span><span class="x">風：${esc(clean(ar.winds&&ar.winds[i]))}${ar.waves&&ar.waves[i]?"／波："+esc(clean(ar.waves[i])):""}</span></div>`});
+  const p=pops[ar.area.code];
+  if(p){h+=`<div class="pops" aria-label="雨や雪の降る確率">`+ts[1].timeDefines.map((t,i)=>{const d=new Date(t);return p[i]!==""&&p[i]!=null?`<span>${d.getDate()}日${d.getHours()}時〜 ☂${p[i]}%</span>`:""}).join("")+`</div>`}
+  c.innerHTML=h;box.appendChild(c)});
+ if(temps.length){const c=document.createElement("div");c.className="card";
+  c.innerHTML=`<h2>気温の予報<small>℃</small></h2>`+temps.map(x=>`<div class="day" style="grid-template-columns:1fr auto"><span class="w">${esc(x.area.name)}</span><span>`+ts[2].timeDefines.map((t,i)=>{const d=new Date(t);const v=x.temps[i];return v===""||v==null?"":`<span style="margin-left:10px">${d.getDate()}日 ${d.getHours()===0?'<span class="lo">朝の最低':'<span class="hi">日中の最高'} ${esc(v)}</span></span>`}).join("")+`</span></div>`).join("");box.appendChild(c)}
+ if(!w){$("week").innerHTML="<tr><td>1週間の予報はありません</td></tr>";return}
+ $("wkT").textContent=`${w.publishingOffice}・${tlab(w.reportDatetime)}発表`;
+ const s0=w.timeSeries[0],s1=w.timeSeries[1];let rows="";
+ s0.areas.forEach((ar,ai)=>{
+  const tA=s1&&s1.areas[ai]||s1&&s1.areas[0];
+  rows+=`<tr><th style="text-align:left">${esc(ar.area.name)}</th>`+s0.timeDefines.map(t=>`<th>${dlab(t)}</th>`).join("")+`</tr>`;
+  rows+=`<tr><th style="text-align:left">天気</th>`+s0.timeDefines.map((t,i)=>`<td class="i" aria-label="天気のマーク">${icon(ar.weatherCodes[i])}</td>`).join("")+`</tr>`;
+  rows+=`<tr><th style="text-align:left">降る確率</th>`+s0.timeDefines.map((t,i)=>`<td>${ar.pops&&ar.pops[i]?"☂"+esc(ar.pops[i])+"%":"—"}</td>`).join("")+`</tr>`;
+  if(tA){rows+=`<tr><th style="text-align:left">気温（${esc(tA.area.name)}）</th>`+s0.timeDefines.map((t,i)=>`<td><span class="hi">${esc(tA.tempsMax[i]||"—")}</span> / <span class="lo">${esc(tA.tempsMin[i]||"—")}</span></td>`).join("")+`</tr>`}
+ });
+ $("week").innerHTML=rows;
+}
+})();
+</script>
+</body></html>
+
+<!-- build 202612062213 -->
