@@ -147,3 +147,11 @@ figure.art.rest{max-width:560px;aspect-ratio:4/3;margin:18px auto}
  figure.art.banner{aspect-ratio:16/7}figure.art.cover{aspect-ratio:16/8}
 }
 @media print{figure.art,.tpic img{display:none}}
+/* 案内役のフクロウ（2026-12-07） */
+img.owl{width:40px;height:40px;object-fit:contain;vertical-align:middle;margin:0 6px 0 0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+img.owl.big{width:72px;height:72px;flex:none;margin:0}
+.hints img.owl{margin-right:4px}
+p.empty img.owl{width:56px;height:56px;display:block;margin:0 auto 6px}
+p.empty{text-align:center}
+@media (max-width:640px){img.owl.big{width:60px;height:60px}}
+@media (max-width:640px){.forest-floor p{flex:1 1 0}}
