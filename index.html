@@ -125,7 +125,17 @@ a.door[href]:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 
 
 html[data-theme=light] #hero .pic img,html[data-theme=light] .door .pic img,html[data-theme=light] #hero>.pic img{filter:brightness(.93) saturate(.95)}
-</style></head><body>
+</style><style id="s0fix">/* S0-FEATURE-20261207 まなびの森の扉：絵が切れない並べ方 */
+#s0 .door{display:grid;grid-template-columns:minmax(260px,42%) 1fr;align-items:stretch}
+#s0 .door .pic{height:auto;min-height:0;aspect-ratio:16/10}
+#s0 .door .tx{display:flex;flex-direction:column;justify-content:center;padding:16px 24px 18px}
+#s0 .door .n{font-size:27px}
+#s0 .door .q{font-size:15px;line-height:1.8}
+#s0 .subj{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#s0 .subj{padding-right:22px}#s0 .subj span{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--head);white-space:nowrap}
+@media (max-width:640px){#s0 .door{grid-template-columns:1fr}#s0 .door .pic{aspect-ratio:16/10}#s0 .door .tx{padding:12px 16px 14px}#s0 .door .n{font-size:23px}}
+</style>
+</head><body>
 <div id="bar"><div class="wrap">
  <a class="logo" href="#top">Hiro<b>Desk</b></a><span class="tag">まなびの入口</span>
  <nav><a href="#s0">勉強</a><a href="#s1">地球と宇宙</a><a href="#s3">まいにち</a><a href="#s2">身のまわり</a><a href="#tools">道具</a><a href="#contact">お問い合わせ</a></nav>
@@ -144,7 +154,7 @@ html[data-theme=light] #hero .pic img,html[data-theme=light] .door .pic img,html
 <details class="sec" id="s0" open><summary class="min">高校の勉強を、まるごと<small>STUDY</small></summary>
 <div class="row" style="grid-template-columns:1fr">
  <a class="door wait" data-href="manabi/"><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#DCEBD8"/><path d="M0 84c30-6 60-8 160-4v20H0z" fill="#A9C79A"/><g fill="#6E9F63"><circle cx="52" cy="52" r="15"/><circle cx="70" cy="42" r="18"/></g><g fill="#8A6A48"><rect x="67" y="56" width="6" height="28"/><rect x="49" y="62" width="5" height="22"/></g><rect x="84" y="50" width="38" height="28" rx="3" fill="#F7F1E1" stroke="#B9A98A" stroke-width="2"/><path d="M103 50v28" stroke="#B9A98A" stroke-width="2"/><g stroke="#8C7A5A" stroke-width="1.5"><path d="M88 57h11M88 63h11M88 69h9M107 57h11M107 63h11M107 69h8"/></g><text x="84" y="40" font-size="13" font-family="sans-serif" fill="#C9737D" font-weight="700">ABC</text><text x="80" y="26" font-size="13" font-family="sans-serif" fill="#4F7FB8" font-weight="700">x²+y²</text></svg><img src="img/door_manabi.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">準備中</span></div>
-  <div class="tx"><div class="en">STUDY FOREST</div><div class="n">まなびの<ruby>森<rt>もり</rt></ruby></div><div class="q">高校の全教科を1つに。数学・英語から、どんどん増えます</div><span class="go"></span></div></a>
+  <div class="tx"><div class="en">STUDY FOREST</div><div class="n">まなびの<ruby>森<rt>もり</rt></ruby></div><div class="q">高校の12教科を1つの森に。小学生から高校生まで、ヒントつきで楽しく学べます</div><div class="subj"><span>数学</span><span>英語</span><span>国語</span><span>日本史</span><span>世界史</span><span>地理</span><span>公共</span><span>物理</span><span>化学</span><span>生物</span><span>地学</span><span>情報</span></div><span class="go"></span></div></a>
 </div></details>
 
 <details class="sec" id="s1" open><summary class="min">地球と宇宙をしらべる<small>EARTH &amp; SPACE</small></summary>
