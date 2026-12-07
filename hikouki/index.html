@@ -1,0 +1,92 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><script>window.HD_PUB_ROW=1;window.HD_PUB_HOME="../";</script><script src="../pub/pub_nav.js?v=202612080840"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>いま空をとぶ飛行機（試し）｜HiroDesk</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="中部・近畿の上空をとぶ飛行機の位置を、3分おきに地図に出す試しのページです。データ: ADSB.lol（ODbL）。">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#e6ddcf;--card:#f1ebe0;--line:#d3c7b3;--tx:#34363f;--mut:#676a76;--ac:#2a7fc0;--h1c:#1c6bb0;--mapf:brightness(.92)}
+:root[data-t=dark]{--bg:#0e1217;--card:#171d25;--line:#2a3340;--tx:#f1f4f8;--mut:#a6b1bf;--ac:#4fc3f7;--h1c:#f1f4f8;--mapf:brightness(.78) contrast(1.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 40px}
+h1{font-size:1.45rem;color:var(--h1c);margin:6px 0 2px}
+.lead{margin:0 0 10px;color:var(--mut);font-size:.95rem}
+.tag{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:99px;background:var(--ac);color:#fff;vertical-align:middle;margin-left:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+#map{height:62vh;min-height:340px;border-radius:10px}
+#map .leaflet-tile-pane{filter:var(--mapf)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 2px 0;font-size:.92rem}
+.bar b{font-size:1.15rem}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.85rem;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.src{margin-top:12px;font-size:.88rem;color:var(--mut);overflow-wrap:anywhere}
+.src a{color:var(--ac)}
+#msg{color:#c0392b;font-size:.9rem}
+.plane{background:none;border:none}
+.plane svg{display:block;filter:drop-shadow(0 0 1px rgba(0,0,0,.6))}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:10px}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tw{overflow-x:auto;margin-top:12px}
+@media (max-width:600px){h1{font-size:1.2rem}#map{height:55vh}}
+</style>
+</head><body><main>
+<h1>いま空をとぶ飛行機<span class="tag">試し</span></h1>
+<p class="lead">中部・近畿のあたり（半径およそ460km）の飛行機の位置です。3分おきに新しくなります。</p>
+<div class="card">
+  <div id="map" role="img" aria-label="飛行機の位置の地図"></div>
+  <div class="bar">
+    <span>いま <b id="cnt">…</b> 機</span>
+    <span id="tm">データの時刻：…</span>
+    <span id="msg"></span>
+  </div>
+  <div class="legend" style="margin-top:6px">
+    <span><i style="background:#2e9e5b"></i>低い（3,000m未満）</span>
+    <span><i style="background:#e0a020"></i>中くらい（3,000〜8,000m）</span>
+    <span><i style="background:#2a7fc0"></i>高い（8,000m以上）</span>
+    <span><i style="background:#8a8f99"></i>地上・不明</span>
+  </div>
+</div>
+<div class="tw"><table id="tbl"><thead><tr><th>便名</th><th>機体</th><th>高さ</th><th>速さ</th></tr></thead><tbody></tbody></table></div>
+<p class="src">データ: <a href="https://adsb.lol/" rel="noopener">ADSB.lol</a>（<a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL</a>）。世界中の有志の受信機が集めた位置で、抜けや遅れがあります。地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" rel="noopener">国土地理院</a>。運航の判断には使わないでください。</p>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var DATA="https://raw.githubusercontent.com/root5963/hirodesk-jp/adsb-data/adsb/latest.json";
+  var m=L.map("map",{zoomControl:true}).setView([35.0,136.5],7);
+  L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{maxZoom:18,attribution:'地図：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a> ｜ データ: <a href="https://adsb.lol/">ADSB.lol</a>（ODbL）'}).addTo(m);
+  var layer=L.layerGroup().addTo(m);
+  function col(a){if(a==null||a==="ground")return"#8a8f99";var mtr=a*0.3048;return mtr<3000?"#2e9e5b":(mtr<8000?"#e0a020":"#2a7fc0");}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function alt(a){if(a==="ground")return"地上";if(a==null)return"—";return Math.round(a*0.3048).toLocaleString()+" m";}
+  function spd(g){return g==null?"—":Math.round(g*1.852).toLocaleString()+" km/h";}
+  function icon(a){var r=+a.track||0,c=col(a.alt);
+    return L.divIcon({className:"plane",iconSize:[22,22],iconAnchor:[11,11],
+      html:'<svg width="22" height="22" viewBox="0 0 24 24" style="transform:rotate('+r+'deg)"><path fill="'+c+'" stroke="#fff" stroke-width=".8" d="M12 2c.8 0 1.3.9 1.3 2v5.2l7.7 4.5v2l-7.7-2.3v4.4l2.2 1.7V21L12 20l-3.5 1v-1.5l2.2-1.7v-4.4L3 15.7v-2l7.7-4.5V4c0-1.1.5-2 1.3-2z"/></svg>'});}
+  function show(d){
+    layer.clearLayers();
+    var rows=[],list=(d.ac||[]).slice();
+    list.forEach(function(a){
+      var name=a.flight||a.r||a.hex;
+      L.marker([a.lat,a.lon],{icon:icon(a),title:name}).bindPopup(
+        "<b>"+esc(name)+"</b><br>機体："+esc(a.t||"—")+(a.r?"（"+esc(a.r)+"）":"")+
+        "<br>高さ："+alt(a.alt)+"<br>速さ："+spd(a.gs)).addTo(layer);
+    });
+    list.sort(function(x,y){return (x.flight||"~").localeCompare(y.flight||"~");});
+    list.forEach(function(a){rows.push("<tr><td>"+esc(a.flight||"—")+"</td><td>"+esc(a.t||"—")+"</td><td>"+alt(a.alt)+"</td><td>"+spd(a.gs)+"</td></tr>");});
+    document.querySelector("#tbl tbody").innerHTML=rows.join("");
+    document.getElementById("cnt").textContent=d.count!=null?d.count:list.length;
+    var t=new Date(d.time);
+    document.getElementById("tm").textContent="データの時刻："+t.toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+    var old=(Date.now()-t.getTime())/60000;
+    document.getElementById("msg").textContent=old>20?"（しばらく新しくなっていません）":"";
+  }
+  function load(){
+    fetch(DATA+"?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.json();})
+    .then(show).catch(function(){document.getElementById("msg").textContent="いまデータを読めませんでした。少しあとでもう一度。";});
+  }
+  load();setInterval(load,180000);
+})();
+</script>
+</body></html>
