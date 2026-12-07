@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><script>window.HD_PUB_ROW=1;window.HD_PUB_HOME="../";</script><script src="../pub/pub_nav.js?v=202612080840"></script>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><script>window.HD_PUB_ROW=1;window.HD_PUB_HOME="../";</script><script src="../pub/pub_nav.js?v=202612080850"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>いま空をとぶ飛行機（試し）｜HiroDesk</title>
 <meta name="robots" content="noindex">
@@ -58,6 +58,7 @@ th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;white-
   L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{maxZoom:18,attribution:'地図：<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a> ｜ データ: <a href="https://adsb.lol/">ADSB.lol</a>（ODbL）'}).addTo(m);
   var layer=L.layerGroup().addTo(m);
   function col(a){if(a==null||a==="ground")return"#8a8f99";var mtr=a*0.3048;return mtr<3000?"#2e9e5b":(mtr<8000?"#e0a020":"#2a7fc0");}
+  function cs(f){return String(f||"").replace(/@/g,"").trim();}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function alt(a){if(a==="ground")return"地上";if(a==null)return"—";return Math.round(a*0.3048).toLocaleString()+" m";}
   function spd(g){return g==null?"—":Math.round(g*1.852).toLocaleString()+" km/h";}
@@ -68,7 +69,7 @@ th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;white-
     layer.clearLayers();
     var rows=[],list=(d.ac||[]).slice();
     list.forEach(function(a){
-      var name=a.flight||a.r||a.hex;
+      a.flight=cs(a.flight);var name=a.flight||a.r||a.hex;
       L.marker([a.lat,a.lon],{icon:icon(a),title:name}).bindPopup(
         "<b>"+esc(name)+"</b><br>機体："+esc(a.t||"—")+(a.r?"（"+esc(a.r)+"）":"")+
         "<br>高さ："+alt(a.alt)+"<br>速さ："+spd(a.gs)).addTo(layer);
@@ -82,9 +83,14 @@ th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;white-
     var old=(Date.now()-t.getTime())/60000;
     document.getElementById("msg").textContent=old>20?"（しばらく新しくなっていません）":"";
   }
+  var REF="https://api.github.com/repos/root5963/hirodesk-jp/git/ref/heads/adsb-data";
+  var RAW="https://raw.githubusercontent.com/root5963/hirodesk-jp/";
+  function getJson(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.json();});}
+  function fail(){document.getElementById("msg").textContent="いまデータを読めませんでした。少しあとでもう一度。";}
   function load(){
-    fetch(DATA+"?t="+Math.floor(Date.now()/60000),{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.json();})
-    .then(show).catch(function(){document.getElementById("msg").textContent="いまデータを読めませんでした。少しあとでもう一度。";});
+    getJson(REF).then(function(x){return getJson(RAW+x.object.sha+"/adsb/latest.json");})
+    .catch(function(){return getJson(DATA+"?t="+Math.floor(Date.now()/60000));})
+    .then(show).catch(fail);
   }
   load();setInterval(load,180000);
 })();
