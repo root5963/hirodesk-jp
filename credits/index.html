@@ -100,8 +100,9 @@ h1,h2{text-wrap:balance}
 <h2>使っているデータ</h2>
 <ul>
 <li><b>地震の揺れ</b>：防災科学技術研究所 (2019) 防災科研K-NET・KiK-net, doi:<a href="https://doi.org/10.17598/NIED.0004" target="_blank" rel="noopener">10.17598/NIED.0004</a> をもとに揺れの強さを計算。震度は加速度からの概算で、気象庁の発表する震度ではありません。震源の名前：気象庁。陸の形：Natural Earth（パブリックドメイン）。</li>
-<li><b>地震と地球・世界の地図</b>：米国地質調査所（USGS）、気象庁、EMSC（欧州地中海地震センター）、P2P地震情報、プレート境界 Bird (2003) PB2002、地殻 CRUST1.0（Laske ほか 2013）、海と陸の高さ NOAA ETOPO1、雲 NASA GIBS（気象庁ひまわり9号）、人工衛星の軌道 CelesTrak。<br>活断層は GEM Global Active Faults（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）。<b>これをもとに作った活断層の線のデータも、同じ CC BY-SA 4.0 で提供します。</b></li>
-<li><b>星と惑星</b>：NASA／JPL-Caltech／USGS／Space Science Institute、NASA Earth Observatory（Blue Marble）、NASA SDO、NOAA SWPC、CelesTrak。</li>
+<li><b>地震と地球・世界の地図</b>：米国地質調査所（USGS）、気象庁、EMSC（欧州地中海地震センター）、P2P地震情報、プレート境界 Bird (2003) PB2002、地殻 CRUST1.0（Laske ほか 2013）、海と陸の高さ NOAA ETOPO1、雲 NASA GIBS（気象庁ひまわり9号）、人工衛星の軌道 CelesTrak。<br>衛星写真・海水温は NASA の Global Imagery Browse Services（GIBS、ESDIS）の画像を使っています。風・海流は <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>。表示用に加工。海流は Generated using E.U. Copernicus Marine Service Information）、世界の海流 NOAA CoastWatch。台風の位置と予報円は気象庁の発表を、防災科学技術研究所の地図サービス経由で表示しています。星の位置・星座線は d3-celestial（© 2015 Olaf Frohn、BSD-3-Clause。下に条件の全文）。<br>活断層は GEM Global Active Faults（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）。<b>これをもとに作った活断層の線のデータも、同じ CC BY-SA 4.0 で提供します。</b></li>
+<li><b>星と惑星</b>：NASA／JPL-Caltech／USGS／Space Science Institute、NASA Earth Observatory（Blue Marble）、NASA SDO（Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams）、NOAA SWPC、CelesTrak、小惑星の軌道 NASA/JPL 小天体データベース（SBDB）、星の位置・星座線 d3-celestial（© 2015 Olaf Frohn、BSD-3-Clause。星は Hipparcos 拡張星表 XHIP、星座線は IAU をもとに作成）。</li>
+<li><b>いま空をとぶ飛行機</b>：<a href="https://adsb.lol/" target="_blank" rel="noopener">ADSB.lol</a>（<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>。このサイトが公開する飛行機の位置のデータも、同じ ODbL 1.0 で提供します）。位置は有志の受信機によるもので、抜けや遅れがあります。航空機の運航や安全の判断には使わないでください。</li>
 <li><b>元素</b>：PubChem（米国国立衛生研究所）。</li>
 <li><b>乗りつぎ予報</b>：GTFSデータリポジトリ掲載の各社データ（CC BY 4.0／CC0。事業者ごとの表示は各ページ）、公共交通オープンデータセンター、国土数値情報（国土交通省）。近畿日本鉄道が公開している時刻表・遅延証明書も参考にしています。</li>
 <li><b>地図</b>：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（国土地理院）</a>。表示の部品は Leaflet（BSD-2）、軌道の計算は satellite.js（MIT）。</li>
@@ -113,6 +114,25 @@ h1,h2{text-wrap:balance}
 <li><b>美術館・博物館の名簿</b>：Wikidata（CC0）、© OpenStreetMap contributors（<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>。OpenStreetMap から作った名簿のデータは、同じ ODbL 1.0 で提供します）。館の写真は Wikimedia Commons のもので、写真ごとに撮った人と使ってよい条件を写真の下に出しています。美術館の所蔵品（作品の画像）は、このサイトには載せていません。</li>
 <li><b>絵</b>：扉や見出しの絵は ChatGPT で作りました。</li>
 </ul>
+<h2>ご注意</h2>
+<ul>
+<li>このサイトの天気・風・海流・台風・地震の表示は、気象庁の予報・警報・地震情報ではありません。防災の判断は、<a href="https://www.jma.go.jp/" target="_blank" rel="noopener">気象庁</a>などの公式の最新情報で行ってください。</li>
+<li>風・海流は数値予報モデルの値で、誤差を含みます。公開しているのは「いままで」の値だけで、先の予想は出していません。</li>
+<li>データは提供元の都合で遅れたり欠けたりします。このサイトの情報を使って生じた損害について、作者は責任を負えません。</li>
+<li>NASA・NOAA・気象庁などの名前は出典として書いているだけで、各機関がこのサイトを推薦・保証しているものではありません。</li>
+</ul>
+<details><summary>d3-celestial のライセンス（BSD-3-Clause）の全文</summary><pre style="white-space:pre-wrap;font-size:12px">Copyright (c) 2015, Olaf Frohn
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></details>
 <h2>個人情報の扱い</h2>
 <ul>
 <li>入口では、見ている方のおおよその地域（都道府県ぐらい）に合わせて表示を変えるため、外部のサービス（GeoJS）に IP アドレスから地域をたずねます。その結果をこのサイトで保存することはありません。</li>

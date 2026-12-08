@@ -581,7 +581,7 @@ async function loadSST(m){if(!m||sstBusy[m])return;sstBusy[m]=1;try{for(let back
 const sstGot=[0,0,0];
 // ---------- 風・海流・潮流（1時間ごとの格子。粒が通った跡を線で描く）----------
 const FLOW={wind:null,cur:null};
-function flowLoad(){const f=window.EARTH_FLOW;if(!f)return;for(const k of ["wind","cur"]){const o=f[k];if(o&&o.grids&&o.grids.length){o.grids.sort((a,b)=>a.step-b.step);FLOW[k]=o}}}
+function flowLoad(){const f=window.EARTH_FLOW;if(!f)return;for(const k of ["wind","cur"]){const o=f[k];if(o&&o.grids&&o.grids.length){const nw=Date.now();o.grids=o.grids.filter(g=>{const m=Math.floor((nw-g.t0)/g.dt)+1;if(m<1)return false;if(g.nt>m)g.nt=m;return true});if(!o.grids.length)continue;o.grids.sort((a,b)=>a.step-b.step);FLOW[k]=o}}}
 flowLoad();
 function gUV(g,la,lo,ti){let y=(la-g.lat0)/g.step,x=(lo-g.lon0)/g.step;if(y<0||y>g.nlat-1)return null;
  if(g.glob)x=((x%g.nlon)+g.nlon)%g.nlon;else if(x<0||x>g.nlon-1)return null;
@@ -589,9 +589,9 @@ function gUV(g,la,lo,ti){let y=(la-g.lat0)/g.step,x=(lo-g.lon0)/g.step;if(y<0||y
  const add=(a,b,w)=>{if(w<=0)return;const k=o+a*g.nlon+b,u=g.u[k];if(u==null)return;su+=u*w;sv+=g.v[k]*w;sw+=w};
  add(i,j,(1-fy)*(1-fx));add(i,j2,(1-fy)*fx);add(i2,j,fy*(1-fx));add(i2,j2,fy*fx);
  if(sw<0.35)return null;return[su/sw,sv/sw]}
-function fUV(F,la,lo,t){if(!F)return null;if(t==null)t=simT;
- for(const g of F.grids){let f=(t-g.t0)/g.dt;f=Math.max(0,Math.min(g.nt-1,f));const i=Math.floor(f),w=f-i,a=gUV(g,la,lo,i);if(!a)continue;
-  if(w>0.01&&i+1<g.nt){const b=gUV(g,la,lo,i+1);if(b)return[a[0]*(1-w)+b[0]*w,a[1]*(1-w)+b[1]*w,g]}return[a[0],a[1],g]}return null}
+function fUV(F,la,lo,t){if(!F)return null;if(t==null)t=simT;const nw=Date.now();if(t>nw)t=nw;
+ for(const g of F.grids){const ne=Math.min(g.nt,Math.floor((nw-g.t0)/g.dt)+1);if(ne<1)continue;let f=(t-g.t0)/g.dt;f=Math.max(0,Math.min(ne-1,f));const i=Math.floor(f),w=f-i,a=gUV(g,la,lo,i);if(!a)continue;
+  if(w>0.01&&i+1<ne){const b=gUV(g,la,lo,i+1);if(b)return[a[0]*(1-w)+b[0]*w,a[1]*(1-w)+b[1]*w,g]}return[a[0],a[1],g]}return null}
 const TR=18,SUB=2;   // 1本の線＝最大18点。画面2回の更新で1点記録
 const FCFG={wind:{n:1800,r:1.009,box:[24,46,122,150],boxP:.3,hrs:6},cur:{n:2200,r:1.0035,box:[28,42,128,145],boxP:.33,ise:[33.8,35.2,136,137.4],iseP:.12,hrs:72}};
 const PART={wind:[],cur:[]};
@@ -637,9 +637,9 @@ function updFresh(){const now=Date.now(),R=[],S=[];
  for(const m of [1,2]){const nm=m===1?"海水温":"海水温の平年差";if(sstDate[m])row(nm+"（GHRSST MUR）",0,false,"解析日 "+sstDate[m]+"（1日1回・1〜2日遅れで公開）",m===sstMode?nm.replace("の平年差","差")+" "+sstDate[m].slice(5).replace("-","/"):"")}
  for(const k of ["wind","cur"]){const F=FLOW[k],nm=k==="wind"?"風（地上10m）":"海流・潮流（海面）",sh=k==="wind"?"風":"海流";
   if(!F){row(nm,0,true,"データなし（地表ボタンを押すと取得します）",sh+" --");continue}
-  const gs=F.grids,ft=Math.min(...gs.map(g=>new Date(g.fetched).getTime())),t0=Math.max(...gs.map(g=>g.t0)),t1=Math.min(...gs.map(g=>g.t0+(g.nt-1)*g.dt));
+  const gs=F.grids,ft=Math.min(...gs.map(g=>new Date(g.fetched).getTime())),t0=Math.max(...gs.map(g=>g.t0)),t1=Math.min(Date.now(),...gs.map(g=>g.t0+(g.nt-1)*g.dt));
   const out=simT<t0||simT>t1,hr=Math.floor(Math.max(t0,Math.min(t1,simT))/3600000)*3600000,old=now-ft>(k==="wind"?13:25)*3600000;
-  row(nm,hr,old||out,"1時間ごとの値（"+gs.map(g=>g.name).join("・")+"）"+fmtJ(t0)+"〜"+fmtJ(t1)+"　いま表示 <b>"+fmtJ(hr)+"</b>"+(out?"（データの範囲外。一番近い時刻）":"")+"　取得 "+fmtJ(ft)+"（"+agoTxt(now-ft)+"）"+(k==="cur"?"　※潮汐・波の影響を含む。元データの更新は1日1回":""),sh+" "+fmtJ(hr).split(" ")[1]);
+  row(nm,hr,old||out,"数値予報モデルの値（Open-Meteo）を、いままでの分だけ表示。1時間ごとの値（"+gs.map(g=>g.name).join("・")+"）"+fmtJ(t0)+"〜"+fmtJ(t1)+"　いま表示 <b>"+fmtJ(hr)+"</b>"+(out?"（データの範囲外。一番近い時刻）":"")+"　取得 "+fmtJ(ft)+"（"+agoTxt(now-ft)+"）"+(k==="cur"?"　※潮汐・波の影響を含む。元データの更新は1日1回":""),sh+" "+fmtJ(hr).split(" ")[1]);
   $(k==="wind"?"wAt":"oAt").textContent=fmtJ(hr)+"の値"}
  row("地震・Kp・太陽風",0,false,"画面を開いている間、1分ごとに取得（USGS・NOAA）","");
  try{const at=new Date(window.EARTH_STARLINK.at).getTime();row("スターリンク軌道",at,now-at>2*86400000,"取得 "+fmtJ(at)+"（"+agoTxt(now-at)+"・CelesTrak）　位置は軌道から計算","")}catch(e){}
@@ -716,6 +716,7 @@ if(bar){bar.insertBefore(b,bar.firstChild);}else{b.style.position="fixed";b.styl
 })();</script>
 <script src="earth_geo.js"></script><script src="earth_curg.js"></script><script src="earth_typhoon.js"></script><script src="earth_extra.js"></script>
 <script src="earth_him.js"></script>
+<script>/* 公開版の注意と出典（2026-12-08） */(function(){var L=document.getElementById("lay");if(!L)return;var d=document.createElement("div");d.id="pubNote";d.className="dim";d.style.cssText="font-size:11px;line-height:1.6;margin-top:8px;padding-top:6px;border-top:1px solid rgba(128,128,128,.35);white-space:normal;overflow-wrap:anywhere";d.innerHTML='<b>ご注意</b>：このページは気象庁の予報・警報ではありません。風・海流は数値予報モデルの値で誤差を含み、いままでの分だけを出しています（先の予想は出していません）。防災には<a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">気象庁</a>の最新の情報を見てください。<br><b>出典</b>：風・海流 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>・表示用に加工。海流は Generated using E.U. Copernicus Marine Service Information）／世界の海流 NOAA CoastWatch／衛星写真・雲・海水温 NASA GIBS（ESDIS。ひまわり9号は気象庁）／台風の位置と予報円 気象庁（防災科研の地図サービス経由）／星の位置・星座線 d3-celestial（&copy; 2015 Olaf Frohn、BSD-3-Clause）／人工衛星 CelesTrak。<a href="../credits/">出典の一覧</a>';L.appendChild(d)})();</script>
 <script src="explain_data.js?v=20261122e"></script><script src="explain_kit.js?v=20261122e"></script>
 </body></html>
 

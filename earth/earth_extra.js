@@ -54,7 +54,7 @@
   ty.className = "xbox"; ty.id = "tyBox";
   ty.innerHTML = `<span class="x" id="tyX">×</span><h3>台風モード</h3><div id="tyInfo"></div>
    <div style="margin:4px 0"><button id="tyGo">台風へ向く</button><button id="tyAuto">風と海流を表示</button></div>
-   <div class="dim" style="font-size:11px">地図の上をクリックすると、その地点の 3 日前〜3 日先の変化を下に描きます（縦線＝いま・赤い帯＝台風がいちばん近づく時刻）。</div>
+   <div class="dim" style="font-size:11px">台風の位置と予報円は気象庁の発表です（防災科研の地図サービス経由）。最新は <a href="https://www.jma.go.jp/bosai/map.html#contents=typhoon" target="_blank" rel="noopener">気象庁の台風情報</a> で確かめてください。</div>
    <canvas id="tyC" width="380" height="330" style="width:380px;height:330px"></canvas><div id="tySrc" class="dim" style="font-size:10px"></div>`;
   document.body.appendChild(ty);
   const $x = (id) => document.getElementById(id);
@@ -225,7 +225,8 @@
   }
 
   // ---------- 海流（全世界 1 度）と台風の細かい格子を、流れの層に足す ----------
-  let T = window.EARTH_TYPHOON || { active: false };
+  function pubTy(t) { if (t && t.active) { t.grid = null; t.wind = null; t.cur = null; t.sea = null; t.src = "台風の位置・予報円：気象庁（防災科研の地図サービス経由）。台風の周りの風・海の予想は、公開版では出していません。最新は気象庁の台風情報で確かめてください。" } return t }
+  let T = pubTy(window.EARTH_TYPHOON || { active: false });
   function addGrids() {
     if (!FLOW) return;
     const C = window.EARTH_CURG;
@@ -302,7 +303,7 @@
   function tyChart() {
     const c = $x("tyC"), x = c.getContext("2d"), W = c.width, H = c.height; x.fillStyle = "#0b1018"; x.fillRect(0, 0, W, H);
     x.font = "11px sans-serif";
-    if (!T.grid || !T.sea) { x.fillStyle = "#9aa7b6"; x.fillText("細かい格子はまだありません（次の取得を待っています）", 10, 20); return }
+    if (!T.grid || !T.sea) { x.fillStyle = "#9aa7b6"; x.fillText("台風の周りの風・海の予想は、公開版では出していません", 10, 20); return }
     const g = T.grid;
     if (!tyPick) { x.fillStyle = "#9aa7b6"; x.fillText("地図の上の、台風の周りの点をクリックしてください", 10, 20); return }
     const i = Math.round((tyPick.lat - g.lat0) / g.step), j = Math.round((tyPick.lon - g.lon0) / g.step);
@@ -348,7 +349,7 @@
   $x("lTY").onchange = () => { $x("tyBox").dataset.closed = ""; addGrids() };
   function reloadTy() {
     const s = document.createElement("script"); s.src = "earth_typhoon.js?t=" + Date.now();
-    s.onload = () => { T = window.EARTH_TYPHOON || { active: false }; addGrids(); s.remove() }; s.onerror = () => s.remove(); document.head.appendChild(s);
+    s.onload = () => { T = pubTy(window.EARTH_TYPHOON || { active: false }); addGrids(); s.remove() }; s.onerror = () => s.remove(); document.head.appendChild(s);
   }
   setInterval(reloadTy, 10 * 60000);
   // 本体の「台風：」の行も、この新しい情報に合わせる

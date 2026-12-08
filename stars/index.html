@@ -389,7 +389,7 @@ function drawAst(g,pr,sc){const A=window.AST,hits=[];g.save();
     if(best>=0)show(best);});
   const _ui2=ui;ui=function(){_ui2();$('bAst').style.display=view==='solar'?'':'none';$('bAst').classList.toggle('on',window.AST_ON);if(view!=='solar'){box.style.display='none';}};
   $('bAst').onclick=()=>{window.AST_ON=!window.AST_ON;if(!window.AST_ON){box.style.display='none';window.AST_SEL=-1;}ui();};
-  const _cr=credit;credit=function(){_cr();$('credit').textContent+='　小惑星の軌道データ：NASA/JPL 小天体データベース（SBDB）。';};credit();
+  const _cr=credit;credit=function(){_cr();$('credit').textContent+='　小惑星の軌道データ：NASA/JPL 小天体データベース（SBDB）。　星の位置・星座線：d3-celestial（© 2015 Olaf Frohn、BSD-3-Clause。星は Hipparcos 拡張星表 XHIP、星座線は IAU をもとに作成）。　人工衛星の軌道：CelesTrak。';};credit();
   ui();
 })();
 
@@ -534,7 +534,7 @@ function add(){var b0=document.getElementById('bEmode');if(!b0||document.getElem
  p.style.cssText='position:fixed;left:12px;bottom:46px;max-width:340px;max-height:46vh;overflow:auto;background:rgba(10,16,30,.9);border:1px solid rgba(120,160,220,.35);border-radius:10px;padding:8px 10px;font:12px/1.6 "Yu Gothic UI",Meiryo,sans-serif;color:#dbe6ff;display:none;z-index:5';
  var h='<div style="font-weight:700;margin-bottom:3px">今日の黒点（'+(D.regions||[]).length+'領域）</div>';
  (D.regions||[]).slice().sort(function(a,b){return (b[3]||0)-(a[3]||0);}).forEach(function(r){h+='<div>'+fmt(r)+'</div>';});
- h+='<div style="opacity:.7;margin-top:4px">画像：NASA SDO/HMI（取得 '+D.fetched+'）／位置：NOAA SWPC 黒点領域（観測日 '+D.date+'）を自転ぶん補正。面積は太陽の片面の百万分の1。</div>';
+ h+='<div style="opacity:.7;margin-top:4px">画像：Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams（取得 '+D.fetched+'）／位置：NOAA SWPC 黒点領域（観測日 '+D.date+'）を自転ぶん補正。面積は太陽の片面の百万分の1。</div>';
  p.innerHTML=h;document.body.appendChild(p);}
 add();setTimeout(add,500);setTimeout(add,1500);
 setInterval(function(){var p=document.getElementById('sunlist');if(!p)return;var on=false;try{on=(window.SUNMODE===2&&view==='solar'&&sel==='sun');}catch(e){}p.style.display=on?'block':'none';},300);
