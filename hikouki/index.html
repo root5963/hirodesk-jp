@@ -92,7 +92,7 @@ th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;white-
       L.marker([a.lat,a.lon],{icon:icon(a),title:name}).bindPopup(
         "<div class=\"pop\"><b>"+esc(name)+"</b><br>機体："+esc(a.t||"—")+(a.r?"（"+esc(a.r)+"）":"")+
         "<br>高さ："+alt(a.alt)+"<br>速さ："+spd(a.gs)+
-        (art?"<img src=\"art/"+art.id+".png\" alt=\""+esc(art.name)+"の塗装のイメージ\" loading=\"lazy\"><div class=\"cap\">"+esc(art.name)+(art.types.indexOf(String(a.t||"").toUpperCase())>=0?" "+esc(a.t)+" の絵":(art.types[0]?"の塗装のイメージ（絵の機種は"+esc(art.types[0])+"）":"の塗装のイメージ"))+"・絵：ASTRA</div>":"")+
+        (art?"<img src=\"art/"+art.id+".png\" alt=\""+esc(art.name)+"の塗装のイメージ\"><div class=\"cap\">"+esc(art.name)+(art.types.indexOf(String(a.t||"").toUpperCase())>=0?" "+esc(a.t)+" の絵（ASTRA）":(art.types[0]?"の塗装のイメージ（ASTRAの絵・機種は"+esc(art.types[0])+"）":"の塗装のイメージ（ASTRAの絵）"))+"</div>":"")+
         "</div>",{maxWidth:240}).addTo(layer);
     });
     list.sort(function(x,y){return (x.flight||"~").localeCompare(y.flight||"~");});
