@@ -54,7 +54,7 @@
   ty.className = "xbox"; ty.id = "tyBox";
   ty.innerHTML = `<span class="x" id="tyX">×</span><h3>台風モード</h3><div id="tyInfo"></div>
    <div style="margin:4px 0"><button id="tyGo">台風へ向く</button><button id="tyAuto">風と海流を表示</button></div>
-   <div class="dim" style="font-size:11px">台風の位置と予報円は気象庁の発表です（防災科研の地図サービス経由）。最新は <a href="https://www.jma.go.jp/bosai/map.html#contents=typhoon" target="_blank" rel="noopener">気象庁の台風情報</a> で確かめてください。</div>
+   <div class="dim" style="font-size:11px">台風の位置は気象庁の発表です（防災科研の地図サービス経由）。予報円・進路の予想は出していません。最新は <a href="https://www.jma.go.jp/bosai/map.html#contents=typhoon" target="_blank" rel="noopener">気象庁の台風情報</a> で確かめてください。</div>
    <canvas id="tyC" width="380" height="330" style="width:380px;height:330px"></canvas><div id="tySrc" class="dim" style="font-size:10px"></div>`;
   document.body.appendChild(ty);
   const $x = (id) => document.getElementById(id);
@@ -225,7 +225,7 @@
   }
 
   // ---------- 海流（全世界 1 度）と台風の細かい格子を、流れの層に足す ----------
-  function pubTy(t) { if (t && t.active) { t.grid = null; t.wind = null; t.cur = null; t.sea = null; t.src = "台風の位置・予報円：気象庁（防災科研の地図サービス経由）。台風の周りの風・海の予想は、公開版では出していません。最新は気象庁の台風情報で確かめてください。" } return t }
+  function pubTy(t) { if (t && t.active) { t.grid = null; t.wind = null; t.cur = null; t.sea = null; (t.storms || []).forEach(function (s) { s.circle = []; s.fline = []; s.fpts = []; s.warn = [] }); t.src = "台風の位置：気象庁（防災科研の地図サービス経由）。台風の周りの風・海の予想は、公開版では出していません。最新は気象庁の台風情報で確かめてください。" } return t }
   let T = pubTy(window.EARTH_TYPHOON || { active: false });
   function addGrids() {
     if (!FLOW) return;

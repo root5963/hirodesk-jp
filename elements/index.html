@@ -184,7 +184,7 @@ function qnext(){const n=+$('qr').value,pool=E.slice(0,n),e=pool[Math.floor(Math
  $('qh').textContent=(rev?'この元素の元素記号は？':'この元素記号の元素は？')+'　正解 '+qs.ok+' / '+qs.n;$('qq').textContent=rev?e.jp:e.s;const o=$('qo');o.innerHTML='';opts.forEach(x=>{const b=document.createElement('button');b.textContent=rev?x.s:x.jp;b.onclick=()=>{if(o.dataset.lock)return;o.dataset.lock=1;qs.n++;if(x===e){qs.ok++;b.className='ok';}else{b.className='ng';[...o.children][opts.indexOf(e)].className='ok';}setTimeout(()=>{delete o.dataset.lock;qnext();},x===e?600:1500);};o.appendChild(b);});}
 $('bQuiz').onclick=()=>{qs={ok:0,n:0};$('quiz').style.display='flex';qnext();};$('qx').onclick=()=>{$('quiz').style.display='none';};$('qr').onchange=qnext;
 if(E.length===118&&JP.length===118){build();paint();detail();requestAnimationFrame(bohr);
- $('note').textContent='数値の出どころ：PubChem（米国国立医学図書館）の周期表データ。空欄は元のデータに値がないもの（手で補っていません）。原子番号104以降などの「予想」は元データの表記のまま。日本語の元素名は日本化学会の表記にならっています。';
+ $('note').textContent='数値の出どころ：PubChem（米国国立医学図書館 NLM の国立生物工学情報センター NCBI）の周期表データ。内容の正確さは提供元が保証するものではありません。空欄は元のデータに値がないもの（手で補っていません）。原子番号104以降などの「予想」は元データの表記のまま。日本語の元素名は日本化学会の表記にならっています。';
  const q=new URLSearchParams(location.search);if(q.get('mode')&&MODES[q.get('mode')]){mode=q.get('mode');}if(q.get('z')){sel=+q.get('z');}if(q.get('temp')){temp=+q.get('temp');$('temp').value=temp;}paint();detail();
  if(q.get('check')){const fe=BY.Fe,au=BY.Au;document.title='CHECK n='+E.length+' Fe='+shells(fe).join('-')+' Au='+shells(au).join('-')+' pos26='+pos(26)+' pos72='+pos(72)+' pos118='+pos(118)+' pos71='+pos(71)+' liq298='+E.filter(e=>stateAt(e,298)==='l').map(e=>e.s).join('');}}
 else{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">elements.js が読み込めません。</p>');}
