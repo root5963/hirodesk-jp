@@ -24,7 +24,10 @@ h1{font-size:1.45rem;color:var(--h1c);margin:6px 0 2px}
 .src a{color:var(--ac)}
 #msg{color:#c0392b;font-size:.9rem}
 .plane{background:none;border:none}
-.plane svg{display:block;filter:drop-shadow(0 0 1px rgba(0,0,0,.6))}
+.plane svg{display:block;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
+.note{margin:6px 2px 0;font-size:.85rem;color:var(--mut)}
+.pop{min-width:180px}.pop img{display:block;width:200px;max-width:100%;height:auto;margin:6px 0 2px;border-radius:8px;background:#fff}
+.pop .cap{font-size:.75rem;color:#676a76}   /* HIK-ART-20261210 */
 table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:10px}
 th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 .tw{overflow-x:auto;margin-top:12px}
@@ -46,11 +49,14 @@ th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;white-
     <span><i style="background:#2a7fc0"></i>高い（8,000m以上）</span>
     <span><i style="background:#8a8f99"></i>地上・不明</span>
   </div>
+  <p class="note">しっぽの色が高さです。飛行機の形は機種ごとに変わります（ASTRAが描いた21機種）。飛行機を押すと、航空会社の塗装の絵が出ることがあります。</p>
 </div>
 <div class="tw"><table id="tbl"><thead><tr><th>便名</th><th>機体</th><th>高さ</th><th>速さ</th></tr></thead><tbody></tbody></table></div>
-<p class="src">データ: <a href="https://adsb.lol/" rel="noopener">ADSB.lol</a>（<a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL</a>）。世界中の有志の受信機が集めた位置で、抜けや遅れがあります。航空機の運航や安全の判断には使わないでください。地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" rel="noopener">国土地理院</a>。</p>
+<p class="src">データ: <a href="https://adsb.lol/" rel="noopener">ADSB.lol</a>（<a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL</a>）。世界中の有志の受信機が集めた位置で、抜けや遅れがあります。航空機の運航や安全の判断には使わないでください。地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" rel="noopener">国土地理院</a>。<br>飛行機の形と塗装の絵：ASTRA（HiroDeskのAI）が描いたイメージです。実際の機体と違うところがあります。</p>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="shapes.js?v=20261210"></script>
+<script src="art.js?v=20261210"></script>
 <script>
 (function(){
   var DATA="https://raw.githubusercontent.com/root5963/hirodesk-jp/adsb-data/adsb/latest.json";
@@ -62,17 +68,32 @@ th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;white-
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function alt(a){if(a==="ground")return"地上";if(a==null)return"—";return Math.round(a*0.3048).toLocaleString()+" m";}
   function spd(g){return g==null?"—":Math.round(g*1.852).toLocaleString()+" km/h";}
-  function icon(a){var r=+a.track||0,c=col(a.alt);
-    return L.divIcon({className:"plane",iconSize:[22,22],iconAnchor:[11,11],
-      html:'<svg width="22" height="22" viewBox="0 0 24 24" style="transform:rotate('+r+'deg)"><path fill="'+c+'" stroke="#fff" stroke-width=".8" d="M12 2c.8 0 1.3.9 1.3 2v5.2l7.7 4.5v2l-7.7-2.3v4.4l2.2 1.7V21L12 20l-3.5 1v-1.5l2.2-1.7v-4.4L3 15.7v-2l7.7-4.5V4c0-1.1.5-2 1.3-2z"/></svg>'});}
+  // HIK-ART-20261210 ASTRAが描いた機種の形で出す
+  var ALIAS={B736:"B738",B737:"B738",B739:"B738",B39M:"B38M",B3XM:"B38M",B37M:"B38M",A318:"A320",A319:"A320",A19N:"A20N",
+    A339:"A333",A35K:"A359",A388:"A388",B762:"B763",B764:"B763",B752:"B763",B753:"B763",B77F:"B77L",B74F:"B744",B74S:"B744"};
+  var BIG={A388:30,B744:30,B748:30,B77W:28,B77L:28,B773:28,B772:27,A359:27,B789:27,B78X:27,B788:26,A332:26,A333:26,B763:25};
+  function shapeOf(t){t=String(t||"").toUpperCase();var S=window.HD_SHAPES||{};if(S[t])return t;if(ALIAS[t]&&S[ALIAS[t]])return ALIAS[t];return "default";}
+  function icon(a){var r=+a.track||0,c=col(a.alt),k=shapeOf(a.t),z=BIG[k]||(k==="default"?22:24),S=window.HD_SHAPES||{};
+    if(!S[k])return L.divIcon({className:"plane",iconSize:[22,22],iconAnchor:[11,11],
+      html:'<svg width="22" height="22" viewBox="0 0 24 24" style="transform:rotate('+r+'deg)"><path fill="'+c+'" stroke="#fff" stroke-width=".8" d="M12 2c.8 0 1.3.9 1.3 2v5.2l7.7 4.5v2l-7.7-2.3v4.4l2.2 1.7V21L12 20l-3.5 1v-1.5l2.2-1.7v-4.4L3 15.7v-2l7.7-4.5V4c0-1.1.5-2 1.3-2z"/></svg>'});
+    return L.divIcon({className:"plane",iconSize:[z,z],iconAnchor:[z/2,z/2],
+      html:'<svg width="'+z+'" height="'+z+'" viewBox="0 0 64 64" style="--tail:'+c+';--body:#f4f7fa;transform:rotate('+r+'deg)">'+S[k]+'</svg>'});}
+  function opOf(f){var m=/^([A-Z]{3})\d/.exec(String(f||"").toUpperCase());return m?m[1]:"";}
+  function artOf(a){var A=window.HD_ART;if(!A)return null;var op=opOf(a.flight),t=String(a.t||"").toUpperCase(),g=(a.alt==="ground");
+    if(!op)return null;var list=(A.ops[op]||[]),best=null,score=-1;
+    list.forEach(function(x){var sc=(x.types.indexOf(t)>=0?4:(x.livery?1:-9))+(x.gear?(g?1:-2):1);if(sc>score){score=sc;best=x;}});
+    return score>0?best:null;}
   function show(d){
     layer.clearLayers();
     var rows=[],list=(d.ac||[]).slice();
     list.forEach(function(a){
       a.flight=cs(a.flight);var name=a.flight||a.r||a.hex;
+      var art=artOf(a);
       L.marker([a.lat,a.lon],{icon:icon(a),title:name}).bindPopup(
-        "<b>"+esc(name)+"</b><br>機体："+esc(a.t||"—")+(a.r?"（"+esc(a.r)+"）":"")+
-        "<br>高さ："+alt(a.alt)+"<br>速さ："+spd(a.gs)).addTo(layer);
+        "<div class=\"pop\"><b>"+esc(name)+"</b><br>機体："+esc(a.t||"—")+(a.r?"（"+esc(a.r)+"）":"")+
+        "<br>高さ："+alt(a.alt)+"<br>速さ："+spd(a.gs)+
+        (art?"<img src=\"art/"+art.id+".png\" alt=\""+esc(art.name)+"の塗装のイメージ\" loading=\"lazy\"><div class=\"cap\">"+esc(art.name)+(art.types.indexOf(String(a.t||"").toUpperCase())>=0?" "+esc(a.t)+" の絵":(art.types[0]?"の塗装のイメージ（絵の機種は"+esc(art.types[0])+"）":"の塗装のイメージ"))+"・絵：ASTRA</div>":"")+
+        "</div>",{maxWidth:240}).addTo(layer);
     });
     list.sort(function(x,y){return (x.flight||"~").localeCompare(y.flight||"~");});
     list.forEach(function(a){rows.push("<tr><td>"+esc(a.flight||"—")+"</td><td>"+esc(a.t||"—")+"</td><td>"+alt(a.alt)+"</td><td>"+spd(a.gs)+"</td></tr>");});
