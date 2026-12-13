@@ -191,7 +191,7 @@ const FCB=(m,d,c,w)=>d!==undefined?d+FC[c]:w!==undefined?FM[w]:frb("間","あい
 let FON=1,FOBS=null;try{if(localStorage.getItem("noritsugiFuri")==="0")FON=0}catch(e){}if(location.hash.indexOf("nofuri")>=0)FON=0;
 function furiRun(){const W=$(".wrap");if(!W)return;if(FOBS)FOBS.disconnect();
  if(FON){const tw=document.createTreeWalker(W,NodeFilter.SHOW_TEXT),ns=[];let x;while(x=tw.nextNode()){const pe=x.parentElement;if(!pe||pe.closest("ruby,script,style,.leaflet-container"))continue;FRE.lastIndex=0;if(FRE.test(x.nodeValue))ns.push(x)}
-  ns.forEach(x=>{const t=document.createElement("template");FRE.lastIndex=0;t.innerHTML=esc(x.nodeValue).replace(FRE,FCB);x.replaceWith(t.content)})}
+  ns.forEach(x=>{const t=document.createElement("template");FRE.lastIndex=0;t.innerHTML=esc(x.nodeValue).replace(FRE,FCB);const pd=getComputedStyle(x.parentElement).display;if(pd.indexOf("flex")>=0||pd.indexOf("grid")>=0){const s=document.createElement("f-w");s.appendChild(t.content);x.replaceWith(s)}else x.replaceWith(t.content)})}
  else W.querySelectorAll("ruby").forEach(r=>{r.querySelectorAll("rt").forEach(y=>y.remove());r.replaceWith(document.createTextNode(r.textContent))});
  document.documentElement.dataset.furi=FON?"1":"0";[1,0].forEach(k=>{const b=document.getElementById("fr-"+k);if(b){b.classList.toggle("on",k===FON);b.setAttribute("aria-pressed",k===FON?"true":"false")}});
  if(!FOBS)FOBS=new MutationObserver(()=>{clearTimeout(furiRun.t);furiRun.t=setTimeout(furiRun,30)});FOBS.observe(W,{childList:true,subtree:true,characterData:true})}
