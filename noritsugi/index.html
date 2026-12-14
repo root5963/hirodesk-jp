@@ -211,7 +211,7 @@ function wait(m){const w=m-nowM();return w<=0?"まもなく":w<60?"あと "+w+"�
 function fillTT(c){const box=$("#ttbox");if(!box)return;box.innerHTML=`<b>バスの時刻</b><p class="s">時刻表を 読んでいます…</p>`;
  Promise.all([loadTT(c.a),loadTT(c.b)]).then(([ta,tb])=>{if($("#ttbox")!==box||!box.innerHTML)return;
   const A=times(ta,c.from,c.ra,true),B=times(tb,c.to,c.rb,false),n=nowM();
-  if(!A.length&&!B.length){box.innerHTML=`<b>バスの時刻</b><p class="s">今日の 時刻表は 見つかりませんでした。</p>`;return}
+  if(!A.length&&!B.length){box.innerHTML=`<b>バスの時刻</b><p class="s">今日の 時刻表は 見つかりませんでした。会社によっては、使う条件を 確かめている間、時刻表を のせていません。</p>`;return}
   const rows=A.filter(v=>v[0]>=n).slice(0,3).map(v=>{const d=B.find(y=>y[0]>=v[0]+Math.max(1,Math.ceil(c.dist/60+1)));return `<tr><td>${hm(v[0])} に着く<div class="s">${esc(c.ra)}・${wait(v[0])}</div></td><td>→</td><td>${d?hm(d[0])+` に出る<div class="s">`+esc(c.rb)+"・間 "+(d[0]-v[0])+"分</div>":`<span class="s">今日は もう ありません</span>`}</td></tr>`}).join("");
   let miss="";{const v0=A.filter(v=>v[0]>=n)[0];if(v0){const i=B.findIndex(y=>y[0]>=v0[0]+Math.max(1,Math.ceil(c.dist/60+1)));if(i>=0){const nx=B[i+1],st='class="s" style="color:var(--tx);font-size:17px;font-weight:bold;margin-top:8px"';miss=nx?`<p ${st}>もし 乗りおくれると、つぎは ${nx[0]-B[i][0]}分 あと（${hm(nx[0])}）です。</p>`:`<p ${st}>もし 乗りおくれると、今日は もう バスが ありません。</p>`}}}
   const nb=B.filter(v=>v[0]>=n)[0];
