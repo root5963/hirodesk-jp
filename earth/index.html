@@ -369,7 +369,7 @@ function findPts(o,out,d){if(!o||d>9)return;if(Array.isArray(o)){for(const v of 
  if(typeof o==="object"){for(const k in o){const v=o[k];if((k==="center"||k==="position"||k==="coordinate")&&Array.isArray(v)&&v.length>=2&&typeof v[0]==="number"&&typeof v[1]==="number"&&Math.abs(v[0])<=90)out.push([v[0],v[1]>180?v[1]-360:v[1]]);else findPts(v,out,d+1)}}}
 async function loadTy(){try{const r=await fetch("https://www.jma.go.jp/bosai/typhoon/data/targetTc.json",{cache:"no-store"});const j=await r.json(),h=hhmm();
  tyPts=[];/* CREDITFIX-20261210：公開版は台風の予報（specifications.json）を読まない */
- tyTxt=j.length?"台風 "+j.map(x=>x.typhoonNumber?("第"+(+String(x.typhoonNumber).slice(-2))+"号"):(x.tropicalCyclone||"台風")).join("・")+" が発生中（気象庁 "+h+"）"+"　進路・予報円は気象庁の台風情報で":"台風：発生なし（気象庁 "+h+" 確認）"}catch(e){tyTxt="台風：取得できず"}}
+ tyTxt=j.length?"台風 "+j.map(x=>x.typhoonNumber?("第"+(+String(x.typhoonNumber).slice(-2))+"号"):(x.tropicalCyclone||"台風")).join("・")+" が発生中（気象庁 "+h+"）"+"":"台風：発生なし（気象庁 "+h+" 確認）"}catch(e){tyTxt="台風：取得できず"}}
 loadHim();setInterval(loadHim,600000);loadTy();setInterval(loadTy,300000);
 // ---------- カメラ ----------
 let vLat=TSU.lat*0.8,vLon=TSU.lon,dist=3.1;
@@ -489,7 +489,7 @@ function ui(S,issTxt){const n=performance.now();if(n-uiT<250)return;uiT=n;
   $("kp").innerHTML="Kp指数 <b class='"+cl+"'>"+kp.v.toFixed(1)+"</b>（"+lv+"）"+(wind.windspeed?"　太陽風 "+Math.round(wind.windspeed)+" km/s":"")+(wind.bz!=null?"　Bz "+(+wind.bz).toFixed(1)+" nT":"")}
  const act=quakes.filter(q=>simT-q[4]>=0&&simT-q[4]<86400000),big=quakes.filter(q=>simT-q[4]>=0&&simT-q[4]<7*86400000).sort((a,b)=>b[2]-a[2])[0];
  $("eq").textContent="直近24時間の地震 "+act.length+"件"+(big?"　7日間の最大 M"+big[2]+"（"+big[5]+"）":"");
- $("iss").textContent=issTxt;$("ty").textContent=tyTxt;
+ $("iss").textContent=issTxt;/* CREDITFIX2-20261215 */if($("ty").dataset.t!==tyTxt){var e=$("ty"),a=document.createElement("a");e.dataset.t=tyTxt;e.textContent=tyTxt;a.href="https://www.jma.go.jp/bosai/map.html#contents=typhoon";a.target="_blank";a.rel="noopener";a.style.color="inherit";a.style.textDecoration="underline";a.textContent="気象庁の台風情報";e.appendChild(document.createTextNode("（進路・予報円は"));e.appendChild(a);e.appendChild(document.createTextNode("で）"))}
  if(n-astT>2000){astT=n;const L=nearAst(simT);$("ast").textContent="地球に近い小惑星："+L.map(q=>{const a=q[1];return (a[1]||a[0])+" "+q[0].toFixed(2)+"AU（月の"+Math.round(q[0]*389.2)+"倍）"+(a[11]?"・地球近傍":"")}).join("　");
   if(window.EARTH_DEBRIS)$("deb").textContent="宇宙ごみ "+DEB.length+"個　軌道データ "+jst2(window.EARTH_DEBRIS.at)}
  {const mo=moonInfo(simT),ma=sunAlt(TSU.lat,TSU.lon,{lat:mo.lat,lon:mo.lon});let ec="";
