@@ -112,6 +112,18 @@ ruby{ruby-align:center}rt{letter-spacing:-.08em}
 #kifu p{margin:10px 0}#kifu .foot{font-size:14px;color:var(--sub);margin-top:20px}#kifu h2{margin-top:30px}
 @media (max-width:640px){#kifu .panel{padding:14px 12px}#kifu .route{padding:6px 4px;font-size:14px}}
 #kifu .rows .t>span{flex:1 1 auto}#kifu .rows .t b{flex:0 0 auto}
+/* TAXHONEST-20261216 */
+#kifu .taxcmp{display:grid;gap:12px;margin:12px 0}
+#kifu .taxcmp section{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+#kifu .taxcmp h3{margin:0 0 8px;font-size:18px;line-height:1.5}
+#kifu .taxcmp .yes,#kifu .taxcmp .no{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+#kifu .taxcmp .yes{background:#2e7d4f;color:#fff}
+#kifu .taxcmp .no{background:#8a3b2e;color:#fff}
+#kifu .taxcmp ul{margin:0;padding-left:1.2em;line-height:1.85;font-size:16px}
+#kifu .taxcmp li{margin:4px 0}
+#kifu .taxcmp .ex{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:16px;line-height:1.8}
+#kifu .tax .none{font-size:20px;font-weight:700;margin:6px 0}
+@media(max-width:640px){#kifu .taxcmp section{padding:12px 12px}#kifu .taxcmp ul{font-size:15px}}
 </style>
 <div id="kifu"><div class="stage">
 <section class="panel" aria-label="えらぶところ">
@@ -143,6 +155,28 @@ ruby{ruby-align:center}rt{letter-spacing:-.08em}
 </section>
 </div>
 
+<h2>寄付すると税金は減る？</h2>
+<p>日本には、国が決めた団体に寄付すると、そのぶん税金が少しもどる「寄付金控除」というしくみがあります。このページの3つのうち、使えるのは日本ユニセフ協会だけです。</p>
+<div class="taxcmp">
+<section><h3>日本ユニセフ協会<span class="yes">税金が減る</span></h3>
+<ul>
+<li>公益財団法人なので、所得税の寄付金控除が使えます。</li>
+<li>「税額控除」を選ぶと、（1年の寄付の合計−2,000円）×40%の所得税がもどります。ただし、その年の所得税の25%までです。</li>
+<li>「所得控除」を選ぶこともできます。（1年の寄付の合計−2,000円）を所得から引くしくみです。協会は、ふつうは税額控除のほうが所得税が少なくなると説明しています。</li>
+<li>住んでいる都道府県や市区町村が条例で決めていれば、住民税も（寄付−2,000円）の最大10%減ります。全国どこでも同じではありません。</li>
+<li>確定申告がいります。会社の年末調整では受けられません。領収書と税額控除の証明書は、協会から郵便で届きます。</li>
+</ul>
+<p class="ex">たとえば1年に1万円寄付すると、所得税が約3,200円もどります。住民税の対象の地域なら、さらに最大で約800円減ります。</p>
+</section>
+<section><h3>GiveDirectly・charity: water<span class="no">税金は減らない</span></h3>
+<ul>
+<li>どちらもアメリカの団体です。日本の寄付金控除の対象ではないので、日本の所得税も住民税も減りません。</li>
+<li>寄付したお金は、全部を自分ではらうことになります。</li>
+</ul>
+</section>
+</div>
+<p style="font-size:15px;color:var(--sub);line-height:1.8">もどる税金は、もともと国や市町村に入るはずだったお金です。つまり日本ユニセフ協会への寄付は、その一部をみんなの税金が支えているとも言えます。しくみは国税庁と日本ユニセフ協会のページで確かめました（2026年12月16日）。</p>
+
 <h2>お金を送る先</h2>
 <p style="margin:0;font-size:15px;color:var(--sub)">2026年12月14日に、それぞれの公式サイトで確かめました。</p>
 <div class="dests">
@@ -154,6 +188,7 @@ ruby{ruby-align:center}rt{letter-spacing:-.08em}
 <dt>寄付の窓口</dt><dd><a href="https://www.unicef.or.jp/cooperate/coop_send.html">https://www.unicef.or.jp/cooperate/coop_send.html</a></dd>
 <dt>円で寄付できる？</dt><dd>できます。クレジットカード、ゆうちょ銀行・銀行の振込、コンビニなど。</dd>
 <dt>領収書</dt><dd>郵便で届きます。寄付金控除に使えて、税額控除の証明書もついています。</dd>
+<dt>税金</dt><dd><b>減ります。</b>確定申告をすると所得税がもどります。住んでいる地域によっては住民税も減ります。</dd>
 </dl>
 </section>
 <section class="dest" data-r="g">
@@ -163,7 +198,8 @@ ruby{ruby-align:center}rt{letter-spacing:-.08em}
 <dt>住所</dt><dd>事務所の住所は公式サイトにありません。郵便の宛先は PO Box 3221, New York, NY 10008, USA（私書箱）</dd>
 <dt>寄付の窓口</dt><dd><a href="https://www.givedirectly.org/ways-to-give/">https://www.givedirectly.org/ways-to-give/</a></dd>
 <dt>円で寄付できる？</dt><dd>日本向けの窓口は書かれていません。送金の用紙はアメリカドルです。</dd>
-<dt>領収書</dt><dd>出ます。ただし日本の寄付金控除には使えないと考えてください。</dd>
+<dt>領収書</dt><dd>出ます。ただし日本の確定申告には使えません。</dd>
+<dt>税金</dt><dd><b>日本の税金は減りません。</b>アメリカの団体なので、日本の寄付金控除の対象ではありません。</dd>
 </dl>
 </section>
 <section class="dest" data-r="w">
@@ -173,7 +209,8 @@ ruby{ruby-align:center}rt{letter-spacing:-.08em}
 <dt>住所</dt><dd>寄付の受付センター 230 Franklin Rd., Ste. 11-II, Franklin, TN 37064, USA</dd>
 <dt>寄付の窓口</dt><dd><a href="https://www.charitywater.org/">https://www.charitywater.org/</a></dd>
 <dt>円で寄付できる？</dt><dd>外国からもカードで寄付できますが、アメリカドルに直して受け取ります。外国の小切手は受け付けていません。</dd>
-<dt>領収書</dt><dd>団体は「自分の国で控除にならないことがある」と書いています。</dd>
+<dt>領収書</dt><dd>出ます。団体も「自分の国で控除にならないことがある」と書いています。</dd>
+<dt>税金</dt><dd><b>日本の税金は減りません。</b>アメリカの団体なので、日本の寄付金控除の対象ではありません。</dd>
 </dl>
 </section>
 </div>
@@ -203,10 +240,10 @@ u:{rows:[
 g:{rows:[
  {c:'k',p:87,t:'お金のまま、まずしい家族本人に届く',e:0,n:'団体の発表。携帯電話でお金を送る'},
  {c:'h',p:13,t:'まずしい家をさがす調査や、届いたかの確かめなど',e:0,n:'団体の発表'}],
- note:'GiveDirectlyは、アフリカなどのまずしい家族に、お金を直接送るアメリカの団体です。外国の団体なので、日本の寄付金控除（税金がもどるしくみ）は使えないと考えてください。'},
+ note:'GiveDirectlyは、アフリカなどのまずしい家族に、お金を直接送るアメリカの団体です。アメリカの団体なので、日本の寄付金控除（税金がもどるしくみ）の対象ではなく、日本の税金は減りません。'},
 w:{rows:[
  {c:'k',p:100,t:'現地で水を届ける仕事',e:0,n:'団体の説明。運営のお金は、べつの少ない寄付者がはらう'}],
- note:'charity: waterは「100%モデル」をとるアメリカの団体です。ふつうの寄付は全部を現地の仕事に使い、クレジットカードの手数料まで団体がはらうと説明しています。外国の団体なので、日本の寄付金控除は使えないと考えてください。'}
+ note:'charity: waterは「100%モデル」をとるアメリカの団体です。ふつうの寄付は全部を現地の仕事に使い、クレジットカードの手数料まで団体がはらうと説明しています。アメリカの団体なので、日本の寄付金控除の対象ではなく、日本の税金は減りません。'}
 };
 const Y='円';
 let amt=100,rt='u';
@@ -232,12 +269,17 @@ function draw(){
 }
 function tax(){
  const t=$('tax');
- if(rt!=='u'){t.innerHTML='';return}
- let h='<p class="lab">寄付金控除を使うと？</p>';
+ let h='<p class="lab">寄付すると税金は減る？</p>';
+ const sm='<p class="n" style="font-size:14px;color:var(--sub);line-height:1.8;margin:0">';
+ if(rt!=='u'){
+  const nm=rt==='g'?'GiveDirectly':'charity: water';
+  h+='<p class="none">日本の税金は減りません</p>'+sm+nm+'はアメリカの団体なので、日本の寄付金控除（税金がもどるしくみ）の対象ではありません。'+amt.toLocaleString('ja-JP')+Y+'寄付したら、'+amt.toLocaleString('ja-JP')+Y+'をそのまま自分ではらうことになります。</p>';
+  t.innerHTML=h;return}
  if(amt<=2000){h+='<p class="res">1年の寄付が2,000'+Y+'までは、税金はもどりません。</p>'}
- else{const back=Math.floor((amt-2000)*0.4/100)*100;
-  h+='<p class="res">所得税が<b>約'+back.toLocaleString('ja-JP')+Y+'</b>もどる<span class="est">計算</span></p><p class="res">あなたが本当にはらうお金は約'+(amt-back).toLocaleString('ja-JP')+Y+'</p>'}
- h+='<p class="n" style="font-size:13px;color:var(--sub);line-height:1.8;margin:0">国税庁の「税額控除」の式（寄付−2,000'+Y+'）×40%で出しためやすです。日本ユニセフ協会は税額控除を選べると説明していて、そのための証明書が領収書についてきます。もどる額は、その年の所得税の25%までです。確定申告がいります。</p>';
+ else{const back=Math.floor((amt-2000)*0.4/100)*100;const jumin=Math.floor((amt-2000)*0.1);
+  h+='<p class="res">所得税が<b>約'+back.toLocaleString('ja-JP')+Y+'</b>もどる<span class="est">計算</span></p><p class="res">あなたが本当にはらうお金は約'+(amt-back).toLocaleString('ja-JP')+Y+'</p>';
+  h+='<p class="res" style="font-size:15px">住んでいる県や市町村が対象にしていれば、住民税もさらに最大で約'+jumin.toLocaleString('ja-JP')+Y+'減ります。</p>'}
+ h+=sm+'国税庁の「税額控除」の式（寄付−2,000'+Y+'）×40%で出しためやすです。もどる額は、その年の所得税の25%までです。確定申告がいります（会社の年末調整では受けられません）。くわしくは下の「寄付すると税金は減る？」を見てください。</p>';
  t.innerHTML=h;
 }
 function press(box,btn){box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))}
