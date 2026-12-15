@@ -136,7 +136,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&
 <h2>個人情報の扱い</h2>
 <ul>
 <li>入口では、見ている方のおおよその地域（都道府県ぐらい）に合わせて表示を変えるため、外部のサービス（GeoJS）に IP アドレスから地域をたずねます。その結果をこのサイトで保存することはありません。</li>
-<li>見に来た回数を数えるため、Cloudflare Web Analytics を使っているページがあります（クッキーを使わない方式です）。</li>
+<li>見に来た回数を数えるため、すべてのページで Cloudflare Web Analytics を使っています。クッキーは使わず、ひとりひとりを追いかけることはしません。数えるのは、見られたページ・携帯かパソコンか・国などのおおまかな数で、結果は作者だけが見ます。</li>
 <li>お問い合わせは Google フォームで受け付け、いただいた内容はお返事のためだけに使います。</li>
 <li>画面の明るさの好みは、お使いのブラウザの中だけに記録します。</li>
 </ul>
@@ -153,6 +153,6 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&
   B.forEach(b=>b.onclick=()=>apply(b.dataset.t));apply(t);
 })();
 </script>
-</body></html>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
 
 <!-- build 202612030654 -->
