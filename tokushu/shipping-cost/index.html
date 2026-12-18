@@ -100,4 +100,4 @@ function shipping(subtotal,base){return subtotal>=3500?0:base}
 const subtotal=document.getElementById('subtotal'),area=document.getElementById('area'),result=document.getElementById('result'),fmt=new Intl.NumberFormat('ja-JP');
 function update(){const x=subtotal.valueAsNumber;if(!Number.isInteger(x)||x<0||x>99999999){result.textContent='0円以上の整数を入力してください。';return;}const fee=shipping(x,Number(area.value));result.textContent='送料 '+fmt.format(fee)+'円 ｜ 合計 '+fmt.format(x+fee)+'円';}
 subtotal.addEventListener('input',update);area.addEventListener('change',update);update();
-</script></body></html>
+</script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
