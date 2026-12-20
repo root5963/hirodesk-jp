@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>インフルエンザ、いまどれくらいはやっている？ | HiroDesk</title>
+<meta name="description" content="国が毎週出している患者の数で、全国47都道府県のいまと、はやっているウイルスの型を、いつもの年とくらべた。ワクチンを打った人の割合と効き目の研究、新型コロナの数、所得や住む場所と接種率の関係もまとめた。">
+<meta name="hd-root" content="../../">
+<link rel="canonical" href="https://hirodesk.jp/tokushu/influenza/">
+<style>
+:root{color-scheme:light;--ink:#132339;--muted:#3f4f66;--paper:#fbf6e9;--navy:#142640;--brick:#9c3f24;--line:#c9bda8;--link:#1d4f7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;overflow-wrap:anywhere;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--link);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.review{background:#fff3d6;border-bottom:2px solid var(--brick);padding:.7rem 1rem;font-size:.92rem;line-height:1.7}
+.review b{color:var(--brick)}
+.back{background:#f1ebdd;border-bottom:1px solid var(--line);padding:.5rem 1rem}
+.back a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+header{color:#fff;background:linear-gradient(130deg,#102037,#203657);padding:1rem max(1rem,calc((100% - 48rem)/2)) 2.4rem}
+header .brand{font-weight:800;letter-spacing:.08em;padding-bottom:.7rem;border-bottom:1px solid #a7b7cb}
+header .brand a{color:#fff;text-decoration:none}
+header .eyebrow .nw{white-space:nowrap}
+header .eyebrow{color:#f0c9a8;font-size:.95rem;font-weight:800;margin:1.3rem 0 .4rem}
+h1{font-size:clamp(1.45rem,7.2vw,3.2rem);line-height:1.3;margin:.3rem 0 .8rem;letter-spacing:.01em}
+header .lead{font-size:1.08rem;font-weight:600;margin:0 0 .8rem}
+header .dated{font-size:.86rem;color:#e6eaf1;margin:0}
+main{width:min(48rem,calc(100% - 2rem));margin:0 auto 3rem}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem .6rem;margin:1.1rem 0 0;font-size:.92rem}
+.meta .pub{font-weight:800;white-space:nowrap}
+.meta .tag{border:1px solid #a99f8b;border-radius:.5rem;padding:0 .5rem;color:var(--muted)}
+article p.hd-asof{margin:.8rem 0 1.4rem;padding:.6rem .8rem;border-left:4px solid var(--navy);background:#efe8d8;border-radius:6px;line-height:1.75;font-size:.95rem}
+.jump{display:flex;flex-wrap:wrap;gap:.4rem .6rem;margin:1rem 0 1.5rem}
+.jump a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);padding:.3rem .7rem;border:1px solid #8499b0;border-radius:6px;background:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+h2{font-size:clamp(1.25rem,4.6vw,1.65rem);line-height:1.5;margin:2.3rem 0 .7rem;padding-bottom:.4rem;border-bottom:2px solid var(--brick);scroll-margin-top:1rem;text-wrap:balance}
+p{margin:.9rem 0}
+.src{font-size:.95rem;white-space:normal}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem;margin:1rem 0}
+.big3 div{background:#fffdf8;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:.6rem;padding:.7rem .9rem}
+.big3 .k{display:block;font-size:.92rem;font-weight:700;color:var(--muted)}
+.big3 .v{display:block;font-size:1.9rem;font-weight:800;line-height:1.3;white-space:nowrap}
+.big3 .s{display:block;font-size:.92rem}
+.box{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.6rem 1rem 1rem;margin:1rem 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .7rem;align-items:baseline;padding:.45rem 0;border-bottom:1px dashed #d8cdb8}
+.row .k{font-weight:600}
+.row .v{font-weight:800;white-space:nowrap}
+.bar{grid-column:1/-1;height:12px;background:#e6ddc9;border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--navy)}
+.bar i.b2{background:var(--brick)}
+.bar i.b3{background:#c9a227}
+.key{font-size:.9rem;margin:.3rem 0}
+.key i{display:inline-block;width:1.2em;height:.7em;border-radius:3px;vertical-align:middle;margin:0 .3em 0 .6em}
+.note{font-size:.9rem;color:var(--muted);margin:.5rem 0}
+.srclist{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.srclist li{background:#fffdf8;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;scroll-margin-top:1rem}
+.srclist dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:.15rem .6rem;margin:.3rem 0 0;font-size:.93rem;line-height:1.65}
+.srclist dt{font-weight:700;color:var(--muted)}
+.srclist dd{margin:0}
+.row small{font-weight:400;font-size:.85rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+table.tt{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+table.tt th,table.tt td{padding:.3rem .5rem;border-bottom:1px solid #d8cdb8;text-align:right;white-space:nowrap}
+table.tt th:first-child,table.tt td:first-child{text-align:left}
+table.tt thead th{background:#efe8d8}
+table.tt tr.sum td{font-weight:800;border-top:2px solid var(--navy)}
+h3{font-size:1.1rem;margin:1.4rem 0 .4rem;color:var(--navy)}
+.nw1{display:inline-block}
+.tmap{max-width:34rem;margin-left:auto!important;margin-right:auto!important;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:.6rem 0}
+.tc{aspect-ratio:1;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;color:#132339;overflow:hidden}
+.tc b{font-size:14px;font-weight:700;white-space:nowrap}.tc em{font-style:normal}.tc .s{display:none}
+.tc span{font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.tc .f{display:none}.tc .s{display:inline}.tc b{font-size:12px}.tc span{display:none}.tmap{gap:2px}}
+.l1{background:#f3e3cf}.l2{background:#ebc29b}.l3{background:#d98e5e;}.l4{background:#b8552f;color:#fff}.l5{background:#7c2512;color:#fff}
+.tc.l4,.tc.l5{color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.9rem;margin:.3rem 0}
+.legend i{display:inline-block;width:1em;height:1em;border-radius:3px;vertical-align:-.15em;margin-right:.3em}
+.lc{width:100%;min-height:240px;margin:.5rem 0}
+.lc svg{display:block}
+details.more{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.3rem 1rem;margin:1rem 0}
+details.more summary{font-weight:800;color:var(--navy);min-height:44px;display:flex;align-items:center;cursor:pointer}
+.matome{background:#fffdf8;border:2px solid var(--brick);border-radius:.8rem;padding:.4rem 1rem 1rem;margin:1rem 0}
+.matome p,.matome li{font-size:1.12rem;font-weight:600;line-height:1.9;color:#0b1a2e}
+.matome .mlead{font-size:1.15rem}
+.matome h3{font-size:1.2rem;font-weight:800;margin:1.2rem 0 .3rem;color:var(--brick)}
+.matome u{text-decoration:underline;text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:.22em}
+.mlist{margin:.4rem 0;padding-left:1.6em}
+.mlist li{margin:.7rem 0}
+.mlist li b{display:block;font-size:1.18rem;font-weight:800;color:var(--navy)}
+.matome .src{font-size:.95rem;font-weight:400}
+@media(max-width:420px){.matome p,.matome li{font-size:1.06rem}.mlist li b{font-size:1.12rem}.matome{padding:.3rem .8rem .8rem}}
+footer{background:var(--navy);color:#fff;padding:1rem;text-align:center;font-size:.9rem}
+@media(max-width:420px){body{font-size:16px}.srclist dl{grid-template-columns:minmax(0,1fr)}.srclist dt{margin-top:.3rem}.row{grid-template-columns:minmax(0,1fr)}}
+</style><meta name="hd-published" content="2026-12-21T05:24+09:00"><style>/* DATEORDER-20261216 */.meta .pub{color:var(--t1);font-weight:700;margin-right:8px;white-space:nowrap}.meta .upd{color:var(--t2);font-weight:400;margin-right:8px;white-space:nowrap}</style><style>/* DATAASOF-20261216 */.hd-asof{margin:10px 0 18px;padding:9px 12px;border-left:4px solid #4aa3df;background:rgba(127,127,127,.12);border-radius:6px;color:var(--t1);line-height:1.75}.hd-asof b{font-weight:700}</style></head><body>
+<div class="back"><a href="../">← 特集の一覧へ戻る</a></div>
+<header>
+<div class="brand"><a href="../../">HiroDesk</a></div>
+<p class="eyebrow"><span class="nw">数字で見る冬</span> ｜ <span class="nw">インフルエンザ</span></p>
+<h1>インフルエンザ、<br><span class="nw1">いまどれくらい</span><span class="nw1">はやっている？</span></h1>
+<p class="lead">国が毎週出している患者の数で、全国47都道府県のいまと、はやっているウイルスの型を、いつもの年とくらべた。</p>
+<p class="dated">執筆：2026年12月20日 20時17分（ワクチンの章を21時25分、新型コロナの章を21時50分、所得と地域の章を22時00分、まとめを22時11分に直した）（日本時間）</p>
+</header>
+<main><article><div class="meta"><span class="pub">掲載日 2026年12月21日(月)</span><span class="tag">インフルエンザ</span><span class="tag">47都道府県</span><span class="tag">感染症</span><span class="tag">新型コロナ</span><span class="tag">所得と地域</span></div>
+<p class="hd-asof" data-asof="2026-12"><b>2026年12月現在のデータです。</b>患者の数は国の速報（2026年第49週、12月15日公表）、ワクチン・新型コロナ・所得と地域の数字は国の統計と研究で、2026年12月20日に原本と照らして確かめました。数字ごとの時点と出典は、数字のそばと、下の「出典」に書いてあります。新しい数字が出たら、確かめてから入れかえます。</p>
+
+<p>国は毎週、決まった病院や診療所から、インフルエンザの患者が何人来たかを集めて公表している。その数で見ると、12月はじめの1週間に、全国の患者は前の週より大きく増えた。47都道府県のうち45で、前の週より増えている。<span class="src">［<a href="#src1">出典1</a>］</span></p>
+
+<nav class="jump" aria-label="記事の目次"><a href="#s1">数の見方</a><a href="#s2">全国のいま</a><a href="#s3">47都道府県</a><a href="#s4">この5週間</a><a href="#s5">学校の休み</a><a href="#s6">いつもの年と</a><a href="#s7">9月から</a><a href="#s8">型</a><a href="#s9">ワクチン株</a><a href="#s10">接種率</a><a href="#s11">効き目</a><a href="#s12">新型コロナ</a><a href="#s13">所得と地域</a><a href="#s14">まとめ</a><a href="#sources">出典</a></nav>
+
+<h2 id="s1">1｜「1か所あたりの患者数」とは</h2>
+<p>国は、全国で決まった病院や診療所（「定点」とよぶ）から、1週間に来たインフルエンザの患者の数を集めている。その数を、報告した病院の数で割ったのが「1か所あたりの患者数（定点当たり報告数）」だ。<span class="src">［<a href="#src1">出典1</a>］</span></p>
+<p>これは、日本中の患者の数そのものではない。決まった病院だけの数なので、年や県のあいだで「はやり方」をくらべるのに使う。</p>
+
+<h2 id="s2">2｜全国のいま</h2>
+<p>11月30日〜12月6日の1週間の数だ。<span class="src">［<a href="#src1">出典1</a>・<a href="#src2">出典2</a>］</span></p>
+<div class="big3">
+<div><span class="k">全国（1か所あたり）</span><span class="v">22.63人</span><span class="s">前の週 15.74人から 44％増えた</span><span class="s">報告された患者 84,539人</span></div>
+<div><span class="k">前の週より増えた都道府県</span><span class="v">45</span><span class="s">47のうち。減ったのは秋田県と島根県</span></div>
+<div><span class="k">いちばん多い・少ない</span><span class="v">長野県 50.98人</span><span class="s">いちばん少ないのは香川県 11.30人</span><span class="s">30人以上は8道県、20人以上は32都道府県</span></div>
+</div>
+<p class="note">増えた割合（44％）は、国の数から計算した（22.63÷15.74）。都道府県の数は、出典1・出典2の都道府県別の表を数えた。</p>
+
+<h2 id="s3">3｜47都道府県の一覧</h2>
+<h3>地図で見る（1か所あたりの患者数）</h3>
+<div class="tmap" role="img" aria-label="47都道府県を日本の形に並べ、1か所あたりの患者数の多さで色をつけた地図">
+<div class="tc l5" style="grid-column:12;grid-row:1" title="北海道 31.22人"><b><em class="f">北海道</em><em class="s">北海</em></b><span>31.2</span></div>
+<div class="tc l3" style="grid-column:12;grid-row:3" title="青森県 20.57人"><b><em class="f">青森</em><em class="s">青森</em></b><span>20.6</span></div>
+<div class="tc l2" style="grid-column:11;grid-row:4" title="秋田県 17.96人"><b><em class="f">秋田</em><em class="s">秋田</em></b><span>18.0</span></div>
+<div class="tc l4" style="grid-column:12;grid-row:4" title="岩手県 25.29人"><b><em class="f">岩手</em><em class="s">岩手</em></b><span>25.3</span></div>
+<div class="tc l4" style="grid-column:7;grid-row:5" title="石川県 28.17人"><b><em class="f">石川</em><em class="s">石川</em></b><span>28.2</span></div>
+<div class="tc l3" style="grid-column:8;grid-row:5" title="富山県 21.10人"><b><em class="f">富山</em><em class="s">富山</em></b><span>21.1</span></div>
+<div class="tc l4" style="grid-column:10;grid-row:5" title="新潟県 27.85人"><b><em class="f">新潟</em><em class="s">新潟</em></b><span>27.9</span></div>
+<div class="tc l4" style="grid-column:11;grid-row:5" title="山形県 26.08人"><b><em class="f">山形</em><em class="s">山形</em></b><span>26.1</span></div>
+<div class="tc l5" style="grid-column:12;grid-row:5" title="宮城県 31.91人"><b><em class="f">宮城</em><em class="s">宮城</em></b><span>31.9</span></div>
+<div class="tc l2" style="grid-column:7;grid-row:6" title="福井県 18.85人"><b><em class="f">福井</em><em class="s">福井</em></b><span>18.9</span></div>
+<div class="tc l3" style="grid-column:8;grid-row:6" title="岐阜県 24.98人"><b><em class="f">岐阜</em><em class="s">岐阜</em></b><span>25.0</span></div>
+<div class="tc l5" style="grid-column:9;grid-row:6" title="長野県 50.98人"><b><em class="f">長野</em><em class="s">長野</em></b><span>51.0</span></div>
+<div class="tc l5" style="grid-column:10;grid-row:6" title="群馬県 30.00人"><b><em class="f">群馬</em><em class="s">群馬</em></b><span>30.0</span></div>
+<div class="tc l4" style="grid-column:11;grid-row:6" title="栃木県 28.00人"><b><em class="f">栃木</em><em class="s">栃木</em></b><span>28.0</span></div>
+<div class="tc l5" style="grid-column:12;grid-row:6" title="福島県 31.46人"><b><em class="f">福島</em><em class="s">福島</em></b><span>31.5</span></div>
+<div class="tc l2" style="grid-column:3;grid-row:7" title="島根県 16.25人"><b><em class="f">島根</em><em class="s">島根</em></b><span>16.2</span></div>
+<div class="tc l2" style="grid-column:4;grid-row:7" title="鳥取県 16.69人"><b><em class="f">鳥取</em><em class="s">鳥取</em></b><span>16.7</span></div>
+<div class="tc l2" style="grid-column:5;grid-row:7" title="兵庫県 19.17人"><b><em class="f">兵庫</em><em class="s">兵庫</em></b><span>19.2</span></div>
+<div class="tc l3" style="grid-column:6;grid-row:7" title="京都府 23.30人"><b><em class="f">京都</em><em class="s">京都</em></b><span>23.3</span></div>
+<div class="tc l3" style="grid-column:7;grid-row:7" title="滋賀県 22.13人"><b><em class="f">滋賀</em><em class="s">滋賀</em></b><span>22.1</span></div>
+<div class="tc l3" style="grid-column:8;grid-row:7" title="愛知県 23.61人"><b><em class="f">愛知</em><em class="s">愛知</em></b><span>23.6</span></div>
+<div class="tc l5" style="grid-column:9;grid-row:7" title="山梨県 34.09人"><b><em class="f">山梨</em><em class="s">山梨</em></b><span>34.1</span></div>
+<div class="tc l5" style="grid-column:10;grid-row:7" title="埼玉県 37.59人"><b><em class="f">埼玉</em><em class="s">埼玉</em></b><span>37.6</span></div>
+<div class="tc l4" style="grid-column:11;grid-row:7" title="茨城県 26.57人"><b><em class="f">茨城</em><em class="s">茨城</em></b><span>26.6</span></div>
+<div class="tc l5" style="grid-column:2;grid-row:8" title="山口県 30.64人"><b><em class="f">山口</em><em class="s">山口</em></b><span>30.6</span></div>
+<div class="tc l4" style="grid-column:3;grid-row:8" title="広島県 26.73人"><b><em class="f">広島</em><em class="s">広島</em></b><span>26.7</span></div>
+<div class="tc l4" style="grid-column:4;grid-row:8" title="岡山県 27.06人"><b><em class="f">岡山</em><em class="s">岡山</em></b><span>27.1</span></div>
+<div class="tc l2" style="grid-column:5;grid-row:8" title="大阪府 15.24人"><b><em class="f">大阪</em><em class="s">大阪</em></b><span>15.2</span></div>
+<div class="tc l3" style="grid-column:6;grid-row:8" title="奈良県 23.57人"><b><em class="f">奈良</em><em class="s">奈良</em></b><span>23.6</span></div>
+<div class="tc l3" style="grid-column:7;grid-row:8" title="三重県 20.60人"><b><em class="f">三重</em><em class="s">三重</em></b><span>20.6</span></div>
+<div class="tc l2" style="grid-column:8;grid-row:8" title="静岡県 19.07人"><b><em class="f">静岡</em><em class="s">静岡</em></b><span>19.1</span></div>
+<div class="tc l2" style="grid-column:9;grid-row:8" title="東京都 15.37人"><b><em class="f">東京</em><em class="s">東京</em></b><span>15.4</span></div>
+<div class="tc l3" style="grid-column:10;grid-row:8" title="千葉県 20.34人"><b><em class="f">千葉</em><em class="s">千葉</em></b><span>20.3</span></div>
+<div class="tc l4" style="grid-column:1;grid-row:9" title="佐賀県 27.04人"><b><em class="f">佐賀</em><em class="s">佐賀</em></b><span>27.0</span></div>
+<div class="tc l3" style="grid-column:2;grid-row:9" title="福岡県 24.39人"><b><em class="f">福岡</em><em class="s">福岡</em></b><span>24.4</span></div>
+<div class="tc l2" style="grid-column:4;grid-row:9" title="愛媛県 15.61人"><b><em class="f">愛媛</em><em class="s">愛媛</em></b><span>15.6</span></div>
+<div class="tc l1" style="grid-column:5;grid-row:9" title="香川県 11.30人"><b><em class="f">香川</em><em class="s">香川</em></b><span>11.3</span></div>
+<div class="tc l2" style="grid-column:6;grid-row:9" title="和歌山県 15.68人"><b><em class="f">和歌山</em><em class="s">和歌</em></b><span>15.7</span></div>
+<div class="tc l2" style="grid-column:9;grid-row:9" title="神奈川県 17.80人"><b><em class="f">神奈川</em><em class="s">神奈</em></b><span>17.8</span></div>
+<div class="tc l4" style="grid-column:1;grid-row:10" title="長崎県 25.51人"><b><em class="f">長崎</em><em class="s">長崎</em></b><span>25.5</span></div>
+<div class="tc l3" style="grid-column:2;grid-row:10" title="熊本県 21.68人"><b><em class="f">熊本</em><em class="s">熊本</em></b><span>21.7</span></div>
+<div class="tc l3" style="grid-column:3;grid-row:10" title="大分県 23.81人"><b><em class="f">大分</em><em class="s">大分</em></b><span>23.8</span></div>
+<div class="tc l1" style="grid-column:4;grid-row:10" title="高知県 14.85人"><b><em class="f">高知</em><em class="s">高知</em></b><span>14.8</span></div>
+<div class="tc l2" style="grid-column:5;grid-row:10" title="徳島県 15.45人"><b><em class="f">徳島</em><em class="s">徳島</em></b><span>15.4</span></div>
+<div class="tc l3" style="grid-column:2;grid-row:11" title="鹿児島県 21.25人"><b><em class="f">鹿児島</em><em class="s">鹿児</em></b><span>21.2</span></div>
+<div class="tc l4" style="grid-column:3;grid-row:11" title="宮崎県 26.67人"><b><em class="f">宮崎</em><em class="s">宮崎</em></b><span>26.7</span></div>
+<div class="tc l1" style="grid-column:1;grid-row:12" title="沖縄県 13.18人"><b><em class="f">沖縄</em><em class="s">沖縄</em></b><span>13.2</span></div>
+</div>
+<p class="legend"><span><i class="l1"></i>15人未満</span><span><i class="l2"></i>15〜20人</span><span><i class="l3"></i>20〜25人</span><span><i class="l4"></i>25〜30人</span><span><i class="l5"></i>30人以上</span></p>
+<p class="note">1マスが1つの都道府県。色が濃いほど多い。並びは日本の形に近づけたもので、本当の広さとはちがう。</p>
+<details class="more"><summary>47都道府県を多い順に見る（押すと開く）</summary>
+<p>1か所あたりの患者数が多い順に並べた。かっこの中は前の週の数だ。<span class="src">［<a href="#src1">出典1</a>・<a href="#src2">出典2</a>］</span></p>
+<div class="box">
+<div class="row"><span class="k">長野県</span><span class="v">50.98人<small>（前の週 32.60）</small></span><div class="bar"><i style="width:98.0%"></i></div></div>
+<div class="row"><span class="k">埼玉県</span><span class="v">37.59人<small>（前の週 22.94）</small></span><div class="bar"><i style="width:72.3%"></i></div></div>
+<div class="row"><span class="k">山梨県</span><span class="v">34.09人<small>（前の週 18.15）</small></span><div class="bar"><i style="width:65.6%"></i></div></div>
+<div class="row"><span class="k">宮城県</span><span class="v">31.91人<small>（前の週 26.31）</small></span><div class="bar"><i style="width:61.4%"></i></div></div>
+<div class="row"><span class="k">福島県</span><span class="v">31.46人<small>（前の週 30.50）</small></span><div class="bar"><i style="width:60.5%"></i></div></div>
+<div class="row"><span class="k">北海道</span><span class="v">31.22人<small>（前の週 30.93）</small></span><div class="bar"><i style="width:60.0%"></i></div></div>
+<div class="row"><span class="k">山口県</span><span class="v">30.64人<small>（前の週 15.59）</small></span><div class="bar"><i style="width:58.9%"></i></div></div>
+<div class="row"><span class="k">群馬県</span><span class="v">30.00人<small>（前の週 16.62）</small></span><div class="bar"><i style="width:57.7%"></i></div></div>
+<div class="row"><span class="k">石川県</span><span class="v">28.17人<small>（前の週 20.66）</small></span><div class="bar"><i style="width:54.2%"></i></div></div>
+<div class="row"><span class="k">栃木県</span><span class="v">28.00人<small>（前の週 20.87）</small></span><div class="bar"><i style="width:53.8%"></i></div></div>
+<div class="row"><span class="k">新潟県</span><span class="v">27.85人<small>（前の週 22.51）</small></span><div class="bar"><i style="width:53.6%"></i></div></div>
+<div class="row"><span class="k">岡山県</span><span class="v">27.06人<small>（前の週 19.98）</small></span><div class="bar"><i style="width:52.0%"></i></div></div>
+<div class="row"><span class="k">佐賀県</span><span class="v">27.04人<small>（前の週 16.75）</small></span><div class="bar"><i style="width:52.0%"></i></div></div>
+<div class="row"><span class="k">広島県</span><span class="v">26.73人<small>（前の週 18.76）</small></span><div class="bar"><i style="width:51.4%"></i></div></div>
+<div class="row"><span class="k">宮崎県</span><span class="v">26.67人<small>（前の週 16.19）</small></span><div class="bar"><i style="width:51.3%"></i></div></div>
+<div class="row"><span class="k">茨城県</span><span class="v">26.57人<small>（前の週 19.07）</small></span><div class="bar"><i style="width:51.1%"></i></div></div>
+<div class="row"><span class="k">山形県</span><span class="v">26.08人<small>（前の週 17.90）</small></span><div class="bar"><i style="width:50.2%"></i></div></div>
+<div class="row"><span class="k">長崎県</span><span class="v">25.51人<small>（前の週 16.16）</small></span><div class="bar"><i style="width:49.1%"></i></div></div>
+<div class="row"><span class="k">岩手県</span><span class="v">25.29人<small>（前の週 25.02）</small></span><div class="bar"><i style="width:48.6%"></i></div></div>
+<div class="row"><span class="k">岐阜県</span><span class="v">24.98人<small>（前の週 19.60）</small></span><div class="bar"><i style="width:48.0%"></i></div></div>
+<div class="row"><span class="k">福岡県</span><span class="v">24.39人<small>（前の週 15.57）</small></span><div class="bar"><i style="width:46.9%"></i></div></div>
+<div class="row"><span class="k">大分県</span><span class="v">23.81人<small>（前の週 15.52）</small></span><div class="bar"><i style="width:45.8%"></i></div></div>
+<div class="row"><span class="k">愛知県</span><span class="v">23.61人<small>（前の週 15.64）</small></span><div class="bar"><i style="width:45.4%"></i></div></div>
+<div class="row"><span class="k">奈良県</span><span class="v">23.57人<small>（前の週 16.60）</small></span><div class="bar"><i style="width:45.3%"></i></div></div>
+<div class="row"><span class="k">京都府</span><span class="v">23.30人<small>（前の週 16.47）</small></span><div class="bar"><i style="width:44.8%"></i></div></div>
+<div class="row"><span class="k">滋賀県</span><span class="v">22.13人<small>（前の週 19.08）</small></span><div class="bar"><i style="width:42.6%"></i></div></div>
+<div class="row"><span class="k">熊本県</span><span class="v">21.68人<small>（前の週 12.44）</small></span><div class="bar"><i style="width:41.7%"></i></div></div>
+<div class="row"><span class="k">鹿児島県</span><span class="v">21.25人<small>（前の週 13.58）</small></span><div class="bar"><i style="width:40.9%"></i></div></div>
+<div class="row"><span class="k">富山県</span><span class="v">21.10人<small>（前の週 14.46）</small></span><div class="bar"><i style="width:40.6%"></i></div></div>
+<div class="row"><span class="k">三重県</span><span class="v">20.60人<small>（前の週 13.00）</small></span><div class="bar"><i style="width:39.6%"></i></div></div>
+<div class="row"><span class="k">青森県</span><span class="v">20.57人<small>（前の週 19.86）</small></span><div class="bar"><i style="width:39.6%"></i></div></div>
+<div class="row"><span class="k">千葉県</span><span class="v">20.34人<small>（前の週 13.15）</small></span><div class="bar"><i style="width:39.1%"></i></div></div>
+<div class="row"><span class="k">兵庫県</span><span class="v">19.17人<small>（前の週 11.19）</small></span><div class="bar"><i style="width:36.9%"></i></div></div>
+<div class="row"><span class="k">静岡県</span><span class="v">19.07人<small>（前の週 13.53）</small></span><div class="bar"><i style="width:36.7%"></i></div></div>
+<div class="row"><span class="k">福井県</span><span class="v">18.85人<small>（前の週 15.10）</small></span><div class="bar"><i style="width:36.3%"></i></div></div>
+<div class="row"><span class="k">秋田県</span><span class="v">17.96人<small>（前の週 20.08）</small></span><div class="bar"><i style="width:34.5%"></i></div></div>
+<div class="row"><span class="k">神奈川県</span><span class="v">17.80人<small>（前の週 11.24）</small></span><div class="bar"><i style="width:34.2%"></i></div></div>
+<div class="row"><span class="k">鳥取県</span><span class="v">16.69人<small>（前の週 11.72）</small></span><div class="bar"><i style="width:32.1%"></i></div></div>
+<div class="row"><span class="k">島根県</span><span class="v">16.25人<small>（前の週 18.25）</small></span><div class="bar"><i style="width:31.2%"></i></div></div>
+<div class="row"><span class="k">和歌山県</span><span class="v">15.68人<small>（前の週 12.16）</small></span><div class="bar"><i style="width:30.2%"></i></div></div>
+<div class="row"><span class="k">愛媛県</span><span class="v">15.61人<small>（前の週 10.68）</small></span><div class="bar"><i style="width:30.0%"></i></div></div>
+<div class="row"><span class="k">徳島県</span><span class="v">15.45人<small>（前の週 10.03）</small></span><div class="bar"><i style="width:29.7%"></i></div></div>
+<div class="row"><span class="k">東京都</span><span class="v">15.37人<small>（前の週 9.55）</small></span><div class="bar"><i style="width:29.6%"></i></div></div>
+<div class="row"><span class="k">大阪府</span><span class="v">15.24人<small>（前の週 9.47）</small></span><div class="bar"><i style="width:29.3%"></i></div></div>
+<div class="row"><span class="k">高知県</span><span class="v">14.85人<small>（前の週 10.23）</small></span><div class="bar"><i style="width:28.6%"></i></div></div>
+<div class="row"><span class="k">沖縄県</span><span class="v">13.18人<small>（前の週 9.61）</small></span><div class="bar"><i style="width:25.3%"></i></div></div>
+<div class="row"><span class="k">香川県</span><span class="v">11.30人<small>（前の週 8.83）</small></span><div class="bar"><i style="width:21.7%"></i></div></div>
+</div>
+</details>
+
+<h2 id="s4">4｜全国のこの5週間</h2>
+<p>11月に入ってから、全国の数は毎週少しずつ増え、12月はじめの週に大きく増えた。<span class="src">［<a href="#src1">出典1</a>・<a href="#src2">出典2</a>］</span></p>
+<div class="box">
+<div class="row"><span class="k">11月2日〜8日</span><span class="v">11.00人</span><div class="bar"><i style="width:44.0%"></i></div></div>
+<div class="row"><span class="k">11月9日〜15日</span><span class="v">11.94人</span><div class="bar"><i style="width:47.8%"></i></div></div>
+<div class="row"><span class="k">11月16日〜22日</span><span class="v">13.51人</span><div class="bar"><i style="width:54.0%"></i></div></div>
+<div class="row"><span class="k">11月23日〜29日</span><span class="v">15.74人</span><div class="bar"><i style="width:63.0%"></i></div></div>
+<div class="row"><span class="k">11月30日〜12月6日</span><span class="v">22.63人</span><div class="bar"><i style="width:90.5%"></i></div></div>
+</div>
+
+<h2 id="s5">5｜学校や保育所の休み</h2>
+<p>国は、保育所・幼稚園・小学校・中学校・高校で、インフルエンザのために休校・学年閉鎖・学級閉鎖をした施設の数も、毎週まとめている。こちらは患者の数の速報より1週新しい、12月7日〜13日の分まで出ている。<span class="src">［<a href="#src6">出典6</a>］</span></p>
+<div class="big3">
+<div><span class="k">休みにした施設（12月7日〜13日）</span><span class="v">2,960</span><span class="s">前の週（11月30日〜12月6日）は 2,750</span></div>
+<div><span class="k">その内わけ（12月7日〜13日）</span><span class="v">学級閉鎖 2,297</span><span class="s">学年閉鎖 630、休校 33</span></div>
+<div><span class="k">9月からの合計（12月13日まで）</span><span class="v">20,359</span><span class="s">前の冬の同じ週までは 43,413</span></div>
+</div>
+<div class="box">
+<div class="row"><span class="k">ことし 11月30日〜12月6日</span><span class="v">2,750施設</span><div class="bar"><i style="width:46.2%"></i></div></div>
+<div class="row"><span class="k">ことし 12月7日〜13日</span><span class="v">2,960施設</span><div class="bar"><i class="b2" style="width:49.7%"></i></div></div>
+<div class="row"><span class="k">前の冬 2025年12月8日〜14日</span><span class="v">5,955施設</span><div class="bar"><i style="width:100%"></i></div></div>
+<p class="note">休みにした直前に、その学級などで患者と数えられた子どもは、12月7日〜13日の1週間で38,447人。前の冬の同じ週は95,152人だった。どれも国の表の「計」の数。</p>
+</div>
+
+<h2 id="s6">6｜いつもの年の同じ週とくらべる</h2>
+<p>どの年も「第49週」（12月はじめの1週間）の全国の数だ。ことしは、2016年〜2019年や2024年より多い。2023年と2025年は、ことしより多かった。2020年〜2022年は、ほとんど0だった。<span class="src">［<a href="#src3">出典3</a>］</span></p>
+<div class="box">
+<div class="row"><span class="k">2016年</span><span class="v">3.31人</span><div class="bar"><i class="" style="width:8.3%"></i></div></div>
+<div class="row"><span class="k">2017年</span><span class="v">4.06人</span><div class="bar"><i class="" style="width:10.1%"></i></div></div>
+<div class="row"><span class="k">2018年</span><span class="v">1.70人</span><div class="bar"><i class="" style="width:4.2%"></i></div></div>
+<div class="row"><span class="k">2019年</span><span class="v">9.52人</span><div class="bar"><i class="" style="width:23.8%"></i></div></div>
+<div class="row"><span class="k">2020年</span><span class="v">0.01人</span><div class="bar"><i class="" style="width:0.5%"></i></div></div>
+<div class="row"><span class="k">2021年</span><span class="v">0.01人</span><div class="bar"><i class="" style="width:0.5%"></i></div></div>
+<div class="row"><span class="k">2022年</span><span class="v">0.25人</span><div class="bar"><i class="" style="width:0.6%"></i></div></div>
+<div class="row"><span class="k">2023年</span><span class="v">33.72人</span><div class="bar"><i class="" style="width:84.3%"></i></div></div>
+<div class="row"><span class="k">2024年</span><span class="v">9.03人</span><div class="bar"><i class="" style="width:22.6%"></i></div></div>
+<div class="row"><span class="k">2025年</span><span class="v">38.51人</span><div class="bar"><i class="" style="width:96.3%"></i></div></div>
+<div class="row"><span class="k">2026年</span><span class="v">22.63人</span><div class="bar"><i class="b2" style="width:56.6%"></i></div></div>
+<p class="note">赤い棒がことし（2026年）。国の表は、2010年より後の数を「各週の集計日の数値」「暫定値」としている。</p>
+</div>
+
+<h3 class="first">9月〜12月の週ごとの数（全国、年ごと）</h3>
+<p class="legend"><span><i style="background:#9c3f24"></i>2026年（ことし）</span><span><i style="background:#1d4f7a"></i>2025年</span><span><i style="background:#c9a227"></i>2024年</span><span><i style="background:#6b8f71"></i>2023年</span><span><i style="background:#8a97a8"></i>2019年</span></p>
+<div class="lc" id="lc" role="img" aria-label="2019年・2023年〜2026年の、第36週から第52週までの全国の1か所あたりの患者数の折れ線グラフ"></div>
+<p class="note">太い線がことし。2025年は第47週（11月の終わり）に51.12人まで上がった。2024年は第52週に64.39人だった。横は週（第36週＝9月はじめ、第52週＝12月の終わり）。縦は全国の1か所あたりの患者数。ことしは第49週までの数。<span class="src">［<a href="#src3">出典3</a>］</span></p>
+<script>{const D={"2019": [[36, 0.77], [37, 1.17], [38, 1.16], [39, 0.92], [40, 0.99], [41, 0.9], [42, 0.72], [43, 0.8], [44, 0.95], [45, 1.03], [46, 1.84], [47, 3.11], [48, 5.52], [49, 9.52], [50, 15.62], [51, 21.22], [52, 23.24]], "2023": [[36, 4.48], [37, 7.03], [38, 7.09], [39, 9.57], [40, 9.99], [41, 11.07], [42, 16.41], [43, 19.68], [44, 21.13], [45, 17.35], [46, 21.66], [47, 28.3], [48, 26.72], [49, 33.72], [50, 29.94], [51, 23.13], [52, 21.65]], "2024": [[36, 0.45], [37, 0.51], [38, 0.55], [39, 0.63], [40, 0.77], [41, 0.89], [42, 0.73], [43, 0.87], [44, 1.04], [45, 1.06], [46, 1.88], [47, 2.36], [48, 4.86], [49, 9.03], [50, 19.06], [51, 42.66], [52, 64.39]], "2025": [[36, 0.5], [37, 0.72], [38, 0.8], [39, 1.04], [40, 1.56], [41, 2.36], [42, 3.26], [43, 6.29], [44, 14.9], [45, 21.82], [46, 37.73], [47, 51.12], [48, 44.99], [49, 38.51], [50, 36.96], [51, 32.73], [52, 22.77]], "2026": [[36, 3.29], [37, 5.54], [38, 8.48], [39, 7.17], [40, 11.35], [41, 12.81], [42, 9.08], [43, 9.49], [44, 10.26], [45, 11.0], [46, 11.94], [47, 13.51], [48, 15.74], [49, 22.63]]};const C={"2019":"#8a97a8","2023":"#6b8f71","2024":"#c9a227","2025":"#1d4f7a","2026":"#9c3f24"};
+const el=document.getElementById('lc');const NS='http://www.w3.org/2000/svg';
+const draw=()=>{const W=el.clientWidth,H=Math.max(240,Math.min(340,W*0.6)),m={t:12,r:16,b:30,l:34};el.replaceChildren();
+const s=document.createElementNS(NS,'svg');s.setAttribute('width',W);s.setAttribute('height',H);s.setAttribute('viewBox','0 0 '+W+' '+H);
+const x=w=>m.l+(w-36)/(52-36)*(W-m.l-m.r),y=v=>H-m.b-v/70*(H-m.t-m.b);
+const add=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;s.appendChild(e);return e};
+[0,10,20,30,40,50,60,70].forEach(v=>{add('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:'#d8cdb8'});add('text',{x:m.l-5,y:y(v)+4,'text-anchor':'end','font-size':13,fill:'#3f4f66'},v)});
+[36,40,44,48,52].forEach(w=>add('text',{x:x(w),y:H-8,'text-anchor':'middle','font-size':13,fill:'#3f4f66'},w+'週'));
+const ends=[];for(const yr in D){const p=D[yr];add('polyline',{points:p.map(q=>x(q[0])+','+y(q[1])).join(' '),fill:'none',stroke:C[yr],'stroke-width':yr==='2026'?4:2.5});const l=p[p.length-1];ends.push([yr,x(l[0])+4,y(l[1])])}
+
+el.appendChild(s)};const ro=new ResizeObserver(draw);ro.observe(el);}</script>
+
+<h2 id="s7">7｜ことしは9月から多かった</h2>
+<p>「第36週」（9月はじめの1週間）の全国の数をくらべると、ことしは3.29人だった。2016年〜2019年は0.05〜0.77人、2024年は0.45人、2025年は0.50人で、ことしの数はそれより多い。2023年は4.48人で、ことしより多かった。<span class="src">［<a href="#src3">出典3</a>］</span></p>
+<div class="box">
+<div class="row"><span class="k">2016年</span><span class="v">0.05人</span><div class="bar"><i class="" style="width:1.0%"></i></div></div>
+<div class="row"><span class="k">2017年</span><span class="v">0.18人</span><div class="bar"><i class="" style="width:3.6%"></i></div></div>
+<div class="row"><span class="k">2018年</span><span class="v">0.07人</span><div class="bar"><i class="" style="width:1.4%"></i></div></div>
+<div class="row"><span class="k">2019年</span><span class="v">0.77人</span><div class="bar"><i class="" style="width:15.4%"></i></div></div>
+<div class="row"><span class="k">2023年</span><span class="v">4.48人</span><div class="bar"><i class="" style="width:89.6%"></i></div></div>
+<div class="row"><span class="k">2024年</span><span class="v">0.45人</span><div class="bar"><i class="" style="width:9.0%"></i></div></div>
+<div class="row"><span class="k">2025年</span><span class="v">0.50人</span><div class="bar"><i class="" style="width:10.0%"></i></div></div>
+<div class="row"><span class="k">2026年</span><span class="v">3.29人</span><div class="bar"><i class="b2" style="width:65.8%"></i></div></div>
+<p class="note">2020年〜2022年は、ほとんど0だったので省いた。</p>
+</div>
+
+<h2 id="s8">8｜どの型がはやっている？</h2>
+<p>インフルエンザのウイルスには、A型とB型などの「型」がある。A型はさらに「A(H1)pdm09」と「A(H3)」などに分かれ、B型には「ビクトリア系統」と「山形系統」がある。国は、全国の地方衛生研究所などが調べたウイルスの型の数を集めて公表している。<span class="src">［<a href="#src4">出典4</a>］</span></p>
+<div class="big3">
+<div><span class="k">ことし（2026/27シーズン）全国でA(H1)pdm09の割合</span><span class="v">98％</span><span class="s">A(H1)pdm09 1,732件、A(H3) 15件、B型 19件</span></div>
+<div><span class="k">型が報告された都道府県</span><span class="v">42</span><span class="s">47のうち。福島・東京・山梨・熊本・大分は、この表ではまだ0件</span></div>
+<div><span class="k">前の冬（2025/26シーズン）全国</span><span class="v">A(H3)が56％</span><span class="s">B型が40％、A(H1)pdm09は4％</span></div>
+</div>
+<p>シーズンごとにくらべると、多い型は年によって入れかわっている。ことしはA(H1)pdm09が大部分で、前の冬に多かったA(H3)とB型はとても少ない。B型の山形系統は、2020/21シーズンから見つかっていない。<span class="src">［<a href="#src4">出典4</a>］</span></p>
+<div class="box">
+<p class="key"><i style="background:var(--navy)"></i>A(H1)pdm09<i style="background:var(--brick)"></i>A(H3)<i style="background:#c9a227"></i>B型</p>
+<div class="row"><span class="k">2016/17シーズン</span><span class="v">H1 4％・H3 78％・B 18％</span><div class="bar"><i style="width:4.0%"></i><i class="b2" style="width:77.6%"></i><i class="b3" style="width:18.4%"></i></div></div>
+<div class="row"><span class="k">2017/18シーズン</span><span class="v">H1 23％・H3 32％・B 45％</span><div class="bar"><i style="width:22.7%"></i><i class="b2" style="width:32.3%"></i><i class="b3" style="width:45.0%"></i></div></div>
+<div class="row"><span class="k">2018/19シーズン</span><span class="v">H1 36％・H3 56％・B 8％</span><div class="bar"><i style="width:36.4%"></i><i class="b2" style="width:55.8%"></i><i class="b3" style="width:7.8%"></i></div></div>
+<div class="row"><span class="k">2019/20シーズン</span><span class="v">H1 85％・H3 2％・B 13％</span><div class="bar"><i style="width:84.6%"></i><i class="b2" style="width:2.2%"></i><i class="b3" style="width:13.2%"></i></div></div>
+<div class="row"><span class="k">2022/23シーズン</span><span class="v">H1 6％・H3 92％・B 2％</span><div class="bar"><i style="width:5.5%"></i><i class="b2" style="width:92.2%"></i><i class="b3" style="width:2.3%"></i></div></div>
+<div class="row"><span class="k">2023/24シーズン</span><span class="v">H1 27％・H3 46％・B 27％</span><div class="bar"><i style="width:27.2%"></i><i class="b2" style="width:45.6%"></i><i class="b3" style="width:27.2%"></i></div></div>
+<div class="row"><span class="k">2024/25シーズン</span><span class="v">H1 75％・H3 13％・B 13％</span><div class="bar"><i style="width:74.6%"></i><i class="b2" style="width:12.8%"></i><i class="b3" style="width:12.7%"></i></div></div>
+<div class="row"><span class="k">2025/26シーズン</span><span class="v">H1 4％・H3 56％・B 40％</span><div class="bar"><i style="width:4.2%"></i><i class="b2" style="width:55.8%"></i><i class="b3" style="width:40.0%"></i></div></div>
+<div class="row"><span class="k">2026/27シーズン</span><span class="v">H1 98％・H3 1％・B 1％</span><div class="bar"><i style="width:98.1%"></i><i class="b2" style="width:0.8%"></i><i class="b3" style="width:1.1%"></i></div></div>
+<p class="note">型まで調べられたウイルスの数での割合（四捨五入）。2020/21と2021/22は数がとても少ない（6件・55件）ので省いた。2026/27は12月18日作成の表で、シーズンの途中。型の分からないA型とC型は入れていない。これは調べたウイルスの数で、患者全員の型ではない。</p>
+</div>
+<details class="more"><summary>都道府県ごとの型の数を見る（押すと開く）</summary>
+<p class="note">2026/27シーズン、12月18日作成の表。</p>
+<div class="scroll"><table class="tt"><thead><tr><th>都道府県</th><th>A(H1)pdm09</th><th>A(H3)</th><th>B型</th></tr></thead><tbody>
+<tr><td>北海道</td><td>37</td><td>1</td><td>0</td></tr>
+<tr><td>青森県</td><td>13</td><td>0</td><td>0</td></tr>
+<tr><td>岩手県</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>宮城県</td><td>86</td><td>2</td><td>3</td></tr>
+<tr><td>秋田県</td><td>9</td><td>0</td><td>0</td></tr>
+<tr><td>山形県</td><td>76</td><td>1</td><td>0</td></tr>
+<tr><td>福島県</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>茨城県</td><td>37</td><td>0</td><td>0</td></tr>
+<tr><td>栃木県</td><td>107</td><td>1</td><td>0</td></tr>
+<tr><td>群馬県</td><td>18</td><td>0</td><td>0</td></tr>
+<tr><td>埼玉県</td><td>23</td><td>0</td><td>0</td></tr>
+<tr><td>千葉県</td><td>117</td><td>2</td><td>0</td></tr>
+<tr><td>東京都</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>神奈川県</td><td>374</td><td>2</td><td>1</td></tr>
+<tr><td>新潟県</td><td>95</td><td>0</td><td>1</td></tr>
+<tr><td>富山県</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>石川県</td><td>41</td><td>1</td><td>1</td></tr>
+<tr><td>福井県</td><td>5</td><td>0</td><td>0</td></tr>
+<tr><td>山梨県</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>長野県</td><td>44</td><td>0</td><td>1</td></tr>
+<tr><td>岐阜県</td><td>50</td><td>0</td><td>0</td></tr>
+<tr><td>静岡県</td><td>22</td><td>0</td><td>0</td></tr>
+<tr><td>愛知県</td><td>4</td><td>0</td><td>0</td></tr>
+<tr><td>三重県</td><td>23</td><td>0</td><td>2</td></tr>
+<tr><td>滋賀県</td><td>10</td><td>0</td><td>0</td></tr>
+<tr><td>京都府</td><td>14</td><td>0</td><td>0</td></tr>
+<tr><td>大阪府</td><td>77</td><td>0</td><td>0</td></tr>
+<tr><td>兵庫県</td><td>8</td><td>1</td><td>0</td></tr>
+<tr><td>奈良県</td><td>23</td><td>0</td><td>1</td></tr>
+<tr><td>和歌山県</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>鳥取県</td><td>8</td><td>0</td><td>0</td></tr>
+<tr><td>島根県</td><td>43</td><td>0</td><td>0</td></tr>
+<tr><td>岡山県</td><td>28</td><td>0</td><td>0</td></tr>
+<tr><td>広島県</td><td>55</td><td>2</td><td>2</td></tr>
+<tr><td>山口県</td><td>17</td><td>0</td><td>1</td></tr>
+<tr><td>徳島県</td><td>10</td><td>0</td><td>3</td></tr>
+<tr><td>香川県</td><td>3</td><td>0</td><td>0</td></tr>
+<tr><td>愛媛県</td><td>23</td><td>1</td><td>0</td></tr>
+<tr><td>高知県</td><td>3</td><td>0</td><td>1</td></tr>
+<tr><td>福岡県</td><td>50</td><td>1</td><td>0</td></tr>
+<tr><td>佐賀県</td><td>22</td><td>0</td><td>0</td></tr>
+<tr><td>長崎県</td><td>71</td><td>0</td><td>1</td></tr>
+<tr><td>熊本県</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>大分県</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>宮崎県</td><td>25</td><td>0</td><td>0</td></tr>
+<tr><td>鹿児島県</td><td>16</td><td>0</td><td>0</td></tr>
+<tr><td>沖縄県</td><td>43</td><td>0</td><td>0</td></tr>
+<tr class="sum"><td>合計</td><td>1,732</td><td>15</td><td>19</td></tr>
+</tbody></table></div>
+</details>
+<p class="note">報告のあった42都道府県のうち41で、A(H1)pdm09がいちばん多い。和歌山県はB型1件だけだった。表の数は調べたウイルスの件数で、患者の数ではない。<span class="src">［<a href="#src4">出典4</a>］</span></p>
+<p>国の研究所は、2026年6月29日〜9月13日に報告された型の割合を、A(H1N1)pdm09が94.5％、A(H3N2)が5.5％、B型（ビクトリア系統）が0％と書いている。また、8月に調べたA(H1N1)pdm09のウイルスの約90％に、「G155E」という変化があったと書いている。<span class="src">［<a href="#src5">出典5</a>］</span></p>
+
+<h2 id="s9">9｜ワクチンの中身（ワクチン株）</h2>
+<p>インフルエンザのワクチンは、毎年、その冬にはやりそうなウイルスに合わせて、中に入れるウイルスの種類（ワクチン株）を国が決めている。<span class="src">［<a href="#src7">出典7</a>］</span></p>
+<div class="box">
+<div class="row"><span class="k">A(H1N1)の株</span><span class="v">ことし A/スイス/6849/2025</span></div>
+<p class="note">前の冬（2025/26）は A/ビクトリア/4897/2022</p>
+<div class="row"><span class="k">A(H3N2)の株</span><span class="v">ことし A/ミシガン/105/2025</span></div>
+<p class="note">前の冬は A/パース/722/2024</p>
+<div class="row"><span class="k">B型の株</span><span class="v">ことし B/東京/EIS13-175/2025</span></div>
+<p class="note">ビクトリア系統。前の冬は B/オーストリア/1359417/2021（ビクトリア系統）</p>
+</div>
+<p>2024/25シーズンまでは、B型の山形系統の株も入っていた。2025/26シーズンからは、山形系統の株が入っていない。上の8章のとおり、山形系統のウイルスは2020/21シーズンから見つかっていない。<span class="src">［<a href="#src7">出典7</a>・<a href="#src4">出典4</a>］</span></p>
+<p>国の研究所は、ことし広がっているA(H1N1)pdm09の「G155E」という変化のあるウイルスが、前の冬のワクチン株（A/ビクトリア/4897/2022）に対する血清と反応しにくかった（8〜16倍低かった）と書いている。ことしのワクチンのA(H1N1)の株は、前の冬とはちがう株に変わった。<span class="src">［<a href="#src5">出典5</a>・<a href="#src7">出典7</a>］</span></p>
+
+<h2 id="s10">10｜ワクチンを打った人の割合</h2>
+<p>国は、市町村が行う「定期接種」で、インフルエンザのワクチンを打った人の数と割合（実施率）を、年度ごとに公表している。インフルエンザの定期接種の対象は、65歳以上の人と、60〜64歳で心臓・腎臓・呼吸器などの重い障害がある人だ。<span class="src">［<a href="#src8">出典8</a>・<a href="#src9">出典9</a>］</span></p>
+<div class="big3"><div><span class="k">2024年度の実施率</span><span class="v">50.4％</span><span class="s">対象 3627万9300人のうち 1830万2029人</span></div><div><span class="k">いちばん高かった年度</span><span class="v">65.6％</span><span class="s">2020年度（令和2年度）</span></div><div><span class="k">表のはじめ</span><span class="v">28.0％</span><span class="s">2001年度（平成13年度）</span></div></div>
+<p>2001年度は28.0％で、2007年度に50％をこえた。2009年度〜2019年度は47.9〜53.0％の間だった。2020年度は65.6％で、表の中でいちばん高い。そのあとは下がり、2024年度は50.4％だった。<span class="src">［<a href="#src8">出典8</a>］</span></p>
+<div class="box"><p class="key"><i style="background:var(--navy)"></i>定期接種の実施率（打った人÷対象の人）</p><div class="row"><span class="k">2024年度<small>（令和6年度）</small></span><span class="v">50.4％</span><div class="bar"><i style="width:50.4%"></i></div></div><div class="row"><span class="k">2023年度<small>（令和5年度）</small></span><span class="v">54.3％</span><div class="bar"><i style="width:54.3%"></i></div></div><div class="row"><span class="k">2022年度<small>（令和4年度）</small></span><span class="v">57.8％</span><div class="bar"><i style="width:57.8%"></i></div></div><div class="row"><span class="k">2021年度<small>（令和3年度）</small></span><span class="v">55.7％</span><div class="bar"><i style="width:55.7%"></i></div></div><div class="row"><span class="k">2020年度<small>（令和2年度）</small></span><span class="v">65.6％</span><div class="bar"><i style="width:65.6%"></i></div></div><div class="row"><span class="k">2019年度<small>（令和元年度）</small></span><span class="v">50.4％</span><div class="bar"><i style="width:50.4%"></i></div></div><div class="row"><span class="k">2018年度<small>（平成30年度）</small></span><span class="v">47.9％</span><div class="bar"><i style="width:47.9%"></i></div></div><div class="row"><span class="k">2017年度<small>（平成29年度）</small></span><span class="v">48.2％</span><div class="bar"><i style="width:48.2%"></i></div></div><div class="row"><span class="k">2016年度<small>（平成28年度）</small></span><span class="v">50.2％</span><div class="bar"><i style="width:50.2%"></i></div></div><div class="row"><span class="k">2015年度<small>（平成27年度）</small></span><span class="v">50.9％</span><div class="bar"><i style="width:50.9%"></i></div></div>
+<details class="more"><summary>2014年度より前を見る（押すと開く）</summary><div class="row"><span class="k">2014年度<small>（平成26年度）</small></span><span class="v">50.6％</span><div class="bar"><i style="width:50.6%"></i></div></div><div class="row"><span class="k">2013年度<small>（平成25年度）</small></span><span class="v">49.7％</span><div class="bar"><i style="width:49.7%"></i></div></div><div class="row"><span class="k">2012年度<small>（平成24年度）</small></span><span class="v">49.6％</span><div class="bar"><i style="width:49.6%"></i></div></div><div class="row"><span class="k">2011年度<small>（平成23年度）</small></span><span class="v">51.7％</span><div class="bar"><i style="width:51.7%"></i></div></div><div class="row"><span class="k">2010年度<small>（平成22年度）</small></span><span class="v">53.0％</span><div class="bar"><i style="width:53.0%"></i></div></div><div class="row"><span class="k">2009年度<small>（平成21年度）</small></span><span class="v">49.5％</span><div class="bar"><i style="width:49.5%"></i></div></div><div class="row"><span class="k">2008年度<small>（平成20年度）</small></span><span class="v">55.9％</span><div class="bar"><i style="width:55.9%"></i></div></div><div class="row"><span class="k">2007年度<small>（平成19年度）</small></span><span class="v">52.8％</span><div class="bar"><i style="width:52.8%"></i></div></div><div class="row"><span class="k">2006年度<small>（平成18年度）</small></span><span class="v">48.3％</span><div class="bar"><i style="width:48.3%"></i></div></div><div class="row"><span class="k">2005年度<small>（平成17年度）</small></span><span class="v">48.8％</span><div class="bar"><i style="width:48.8%"></i></div></div><div class="row"><span class="k">2004年度<small>（平成16年度）</small></span><span class="v">47.6％</span><div class="bar"><i style="width:47.6%"></i></div></div><div class="row"><span class="k">2003年度<small>（平成15年度）</small></span><span class="v">43.4％</span><div class="bar"><i style="width:43.4%"></i></div></div><div class="row"><span class="k">2002年度<small>（平成14年度）</small></span><span class="v">35.4％</span><div class="bar"><i style="width:35.4%"></i></div></div><div class="row"><span class="k">2001年度<small>（平成13年度）</small></span><span class="v">28.0％</span><div class="bar"><i style="width:28.0%"></i></div></div></details>
+<p class="note">実施率は、国の表の「実施人員」を「対象人口」で割ったもの。2023年度に打った人の数（1968万5944人）は、別の国の報告（地域保健・健康増進事業報告）の数と同じだった。</p></div>
+<h3>国の表で見つからなかったもの</h3>
+<div class="box">
+<div class="row"><span class="k">子どもや、定期接種の対象でない大人の接種率</span><span class="v">公表なし</span></div>
+<div class="row"><span class="k">都道府県ごとの接種率</span><span class="v">公表なし</span></div>
+<div class="row"><span class="k">ことし（2026年度）の接種率</span><span class="v">まだ出ていない</span></div>
+<p class="note">ここで「公表なし」としたのは、この記事で調べた国の資料（出典8〜10）に載っていなかったものだ。子どもの接種は定期接種ではないため、上の国の表には入っていない。<span class="src">［<a href="#src8">出典8</a>・<a href="#src9">出典9</a>・<a href="#src10">出典10</a>］</span></p></div>
+
+<h2 id="s11">11｜ワクチンの効き目　研究でわかっていること</h2>
+<p>国は、インフルエンザのワクチンについて「接種すればインフルエンザに絶対にかからない、というものではありません」と書いている。効果は、病気になるのを防ぐことに加えて、重くなること（重症化）を防ぐことだとしている。<span class="src">［<a href="#src9">出典9</a>］</span></p>
+<h3>「有効率」の読み方</h3>
+<p>有効率は、ワクチンを打たなかった人とくらべて、打った人で病気になる割合がどれだけ減ったかを表す。国のQ&amp;Aの例では、打たなかった人は100人中30人（30％）、打った人は200人中24人（12％）が病気になった。このとき有効率は60％になる。「打った人の60％がかからない」という意味ではない。<span class="src">［<a href="#src9">出典9</a>］</span></p>
+<div class="box"><p class="key">国のQ&amp;Aの例</p>
+<div class="row"><span class="k">打たなかった人</span><span class="v">30％が発病</span><div class="bar"><i class="b2" style="width:30%"></i></div></div>
+<div class="row"><span class="k">打った人</span><span class="v">12％が発病</span><div class="bar"><i style="width:12%"></i></div></div>
+<p class="note">12は30より6割少ないので、有効率60％。<span class="src">［<a href="#src9">出典9</a>］</span></p></div>
+<h3>国のQ&amp;Aが紹介している研究</h3>
+<div class="box">
+<div class="row"><span class="k">65歳以上（高齢者の施設に入っている人）</span><span class="v">発病 34〜55％・死亡 82％を防いだ</span></div>
+<div class="row"><span class="k">6歳未満の子ども（2015/16シーズン）</span><span class="v">発病を防ぐ有効率 60％</span></div>
+<p class="note">高齢者は平成11年度の国の研究（神谷齊）、子どもは平成28年度の国の研究（廣田良夫）の結果として、国のQ&amp;Aに書かれている。<span class="src">［<a href="#src9">出典9</a>］</span></p></div>
+<h3>新しい国の研究</h3>
+<p>国の研究班（代表：福島若葉・大阪公立大学）の2024年度の報告から。数字は有効率と、統計で計算した「確からしい幅」（95％信頼区間）だ。<span class="src">［<a href="#src11">出典11</a>］</span></p>
+<div class="box"><div class="row"><span class="k">6歳未満の子ども（2023/24シーズン、1回打った）</span><span class="v">71％</span><div class="bar"><i style="width:71%"></i></div><span class="k" style="grid-column:1/-1;font-weight:400;font-size:.9rem">確からしい幅：14〜90％</span></div><div class="row"><span class="k">6歳未満の子ども（2023/24シーズン、2回打った）</span><span class="v">69％</span><div class="bar"><i style="width:69%"></i></div><span class="k" style="grid-column:1/-1;font-weight:400;font-size:.9rem">確からしい幅：31〜86％</span></div><div class="row"><span class="k">65歳以上（2017/18シーズン）</span><span class="v">6.6％</span><div class="bar"><i style="width:6.6%"></i></div><span class="k" style="grid-column:1/-1;font-weight:400;font-size:.9rem">確からしい幅：−8.4〜19.6％。はっきりした差とはいえない</span></div>
+<p class="note">子どもの研究は、大阪府と福岡県の小児科診療所6か所に来た6歳未満の子ども513人を調べたもの（小西ら）。65歳以上の研究（笠松ら）は、効果がはっきりとは見られなかったと書き、調べきれていない条件のえいきょうがあるかもしれないとも書いている。<span class="src">［<a href="#src11">出典11</a>］</span></p></div>
+<p>0〜1歳の子どもを調べた2024/25シーズンの研究では、インフルエンザだった子が24人と少なく、ワクチンを打った子と打たなかった子の差は、はっきりしたものではなかった（統計的に意味のある差ではない）。<span class="src">［<a href="#src12">出典12</a>］</span></p>
+<p>研究によって、調べた人・年・ウイルスの型・調べ方がちがうので、有効率の数どうしを、そのままくらべることはできない。<span class="src">［<a href="#src11">出典11</a>］</span></p>
+
+<h2 id="s12">12｜新型コロナとくらべる</h2>
+<p>冬にはやる呼吸器の病気は、インフルエンザだけではない。新型コロナウイルス感染症（COVID-19）も、国が同じ週ごとの表で数を出している。<span class="src">［<a href="#src1">出典1</a>］</span></p>
+<h3>数え方が変わった：2023年5月8日から</h3>
+<p>新型コロナは、2023年5月8日から「5類感染症」になった。国はこのとき、5月8日からは、決まった医療機関（定点）が報告する新しい患者の数を、発生のようすを知るもとにすると書いている。あわせて、血液の調査や下水の調査などを重ねて確かめるとしている。<span class="src">［<a href="#src13">出典13</a>］</span></p>
+<p>国の週ごとの表にも「2023年5月8日より『定点把握疾患』に『COVID-19』が追加されました」と書かれている。そのため、新型コロナの「1か所あたりの患者数」は2023年5月より後の分しかない。それより前の、毎日の感染者数の発表とは数え方がちがうので、そのままくらべることはできない。<span class="src">［<a href="#src3">出典3</a>・<a href="#src13">出典13</a>］</span></p>
+<h3>全国のいま（11月30日〜12月6日）</h3>
+<div class="big3"><div><span class="k">新型コロナ（1か所あたり）</span><span class="v">1.02人</span><span class="s">前の週 0.81人・報告 3,801人</span></div><div><span class="k">インフルエンザ（1か所あたり）</span><span class="v">22.63人</span><span class="s">前の週 15.74人・報告 84,539人</span></div><div><span class="k">47都道府県のうち</span><span class="v">31</span><span class="s">新型コロナが前の週より増えた</span></div></div>
+<p>この週、新型コロナの1か所あたりの患者数は全国で1.02人で、前の週の0.81人より増えた。同じ週のインフルエンザは22.63人で、新型コロナの約22倍だった。47都道府県すべてで、インフルエンザの数が新型コロナの5倍以上だった。<span class="src">［<a href="#src1">出典1</a>・<a href="#src2">出典2</a>］</span></p>
+<p class="note">報告の数を1か所あたりの数で割ると、インフルエンザも新型コロナも約3,700か所になる。同じくらいの数の医療機関から報告されている。</p>
+<h3>9月からの週ごとの数（2026年、全国）</h3>
+<p class="legend"><span><i style="background:#9c3f24"></i>インフルエンザ</span><span><i style="background:#1d4f7a"></i>新型コロナ</span></p>
+<div class="lc" id="lc2" role="img" aria-label="2026年第36週から第49週までの、全国の1か所あたりの患者数。インフルエンザと新型コロナの折れ線グラフ"></div>
+<script>{const D={"flu": [[36, 3.29], [37, 5.54], [38, 8.48], [39, 7.17], [40, 11.35], [41, 12.81], [42, 9.08], [43, 9.49], [44, 10.26], [45, 11.0], [46, 11.94], [47, 13.51], [48, 15.74], [49, 22.63]], "covid": [[36, 2.08], [37, 2.44], [38, 2.65], [39, 1.25], [40, 1.51], [41, 1.44], [42, 0.89], [43, 0.83], [44, 0.8], [45, 0.76], [46, 0.78], [47, 0.84], [48, 0.81], [49, 1.02]]};const C={"flu": "#9c3f24", "covid": "#1d4f7a"};const el=document.getElementById('lc2');const NS='http://www.w3.org/2000/svg';const draw=()=>{const W=el.clientWidth,H=Math.max(240,Math.min(340,W*0.6)),m={t:12,r:16,b:30,l:34};el.replaceChildren();const s=document.createElementNS(NS,'svg');s.setAttribute('width',W);s.setAttribute('height',H);s.setAttribute('viewBox','0 0 '+W+' '+H);const x=w=>m.l+(w-36)/(49-36)*(W-m.l-m.r),y=v=>H-m.b-v/25*(H-m.t-m.b);const add=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;s.appendChild(e);return e};[0, 5, 10, 15, 20, 25].forEach(v=>{add('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:'#d8cdb8'});add('text',{x:m.l-5,y:y(v)+4,'text-anchor':'end','font-size':13,fill:'#3f4f66'},v)});[36, 40, 44, 48].forEach(w=>add('text',{x:x(w),y:H-8,'text-anchor':'middle','font-size':13,fill:'#3f4f66'},w+'週'));for(const k in D){const p=D[k];add('polyline',{points:p.map(q=>x(q[0])+','+y(q[1])).join(' '),fill:'none',stroke:C[k],'stroke-width':k==='flu'?4:2.5})}el.appendChild(s)};new ResizeObserver(draw).observe(el);}</script>
+<p class="note">縦は全国の1か所あたりの患者数。新型コロナは第38週（9月の中ごろ）に2.65人まで上がり、そのあと1人前後だった。<span class="src">［<a href="#src3">出典3</a>］</span></p>
+<h3>新型コロナの年ごとのくらべ</h3>
+<p>新型コロナは、これまでは夏に大きく増えていた。夏から秋の山は、2023年が20.50人（第35週）、2024年が14.58人（第30週）、2025年が8.73人（第34週）だった。ことしは2.65人（第38週）で、2023年より後でいちばん低い。<span class="src">［<a href="#src3">出典3</a>］</span></p>
+<p class="legend"><span><i style="background:#9c3f24"></i>2026年（ことし）</span><span><i style="background:#1d4f7a"></i>2025年</span><span><i style="background:#c9a227"></i>2024年</span><span><i style="background:#6b8f71"></i>2023年</span></p>
+<div class="lc" id="lc3" role="img" aria-label="新型コロナの、2023年〜2026年の週ごとの全国の1か所あたりの患者数の折れ線グラフ"></div>
+<script>{const D={"2023": [[19, 2.63], [20, 3.56], [21, 3.63], [22, 4.55], [23, 5.11], [24, 5.6], [25, 6.13], [26, 7.24], [27, 9.14], [28, 11.04], [29, 13.91], [30, 15.91], [31, 15.81], [32, 14.16], [33, 17.84], [34, 19.07], [35, 20.5], [36, 20.19], [37, 17.54], [38, 11.01], [39, 8.83], [40, 5.2], [41, 3.76], [42, 3.25], [43, 2.86], [44, 2.44], [45, 2.01], [46, 1.95], [47, 2.33], [48, 2.75], [49, 3.52], [50, 4.15], [51, 4.57], [52, 5.79]], "2024": [[1, 6.96], [2, 8.96], [3, 12.23], [4, 14.93], [5, 16.15], [6, 13.75], [7, 10.1], [8, 7.92], [9, 6.99], [10, 6.53], [11, 6.15], [12, 5.21], [13, 5.1], [14, 4.26], [15, 3.71], [16, 3.64], [17, 3.22], [18, 2.27], [19, 2.76], [20, 3.28], [21, 3.35], [22, 3.52], [23, 3.99], [24, 4.16], [25, 4.61], [26, 5.79], [27, 8.07], [28, 11.18], [29, 13.62], [30, 14.58], [31, 13.29], [32, 10.48], [33, 8.5], [34, 8.8], [35, 7.46], [36, 6.57], [37, 5.28], [38, 4.35], [39, 3.58], [40, 3.07], [41, 2.38], [42, 1.86], [43, 1.69], [44, 1.57], [45, 1.47], [46, 1.9], [47, 1.81], [48, 2.42], [49, 3.07], [50, 3.89], [51, 5.48], [52, 7.01]], "2025": [[1, 5.32], [2, 7.08], [3, 5.62], [4, 6.06], [5, 6.06], [6, 5.82], [7, 5.15], [8, 4.95], [9, 4.42], [10, 4.07], [11, 3.85], [12, 3.23], [13, 2.92], [14, 2.14], [15, 2.1], [16, 1.77], [17, 1.39], [18, 1.1], [19, 0.94], [20, 0.96], [21, 0.84], [22, 0.84], [23, 0.92], [24, 0.9], [25, 1.0], [26, 1.4], [27, 1.97], [28, 2.4], [29, 3.13], [30, 4.12], [31, 5.53], [32, 6.13], [33, 6.3], [34, 8.73], [35, 8.37], [36, 8.12], [37, 8.43], [38, 6.93], [39, 5.87], [40, 4.82], [41, 3.72], [42, 2.57], [43, 2.25], [44, 2.28], [45, 1.95], [46, 1.91], [47, 1.64], [48, 1.44], [49, 1.26], [50, 1.21], [51, 1.24], [52, 1.32]], "2026": [[1, 1.13], [2, 1.58], [3, 1.54], [4, 1.99], [5, 2.49], [6, 2.71], [7, 2.13], [8, 1.83], [9, 1.34], [10, 1.26], [11, 1.18], [12, 1.07], [13, 0.96], [14, 0.77], [15, 0.63], [16, 0.68], [17, 0.68], [18, 0.59], [19, 0.34], [20, 0.37], [21, 0.36], [22, 0.36], [23, 0.42], [24, 0.58], [25, 0.85], [26, 1.08], [27, 1.47], [28, 1.87], [29, 2.12], [30, 1.53], [31, 1.7], [32, 1.79], [33, 1.12], [34, 1.18], [35, 1.47], [36, 2.08], [37, 2.44], [38, 2.65], [39, 1.25], [40, 1.51], [41, 1.44], [42, 0.89], [43, 0.83], [44, 0.8], [45, 0.76], [46, 0.78], [47, 0.84], [48, 0.81], [49, 1.02]]};const C={"2023": "#6b8f71", "2024": "#c9a227", "2025": "#1d4f7a", "2026": "#9c3f24"};const el=document.getElementById('lc3');const NS='http://www.w3.org/2000/svg';const draw=()=>{const W=el.clientWidth,H=Math.max(240,Math.min(340,W*0.6)),m={t:12,r:16,b:30,l:34};el.replaceChildren();const s=document.createElementNS(NS,'svg');s.setAttribute('width',W);s.setAttribute('height',H);s.setAttribute('viewBox','0 0 '+W+' '+H);const x=w=>m.l+(w-1)/(52-1)*(W-m.l-m.r),y=v=>H-m.b-v/25*(H-m.t-m.b);const add=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;s.appendChild(e);return e};[0, 5, 10, 15, 20, 25].forEach(v=>{add('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:'#d8cdb8'});add('text',{x:m.l-5,y:y(v)+4,'text-anchor':'end','font-size':13,fill:'#3f4f66'},v)});[1, 10, 20, 30, 40, 52].forEach(w=>add('text',{x:x(w),y:H-8,'text-anchor':'middle','font-size':13,fill:'#3f4f66'},w+'週'));for(const k in D){const p=D[k];add('polyline',{points:p.map(q=>x(q[0])+','+y(q[1])).join(' '),fill:'none',stroke:C[k],'stroke-width':k==='2026'?4:2.5})}el.appendChild(s)};new ResizeObserver(draw).observe(el);}</script>
+<p class="note">横は週（第1週＝1月はじめ、第52週＝12月の終わり）。2023年は第19週（5月）から。<span class="src">［<a href="#src3">出典3</a>］</span></p>
+<div class="box"><p class="key">新型コロナ・同じ第49週（12月はじめ）の全国の数</p>
+<div class="row"><span class="k">2023年</span><span class="v">3.52人</span><div class="bar"><i style="width:88.0%"></i></div></div>
+<div class="row"><span class="k">2024年</span><span class="v">3.07人</span><div class="bar"><i style="width:76.8%"></i></div></div>
+<div class="row"><span class="k">2025年</span><span class="v">1.26人</span><div class="bar"><i style="width:31.5%"></i></div></div>
+<div class="row"><span class="k">2026年</span><span class="v">1.02人</span><div class="bar"><i class="b2" style="width:25.5%"></i></div></div>
+<p class="note">ことしの第49週の数は、2023年〜2025年の同じ週より少ない。<span class="src">［<a href="#src3">出典3</a>］</span></p></div>
+<h3>都道府県ごと</h3>
+<p>新型コロナの1か所あたりの患者数がいちばん多いのは北海道の4.56人で、青森県の4.02人、岩手県の2.21人が続く。いちばん少ないのは島根県の0.25人だった。<span class="src">［<a href="#src1">出典1</a>］</span></p>
+<div class="box"><p class="key"><i style="background:var(--brick)"></i>インフルエンザ<i style="background:var(--navy)"></i>新型コロナ（同じ長さの目もり）</p>
+<div class="row"><span class="k">北海道</span><span class="v">コロナ 4.56人・インフル 31.22人</span><div class="bar"><i class="b2" style="width:60.0%"></i></div><div class="bar"><i style="width:8.8%"></i></div></div><div class="row"><span class="k">青森県</span><span class="v">コロナ 4.02人・インフル 20.57人</span><div class="bar"><i class="b2" style="width:39.6%"></i></div><div class="bar"><i style="width:7.7%"></i></div></div><div class="row"><span class="k">岩手県</span><span class="v">コロナ 2.21人・インフル 25.29人</span><div class="bar"><i class="b2" style="width:48.6%"></i></div><div class="bar"><i style="width:4.2%"></i></div></div><div class="row"><span class="k">埼玉県</span><span class="v">コロナ 1.69人・インフル 37.59人</span><div class="bar"><i class="b2" style="width:72.3%"></i></div><div class="bar"><i style="width:3.2%"></i></div></div><div class="row"><span class="k">山梨県</span><span class="v">コロナ 1.58人・インフル 34.09人</span><div class="bar"><i class="b2" style="width:65.6%"></i></div><div class="bar"><i style="width:3.0%"></i></div></div>
+<p class="note">新型コロナの多い5つ。棒の長さは、どちらも同じ目もり（52人で端）。<span class="src">［<a href="#src1">出典1</a>］</span></p></div>
+<details class="more"><summary>47都道府県の新型コロナの数を見る（押すと開く）</summary>
+<div class="scroll"><table class="tt"><thead><tr><th>都道府県</th><th>新型コロナ</th><th>前の週</th><th>インフル</th></tr></thead><tbody><tr><td>北海道</td><td>4.56</td><td>3.89</td><td>31.22</td></tr><tr><td>青森県</td><td>4.02</td><td>3.02</td><td>20.57</td></tr><tr><td>岩手県</td><td>2.21</td><td>1.24</td><td>25.29</td></tr><tr><td>埼玉県</td><td>1.69</td><td>1.30</td><td>37.59</td></tr><tr><td>山梨県</td><td>1.58</td><td>0.58</td><td>34.09</td></tr><tr><td>新潟県</td><td>1.45</td><td>1.04</td><td>27.85</td></tr><tr><td>福島県</td><td>1.29</td><td>0.98</td><td>31.46</td></tr><tr><td>宮城県</td><td>1.24</td><td>1.05</td><td>31.91</td></tr><tr><td>長野県</td><td>1.24</td><td>1.12</td><td>50.98</td></tr><tr><td>神奈川県</td><td>1.19</td><td>0.80</td><td>17.80</td></tr><tr><td>山形県</td><td>1.18</td><td>0.59</td><td>26.08</td></tr><tr><td>栃木県</td><td>1.09</td><td>1.00</td><td>28.00</td></tr><tr><td>岐阜県</td><td>1.02</td><td>0.56</td><td>24.98</td></tr><tr><td>茨城県</td><td>0.97</td><td>0.87</td><td>26.57</td></tr><tr><td>千葉県</td><td>0.88</td><td>0.73</td><td>20.34</td></tr><tr><td>東京都</td><td>0.83</td><td>0.62</td><td>15.37</td></tr><tr><td>群馬県</td><td>0.82</td><td>0.56</td><td>30.00</td></tr><tr><td>富山県</td><td>0.77</td><td>0.94</td><td>21.10</td></tr><tr><td>奈良県</td><td>0.76</td><td>0.71</td><td>23.57</td></tr><tr><td>京都府</td><td>0.74</td><td>0.83</td><td>23.30</td></tr><tr><td>大阪府</td><td>0.73</td><td>0.41</td><td>15.24</td></tr><tr><td>静岡県</td><td>0.72</td><td>0.62</td><td>19.07</td></tr><tr><td>愛知県</td><td>0.69</td><td>0.65</td><td>23.61</td></tr><tr><td>岡山県</td><td>0.66</td><td>0.74</td><td>27.06</td></tr><tr><td>秋田県</td><td>0.64</td><td>0.56</td><td>17.96</td></tr><tr><td>愛媛県</td><td>0.63</td><td>0.63</td><td>15.61</td></tr><tr><td>宮崎県</td><td>0.63</td><td>0.11</td><td>26.67</td></tr><tr><td>広島県</td><td>0.60</td><td>0.35</td><td>26.73</td></tr><tr><td>兵庫県</td><td>0.59</td><td>0.51</td><td>19.17</td></tr><tr><td>高知県</td><td>0.59</td><td>0.23</td><td>14.85</td></tr><tr><td>滋賀県</td><td>0.56</td><td>0.59</td><td>22.13</td></tr><tr><td>長崎県</td><td>0.53</td><td>0.16</td><td>25.51</td></tr><tr><td>沖縄県</td><td>0.52</td><td>0.41</td><td>13.18</td></tr><tr><td>熊本県</td><td>0.46</td><td>0.24</td><td>21.68</td></tr><tr><td>和歌山県</td><td>0.39</td><td>0.43</td><td>15.68</td></tr><tr><td>徳島県</td><td>0.39</td><td>0.48</td><td>15.45</td></tr><tr><td>石川県</td><td>0.34</td><td>0.68</td><td>28.17</td></tr><tr><td>三重県</td><td>0.34</td><td>0.37</td><td>20.60</td></tr><tr><td>福井県</td><td>0.33</td><td>0.44</td><td>18.85</td></tr><tr><td>山口県</td><td>0.33</td><td>0.46</td><td>30.64</td></tr><tr><td>鹿児島県</td><td>0.33</td><td>0.37</td><td>21.25</td></tr><tr><td>鳥取県</td><td>0.31</td><td>0.52</td><td>16.69</td></tr><tr><td>福岡県</td><td>0.31</td><td>0.34</td><td>24.39</td></tr><tr><td>大分県</td><td>0.31</td><td>0.16</td><td>23.81</td></tr><tr><td>佐賀県</td><td>0.29</td><td>0.25</td><td>27.04</td></tr><tr><td>香川県</td><td>0.26</td><td>0.35</td><td>11.30</td></tr><tr><td>島根県</td><td>0.25</td><td>0.30</td><td>16.25</td></tr></tbody></table></div>
+<p class="note">1か所あたりの患者数。11月30日〜12月6日の週。多い順。<span class="src">［<a href="#src1">出典1</a>・<a href="#src2">出典2</a>］</span></p></details>
+<p>この数は、決まった医療機関から報告された患者の数だ。国の数字で言えるのはここまでで、報告に入らない人の数は、この表からは分からない。<span class="src">［<a href="#src13">出典13</a>］</span></p>
+
+<h2 id="s13">13｜お金や住む場所で、接種率はちがう？</h2>
+<p>「家の収入が少ないと、子どもにワクチンを打たないことが多いのでは」「いなかほど接種率が低いのでは」という見方がある。国の統計と国内の研究で、どこまで確かめられるかを調べた。</p>
+<h3>国の統計にあるもの・ないもの</h3>
+<div class="box">
+<div class="row"><span class="k">高齢者の定期接種を受けた人の数（市区町村ごと）</span><span class="v">公表あり</span></div>
+<div class="row"><span class="k">高齢者の定期接種の接種率（市区町村ごと・都道府県ごと）</span><span class="v">公表なし</span></div>
+<div class="row"><span class="k">子どもの接種率（全国・都道府県・市区町村）</span><span class="v">公表なし</span></div>
+<div class="row"><span class="k">家の所得ごとの接種率</span><span class="v">公表なし</span></div>
+<div class="row"><span class="k">子どもの接種のお金を助けている市区町村の数</span><span class="v">公表なし</span></div>
+<p class="note">ここでの「公表なし」は、この記事で調べた国の資料（出典8〜10・14）に載っていなかったという意味だ。国の表には、65歳以上の対象者の数が市区町村ごとには載っていない（載っているのは60〜64歳の対象者の数だけ）。子どものインフルエンザの接種は定期接種ではないので、国の表に入っていない。<span class="src">［<a href="#src8">出典8</a>・<a href="#src14">出典14</a>］</span></p></div>
+<h3>子どもと家の所得：国内の研究</h3>
+<p>子どものインフルエンザの接種と家の所得を調べた国内の研究は、結果がそろっていない。</p>
+<div class="box">
+<div class="row"><span class="k">全国の親555人（2013年、インターネット調査）</span><span class="v">所得が高い家ほど接種</span></div>
+<p class="note">一番下の子の接種と世帯所得に関係があったと書いている。所得の少ない家への支援で接種率が上がるかもしれないとも書いている。調べた親は無作為に選んだ人ではない。<span class="src">［<a href="#src18">出典18</a>］</span></p>
+<div class="row"><span class="k">金沢市の1歳6か月の子1,282人（2017〜2018年）</span><span class="v">所得との関係なし</span></div>
+<p class="note">インフルエンザの接種は49.3％。世帯所得が低いことや相対的貧困は、インフルエンザの接種とは関係が見られなかった。同じ研究で、自費のロタウイルスワクチンは、所得が低いと接種が少なかった。<span class="src">［<a href="#src19">出典19</a>］</span></p>
+<div class="row"><span class="k">松本市の小学生10,524人（2014/15シーズン）</span><span class="v">きょうだいが多いと低い</span></div>
+<p class="note">接種は48.1％。きょうだいが1人の子は51.2％、3人は42.7％、4人以上は30.6％だった。この調査は所得を聞いていない。1回の接種は約3,000円とし、子どもの多い家への費用の支援で接種率が上がるかもしれないと書いている。<span class="src">［<a href="#src20">出典20</a>］</span></p></div>
+<div class="box"><p class="key">松本市の小学生：きょうだいの数ごとの接種率</p>
+<div class="row"><span class="k">きょうだい1人</span><span class="v">51.2％</span><div class="bar"><i class="" style="width:56.0%"></i></div></div><div class="row"><span class="k">2人</span><span class="v">51.4％</span><div class="bar"><i class="" style="width:57.0%"></i></div></div><div class="row"><span class="k">3人</span><span class="v">42.7％</span><div class="bar"><i class="b2" style="width:13.5%"></i></div></div><div class="row"><span class="k">4人以上</span><span class="v">30.6％</span><div class="bar"><i class="b2" style="width:0.0%"></i></div></div>
+<p class="note">棒は40％より上の部分を長く見せている。30.6％は40％より低いので、棒がない。<span class="src">［<a href="#src20">出典20</a>］</span></p></div>
+<h3>まちの大きさと高齢者の接種率</h3>
+<p>高齢者の定期接種について、国の表の「65歳以上で打った人の数」（2024年度）を、住民基本台帳の65歳以上の人の数（2025年1月1日）で割って、市区町村ごとの接種率を計算した。人口の大きさでまとめると、人口の少ない町村ほど、接種率は高かった。人口1万人未満では54.2％、人口50万人以上では49.8％だった。<span class="src">［<a href="#src14">出典14</a>・<a href="#src16">出典16</a>］</span></p>
+<div class="box"><p class="key">65歳以上の定期接種の接種率（2024年度、まちの人口の大きさ別）</p><div class="row"><span class="k">人口50万人以上<small>（34市区町村）</small></span><span class="v">49.8％</span><div class="bar"><i class="" style="width:49.0%"></i></div></div><div class="row"><span class="k">10万〜50万人<small>（241市区町村）</small></span><span class="v">51.3％</span><div class="bar"><i class="" style="width:56.5%"></i></div></div><div class="row"><span class="k">3万〜10万人<small>（473市区町村）</small></span><span class="v">52.0％</span><div class="bar"><i class="" style="width:60.0%"></i></div></div><div class="row"><span class="k">1万〜3万人<small>（446市区町村）</small></span><span class="v">52.7％</span><div class="bar"><i class="" style="width:63.5%"></i></div></div><div class="row"><span class="k">1万人未満<small>（536市区町村）</small></span><span class="v">54.2％</span><div class="bar"><i class="" style="width:71.0%"></i></div></div>
+<p class="note">各グループの「打った人の合計÷65歳以上の人の合計」。棒は40％より上の部分の長さ。打った人の数が0と報告された6つの市区町村と、広域連合1つは計算から外した。2つの町村は、計算すると100％をこえた（人口は2025年1月1日の数を使った）。全国では50.4％。<span class="src">［<a href="#src14">出典14</a>・<a href="#src16">出典16</a>］</span></p></div>
+<p>このデータでは、「いなかほど高齢者の接種率が低い」という形は見られなかった。ただし、これは65歳以上の定期接種の数で、子どもの接種は入っていない。</p>
+<h3>都道府県の所得と高齢者の接種率</h3>
+<p>都道府県ごとに、65歳以上の接種率（2024年度）と1人当たり県民所得（2022年度）を並べた。接種率がいちばん高いのは鳥取県の58.3％、いちばん低いのは沖縄県の44.4％だった。<span class="src">［<a href="#src14">出典14</a>・<a href="#src15">出典15</a>・<a href="#src17">出典17</a>］</span></p>
+<div class="big3"><div><span class="k">所得の低い10県の平均</span><span class="v">52.2％</span><span class="s">接種率（単純な平均）</span></div><div><span class="k">所得の高い10都県の平均</span><span class="v">53.0％</span><span class="s">接種率（単純な平均）</span></div><div><span class="k">相関係数</span><span class="v">−0.18</span><span class="s">東京都を除くと 0.08</span></div></div>
+<p>相関係数は、二つの数がどれだけいっしょに動くかを−1から1で表す。0に近いほど関係が弱い。都道府県で見ると、所得と高齢者の接種率に、はっきりした関係は見られなかった。</p>
+<div class="box"><p class="key">65歳以上の接種率が高い5県・低い5都県（2024年度）</p>
+<div class="row"><span class="k">鳥取県<small>（県民所得 2.49百万円）</small></span><span class="v">58.3％</span><div class="bar"><i class="" style="width:91.5%"></i></div></div><div class="row"><span class="k">石川県<small>（県民所得 2.98百万円）</small></span><span class="v">57.9％</span><div class="bar"><i class="" style="width:89.5%"></i></div></div><div class="row"><span class="k">富山県<small>（県民所得 3.35百万円）</small></span><span class="v">57.2％</span><div class="bar"><i class="" style="width:86.0%"></i></div></div><div class="row"><span class="k">群馬県<small>（県民所得 3.47百万円）</small></span><span class="v">56.8％</span><div class="bar"><i class="" style="width:84.0%"></i></div></div><div class="row"><span class="k">岩手県<small>（県民所得 2.71百万円）</small></span><span class="v">56.3％</span><div class="bar"><i class="" style="width:81.5%"></i></div></div>
+<div class="row"><span class="k">徳島県<small>（県民所得 3.17百万円）</small></span><span class="v">47.2％</span><div class="bar"><i class="b2" style="width:36.0%"></i></div></div><div class="row"><span class="k">埼玉県<small>（県民所得 3.14百万円）</small></span><span class="v">46.7％</span><div class="bar"><i class="b2" style="width:33.5%"></i></div></div><div class="row"><span class="k">東京都<small>（県民所得 6.04百万円）</small></span><span class="v">45.9％</span><div class="bar"><i class="b2" style="width:29.5%"></i></div></div><div class="row"><span class="k">神奈川県<small>（県民所得 3.18百万円）</small></span><span class="v">44.5％</span><div class="bar"><i class="b2" style="width:22.5%"></i></div></div><div class="row"><span class="k">沖縄県<small>（県民所得 2.25百万円）</small></span><span class="v">44.4％</span><div class="bar"><i class="b2" style="width:22.0%"></i></div></div>
+<p class="note">接種率は、国の表の65歳以上で打った人の数を、人口推計の65歳以上の人口（2024年10月1日）で割って計算した。<span class="src">［<a href="#src14">出典14</a>・<a href="#src15">出典15</a>・<a href="#src17">出典17</a>］</span></p></div>
+<details class="more"><summary>47都道府県の接種率と県民所得を見る（押すと開く）</summary>
+<div class="scroll"><table class="tt"><thead><tr><th>都道府県</th><th>接種率</th><th>県民所得（百万円）</th></tr></thead><tbody><tr><td>鳥取県</td><td>58.3％</td><td>2.49</td></tr><tr><td>石川県</td><td>57.9％</td><td>2.98</td></tr><tr><td>富山県</td><td>57.2％</td><td>3.35</td></tr><tr><td>群馬県</td><td>56.8％</td><td>3.47</td></tr><tr><td>岩手県</td><td>56.3％</td><td>2.71</td></tr><tr><td>福島県</td><td>55.8％</td><td>2.90</td></tr><tr><td>山梨県</td><td>55.2％</td><td>3.36</td></tr><tr><td>山口県</td><td>55.2％</td><td>3.07</td></tr><tr><td>青森県</td><td>54.5％</td><td>2.70</td></tr><tr><td>島根県</td><td>54.4％</td><td>3.03</td></tr><tr><td>新潟県</td><td>54.3％</td><td>2.93</td></tr><tr><td>愛媛県</td><td>53.9％</td><td>2.76</td></tr><tr><td>大分県</td><td>53.8％</td><td>2.87</td></tr><tr><td>長崎県</td><td>53.5％</td><td>2.57</td></tr><tr><td>滋賀県</td><td>53.2％</td><td>3.29</td></tr><tr><td>広島県</td><td>53.2％</td><td>3.27</td></tr><tr><td>栃木県</td><td>53.0％</td><td>3.44</td></tr><tr><td>香川県</td><td>53.0％</td><td>3.00</td></tr><tr><td>茨城県</td><td>52.9％</td><td>3.48</td></tr><tr><td>愛知県</td><td>52.7％</td><td>3.82</td></tr><tr><td>鹿児島県</td><td>52.7％</td><td>2.72</td></tr><tr><td>山形県</td><td>52.1％</td><td>2.99</td></tr><tr><td>和歌山県</td><td>52.1％</td><td>3.38</td></tr><tr><td>岡山県</td><td>52.1％</td><td>2.55</td></tr><tr><td>千葉県</td><td>52.0％</td><td>3.16</td></tr><tr><td>三重県</td><td>51.8％</td><td>3.23</td></tr><tr><td>佐賀県</td><td>51.7％</td><td>3.10</td></tr><tr><td>長野県</td><td>51.6％</td><td>3.11</td></tr><tr><td>福岡県</td><td>51.5％</td><td>2.81</td></tr><tr><td>熊本県</td><td>51.2％</td><td>2.86</td></tr><tr><td>静岡県</td><td>51.1％</td><td>3.48</td></tr><tr><td>秋田県</td><td>50.9％</td><td>2.77</td></tr><tr><td>岐阜県</td><td>50.7％</td><td>3.19</td></tr><tr><td>高知県</td><td>50.5％</td><td>2.70</td></tr><tr><td>宮崎県</td><td>50.4％</td><td>2.45</td></tr><tr><td>宮城県</td><td>50.1％</td><td>2.87</td></tr><tr><td>福井県</td><td>50.1％</td><td>3.10</td></tr><tr><td>奈良県</td><td>48.9％</td><td>2.76</td></tr><tr><td>大阪府</td><td>48.8％</td><td>3.26</td></tr><tr><td>兵庫県</td><td>48.8％</td><td>3.15</td></tr><tr><td>北海道</td><td>48.7％</td><td>2.89</td></tr><tr><td>京都府</td><td>48.5％</td><td>3.13</td></tr><tr><td>徳島県</td><td>47.2％</td><td>3.17</td></tr><tr><td>埼玉県</td><td>46.7％</td><td>3.14</td></tr><tr><td>東京都</td><td>45.9％</td><td>6.04</td></tr><tr><td>神奈川県</td><td>44.5％</td><td>3.18</td></tr><tr><td>沖縄県</td><td>44.4％</td><td>2.25</td></tr></tbody></table></div>
+<p class="note">接種率は65歳以上の定期接種（2024年度）。県民所得は1人当たり（2022年度）。<span class="src">［<a href="#src14">出典14</a>・<a href="#src15">出典15</a>・<a href="#src17">出典17</a>］</span></p></details>
+<p>ここで分かるのは、地域ごとの平均の数だ。一人ひとりの家の所得と接種の関係は、地域の平均からは分からない。子どもについては、全国の数がないため、所得や地域とのちがいを国の統計で確かめることはできない。</p>
+
+<h2 id="s14">14｜まとめ：分かったこと・まだ分からないこと</h2>
+<div class="matome">
+<p class="mlead">ここまでの章で、国の統計と研究から分かったことと、<u>まだ分からないこと</u>をまとめる。</p>
+<h3>分かったこと</h3>
+<ol class="mlist">
+<li><b>いまの流行</b>　12月はじめの1週間、全国の1か所あたりの患者数は<u>22.63人</u>で、前の週より大きく増えた。<u>47都道府県のうち45</u>で増えている。<span class="src">［<a href="#s2">2章</a>・<a href="#src1">出典1</a>］</span></li>
+<li><b>はやっている型</b>　調べたウイルスの<u>98％がA(H1)pdm09</u>だった。前の冬に多かった型とはちがう。<span class="src">［<a href="#s8">8章</a>・<a href="#src4">出典4</a>］</span></li>
+<li><b>ワクチンを打った人の割合</b>　高齢者の定期接種の接種率は、2024年度は<u>50.4％</u>だった。子どもの接種率は国が出していない。<span class="src">［<a href="#s10">10章</a>・<a href="#src8">出典8</a>］</span></li>
+<li><b>新型コロナ</b>　同じ週の新型コロナは1か所あたり1.02人で、<u>インフルエンザの約22分の1</u>だった。<span class="src">［<a href="#s12">12章</a>・<a href="#src1">出典1</a>］</span></li>
+<li><b>所得と住む場所</b>　高齢者の接種率は、<u>人口の少ない町村ほど高かった</u>。都道府県の所得とは、<u>はっきりした関係が見られなかった</u>。<span class="src">［<a href="#s13">13章</a>・<a href="#src14">出典14</a>］</span></li>
+</ol>
+<h3>まだ分からないこと</h3>
+<ol class="mlist q">
+<li><b>なぜことしは早くはやったのか</b>　国の研究所は、前の冬にこの型がほとんどはやらず<u>免疫が十分でない人がいたこと</u>と、<u>性質の変わったウイルスが出てきたこと</u>を挙げている。どちらも「可能性」で、<u>決まったことではない</u>。<span class="src">［<a href="#src5">出典5</a>］</span></li>
+<li><b>患者一人ひとりの型</b>　型の数は<u>調べたウイルスの数</u>で、患者全員の型ではない。都道府県ごとの件数も少ないので、都道府県ごとの割合は出していない。<span class="src">［<a href="#src4">出典4</a>］</span></li>
+<li><b>子どもの接種率</b>　国は子どもの接種率を<u>全国でも都道府県でも出していない</u>。そのため、所得や住む場所で子どもの接種がちがうかは、<u>国の統計では確かめられない</u>。<span class="src">［<a href="#src8">出典8</a>・<a href="#src14">出典14</a>］</span></li>
+<li><b>家の所得と子どもの接種</b>　国内の研究は、<u>所得と関係があったものと、なかったものがある</u>。家の所得ごとの接種率を国は出していない。<span class="src">［<a href="#src18">出典18</a>・<a href="#src19">出典19</a>・<a href="#src20">出典20</a>］</span></li>
+<li><b>ワクチンと流行の大きさ</b>　接種率が上がった年や下がった年と、その冬の流行の大きさの関係は、この記事では調べていない。<u>二つの数を並べるだけでは、ワクチンが流行を大きくしたとも小さくしたとも言えない</u>。</li>
+<li><b>報告に入らない新型コロナの患者</b>　新型コロナの数は、決まった医療機関から報告された患者の数だ。<u>報告に入らない人の数は、国の表からは分からない</u>。<span class="src">［<a href="#src13">出典13</a>］</span></li>
+<li><b>マスクを外す人が増えたことと、かかる人の数</b>　国は<u>2023年3月13日から、マスクをつけるかどうかは個人の判断が基本</u>とした。新型コロナがはやっていた2020/21シーズンは、インフルエンザで病院にかかった人が<u>約1.4万人（その前のシーズンは約729万人）</u>だった。国の研究所は、新型コロナの流行が影響した「可能性」と書いているが、マスクなどの対策ごとの効き目は書いていない。大阪大学の調査では、同じ291人のうちマスクをよくつけた人は2023年4月の67％から6月の59％に減った。ただ、<u>国の全国のマスク着用率の統計は見つからなかった</u>。<u>マスクを外す人が増えたことで、インフルエンザにかかる人が増えたと確かめた国の資料も、見つからなかった</u>。<span class="src">［<a href="#src21">出典21</a>・<a href="#src22">出典22</a>・<a href="#src23">出典23</a>］</span></li>
+<li><b>数があとで変わること</b>　患者の数は速報で、国のページには「後日、週報や年報で修正される場合がある」と書かれている。<u>この記事の数は、あとで直されることがある</u>。<span class="src">［<a href="#src1">出典1</a>］</span></li>
+</ol>
+</div>
+
+<h2 id="sources">出典</h2>
+<p class="note">確認日時はすべて日本時間です。</p>
+<ol class="srclist">
+<li id="src1"><b><a href="https://id-info.jihs.go.jp/surveillance/idwr/provisional/2026/49/index.html">IDWR速報データ 2026年第49週</a></b><dl><dt>発行元</dt><dd>国立健康危機管理研究機構（JIHS）感染症情報提供サイト</dd><dt>公表・更新日</dt><dd>2026年12月15日（表の作成日は2026年12月9日）</dd><dt>参照箇所</dt><dd>定点把握疾患（週報告）、報告数、定点当たり報告数、都道府県別（CSV）のインフルエンザとCOVID-19。ページの注意書き（速報値であること、次の更新日）</dd><dt>確認日時</dt><dd>2026年12月20日 12時43分〜12時47分</dd></dl></li>
+<li id="src2"><b><a href="https://id-info.jihs.go.jp/surveillance/idwr/provisional/2026/45/index.html">IDWR速報データ 2026年第45週〜第48週</a></b><dl><dt>発行元</dt><dd>国立健康危機管理研究機構（JIHS）感染症情報提供サイト</dd><dt>公表・更新日</dt><dd>各週の表の作成日：2026年11月11日・11月18日・11月25日・12月2日</dd><dt>参照箇所</dt><dd>各週の定点把握疾患、都道府県別（CSV）のインフルエンザとCOVID-19の全国と47都道府県。第46週〜第48週のページは、アドレスの「45」を「46」「47」「48」に替えたもの</dd><dt>確認日時</dt><dd>2026年12月20日 12時43分</dd></dl></li>
+<li id="src3"><b><a href="https://id-info.jihs.go.jp/surveillance/idwr/provisional/2026/49/index.html">疾病毎定点当たり報告数 ～過去10年間との比較～（第49週）</a></b><dl><dt>発行元</dt><dd>国立健康危機管理研究機構（JIHS）感染症情報提供サイト</dd><dt>公表・更新日</dt><dd>2026年12月15日（表の作成日は2026年12月9日）</dd><dt>参照箇所</dt><dd>インフルエンザの2016年〜2026年の第36週と第49週、COVID-19の2023年〜2026年の各週、注8（2023年5月8日からCOVID-19を追加）</dd><dt>確認日時</dt><dd>2026年12月20日 12時43分</dd></dl></li>
+<li id="src4"><b><a href="https://id-info.jihs.go.jp/surveillance/iasr/data/reported-number-of-influenza-virus-isolation-and-detections/index.html">インフルエンザウイルス分離・検出速報</a></b><dl><dt>発行元</dt><dd>国立健康危機管理研究機構（JIHS）病原微生物検出情報（IASR）</dd><dt>公表・更新日</dt><dd>表の作成日 2026年12月18日（自動で作られる速報の表）</dd><dt>参照箇所</dt><dd>シーズン別ウイルス検出状況（2016/17〜2026/27）、都道府県別インフルエンザウイルス分離・検出報告状況（2026/2027）の全国と47都道府県</dd><dt>確認日時</dt><dd>2026年12月20日 13時04分〜13時05分</dd></dl></li>
+<li id="src5"><b><a href="https://id-info.jihs.go.jp/surveillance/iasr/pathogens/vol47/561/561p01.html">2026年夏季におけるインフルエンザの流行入りとインフルエンザウイルスについて</a></b><dl><dt>発行元</dt><dd>国立健康危機管理研究機構 国立感染症研究所（IASR Vol.47 2026年11月号）</dd><dt>公表・更新日</dt><dd>web版速報 2026年10月16日</dd><dt>参照箇所</dt><dd>第27〜37週の型の割合、G155E変異、流行入りが早まった理由として考えられること</dd><dt>確認日時</dt><dd>2026年12月20日 13時05分</dd></dl></li>
+<li id="src6"><b><a href="https://id-info.jihs.go.jp/surveillance/idwr/diseases/influenza/school/flulike.html">インフルエンザ様疾患発生報告（学校欠席者数）</a></b><dl><dt>発行元</dt><dd>厚生労働省 健康・生活衛生局 感染症対策部 感染症対策課（国立健康危機管理研究機構のサイトに掲載）</dd><dt>公表・更新日</dt><dd>2026/27シーズン第14報（2026年12月11日作成）・第15報（2026年12月18日作成）、2025/26シーズン第15報</dd><dt>参照箇所</dt><dd>表の「計」の行（施設数、休校数、学年閉鎖・学級閉鎖の学校数、患者数）</dd><dt>確認日時</dt><dd>2026年12月20日 20時14分〜20時16分</dd></dl></li>
+<li id="src7"><b><a href="https://id-info.jihs.go.jp/immunization/vaccines/influenza/vaccine-strain/index.html">インフルエンザワクチン株</a></b><dl><dt>発行元</dt><dd>国立健康危機管理研究機構（JIHS）感染症情報提供サイト</dd><dt>公表・更新日</dt><dd>2026年6月2日</dd><dt>参照箇所</dt><dd>2026/27・2025/26・2024/25シーズンのワクチン株</dd><dt>確認日時</dt><dd>2026年12月20日 20時13分</dd></dl></li>
+
+<li id="src8"><b><a href="https://www.mhlw.go.jp/topics/bcg/other/5.html">定期の予防接種実施者数</a></b><dl><dt>発行元</dt><dd>厚生労働省</dd><dt>公表・更新日</dt><dd>ページに更新日の記載なし（表は2024年度（令和6年度）まで）</dd><dt>参照箇所</dt><dd>インフルエンザの列の対象人口・実施人員・実施率（2001年度〜2024年度）、注6（対象者）</dd><dt>確認日時</dt><dd>2026年12月20日 21時20分</dd></dl></li>
+<li id="src9"><b><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/influenza/index.html">インフルエンザワクチン（季節性）（Q&amp;A 2025年12月19日版）</a></b><dl><dt>発行元</dt><dd>厚生労働省</dd><dt>公表・更新日</dt><dd>Q&amp;Aは2025年12月19日版</dd><dt>参照箇所</dt><dd>定期接種の対象、ワクチンの効果、有効率の意味と例、高齢者・6歳未満の研究</dd><dt>確認日時</dt><dd>2026年12月20日 21時16分</dd></dl></li>
+<li id="src10"><b><a href="https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/23/dl/R05houdou.pdf">令和5年度 地域保健・健康増進事業報告の概況</a></b><dl><dt>発行元</dt><dd>厚生労働省</dd><dt>公表・更新日</dt><dd>2025年3月25日</dd><dt>参照箇所</dt><dd>定期予防接種のインフルエンザの被接種者数（1968万5944人）</dd><dt>確認日時</dt><dd>2026年12月20日 21時19分</dd></dl></li>
+<li id="src11"><b><a href="https://mhlw-grants.niph.go.jp/system/files/report_pdf/202418035A-sokatsu2.pdf">ワクチンの有効性・安全性の疫学的評価と予防接種政策の最適化に資する研究（総括研究報告書）</a></b><dl><dt>発行元</dt><dd>厚生労働行政推進調査事業費補助金（新興・再興感染症及び予防接種政策推進研究事業）、研究代表者 福島若葉（大阪公立大学）</dd><dt>公表・更新日</dt><dd>令和6（2024）年度の報告</dd><dt>参照箇所</dt><dd>6歳未満の小児の有効率（2023/24シーズン、小西ら）、65歳以上の有効率（2017/18シーズン、笠松ら）</dd><dt>確認日時</dt><dd>2026年12月20日 21時17分</dd></dl></li>
+<li id="src12"><b><a href="https://mhlw-grants.niph.go.jp/system/files/report_pdf/202518030A-buntan10.pdf">0〜1歳児の急性発熱性呼吸器感染症の予防に関する疫学調査（分担研究報告書）</a></b><dl><dt>発行元</dt><dd>厚生労働行政推進調査事業費（新興・再興感染症及び予防接種政策推進研究事業）、大藤さとこ（大阪公立大学）ほか</dd><dt>公表・更新日</dt><dd>令和7（2025）年度の報告</dd><dt>参照箇所</dt><dd>2024/25シーズンの結果（表3）</dd><dt>確認日時</dt><dd>2026年12月20日 21時16分</dd></dl></li>
+
+<li id="src13"><b><a href="https://www.mhlw.go.jp/content/001091810.pdf">新型コロナウイルス感染症に係る新型インフルエンザ等感染症から5類感染症への移行について</a></b><dl><dt>発行元</dt><dd>厚生労働省</dd><dt>公表・更新日</dt><dd>2023年（令和5年）4月27日</dd><dt>参照箇所</dt><dd>5月8日から5類感染症に移ること、定点医療機関による新規患者数の報告を基本とし、血清疫学調査・下水サーベイランス研究なども重ねて確かめるとしていること</dd><dt>確認日時</dt><dd>2026年12月20日 21時45分</dd></dl></li>
+
+<li id="src14"><b><a href="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040423516&amp;fileKind=1">令和6年度 地域保健・健康増進事業報告（地域保健編）市区町村編 第71表・第72表</a></b><dl><dt>発行元</dt><dd>厚生労働省（政府統計の総合窓口 e-Stat）</dd><dt>公表・更新日</dt><dd>2026年3月17日</dd><dt>参照箇所</dt><dd>市区町村が実施した定期の予防接種の接種者数・対象者数（インフルエンザワクチン65歳以上の接種者数、都道府県別・市区町村別）。第71表は statInfId=000040423515</dd><dt>確認日時</dt><dd>2026年12月20日 21時56分</dd></dl></li>
+<li id="src15"><b><a href="https://www.stat.go.jp/data/jinsui/2024np/index.html">人口推計（2024年10月1日現在） 第3表</a></b><dl><dt>発行元</dt><dd>総務省統計局</dd><dt>公表・更新日</dt><dd>2025年4月</dd><dt>参照箇所</dt><dd>都道府県、年齢（3区分）別人口の65歳以上</dd><dt>確認日時</dt><dd>2026年12月20日 21時58分</dd></dl></li>
+<li id="src16"><b><a href="https://www.soumu.go.jp/menu_news/s-news/01gyosei02_02000389.html">住民基本台帳に基づく人口、人口動態及び世帯数（令和7年1月1日現在）</a></b><dl><dt>発行元</dt><dd>総務省</dd><dt>公表・更新日</dt><dd>2025年</dd><dt>参照箇所</dt><dd>【総計】年齢階級別人口（市区町村別）の65歳以上と総数</dd><dt>確認日時</dt><dd>2026年12月20日 21時59分</dd></dl></li>
+<li id="src17"><b><a href="https://www.esri.cao.go.jp/jp/sna/data/data_list/kenmin/files/contents/main_2022.html">県民経済計算（平成23年度〜令和4年度）</a></b><dl><dt>発行元</dt><dd>内閣府 経済社会総合研究所</dd><dt>公表・更新日</dt><dd>2022年度の計数</dd><dt>参照箇所</dt><dd>総括表「1人当たり県民所得」の令和4年度（2022年度）</dd><dt>確認日時</dt><dd>2026年12月20日 21時58分</dd></dl></li>
+<li id="src18"><b><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4335773/">Factors associated with seasonal influenza vaccine uptake among children in Japan</a></b><dl><dt>発行元</dt><dd>Shono A, Kondo M. BMC Infectious Diseases 15:72（2015年）</dd><dt>公表・更新日</dt><dd>2015年2月18日</dd><dt>参照箇所</dt><dd>対象（13歳未満の子の親555人、2013年1月のインターネット調査）、世帯所得と接種の関係、結論</dd><dt>確認日時</dt><dd>2026年12月20日 21時55分</dd></dl></li>
+<li id="src19"><b><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7526161">Determinants of self-paid rotavirus vaccination status in Kanazawa, Japan, including socioeconomic factors</a></b><dl><dt>発行元</dt><dd>Hara M ほか. BMC Infectious Diseases（2020年）</dd><dt>公表・更新日</dt><dd>2020年9月29日</dd><dt>参照箇所</dt><dd>金沢市の1歳6か月健診の子1,282人、インフルエンザの接種率と世帯所得・相対的貧困との関係</dd><dt>確認日時</dt><dd>2026年12月20日 21時58分</dd></dl></li>
+<li id="src20"><b><a href="https://pubmed.ncbi.nlm.nih.gov/28916276/">Individual background factors associated with vaccination for seasonal influenza in Japanese schoolchildren</a></b><dl><dt>発行元</dt><dd>Uchida M（信州大学）. Journal of Infection and Chemotherapy 24(1):36-39（2018年）</dd><dt>公表・更新日</dt><dd>2017年（オンライン）</dd><dt>参照箇所</dt><dd>松本市の公立小学校29校の児童、きょうだいの数ごとの接種、費用についての記述</dd><dt>確認日時</dt><dd>2026年12月20日 21時58分</dd></dl></li>
+
+<li id="src21"><b><a href="https://h-crisis.niph.go.jp/wp-content/uploads/2023/10/fludoko2021.pdf">今冬のインフルエンザについて（2020/21シーズン）</a></b><dl><dt>発行元</dt><dd>国立感染症研究所・厚生労働省結核感染症課</dd><dt>公表・更新日</dt><dd>2021年（令和3年）12月10日</dd><dt>参照箇所</dt><dd>推計累積受診者数（2020/21 約1.4万人、2019/20 約729万人）、流行の縮小に新型コロナの流行が影響した可能性</dd><dt>確認日時</dt><dd>2026年12月20日 22時10分</dd></dl></li>
+<li id="src22"><b><a href="https://www.mhlw.go.jp/content/001067788.pdf">新型コロナウイルス マスクの着用について</a></b><dl><dt>発行元</dt><dd>厚生労働省</dd><dt>公表・更新日</dt><dd>2023年（令和5年）2月10日作成</dd><dt>参照箇所</dt><dd>2023年3月13日から、マスク着用は個人の判断が基本となること</dd><dt>確認日時</dt><dd>2026年12月20日 22時11分</dd></dl></li>
+<li id="src23"><b><a href="https://www.cider.osaka-u.ac.jp/news/pdf/release20231027.pdf">日本におけるCOVID-19の法的位置づけ変更前後のマスク着用と理由の双方向の関連に関する縦断研究（発表資料）</a></b><dl><dt>発行元</dt><dd>大阪大学 感染症総合教育研究拠点（村上道夫）。論文は International Journal of Disaster Risk Reduction（2023年）</dd><dt>公表・更新日</dt><dd>2023年10月27日</dd><dt>参照箇所</dt><dd>2023年4月と6月のオンライン調査（両方に答えた291人）、過去1週間にマスクを頻繁に着用した人の割合</dd><dt>確認日時</dt><dd>2026年12月20日 22時10分</dd></dl></li>
+</ol>
+
+</article></main>
+<div class="back" style="text-align:center;padding:1rem"><a href="../">← 特集の一覧へ戻る</a></div>
+<footer>HiroDesk ｜ 数字で見る冬</footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
