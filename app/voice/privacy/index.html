@@ -26,7 +26,7 @@ table{width:100%;border-collapse:collapse;margin:.5em 0} th,td{border:1px solid 
 <body>
 <main>
 <p class="sub"><a href="/">🏠 タイトルに戻る</a></p>
-<h1><b>Hiro</b><i>Desk</i> Voice 2027.1　個人情報の説明</h1>
+<h1><b>Hiro</b><i>Desk</i> Voice　個人情報の説明</h1>
 <p class="sub">プライバシーポリシー　／　掲載した日：2026年12月24日　／　さいごに直した日：2026年12月26日　／　前の名前：HiroDesk声</p>
 
 <div class="card">
@@ -44,6 +44,7 @@ table{width:100%;border-collapse:collapse;margin:.5em 0} th,td{border:1px solid 
 <tr role="row"><td role="cell">カメラ<br><span class="sub">（虫めがね・これ読んで）</span></td><td role="cell">写したものを大きく見せるため。紙（郵便物・薬の説明書など）に書かれた字を読んで、大きな字と声で伝えるため。</td><td role="cell">字を読む作業は、スマホの中だけで行います。写真は保存しません。外へ送りません。</td></tr>
 <tr role="row"><td role="cell">カレンダーの予定</td><td role="cell">「今日の予定は」と頼まれたときに、その日の予定の名前・時刻・場所を読むため。</td><td role="cell">読むだけで、書きかえません。保存しません。外へ送りません。</td></tr>
 <tr role="row"><td role="cell">連絡先</td><td role="cell">「〇〇に電話」で番号をさがすため。かかってきた番号が連絡先にあるかを見るため。</td><td role="cell">スマホの中だけで使います。外へ送りません。</td></tr>
+<tr role="row"><td role="cell">今いる場所（位置情報）<br><span class="sub">（版2027.5から）</span></td><td role="cell">「今どこ？」と頼まれたとき、または「今どこ？」のボタンを押したときに、いる場所の住所を大きな字と声で伝えるため。</td><td role="cell">その画面が出ている間だけ、1回調べます。後ろで追いかけません。保存しません。住所に直すときだけ、下の「3. 外へ送るもの」のとおり送ります。</td></tr>
 </table>
 <p class="sub">銀行・証券・支払い・本人確認のアプリの画面は、読まず、押しません。パスワード、暗証番号、カードの番号は、読み取りも入力もしません。</p>
 
@@ -54,22 +55,24 @@ table{width:100%;border-collapse:collapse;margin:.5em 0} th,td{border:1px solid 
 <p>これらは、あなたのスマホの中だけにあります。アプリを消す（アンインストールする）と、すべて消えます。</p>
 
 <h2>3. 外へ送るもの</h2>
-<p><b>ふだんは、何も送りません。</b>次のときだけ送ります。</p>
+<p><b>画面の文字・声・写真は、このアプリから送りません。</b>送るのは、次のものだけです。</p>
 <ul>
 <li><b>家族への知らせ：</b>「毎日の約束」に返事が無いとき、または「元気の合図」をオンにしているときに、あなたが決めた宛先へ、短い知らせの文を送ります。知らせの仕組みには「ntfy」を使います（標準の送り先は ntfy.sh）。宛先を決めなければ、何も送りません。</li>
 <li><b>「無事です」の知らせ：</b>あなたが「無事です」のボタンを押したとき、または「無事です」と言ったときだけ、あなたが決めた家族の宛先へ「無事です」の言葉を送ります。災害の知らせや「いまどこ？」の知らせが届いたときは、ボタンを出すだけです。押さなければ、何も送りません。</li>
 <li><b>困りごとを送る：</b>あなたが「送る」を押したときだけ、あなたが選んだ相手へ送ります。</li>
 <li><b>入っているAIアプリに聞く：</b>あなたが「AIに聞いて」と頼んだときだけ、聞きたい文を、そのAIアプリへ渡します。渡したあとの扱いは、そのAIアプリの決まりによります。</li>
 <li><b>地図・ウェブでさがす：</b>あなたが頼んだときだけ、さがす言葉を地図アプリやブラウザーへ渡します。</li>
-<li><b>新しい版があるかの確認</b>：Google Play から入れた場合だけ、1日に1回まで、Google Play に新しい版があるかをたずねます。このとき、アプリの版の番号と、スマホの種類などの情報が、Google Play の仕組みで Google に送られます。画面の文字、声、連絡先は送りません。</li>
+<li><b>「今どこ？」の住所調べ</b>：あなたが頼んだときだけ、今いる場所（緯度・経度）を、スマホに入っている住所調べの仕組み（ふつうは Google）へ送り、住所の名前に直します。「地図で見る」を押すと、場所を地図アプリへ渡します。このアプリの作り手には届きません。</li>
+<li><b>新しい版があるかの確認</b>：Google Play から入れた場合だけ、1日に1回まで、Google Play に新しい版があるかをたずねます。このとき、アプリの版の番号と、スマホの種類などの情報が、Google Play の仕組みで Google に送られます。画面の文字、声、連絡先は送りません。hirodesk.jp のページから入れた場合は、1日に1回ほど、hirodesk.jp に新しい版があるかを見に行き、あれば受け取ります（「くわしく・設定」で止められます）。</li>
+<li><b>字を読む部品の動作の記録：</b>写真やカメラの字を読むために、Google の部品「ML Kit」を使っています。字はスマホの中だけで読み、写真も読んだ字も送りません。ただしこの部品が、スマホの機種、Androidとアプリの版、動作の速さやエラー、入れたアプリごとの番号を、Google に送ることがあります。</li>
 </ul>
 
 <h2>4. しないこと</h2>
 <ul>
 <li>広告を出しません。</li>
-<li>あなたの情報を売りません。ほかの会社に渡しません。</li>
-<li>使い方を集めて分析することをしません。</li>
-<li>この版では、スマホの場所（位置情報）を使いません。</li>
+<li>あなたの情報を売りません。上の「3. 外へ送るもの」のほかは、ほかの会社に渡しません。</li>
+<li>このアプリの作り手は、使い方を集めて分析することをしません。</li>
+<li>スマホの場所（位置情報）を、後ろで調べ続けることはしません。使うのは「今どこ？」と頼まれたときだけです。</li>
 </ul>
 
 <h2>5. 子どもについて</h2>
@@ -78,7 +81,7 @@ table{width:100%;border-collapse:collapse;margin:.5em 0} th,td{border:1px solid 
 <h2>6. 消し方・止め方</h2>
 <ul>
 <li>スマホの「設定」→「ユーザー補助」で HiroDesk をオフにすると、画面を読むことも操作することも止まります。</li>
-<li>カメラ・カレンダー・マイク・連絡先の許可は、スマホの「設定」→「アプリ」→ HiroDesk Voice →「権限」で、いつでも取り消せます。取り消すと、その機能だけが使えなくなります。</li>
+<li>カメラ・カレンダー・マイク・連絡先・位置情報の許可は、スマホの「設定」→「アプリ」→ HiroDesk Voice →「権限」で、いつでも取り消せます。取り消すと、その機能だけが使えなくなります。</li>
 <li>アプリを消すと、スマホの中の記録はすべて消えます。</li>
 </ul>
 
@@ -99,9 +102,10 @@ table{width:100%;border-collapse:collapse;margin:.5em 0} th,td{border:1px solid 
 <li><b>Calendar:</b> read only when you ask for the day's schedule. Nothing is changed, stored or sent.</li>
 <li><b>Notifications read aloud:</b> when you ask, the app reads recent notifications aloud. Only the latest 8 are kept in memory while the app runs; they are not stored or sent. Notifications from payment apps and ones containing one-time codes are never read or kept. Automatic read-aloud is off by default.</li>
 <li><b>“I am safe” notice:</b> sent to the family address you set, only when you press the button or say it.</li>
+<li><b>Location (from version 2027.5):</b> used only when you ask “Where am I?”, once, while that screen is open. Coordinates are sent to the phone's address service (usually Google) to get the address name, and to your map app if you press “Show on map”. The app does not store location and never uses it in the background.</li>
 <li><b>Contacts:</b> used on the device to find a number for “call …” and to tell whether an incoming number is known.</li>
-<li><b>Data sent off the device:</b> none by default. One exception: copies installed from Google Play ask Google Play, at most once a day, whether a new version is available (app version and device metadata, handled by Google Play). Only if you set a family address, short reminder notices are sent to it through ntfy. Text is shared with another app only when you ask (an AI app, maps, a browser, or the share sheet).</li>
-<li>No ads, no analytics, no sale of data, no location in this version. Uninstalling removes all app data.</li>
+<li><b>Data sent off the device:</b> screen text, audio and photos are never sent by the app. The on-device text recognizer (Google ML Kit) may send diagnostics to Google: device model, OS and app version, performance and error data, and a per-installation identifier. Copies installed from hirodesk.jp check hirodesk.jp about once a day for a new version. Copies installed from Google Play ask Google Play, at most once a day, whether a new version is available (app version and device metadata, handled by Google Play). Only if you set a family address, short reminder notices are sent to it through ntfy. Text is shared with another app only when you ask (an AI app, maps, a browser, or the share sheet).</li>
+<li>No ads, no usage analytics by the developer, no sale of data, no background location. Uninstalling removes all app data.</li>
 </ul>
 <p>Contact: <a href="mailto:hello@hirodesk.jp">hello@hirodesk.jp</a></p>
 </div>
