@@ -20,7 +20,7 @@ ul{padding-left:1.2em;margin:.4em 0} li{margin:.35em 0}
 .sub{color:var(--sub);font-size:.95rem}
 a{color:var(--nv)} .back{display:inline-block;margin-top:24px;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none}
 table{width:100%;border-collapse:collapse;margin:.5em 0} th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;font-size:.97rem} th{background:var(--bg);white-space:nowrap}
-@media (max-width:520px){th{white-space:normal}}
+@media (max-width:640px){table,tbody,tr,td{display:block;width:100%} table{border:0} tr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0} tr:first-child{position:absolute;width:1px;height:1px;padding:0;margin:0;border:0;overflow:hidden;clip-path:inset(50%)} td{border:0;padding:0} td:first-child{font-weight:700;font-size:1.08rem;line-height:1.5;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)} td:first-child .sub{font-weight:400} td+td::before{display:block;color:var(--ac);font-weight:700;font-size:.92rem} td:nth-child(2)::before{content:"なんのために"} td:nth-child(3){margin-top:8px} td:nth-child(3)::before{content:"どう扱うか"}}
 </style>
 </head>
 <body>
@@ -35,15 +35,15 @@ table{width:100%;border-collapse:collapse;margin:.5em 0} th,td{border:1px solid 
 </div>
 
 <h2>1. アプリが読むもの</h2>
-<table>
-<tr><th>読むもの</th><th>なんのために</th><th>どう扱うか</th></tr>
-<tr><td>画面の文字とボタンの位置<br><span class="sub">（ユーザー補助の仕組み）</span></td><td>頼まれた操作（開く・押す・字を入れる）をするため。詐欺の手口や、お金がかかる画面に似ていないか調べるため。</td><td>スマホの中だけで使います。保存しません。外へ送りません。</td></tr>
-<tr><td>届いた知らせ（通知）の文</td><td>詐欺の手口に似ていないか調べるため。「知らせを読んで」と頼まれたときに、大きな字と声で読むため。</td><td>スマホの中だけで使います。新しい8件だけを、アプリが動いている間だけ覚えます（アプリを止めると消えます）。保存しません。外へ送りません。お金に関するアプリの知らせと、確認コード（1回だけ使う番号）が入った知らせは、読みませんし、覚えません。自動で声に出して読む機能は、初めはオフです。</td></tr>
-<tr><td>声（マイク）</td><td>頼みごとを聞き取るため。</td><td>聞き取りは、お使いのスマホの音声入力の仕組みが行います。このアプリは声を保存しません。</td></tr>
-<tr><td>あなたが撮った・選んだ写真</td><td>「撮って表にする」で、写真の文字を読み取って表にするため。</td><td>スマホの中だけで読み取ります。外へ送りません。</td></tr>
-<tr><td>カメラ<br><span class="sub">（虫めがね・これ読んで）</span></td><td>写したものを大きく見せるため。紙（郵便物・薬の説明書など）に書かれた字を読んで、大きな字と声で伝えるため。</td><td>字を読む作業は、スマホの中だけで行います。写真は保存しません。外へ送りません。</td></tr>
-<tr><td>カレンダーの予定</td><td>「今日の予定は」と頼まれたときに、その日の予定の名前・時刻・場所を読むため。</td><td>読むだけで、書きかえません。保存しません。外へ送りません。</td></tr>
-<tr><td>連絡先</td><td>「〇〇に電話」で番号をさがすため。かかってきた番号が連絡先にあるかを見るため。</td><td>スマホの中だけで使います。外へ送りません。</td></tr>
+<table role="table">
+<tr role="row"><th role="columnheader">読むもの</th><th role="columnheader">なんのために</th><th role="columnheader">どう扱うか</th></tr>
+<tr role="row"><td role="cell">画面の文字とボタンの位置<br><span class="sub">（ユーザー補助の仕組み）</span></td><td role="cell">頼まれた操作（開く・押す・字を入れる）をするため。詐欺の手口や、お金がかかる画面に似ていないか調べるため。</td><td role="cell">スマホの中だけで使います。保存しません。外へ送りません。</td></tr>
+<tr role="row"><td role="cell">届いた知らせ（通知）の文</td><td role="cell">詐欺の手口に似ていないか調べるため。「知らせを読んで」と頼まれたときに、大きな字と声で読むため。</td><td role="cell">スマホの中だけで使います。新しい8件だけを、アプリが動いている間だけ覚えます（アプリを止めると消えます）。保存しません。外へ送りません。お金に関するアプリの知らせと、確認コード（1回だけ使う番号）が入った知らせは、読みませんし、覚えません。自動で声に出して読む機能は、初めはオフです。</td></tr>
+<tr role="row"><td role="cell">声（マイク）</td><td role="cell">頼みごとを聞き取るため。</td><td role="cell">聞き取りは、お使いのスマホの音声入力の仕組みが行います。このアプリは声を保存しません。</td></tr>
+<tr role="row"><td role="cell">あなたが撮った・選んだ写真</td><td role="cell">「撮って表にする」で、写真の文字を読み取って表にするため。</td><td role="cell">スマホの中だけで読み取ります。外へ送りません。</td></tr>
+<tr role="row"><td role="cell">カメラ<br><span class="sub">（虫めがね・これ読んで）</span></td><td role="cell">写したものを大きく見せるため。紙（郵便物・薬の説明書など）に書かれた字を読んで、大きな字と声で伝えるため。</td><td role="cell">字を読む作業は、スマホの中だけで行います。写真は保存しません。外へ送りません。</td></tr>
+<tr role="row"><td role="cell">カレンダーの予定</td><td role="cell">「今日の予定は」と頼まれたときに、その日の予定の名前・時刻・場所を読むため。</td><td role="cell">読むだけで、書きかえません。保存しません。外へ送りません。</td></tr>
+<tr role="row"><td role="cell">連絡先</td><td role="cell">「〇〇に電話」で番号をさがすため。かかってきた番号が連絡先にあるかを見るため。</td><td role="cell">スマホの中だけで使います。外へ送りません。</td></tr>
 </table>
 <p class="sub">銀行・証券・支払い・本人確認のアプリの画面は、読まず、押しません。パスワード、暗証番号、カードの番号は、読み取りも入力もしません。</p>
 
@@ -54,13 +54,14 @@ table{width:100%;border-collapse:collapse;margin:.5em 0} th,td{border:1px solid 
 <p>これらは、あなたのスマホの中だけにあります。アプリを消す（アンインストールする）と、すべて消えます。</p>
 
 <h2>3. 外へ送るもの</h2>
-<p><b>ふだんは、何も送りません。</b>次のときだけ、あなたが決めた相手へ送ります。</p>
+<p><b>ふだんは、何も送りません。</b>次のときだけ送ります。</p>
 <ul>
 <li><b>家族への知らせ：</b>「毎日の約束」に返事が無いとき、または「元気の合図」をオンにしているときに、あなたが決めた宛先へ、短い知らせの文を送ります。知らせの仕組みには「ntfy」を使います（標準の送り先は ntfy.sh）。宛先を決めなければ、何も送りません。</li>
 <li><b>「無事です」の知らせ：</b>あなたが「無事です」のボタンを押したとき、または「無事です」と言ったときだけ、あなたが決めた家族の宛先へ「無事です」の言葉を送ります。災害の知らせや「いまどこ？」の知らせが届いたときは、ボタンを出すだけです。押さなければ、何も送りません。</li>
 <li><b>困りごとを送る：</b>あなたが「送る」を押したときだけ、あなたが選んだ相手へ送ります。</li>
 <li><b>入っているAIアプリに聞く：</b>あなたが「AIに聞いて」と頼んだときだけ、聞きたい文を、そのAIアプリへ渡します。渡したあとの扱いは、そのAIアプリの決まりによります。</li>
 <li><b>地図・ウェブでさがす：</b>あなたが頼んだときだけ、さがす言葉を地図アプリやブラウザーへ渡します。</li>
+<li><b>新しい版があるかの確認</b>：Google Play から入れた場合だけ、1日に1回まで、Google Play に新しい版があるかをたずねます。このとき、アプリの版の番号と、スマホの種類などの情報が、Google Play の仕組みで Google に送られます。画面の文字、声、連絡先は送りません。</li>
 </ul>
 
 <h2>4. しないこと</h2>
@@ -99,7 +100,7 @@ table{width:100%;border-collapse:collapse;margin:.5em 0} th,td{border:1px solid 
 <li><b>Notifications read aloud:</b> when you ask, the app reads recent notifications aloud. Only the latest 8 are kept in memory while the app runs; they are not stored or sent. Notifications from payment apps and ones containing one-time codes are never read or kept. Automatic read-aloud is off by default.</li>
 <li><b>“I am safe” notice:</b> sent to the family address you set, only when you press the button or say it.</li>
 <li><b>Contacts:</b> used on the device to find a number for “call …” and to tell whether an incoming number is known.</li>
-<li><b>Data sent off the device:</b> none by default. Only if you set a family address, short reminder notices are sent to it through ntfy. Text is shared with another app only when you ask (an AI app, maps, a browser, or the share sheet).</li>
+<li><b>Data sent off the device:</b> none by default. One exception: copies installed from Google Play ask Google Play, at most once a day, whether a new version is available (app version and device metadata, handled by Google Play). Only if you set a family address, short reminder notices are sent to it through ntfy. Text is shared with another app only when you ask (an AI app, maps, a browser, or the share sheet).</li>
 <li>No ads, no analytics, no sale of data, no location in this version. Uninstalling removes all app data.</li>
 </ul>
 <p>Contact: <a href="mailto:hello@hirodesk.jp">hello@hirodesk.jp</a></p>
