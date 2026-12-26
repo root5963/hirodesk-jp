@@ -60,7 +60,7 @@ table{width:100%;border-collapse:collapse;margin:.5em 0} th,td{border:1px solid 
 <h2>3. 外へ送るもの</h2>
 <p><b>画面の文字・声・写真は、このアプリから送りません。</b>送るのは、次のものだけです。</p>
 <ul>
-<li><b>家族への知らせ：</b>「毎日の約束」に返事が無いとき、または「元気の合図」をオンにしているときに、あなたが決めた宛先へ、短い知らせの文を送ります。知らせの仕組みには「ntfy」を使います（標準の送り先は ntfy.sh）。宛先を決めなければ、何も送りません。</li>
+<li><b>家族への知らせ：</b>「毎日の約束」に返事が無いとき、または「元気の合図」をオンにしているときに、あなたが決めた宛先へ、短い知らせの文を送ります。知らせの仕組みには「ntfy」を使います（標準の送り先は ntfy.sh）。宛先を決めなければ、何も送りません。知らせの文には、あなたが自分で入れた呼び名（入れた場合だけ）が入ります。</li>
 <li><b>「無事です」の知らせ：</b>あなたが「無事です」のボタンを押したとき、または「無事です」と言ったときだけ、あなたが決めた家族の宛先へ「無事です」の言葉を送ります。災害の知らせや「いまどこ？」の知らせが届いたときは、ボタンを出すだけです。押さなければ、何も送りません。</li>
 <li><b>困りごとを送る：</b>あなたが「送る」を押したときだけ、あなたが選んだ相手へ送ります。</li>
 <li><b>入っているAIアプリに聞く：</b>あなたが「AIに聞いて」と頼んだときだけ、聞きたい文を、そのAIアプリへ渡します。渡したあとの扱いは、そのAIアプリの決まりによります。</li>
@@ -88,6 +88,7 @@ table{width:100%;border-collapse:collapse;margin:.5em 0} th,td{border:1px solid 
 <ul>
 <li>スマホの「設定」→「ユーザー補助」で HiroDesk をオフにすると、画面を読むことも操作することも止まります。</li>
 <li>カメラ・カレンダー・マイク・連絡先・位置情報の許可は、スマホの「設定」→「アプリ」→ HiroDesk Voice →「権限」で、いつでも取り消せます。取り消すと、その機能だけが使えなくなります。</li>
+<li>電話の見張り（知らない番号の注意）は、スマホの「設定」→「アプリ」→「標準のアプリ（デフォルトのアプリ）」→「発信者番号/迷惑電話アプリ」で「なし」をえらぶと止まります。機種によって、言葉が少しちがいます。</li>
 <li>アプリを消すと、スマホの中の記録はすべて消えます。</li>
 </ul>
 
@@ -110,10 +111,10 @@ table{width:100%;border-collapse:collapse;margin:.5em 0} th,td{border:1px solid 
 <li><b>“I am safe” notice:</b> sent to the family address you set, only when you press the button or say it.</li>
 <li><b>Location (from version 2027.5):</b> used only when you ask “Where am I?”, once, while that screen is open. Coordinates are sent to the phone's address service (usually Google) to get the address name, and to your map app if you press “Show on map”. The app does not store location and never uses it in the background.</li>
 <li><b>Contacts:</b> used on the device to find a number for “call …” and to tell whether an incoming number is known.</li>
-<li><b>Data sent off the device:</b> screen text, audio and photos are never sent by the app. The on-device text recognizer (Google ML Kit) may send diagnostics to Google: device model, OS and app version, performance and error data, and a per-installation identifier. Copies installed from hirodesk.jp check hirodesk.jp about once a day for a new version. Copies installed from Google Play ask Google Play, at most once a day, whether a new version is available (app version and device metadata, handled by Google Play). Only if you set a family address, short reminder notices are sent to it through ntfy. Text is shared with another app only when you ask (an AI app, maps, a browser, or the share sheet).</li>
+<li><b>Data sent off the device:</b> screen text, audio and photos are never sent by the app. The on-device text recognizer (Google ML Kit) may send diagnostics to Google: device model, OS and app version, performance and error data, and a per-installation identifier. Copies installed from hirodesk.jp check hirodesk.jp about once a day for a new version. Copies installed from Google Play ask Google Play, at most once a day, whether a new version is available (app version and device metadata, handled by Google Play). Only if you set a family address, short reminder notices are sent to it through ntfy; they include the display name you entered, if any. Text is shared with another app only when you ask (an AI app, maps, a browser, or the share sheet).</li>
 <li><b>Talk cards, picture cards, typed messages, vibration braille:</b> shown on screen, spoken by the phone's voice or turned into vibration on the device. Phrases you choose to keep, and the emergency card you write, are stored on the device only and never sent.</li>
 <li><b>Captions, banknote and color:</b> speech near the phone is shown as large text through the phone's speech recognizer; banknotes and colors are recognized on the device. Nothing is saved.</li>
-<li><b>Calls:</b> after a call from a number not in your contacts, the app asks whether money or arrest was mentioned. Only if you turn it on, calls from overseas numbers not in your contacts are declined. The app only sees whether a call is in progress; it never listens to or records calls and does not keep numbers.</li>
+<li><b>Calls:</b> after a call from a number not in your contacts, the app asks whether money or arrest was mentioned. Only if you turn it on, calls from overseas numbers not in your contacts are declined. The app only sees whether a call is in progress; it never listens to or records calls and does not keep numbers. You can turn call screening off in Settings → Apps → Default apps → Caller ID &amp; spam app.</li>
 <li><b>Vibration permission:</b> used only to signal alerts, the time and braille dots.</li>
 <li><b>Ready-made messages and links:</b> a message you pick is handed to the app you choose, and you send it yourself. Links to public services (Telephone Relay Service, 110 App, NET119, help numbers) only open that app, page or the dialer.</li>
 <li>No ads, no usage analytics by the developer, no sale of data, no background location. Uninstalling removes all app data.</li>
