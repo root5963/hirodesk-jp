@@ -106,7 +106,7 @@ function load(){
   const units={};find("unit").forEach(c=>units[c["@code"]]=c["@name"]||c["$"]);
   const times={};find("time").forEach(c=>times[c["@code"]]=c["@name"]);
   const by={};let unit="";
-  [].concat(st.DATA_INF.DATA_OBJ||[]).forEach(o=>{const v=o.VALUE;if(v["$"]===""||v["$"]==null)return;const n=regs[v["@regionCode"]];if(!n)return;unit=units[v["@unit"]]||unit;(by[v["@time"]]=by[v["@time"]]||{})[n]=+v["$"]});
+  [].concat(st.DATA_INF.DATA_OBJ||[]).forEach(o=>{const v=o.VALUE;if(v["$"]===""||v["$"]==null||isNaN(+v["$"]))return;const n=regs[v["@regionCode"]];if(!n)return;unit=units[v["@unit"]]||unit;(by[v["@time"]]=by[v["@time"]]||{})[n]=+v["$"]});
   const keys=Object.keys(by).sort();const latest=[...keys].reverse().find(k=>Object.keys(by[k]).length>=40);
   if(!latest)throw 0;
   DATA={x,unit,by,keys,latest,tname:times[latest]||latest};$("msg").textContent="";paint();
