@@ -1,0 +1,292 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><script src="/en/pub/en.js?v=20261226"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>That ¥100: How Much Gets There? – HiroDesk Features</title><meta name="description" content="A calculator page: choose how much to give and who to give to, and see where the money goes. You can compare the Japan Committee for UNICEF, GiveDirectly and charity: water."><meta name="hd-root" content="../../"><style>
+:root{--bg:#f7f6f3;--card:#ffffff;--line:#dcd8d0;--head:#111;--t1:#222;--t2:#555;--accent:#1f6f93;--warn:#b45309;--good:#2f7d4f;--soft:#fff3e6;--op:#eef4fb;--opline:#9bb8d8}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--card:#1c2327;--line:#323d44;--head:#fff;--t1:#eeeae3;--t2:#d2ccc2;--accent:#7cc7e8;--warn:#f0a43a;--good:#7fcf9a;--soft:#3a2f27;--op:#24303d;--opline:#5d7fa3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-weight:400;font-size:18px;line-height:2.3;letter-spacing:.02em;-webkit-text-size-adjust:100%}
+h3{color:var(--head);font-size:19px;line-height:1.9;margin:22px 0 4px;font-weight:700}
+strong{font-weight:700;background:linear-gradient(transparent 62%,rgba(240,154,114,.35) 62%)}
+.flow{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:8px 16px;margin:14px 0;white-space:pre-wrap}
+aside.note{background:var(--soft);border-radius:12px;padding:8px 16px;margin:14px 0;font-size:.95em}
+section.opinion{background:var(--op);border:2px solid var(--opline);border-radius:14px;padding:4px 18px;margin:16px 0}
+figure.illust{margin:16px 0}figure.illust img{width:100%;height:auto;border-radius:12px;display:block}
+figure.illust .ph{border:2px dashed var(--line);border-radius:12px;text-align:center;color:var(--t2);padding:16px;font-size:15px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;line-height:1.8}
+a{color:var(--accent)}.wrap{max-width:820px;margin:0 auto;padding:14px 20px 40px}
+ruby{ruby-position:over}rt{font-size:.5em;color:var(--t2);letter-spacing:0;line-height:1;font-weight:400}
+body.noruby rt{display:none}body.noruby{line-height:2.0}
+header.top{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px;line-height:1.6}
+header.top .logo{font-weight:600;color:var(--head);text-decoration:none;font-size:21px}header.top .logo b{color:var(--accent)}
+header.top nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+header.top nav a,header.top button{font:inherit;font-size:15px;padding:2px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--card);color:var(--accent);cursor:pointer}
+h1{color:var(--head);font-size:27px;line-height:1.9;margin:6px 0 2px;font-weight:600}
+h2{color:var(--head);font-size:21px;line-height:1.9;margin:30px 0 6px;border-left:5px solid var(--accent);padding-left:12px;font-weight:600}
+.lead{color:var(--t1);margin:0 0 14px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin:12px 0;text-decoration:none;color:var(--t1)}
+.card:hover{border-color:var(--accent)}.card .t{font-size:20px;font-weight:600;color:var(--head);line-height:2}.card .s{color:var(--t1);font-size:16px}
+.meta{color:var(--t2);font-size:14px;line-height:1.7}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 10px;margin:0 4px 0 0;font-size:13px}
+.draft{display:inline-block;background:var(--warn);color:#fff;border-radius:6px;padding:0 8px;font-size:13px;font-weight:600;margin-left:6px;line-height:1.7;vertical-align:middle}
+.notes{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:12px;padding:6px 16px;margin:14px 0}
+.notes b{color:var(--head)}article p{margin:12px 0}
+.fact{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--good);border-radius:12px;padding:6px 16px;margin:14px 0}
+.unsure{background:var(--card);border:1px dashed var(--warn);border-radius:12px;padding:6px 16px;margin:14px 0}
+.tbl{overflow-x:auto;margin:12px 0}article table{border-collapse:collapse;min-width:100%;font-size:16px;line-height:1.9}
+article th,article td{border:1px solid var(--line);padding:4px 10px;text-align:left;vertical-align:top}article th{background:var(--card)}
+article figure{margin:14px 0}article img{max-width:100%;height:auto;border-radius:10px}
+.src{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin-top:26px;font-size:15px;line-height:1.9}.src li{margin:4px 0;word-break:break-word}
+footer{color:var(--t2);font-size:14px;line-height:1.9;border-top:1px solid var(--line);margin-top:30px;padding-top:10px}
+.hero{margin:4px 0 10px}.hero img{width:100%;aspect-ratio:8/3;object-fit:cover;border-radius:16px;display:block}.hero .ph{aspect-ratio:8/3;border:2px dashed var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--t2);font-size:15px;text-align:center;padding:10px}
+.empty{color:var(--t2);background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
+.lb{display:none}
+/* MOBILE-20261214 Hiro「携帯で見る人が7割以上。携帯に神経を使って作り込む」→ 携帯では表を縦のカードに、横に動かさない、文字を切らない */
+@media (max-width:640px){body{font-size:17px;line-height:2.2}h1{font-size:22px;line-height:1.8}h2{font-size:19px;margin-top:26px}h3{font-size:18px}.wrap{padding:8px 14px 30px}
+header.top{gap:6px}header.top .logo{font-size:19px}header.top nav{margin-left:0;width:100%;gap:6px}header.top nav a,header.top button{font-size:14px;padding:2px 10px;flex:1 1 auto;text-align:center}
+.card{padding:10px 14px}.card .t{font-size:18px}.src{padding:6px 14px}.src ul{padding-left:18px}.notes,.fact,.unsure,aside.note,.flow{padding:6px 12px}section.opinion{padding:2px 12px}
+article ul{padding-left:20px}.tbl{overflow:visible}
+article table{display:block;min-width:0;width:100%;border:0;font-size:16px;line-height:1.9}article thead{display:none}article tbody{display:block}
+article tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin:10px 0}
+article td{display:block;border:0;padding:3px 0;overflow-wrap:anywhere}article td:first-child{font-weight:700;color:var(--head);border-bottom:1px dashed var(--line);padding-bottom:4px;margin-bottom:2px}
+article td .lb{display:block;font-size:13px;color:var(--t2);line-height:1.6;margin-top:4px}}
+@media (max-width:640px){article table:not(.cards) td:first-child{font-weight:700}}
+a,article li,article p,.src li{overflow-wrap:anywhere}
+/* FIXOV-20261214 右上に重なるボタン（学びのページ等）をよける */
+body.fixov header.top{padding-right:var(--fixr,0)}body.fixov header.top .logo{min-height:var(--fixh,0);display:inline-flex;align-items:center}
+@media (max-width:640px){body.fixov header.top{padding-right:0}body.fixov header.top .meta{display:none}body.fixov header.top .logo{margin-right:var(--fixr,0)}}
+ruby{ruby-align:center}rt{letter-spacing:-.08em}
+@media print{header.top nav,header.top button{display:none}body{background:#fff;color:#000}.card,.notes,.src,.fact,.unsure{border-color:#999}}
+</style><link rel="canonical" href="https://hirodesk.jp/en/tokushu/kifu-keisan/">
+<meta name="hd-published" content="2026-12-15T21:39+09:00"><meta name="hd-updated" content="2026-12-16"><style>/* DATEORDER-20261216 */.meta .pub{color:var(--t1);font-weight:700;margin-right:8px;white-space:nowrap}.meta .upd{color:var(--t2);font-weight:400;margin-right:8px;white-space:nowrap}</style><style>/* DATAASOF-20261216 */.hd-asof{margin:10px 0 18px;padding:9px 12px;border-left:4px solid #4aa3df;background:rgba(127,127,127,.12);border-radius:6px;color:var(--t1);line-height:1.75}.hd-asof b{font-weight:700}</style><style>/*APPEAL-20261218*/.last-word{font-size:clamp(1.25rem,3.4vw,1.5rem);line-height:1.8;margin:2rem 0;padding:1.1rem 1.2rem;border-left:6px solid #ac7022;background:#fff6e0;border-radius:.5rem;color:#1d2733}.last-word strong,.last-word b{display:block;font-size:clamp(1.45rem,4.4vw,1.95rem);line-height:1.5;margin-bottom:.5rem;color:#142640;background:none}li.last-word{list-style:none}</style><style>.meta .upd,.meta .pub{white-space:normal!important}.nw,.nw1,.nb{white-space:normal!important}h1,h2,h3,p,li,td,th,summary,figcaption,label{overflow-wrap:break-word}</style><style>html[lang=en] body,html[lang=en] button,html[lang=en] select,html[lang=en] input{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:normal}.v,.k{white-space:normal!important}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/tokushu/kifu-keisan/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/tokushu/kifu-keisan/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/tokushu/kifu-keisan/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head><body class="noruby"><!--HDLANG--><a id="hdLang" href="/tokushu/kifu-keisan/" hreflang="ja" lang="ja" title="このページを日本語で読む"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>日本語</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG--><div class="wrap"><style>/* HD-BACKBTN-20261218 */.hd-back{display:block;margin:0;padding:.55rem 1rem;background:#f1ebdd;border-bottom:1px solid #c9bda8}.hd-back.bottom{margin:2rem 0 0;border-top:1px solid #c9bda8;border-bottom:0;padding:1.2rem 1rem 2rem;text-align:center}.hd-back a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;background:#14283c;color:#fff;font:700 1rem/1.4 system-ui,sans-serif;text-decoration:none}.hd-back a:hover{background:#24547d}.hd-back a:focus-visible{outline:3px solid #9a4b0c;outline-offset:3px}@media print{.hd-back{display:none}}</style><div class="hd-back" data-hd="HD-BACKBTN-20261218"><a href="/en/tokushu/">← Back to all features</a></div><header class="top"><a class="logo" href="/en/">Hiro<b>Desk</b></a><span class="meta">Features</span><nav><a href="/en/tokushu/">List of features</a><a href="/en/mokuji/">What You Can Find Out</a><a href="/en/">Home</a></nav></header><article><div class="meta"><span class="pub">Published Tuesday, December 15, 2026</span><span class="upd">Updated Wednesday, December 16, 2026</span><span class="tag">Money</span><span class="tag">Donations</span><span class="tag">Calculator</span></div><h1>Of that ¥100, how much arrives?</h1><p class="lead">A calculator page: choose how much to give and who to give to, and see where the money goes. You can compare the Japan Committee for UNICEF, GiveDirectly and charity: water.</p><p class="hd-asof" data-asof="2026-12"><b>Data as of December 2026.</b> The year of each number is given next to it and in the sources below. We are set up to be notified when governments and others release new numbers. We check them and then replace the old ones.</p><style>/* KIFU-KEISAN-20261215 */
+#kifu{color-scheme:light dark;
+--bg:light-dark(#f7f6f3,#14181b);--ink:light-dark(#1c1f24,#eef0f2);--sub:light-dark(#4a4f57,#b9bec6);
+--line:light-dark(#dcd8d0,#323d44);--card:light-dark(#ffffff,#1c2327);
+--gold:light-dark(#e3a21a,#f2b938);--blue:light-dark(#3d6fd1,#7aa2f0);--coral:light-dark(#df5d45,#f0866f);--gray:light-dark(#c9ccd2,#4a5059);
+--field:light-dark(#fff6dc,#2a2414)}
+#kifu *{box-sizing:border-box;min-width:0}
+#kifu{color:var(--ink);font-size:17px;line-height:1.9;overflow-x:clip}
+#kifu .stage{display:grid;gap:18px;margin-top:18px}
+@media(min-width:820px){#kifu .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+#kifu .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+#kifu .lab{font-weight:700;font-size:15px;margin:0 0 6px;color:var(--sub)}
+#kifu .btns{display:flex;flex-wrap:wrap;gap:8px}
+#kifu button{font:inherit;font-size:16px;line-height:1.6;min-height:48px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+#kifu button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
+#kifu button[aria-pressed=true] rt{color:inherit;opacity:.8}
+#kifu button:focus-visible,#kifu input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#kifu .amt{flex:1 1 calc(33% - 8px)}
+#kifu .own{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+#kifu .own input{font:inherit;font-size:18px;width:9em;min-height:48px;padding:4px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+#kifu .route{flex:1 1 0;padding:6px 8px;line-height:1.5;font-size:15px}
+#kifu .route small{display:block;font-size:12px;color:var(--sub);font-weight:400;margin-top:2px}
+#kifu button[aria-pressed=true] small{color:inherit;opacity:.85}
+#kifu .big{margin:4px 0 10px;line-height:1.6}
+#kifu .big b{display:block;font-size:clamp(40px,11vw,60px);line-height:1.25;color:var(--ink)}
+#kifu .big span{font-size:16px;color:var(--sub)}
+#kifu .coins{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:420px;margin:6px auto 4px}
+#kifu .coins i{aspect-ratio:1;border-radius:50%;background:var(--gray);transition:background-color .45s,transform .45s}
+#kifu .coins i.k{background:var(--gold)}#kifu .coins i.h{background:var(--blue)}#kifu .coins i.j{background:var(--coral)}
+#kifu .coins i.pop{transform:scale(1.12)}
+#kifu .key{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:14px;color:var(--sub);margin:4px 0 0}
+#kifu .key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+#kifu .rows{list-style:none;padding:0;margin:6px 0 0}
+#kifu .rows li{padding:8px 0;border-bottom:1px solid var(--line)}
+#kifu .rows .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;line-height:1.8}
+#kifu .rows .t b{white-space:nowrap;font-size:18px}
+#kifu .rows .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}
+#kifu .rows .bar i{display:block;height:100%;width:0;border-radius:6px;transition:width .6s}
+#kifu .rows .n{font-size:13px;color:var(--sub);line-height:1.7}
+#kifu .est{display:inline-block;font-size:12px;border:1px solid var(--sub);border-radius:6px;padding:0 5px;margin-left:4px;color:var(--sub);line-height:1.6;vertical-align:1px}
+#kifu .note{background:var(--field);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+#kifu .tax{margin-top:14px}
+#kifu .tax .res{font-size:17px;margin:6px 0}
+#kifu .tax .res b{font-size:24px}
+#kifu .dests{display:grid;gap:12px;margin-top:10px}
+@media(min-width:820px){#kifu .dests{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#kifu .dest{background:var(--card);border-radius:16px;padding:14px 16px;border:2px solid var(--line)}
+#kifu .dest.on{border-color:var(--gold)}
+#kifu .dest h3{font-size:18px;margin:0 0 6px;line-height:1.6}
+#kifu .dest dl{margin:0;font-size:15px;line-height:1.8}
+#kifu .dest dt{font-weight:700;font-size:13px;color:var(--sub);margin-top:8px}
+#kifu .dest dd{margin:0;overflow-wrap:anywhere}
+#kifu .dest a{color:var(--blue)}
+#kifu .warn{border:2px solid var(--coral);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
+#kifu .warn b{color:var(--coral)}
+@media(prefers-reduced-motion:reduce){#kifu .coins i,#kifu .rows .bar i{transition:none}}
+#kifu p{margin:10px 0}#kifu .foot{font-size:14px;color:var(--sub);margin-top:20px}#kifu h2{margin-top:30px}
+@media (max-width:640px){#kifu .panel{padding:14px 12px}#kifu .route{padding:6px 4px;font-size:14px}}
+#kifu .rows .t>span{flex:1 1 auto}#kifu .rows .t b{flex:0 0 auto}
+/* TAXHONEST-20261216 */
+#kifu .taxcmp{display:grid;gap:12px;margin:12px 0}
+#kifu .taxcmp section{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+#kifu .taxcmp h3{margin:0 0 8px;font-size:18px;line-height:1.5}
+#kifu .taxcmp .yes,#kifu .taxcmp .no{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+#kifu .taxcmp .yes{background:#2e7d4f;color:#fff}
+#kifu .taxcmp .no{background:#8a3b2e;color:#fff}
+#kifu .taxcmp ul{margin:0;padding-left:1.2em;line-height:1.85;font-size:16px}
+#kifu .taxcmp li{margin:4px 0}
+#kifu .taxcmp .ex{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:16px;line-height:1.8}
+#kifu .tax .none{font-size:20px;font-weight:700;margin:6px 0}
+@media(max-width:640px){#kifu .taxcmp section{padding:12px 12px}#kifu .taxcmp ul{font-size:15px}}
+</style>
+<div id="kifu"><div class="stage">
+<section class="panel" aria-label="Choices">
+<p class="lab">① How much will you give?</p>
+<div class="btns" id="amts">
+<button class="amt" data-v="100" aria-pressed="true">¥100</button>
+<button class="amt" data-v="1000" aria-pressed="false">¥1,000</button>
+<button class="amt" data-v="10000" aria-pressed="false">¥10,000</button>
+</div>
+<label class="own"><span>Enter your own</span><input id="own" type="number" inputmode="numeric" min="1" max="10000000" step="1" placeholder="5000"><span> yen</span></label>
+
+<p class="lab" style="margin-top:16px">② Where will you give?</p>
+<div class="btns" id="routes">
+<button class="route" data-r="u" aria-pressed="true">UNICEF<small>through the Japan Committee</small></button>
+<button class="route" data-r="g" aria-pressed="false">GiveDirectly<small>cash straight to people</small></button>
+<button class="route" data-r="w" aria-pressed="false">charity: water<small>running costs paid separately</small></button>
+</div>
+
+</section>
+
+<section class="panel" aria-live="polite">
+<p class="big" id="big"></p>
+<div class="coins" id="coins" aria-hidden="true"></div>
+<p class="key"><span style="--c:var(--gold)">Work that helps people in need</span><span style="--c:var(--blue)">Used at HQ / by the group</span><span style="--c:var(--coral)">Used by the Japan Committee</span></p>
+<p class="key" style="margin-top:0">The 100 coins are your whole donation</p>
+<ul class="rows" id="rows"></ul>
+<p class="note" id="note"></p>
+<div class="tax" id="tax"></div>
+</section>
+</div>
+
+<h2>Does donating lower your taxes?</h2>
+<p>Japan has a system called the "donation deduction" (kifukin kojo): when you give to certain organizations set by the government, you get a little of your tax back. Of the three on this page, only the Japan Committee for UNICEF qualifies.</p>
+<div class="taxcmp">
+<section><h3>Japan Committee for UNICEF<span class="yes">Lowers your tax</span></h3>
+<ul>
+<li>It is a public interest incorporated foundation, so you can use the income tax donation deduction.</li>
+<li>If you choose the "tax credit," you get back income tax of (your total donations for the year − ¥2,000) × 40%. The limit is 25% of your income tax for that year.</li>
+<li>You can also choose the "income deduction." It takes (your total donations for the year − ¥2,000) off your income. The Committee explains that the tax credit usually makes your income tax lower.</li>
+<li>If your prefecture or municipality has set it by local law, your resident tax also goes down by up to 10% of (donation − ¥2,000). It is not the same everywhere in Japan.</li>
+<li>You need to file a tax return. You cannot get it through your employer's year-end tax adjustment. The Committee sends you the receipt and the tax credit certificate by mail.</li>
+</ul>
+<p class="ex">For example, if you give ¥10,000 in a year, you get back about ¥3,200 in income tax. If your area takes part for resident tax, that goes down by up to about ¥800 more.</p>
+</section>
+<section><h3>GiveDirectly, charity: water<span class="no">Does not lower your tax</span></h3>
+<ul>
+<li>Both are US organizations. They do not qualify for Japan's donation deduction, so neither your Japanese income tax nor your resident tax goes down.</li>
+<li>You pay the full amount of your donation yourself.</li>
+</ul>
+</section>
+</div>
+<p style="font-size:15px;color:var(--sub);line-height:1.8">The tax you get back is money that would have gone to the national or local government. So you could say that part of a donation to the Japan Committee for UNICEF is supported by everyone's taxes. We checked how it works on the pages of the National Tax Agency and the Japan Committee for UNICEF (December 16, 2026).</p>
+
+<h2>Where to send money</h2>
+<p style="margin:0;font-size:15px;color:var(--sub)">We checked these on each official site on December 14, 2026.</p>
+<div class="dests">
+<section class="dest on" data-r="u">
+<h3>Japan Committee for UNICEF</h3>
+<dl>
+<dt>Official name</dt><dd>Japan Committee for UNICEF (public interest incorporated foundation)</dd>
+<dt>Address</dt><dd>UNICEF House, 4-6-12 Takanawa, Minato-ku, Tokyo 108-8607, Japan</dd>
+<dt>Donation page</dt><dd><a href="https://www.unicef.or.jp/cooperate/coop_send.html">https://www.unicef.or.jp/cooperate/coop_send.html</a></dd>
+<dt>Can I give in yen?</dt><dd>Yes. By credit card, Japan Post Bank or bank transfer, at convenience stores and more.</dd>
+<dt>Receipt</dt><dd>Sent by mail. It can be used for the donation deduction and comes with a certificate for the tax credit.</dd>
+<dt>Tax</dt><dd><b>Yes, it goes down.</b> When you file a tax return, you get income tax back. In some areas your resident tax goes down too.</dd>
+</dl>
+</section>
+<section class="dest" data-r="g">
+<h3>GiveDirectly</h3>
+<dl>
+<dt>Official name</dt><dd>GiveDirectly, Inc. (US nonprofit)</dd>
+<dt>Address</dt><dd>The official site does not give an office address. Mail goes to PO Box 3221, New York, NY 10008, USA</dd>
+<dt>Donation page</dt><dd><a href="https://www.givedirectly.org/ways-to-give/">https://www.givedirectly.org/ways-to-give/</a></dd>
+<dt>Can I give in yen?</dt><dd>No contact point for Japan is given. The money transfer form is in US dollars.</dd>
+<dt>Receipt</dt><dd>Yes. But it cannot be used for a Japanese tax return.</dd>
+<dt>Tax</dt><dd><b>Your Japanese tax does not go down.</b> It is a US organization, so it does not qualify for Japan's donation deduction.</dd>
+</dl>
+</section>
+<section class="dest" data-r="w">
+<h3>charity: water</h3>
+<dl>
+<dt>Official name</dt><dd>charity: water (US nonprofit)</dd>
+<dt>Address</dt><dd>Donation processing center: 230 Franklin Rd., Ste. 11-II, Franklin, TN 37064, USA</dd>
+<dt>Donation page</dt><dd><a href="https://www.charitywater.org/">https://www.charitywater.org/</a></dd>
+<dt>Can I give in yen?</dt><dd>You can donate by card from other countries, but the money is converted to US dollars. Checks from outside the US are not accepted.</dd>
+<dt>Receipt</dt><dd>Yes. The organization itself also writes that a donation "may not be deductible in your own country."</dd>
+<dt>Tax</dt><dd><b>Your Japanese tax does not go down.</b> It is a US organization, so it does not qualify for Japan's donation deduction.</dd>
+</dl>
+</section>
+</div>
+<div class="warn">
+<p style="margin:0"><b>Always check bank details on the official page.</b> This page does not list any account numbers.</p>
+<p style="margin:6px 0 0">There are fake websites and phone calls that pretend to collect donations. The Japan Committee for UNICEF says it "never phones to ask you to send money to an account or tells you to send money at an ATM." If something seems strange, do not send money, and talk to the police.</p>
+</div>
+
+<h2>About the numbers on this page</h2>
+<p>The numbers come from the financial reports (financial statements and annual reports) the organizations publish. The mark <span class="est">calculated</span> shows rough figures we worked out on this page by multiplying the percentages from two reports. The Japan Committee for UNICEF figures are for FY2025 and the UNICEF headquarters figures are for 2024, so different years are being multiplied.</p>
+<p>"Work that helps" includes the cost of keeping vaccines cold on the way and the pay of doctors and teachers working on the ground. It does not mean all of it becomes milk or medicine.</p> <p>We also have a feature that looks closely at where the Japan Committee for UNICEF's money goes, with financial statements and sources: <a href="/en/tokushu/unicef/">That ¥100: How much of it gets there?</a></p><!-- UNICEFLINK-20261216 -->
+
+
+<p class="foot">Made on December 14, 2026.</p><p class="last-word"><strong>This page is for learning how to think about where money goes. It does not recommend donating to any particular place.</strong></p>
+</div>
+<script>
+{
+const R={
+u:{rows:[
+ {c:'k',p:77.39,t:'Work that helps children (UNICEF HQ program activities)',e:1,n:'About 91% of what HQ spent, out of the 84.9% sent to HQ'},
+ {c:'h',p:4.27,t:'Running UNICEF HQ (management costs)',e:1,n:'About 5% of HQ spending'},
+ {c:'h',p:2.51,t:'Fundraising by UNICEF HQ',e:1,n:'About 3% of HQ spending'},
+ {c:'h',p:0.73,t:'Other UNICEF HQ costs (audits, UN coordination, etc.)',e:1,n:'About 1% of HQ spending'},
+ {c:'j',p:13.06,t:'Fundraising by the Japan Committee for UNICEF',e:0,n:'Sending letters and materials, mailing receipts and so on (13.06% of donations)'},
+ {c:'j',p:2.04,t:'Public information and more by the Japan Committee for UNICEF',e:1,n:'1.84% for public information, plus what is left over in the calculation'}],
+ note:'When you "donate to UNICEF" in Japan, the money first goes to the Japan Committee for UNICEF (a private Japanese organization). In FY2025, 84.9% of it was sent on to UNICEF headquarters at the UN. The Committee explains that, by agreement with UNICEF, no more than 25% of donations is used in Japan.'},
+g:{rows:[
+ {c:'k',p:87,t:'Reaches poor families themselves, as cash',e:0,n:'Figure from the organization. Money is sent by mobile phone'},
+ {c:'h',p:13,t:'Finding poor families, checking that money arrived, and so on',e:0,n:'Figure from the organization'}],
+ note:'GiveDirectly is a US organization that sends money directly to poor families in Africa and elsewhere. Because it is a US organization, it does not qualify for Japan\'s donation deduction (a system for getting tax back), and your Japanese tax does not go down.'},
+w:{rows:[
+ {c:'k',p:100,t:'Bringing water to people in the field',e:0,n:'As the organization explains. A small number of other donors pay the running costs'}],
+ note:'charity: water is a US organization with a "100% model." It explains that all ordinary donations are used for work in the field, and that it even pays the credit card fees itself. Because it is a US organization, it does not qualify for Japan\'s donation deduction, and your Japanese tax does not go down.'}
+};
+const Y=' yen';
+let amt=100,rt='u';
+const $=id=>document.getElementById(id);
+const coins=$('coins');
+coins.innerHTML=Array.from({length:100},()=>'<i></i>').join('');
+const fmt=v=>{if(v<0.05)return '0';if(v<10)return (Math.round(v*10)/10).toLocaleString('en-US');return Math.round(v).toLocaleString('en-US')};
+function cells(rows){
+ const base=rows.map(r=>Math.floor(r.p)),rem=100-base.reduce((a,b)=>a+b,0);
+ rows.map((r,i)=>[r.p-Math.floor(r.p),i]).sort((a,b)=>b[0]-a[0]).slice(0,rem).forEach(x=>base[x[1]]++);
+ const out=[];rows.forEach((r,i)=>{for(let k=0;k<base[i];k++)out.push(r.c)});return out;
+}
+function draw(){
+ const d=R[rt];
+ const kids=d.rows.filter(r=>r.c==='k').reduce((a,r)=>a+r.p,0);
+ $('big').innerHTML='<span>'+amt.toLocaleString('en-US')+Y+' given. The part that goes to helping people:</span><b>about '+fmt(amt*kids/100)+Y+'</b><span> (for 100'+Y+', about '+fmt(kids)+Y+')</span>';
+ const cs=cells(d.rows);
+ [...coins.children].forEach((el,i)=>{const c=cs[i];if(el.className.replace(' pop','')!==c){el.style.transitionDelay=(i*6)+'ms';el.className=c+' pop';setTimeout(()=>el.classList.remove('pop'),450+i*6)}});
+ $('rows').innerHTML=d.rows.map(r=>'<li><div class="t"><span>'+r.t+(r.e?' <span class="est">calculated</span>':'')+'</span><b>about '+fmt(amt*r.p/100)+Y+'</b></div><div class="bar"><i data-w="'+r.p+'" style="background:var(--'+({k:'gold',h:'blue',j:'coral'})[r.c]+')"></i></div><div class="n">'+r.n+'</div></li>').join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#rows .bar i').forEach(b=>b.style.width=b.dataset.w+'%')));
+ $('note').innerHTML=d.note;document.querySelectorAll('.dest').forEach(c=>c.classList.toggle('on',c.dataset.r===rt));
+ tax();
+}
+function tax(){
+ const t=$('tax');
+ let h='<p class="lab">Does donating lower your taxes?</p>';
+ const sm='<p class="n" style="font-size:14px;color:var(--sub);line-height:1.8;margin:0">';
+ if(rt!=='u'){
+  const nm=rt==='g'?'GiveDirectly':'charity: water';
+  h+='<p class="none">Your Japanese tax does not go down</p>'+sm+nm+' is a US organization, so it does not qualify for Japan\'s donation deduction (a system for getting tax back). If you give '+amt.toLocaleString('en-US')+Y+', you pay the full '+amt.toLocaleString('en-US')+Y+' yourself.</p>';
+  t.innerHTML=h;return}
+ if(amt<=2000){h+='<p class="res">If you give up to 2,000'+Y+' in a year, you get no tax back.</p>'}
+ else{const back=Math.floor((amt-2000)*0.4/100)*100;const jumin=Math.floor((amt-2000)*0.1);
+  h+='<p class="res">Income tax you get back: <b>about '+back.toLocaleString('en-US')+Y+'</b> <span class="est">calculated</span></p><p class="res">What you really pay: about '+(amt-back).toLocaleString('en-US')+Y+'</p>';
+  h+='<p class="res" style="font-size:15px">If your prefecture or municipality takes part, your resident tax also goes down by up to about '+jumin.toLocaleString('en-US')+Y+'.</p>'}
+ h+=sm+'This is a rough figure from the National Tax Agency\'s "tax credit" formula: (donation − 2,000'+Y+') × 40%. The most you can get back is 25% of your income tax for that year. You need to file a tax return (you cannot get it through your employer\'s year-end tax adjustment). For details, see "Does donating lower your taxes?" below.</p>';
+ t.innerHTML=h;
+}
+function press(box,btn){box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))}
+$('amts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;amt=+b.dataset.v;$('own').value='';press($('amts'),b);draw()});
+$('routes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rt=b.dataset.r;press($('routes'),b);draw()});
+$('own').addEventListener('input',e=>{const v=Math.floor(+e.target.value);if(v>=1&&v<=10000000){amt=v;press($('amts'),null);draw()}});
+draw();
+}
+</script>
+<div class="src"><b>Source</b><ul><li><a href="https://www.unicef.or.jp/library/pdf/jcu_nenjirep2025.pdf" rel="noopener">Japan Committee for UNICEF, Annual Report 2025</a></li><li><a href="https://www.unicef.or.jp/about_unicef/pdf/keisan/keisan_2025.pdf" rel="noopener">Japan Committee for UNICEF, Financial Statements 2025</a></li><li><a href="https://www.unicef.org/reports/unicef-annual-report-2024" rel="noopener">UNICEF Annual Report 2024</a></li><li><a href="https://www.unicef.org/executiveboard/media/35816/file/2026-FRS-IB-Item-12-UNICEF-financial-report-BOA-Diane-Kepler-PPT-EN-2026-01-13.pdf" rel="noopener">United Nations Board of Auditors, report on the 2024 accounts</a></li><li><a href="https://www.givedirectly.org/financials" rel="noopener">GiveDirectly, where the money goes</a></li><li><a href="https://www.charitywater.org/our-approach/100-percent-model" rel="noopener">charity: water, the 100% model</a></li><li><a href="https://www.nta.go.jp/publication/pamph/koho/kurashi/html/04_3.htm" rel="noopener">National Tax Agency, donation deduction</a></li><li><a href="https://www.unicef.or.jp/about_unicef/about_jcu.html" rel="noopener">About the Japan Committee for UNICEF (address)</a></li><li><a href="https://www.unicef.or.jp/cooperate/coop_send.html" rel="noopener">Japan Committee for UNICEF, how to donate</a></li><li><a href="https://www.unicef.or.jp/cooperate/coop_tax.html" rel="noopener">Japan Committee for UNICEF, tax benefits (receipts and tax credit)</a></li><li><a href="https://www.unicef.or.jp/osirase/back2024/2411_13.html" rel="noopener">Japan Committee for UNICEF, Beware of special fraud disguised as donations (November 13, 2024)</a></li><li><a href="https://www.givedirectly.org/offline-donation-methods/" rel="noopener">GiveDirectly, donating by mail or money transfer</a></li><li><a href="https://www.givedirectly.org/contact" rel="noopener">GiveDirectly, contact</a></li><li><a href="https://support.charitywater.org/hc/en-us/articles/546941-How-can-I-donate-to-charity-water" rel="noopener">charity: water, how to donate</a></li><li><a href="https://www.charitywater.org/contact" rel="noopener">charity: water, contact</a></li></ul></div></article><footer>Made by one person as a hobby and free for everyone. There are no ads. The numbers come from the sources listed at the bottom of each feature. If you notice a mistake, please tell us through "Contact" on the front page.</footer></div><script>/* FIXOV-20261214 */(function(){function f(){var r=0,bt=0,W=innerWidth,a=document.querySelectorAll('body *');for(var i=0;i<a.length;i++){var e=a[i];if(e.closest('header.top'))continue;var p=getComputedStyle(e).position;if(p!=='fixed'&&p!=='sticky')continue;var q=e.getBoundingClientRect();if(q.width<1||q.top>80||q.left<W*0.35)continue;r=Math.max(r,W-q.left);bt=Math.max(bt,q.bottom)}var d=document.documentElement,h=document.querySelector('header.top');document.body.classList.toggle('fixov',r>0);d.style.setProperty('--fixr',(r?Math.ceil(r)+8:0)+'px');if(h){var t=h.getBoundingClientRect().top;d.style.setProperty('--fixh',Math.max(0,Math.ceil(bt-t)+4)+'px')}}f();addEventListener('load',f);addEventListener('resize',f);setTimeout(f,800);setTimeout(f,2500)})();</script><p id="hdEnNote" style="max-width:860px;margin:18px auto 14px;padding:10px 16px;font-size:14px;line-height:1.7;opacity:.85;box-sizing:border-box">This page is an English translation of the <a href="/tokushu/kifu-keisan/" hreflang="ja" style="text-decoration:underline;color:inherit">Japanese page</a>. Most of the linked sources are in Japanese. If the two ever differ, the Japanese page is the correct one.</p><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --><div class="hd-back bottom" data-hd="HD-BACKBTN-20261218"><a href="/en/tokushu/">← Back to all features</a></div></body></html>

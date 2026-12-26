@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><script src="/en/pub/en.js?v=20261226"></script><script>window.HD_PUB_ROW=1;window.HD_PUB_HOME="../";</script><script src="/en/pub/pub_nav.js?v=202612080850"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planes in the sky right now (trial) | HiroDesk</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A trial page that maps the planes over central and western Japan every 3 minutes. Data: ADSB.lol (ODbL).">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#e6ddcf;--card:#f1ebe0;--line:#d3c7b3;--tx:#34363f;--mut:#676a76;--ac:#2a7fc0;--h1c:#1c6bb0;--mapf:brightness(.92)}
+:root[data-t=dark]{--bg:#0e1217;--card:#171d25;--line:#2a3340;--tx:#f1f4f8;--mut:#a6b1bf;--ac:#4fc3f7;--h1c:#f1f4f8;--mapf:brightness(.78) contrast(1.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 40px}
+h1{font-size:1.45rem;color:var(--h1c);margin:6px 0 2px}
+.lead{margin:0 0 10px;color:var(--mut);font-size:.95rem}
+.tag{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:99px;background:var(--ac);color:#fff;vertical-align:middle;margin-left:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+#map{height:62vh;min-height:340px;border-radius:10px}
+#map .leaflet-tile-pane{filter:var(--mapf)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 2px 0;font-size:.92rem}
+.bar b{font-size:1.15rem}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.85rem;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.src{margin-top:12px;font-size:.88rem;color:var(--mut);overflow-wrap:anywhere}
+.src a{color:var(--ac)}
+#msg{color:#c0392b;font-size:.9rem}
+.plane{background:none;border:none}
+.plane svg{display:block;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
+.note{margin:6px 2px 0;font-size:.85rem;color:var(--mut)}
+.pop{min-width:180px}.pop img{display:block;width:200px;max-width:100%;height:auto;margin:6px 0 2px;border-radius:8px;background:#fff}
+.pop .cap{font-size:.75rem;color:#676a76}   /* HIK-ART-20261210 */
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:10px}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tw{overflow-x:auto;margin-top:12px}
+@media (max-width:600px){h1{font-size:1.2rem}#map{height:55vh}}
+</style>
+<style>.meta .upd,.meta .pub{white-space:normal!important}.nw,.nw1,.nb{white-space:normal!important}h1,h2,h3,p,li,td,th,summary,figcaption,label{overflow-wrap:break-word}</style><!--HDLANG--><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head><body><!--HDLANG--><a id="hdLang" href="/hikouki/" hreflang="ja" lang="ja" title="このページを日本語で読む"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>日本語</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG--><main>
+<h1>Planes in the sky right now<span class="tag">Trial</span></h1>
+<p class="lead">The positions of planes over the Chubu and Kinki regions of Japan (within about 460 km). Updated every 3 minutes.</p>
+<div class="card">
+  <div id="map" role="img" aria-label="Map of plane positions"></div>
+  <div class="bar">
+    <span>Now: <b id="cnt">…</b> planes</span>
+    <span id="tm">Data time: …</span>
+    <span id="msg"></span>
+  </div>
+  <div class="legend" style="margin-top:6px">
+    <span><i style="background:#2e9e5b"></i>Low (under 3,000 m)</span>
+    <span><i style="background:#e0a020"></i>Middle (3,000 to 8,000 m)</span>
+    <span><i style="background:#2a7fc0"></i>High (8,000 m or more)</span>
+    <span><i style="background:#8a8f99"></i>On the ground or unknown</span>
+  </div>
+  <p class="note">The color of the tail shows the height. The shape changes with the type of plane (21 types drawn by ASTRA). Tap a plane and you may see a picture of the airline's livery.</p>
+</div>
+<div class="tw"><table id="tbl"><thead><tr><th>Flight</th><th>Aircraft</th><th>Height</th><th>Speed</th></tr></thead><tbody></tbody></table></div>
+<p class="src">Data: <a href="https://adsb.lol/" rel="noopener">ADSB.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL</a>). Positions are gathered by volunteers' receivers around the world, so some are missing or late. Please do not use them for flying or safety decisions. Map: <a href="https://maps.gsi.go.jp/development/ichiran.html" rel="noopener">Geospatial Information Authority of Japan</a>.<br>Plane shapes and liveries: pictures drawn by ASTRA (HiroDesk's AI). They may differ from the real aircraft.</p>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/hikouki/shapes.js?v=20261210"></script>
+<script src="/en/hikouki/art.js?v=20261210"></script>
+<script>
+(function(){
+  var DATA="https://raw.githubusercontent.com/root5963/hirodesk-jp/adsb-data/adsb/latest.json";
+  var m=L.map("map",{zoomControl:true}).setView([35.0,136.5],7);
+  L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{maxZoom:18,attribution:'Map: <a href="https://maps.gsi.go.jp/development/ichiran.html">Geospatial Information Authority of Japan</a> | Data: <a href="https://adsb.lol/">ADSB.lol</a> (ODbL)'}).addTo(m);
+  var layer=L.layerGroup().addTo(m);
+  function col(a){if(a==null||a==="ground")return"#8a8f99";var mtr=a*0.3048;return mtr<3000?"#2e9e5b":(mtr<8000?"#e0a020":"#2a7fc0");}
+  function cs(f){return String(f||"").replace(/@/g,"").trim();}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function alt(a){if(a==="ground")return"On the ground";if(a==null)return"—";return Math.round(a*0.3048).toLocaleString()+" m";}
+  function spd(g){return g==null?"—":Math.round(g*1.852).toLocaleString()+" km/h";}
+  // HIK-ART-20261210 ASTRAが描いた機種の形で出す
+  var ALIAS={B736:"B738",B737:"B738",B739:"B738",B39M:"B38M",B3XM:"B38M",B37M:"B38M",A318:"A320",A319:"A320",A19N:"A20N",
+    A339:"A333",A35K:"A359",A388:"A388",B762:"B763",B764:"B763",B752:"B763",B753:"B763",B77F:"B77L",B74F:"B744",B74S:"B744"};
+  var BIG={A388:30,B744:30,B748:30,B77W:28,B77L:28,B773:28,B772:27,A359:27,B789:27,B78X:27,B788:26,A332:26,A333:26,B763:25};
+  function shapeOf(t){t=String(t||"").toUpperCase();var S=window.HD_SHAPES||{};if(S[t])return t;if(ALIAS[t]&&S[ALIAS[t]])return ALIAS[t];return "default";}
+  function icon(a){var r=+a.track||0,c=col(a.alt),k=shapeOf(a.t),z=BIG[k]||(k==="default"?22:24),S=window.HD_SHAPES||{};
+    if(!S[k])return L.divIcon({className:"plane",iconSize:[22,22],iconAnchor:[11,11],
+      html:'<svg width="22" height="22" viewBox="0 0 24 24" style="transform:rotate('+r+'deg)"><path fill="'+c+'" stroke="#fff" stroke-width=".8" d="M12 2c.8 0 1.3.9 1.3 2v5.2l7.7 4.5v2l-7.7-2.3v4.4l2.2 1.7V21L12 20l-3.5 1v-1.5l2.2-1.7v-4.4L3 15.7v-2l7.7-4.5V4c0-1.1.5-2 1.3-2z"/></svg>'});
+    return L.divIcon({className:"plane",iconSize:[z,z],iconAnchor:[z/2,z/2],
+      html:'<svg width="'+z+'" height="'+z+'" viewBox="0 0 64 64" style="--tail:'+c+';--body:#f4f7fa;transform:rotate('+r+'deg)">'+S[k]+'</svg>'});}
+  function opOf(f){var m=/^([A-Z]{3})\d/.exec(String(f||"").toUpperCase());return m?m[1]:"";}
+  function artOf(a){var A=window.HD_ART;if(!A)return null;var op=opOf(a.flight),t=String(a.t||"").toUpperCase(),g=(a.alt==="ground");
+    if(!op)return null;var list=(A.ops[op]||[]),best=null,score=-1;
+    list.forEach(function(x){var sc=(x.types.indexOf(t)>=0?4:(x.livery?1:-9))+(x.gear?(g?1:-2):1);if(sc>score){score=sc;best=x;}});
+    return score>0?best:null;}
+  function show(d){
+    layer.clearLayers();
+    var rows=[],list=(d.ac||[]).slice();
+    list.forEach(function(a){
+      a.flight=cs(a.flight);var name=a.flight||a.r||a.hex;
+      var art=artOf(a);
+      L.marker([a.lat,a.lon],{icon:icon(a),title:name}).bindPopup(
+        "<div class=\"pop\"><b>"+esc(name)+"</b><br>Aircraft: "+esc(a.t||"—")+(a.r?" ("+esc(a.r)+")":"")+
+        "<br>Height: "+alt(a.alt)+"<br>Speed: "+spd(a.gs)+
+        (art?"<img src=\"/hikouki/art/"+art.id+".png\" alt=\""+esc(art.name)+" livery (illustration)\"><div class=\"cap\">"+esc(art.name)+(art.types.indexOf(String(a.t||"").toUpperCase())>=0?" "+esc(a.t)+" picture (ASTRA)":(art.types[0]?" livery (picture by ASTRA; the type is "+esc(art.types[0])+")":" livery (picture by ASTRA)"))+"</div>":"")+
+        "</div>",{maxWidth:240}).addTo(layer);
+    });
+    list.sort(function(x,y){return (x.flight||"~").localeCompare(y.flight||"~");});
+    list.forEach(function(a){rows.push("<tr><td>"+esc(a.flight||"—")+"</td><td>"+esc(a.t||"—")+"</td><td>"+alt(a.alt)+"</td><td>"+spd(a.gs)+"</td></tr>");});
+    document.querySelector("#tbl tbody").innerHTML=rows.join("");
+    document.getElementById("cnt").textContent=d.count!=null?d.count:list.length;
+    var t=new Date(d.time);
+    document.getElementById("tm").textContent="Data time: "+t.toLocaleString("en-US",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+    var old=(Date.now()-t.getTime())/60000;
+    document.getElementById("msg").textContent=old>20?" (not updated for a while)":"";
+  }
+  var REF="https://api.github.com/repos/root5963/hirodesk-jp/git/ref/heads/adsb-data";
+  var RAW="https://raw.githubusercontent.com/root5963/hirodesk-jp/";
+  function getJson(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.json();});}
+  function fail(){document.getElementById("msg").textContent="Could not read the data just now. Please try again a little later.";}
+  function load(){
+    getJson(REF).then(function(x){return getJson(RAW+x.object.sha+"/adsb/latest.json");})
+    .catch(function(){return getJson(DATA+"?t="+Math.floor(Date.now()/60000));})
+    .then(show).catch(fail);
+  }
+  load();setInterval(load,180000);
+})();
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script src="/en/pub/en.js?v=20261226"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Much Flu Is Going Around in Japan Right Now? | HiroDesk</title>
+<meta name="description" content="Using the patient counts the Japanese government publishes every week, we compared the current flu situation in all 47 prefectures, and the virus types going around, with other years. We also cover vaccination rates and research on how well the vaccine works, COVID-19 numbers, and how vaccination rates relate to income and where people live.">
+<meta name="hd-root" content="../../">
+<link rel="canonical" href="https://hirodesk.jp/en/tokushu/influenza/">
+<style>
+:root{color-scheme:light;--ink:#132339;--muted:#3f4f66;--paper:#fbf6e9;--navy:#142640;--brick:#9c3f24;--line:#c9bda8;--link:#1d4f7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;overflow-wrap:anywhere;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--link);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.review{background:#fff3d6;border-bottom:2px solid var(--brick);padding:.7rem 1rem;font-size:.92rem;line-height:1.7}
+.review b{color:var(--brick)}
+.back{background:#f1ebdd;border-bottom:1px solid var(--line);padding:.5rem 1rem}
+.back a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+header{color:#fff;background:linear-gradient(130deg,#102037,#203657);padding:1rem max(1rem,calc((100% - 48rem)/2)) 2.4rem}
+header .brand{font-weight:800;letter-spacing:.08em;padding-bottom:.7rem;border-bottom:1px solid #a7b7cb}
+header .brand a{color:#fff;text-decoration:none}
+header .eyebrow .nw{white-space:nowrap}
+header .eyebrow{color:#f0c9a8;font-size:.95rem;font-weight:800;margin:1.3rem 0 .4rem}
+h1{font-size:clamp(1.45rem,7.2vw,3.2rem);line-height:1.3;margin:.3rem 0 .8rem;letter-spacing:.01em}
+header .lead{font-size:1.08rem;font-weight:600;margin:0 0 .8rem}
+header .dated{font-size:.86rem;color:#e6eaf1;margin:0}
+main{width:min(48rem,calc(100% - 2rem));margin:0 auto 3rem}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem .6rem;margin:1.1rem 0 0;font-size:.92rem}
+.meta .pub{font-weight:800;white-space:nowrap}
+.meta .tag{border:1px solid #a99f8b;border-radius:.5rem;padding:0 .5rem;color:var(--muted)}
+article p.hd-asof{margin:.8rem 0 1.4rem;padding:.6rem .8rem;border-left:4px solid var(--navy);background:#efe8d8;border-radius:6px;line-height:1.75;font-size:.95rem}
+.jump{display:flex;flex-wrap:wrap;gap:.4rem .6rem;margin:1rem 0 1.5rem}
+.jump a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);padding:.3rem .7rem;border:1px solid #8499b0;border-radius:6px;background:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+h2{font-size:clamp(1.25rem,4.6vw,1.65rem);line-height:1.5;margin:2.3rem 0 .7rem;padding-bottom:.4rem;border-bottom:2px solid var(--brick);scroll-margin-top:1rem;text-wrap:balance}
+p{margin:.9rem 0}
+.src{font-size:.95rem;white-space:normal}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem;margin:1rem 0}
+.big3 div{background:#fffdf8;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:.6rem;padding:.7rem .9rem}
+.big3 .k{display:block;font-size:.92rem;font-weight:700;color:var(--muted)}
+.big3 .v{display:block;font-size:1.9rem;font-weight:800;line-height:1.3;white-space:nowrap}
+.big3 .s{display:block;font-size:.92rem}
+.box{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.6rem 1rem 1rem;margin:1rem 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .7rem;align-items:baseline;padding:.45rem 0;border-bottom:1px dashed #d8cdb8}
+.row .k{font-weight:600}
+.row .v{font-weight:800;white-space:nowrap}
+.bar{grid-column:1/-1;height:12px;background:#e6ddc9;border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--navy)}
+.bar i.b2{background:var(--brick)}
+.bar i.b3{background:#c9a227}
+.key{font-size:.9rem;margin:.3rem 0}
+.key i{display:inline-block;width:1.2em;height:.7em;border-radius:3px;vertical-align:middle;margin:0 .3em 0 .6em}
+.note{font-size:.9rem;color:var(--muted);margin:.5rem 0}
+.srclist{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.srclist li{background:#fffdf8;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;scroll-margin-top:1rem}
+.srclist dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:.15rem .6rem;margin:.3rem 0 0;font-size:.93rem;line-height:1.65}
+.srclist dt{font-weight:700;color:var(--muted)}
+.srclist dd{margin:0}
+.row small{font-weight:400;font-size:.85rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+table.tt{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+table.tt th,table.tt td{padding:.3rem .5rem;border-bottom:1px solid #d8cdb8;text-align:right;white-space:nowrap}
+table.tt th:first-child,table.tt td:first-child{text-align:left}
+table.tt thead th{background:#efe8d8}
+table.tt tr.sum td{font-weight:800;border-top:2px solid var(--navy)}
+h3{font-size:1.1rem;margin:1.4rem 0 .4rem;color:var(--navy)}
+.nw1{display:inline-block}
+.tmap{max-width:34rem;margin-left:auto!important;margin-right:auto!important;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:.6rem 0}
+.tc{aspect-ratio:1;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;color:#132339;overflow:hidden}
+.tc b{font-size:14px;font-weight:700;white-space:nowrap}.tc em{font-style:normal}.tc .s{display:none}
+.tc span{font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.tc .f{display:none}.tc .s{display:inline}.tc b{font-size:12px}.tc span{display:none}.tmap{gap:2px}}
+.l1{background:#f3e3cf}.l2{background:#ebc29b}.l3{background:#d98e5e;}.l4{background:#b8552f;color:#fff}.l5{background:#7c2512;color:#fff}
+.tc.l4,.tc.l5{color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.9rem;margin:.3rem 0}
+.legend i{display:inline-block;width:1em;height:1em;border-radius:3px;vertical-align:-.15em;margin-right:.3em}
+.lc{width:100%;min-height:240px;margin:.5rem 0}
+.lc svg{display:block}
+details.more{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.3rem 1rem;margin:1rem 0}
+details.more summary{font-weight:800;color:var(--navy);min-height:44px;display:flex;align-items:center;cursor:pointer}
+.matome{background:#fffdf8;border:2px solid var(--brick);border-radius:.8rem;padding:.4rem 1rem 1rem;margin:1rem 0}
+.matome p,.matome li{font-size:1.12rem;font-weight:600;line-height:1.9;color:#0b1a2e}
+.matome .mlead{font-size:1.15rem}
+.matome h3{font-size:1.2rem;font-weight:800;margin:1.2rem 0 .3rem;color:var(--brick)}
+.matome u{text-decoration:underline;text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:.22em}
+.mlist{margin:.4rem 0;padding-left:1.6em}
+.mlist li{margin:.7rem 0}
+.mlist li b{display:block;font-size:1.18rem;font-weight:800;color:var(--navy)}
+.matome .src{font-size:.95rem;font-weight:400}
+@media(max-width:420px){.matome p,.matome li{font-size:1.06rem}.mlist li b{font-size:1.12rem}.matome{padding:.3rem .8rem .8rem}}
+footer{background:var(--navy);color:#fff;padding:1rem;text-align:center;font-size:.9rem}
+@media(max-width:420px){body{font-size:16px}.srclist dl{grid-template-columns:minmax(0,1fr)}.srclist dt{margin-top:.3rem}.row{grid-template-columns:minmax(0,1fr)}}
+</style><meta name="hd-published" content="2026-12-21T05:24+09:00"><style>/* DATEORDER-20261216 */.meta .pub{color:var(--t1);font-weight:700;margin-right:8px;white-space:nowrap}.meta .upd{color:var(--t2);font-weight:400;margin-right:8px;white-space:nowrap}</style><style>/* DATAASOF-20261216 */.hd-asof{margin:10px 0 18px;padding:9px 12px;border-left:4px solid #4aa3df;background:rgba(127,127,127,.12);border-radius:6px;color:var(--t1);line-height:1.75}.hd-asof b{font-weight:700}</style><style>.meta .upd,.meta .pub{white-space:normal!important}.nw,.nw1,.nb{white-space:normal!important}h1,h2,h3,p,li,td,th,summary,figcaption,label{overflow-wrap:break-word}</style><style>html[lang=en] body,html[lang=en] button,html[lang=en] select,html[lang=en] input{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:normal}.v,.k{white-space:normal!important}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/tokushu/influenza/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/tokushu/influenza/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/tokushu/influenza/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head><body><!--HDLANG--><a id="hdLang" href="/tokushu/influenza/" hreflang="ja" lang="ja" title="このページを日本語で読む"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>日本語</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+<div class="back"><a href="/en/tokushu/">← Back to all features</a></div>
+<header>
+<div class="brand"><a href="/en/">HiroDesk</a></div>
+<p class="eyebrow"><span class="nw">Winter in Numbers</span>  |  <span class="nw">Influenza</span></p>
+<h1>The flu: <br><span class="nw1">how much is going around</span> <span class="nw1">right now?</span></h1>
+<p class="lead">Using the patient numbers the government releases every week, we compared all 47 prefectures today, and the types of virus going around, with a usual year.</p>
+<p class="dated">Written: December 20, 2026, 8:17 p.m. (vaccine sections revised at 9:25 p.m., COVID-19 section at 9:50 p.m., income and region section at 10:00 p.m., summary at 10:11 p.m.) (Japan time)</p>
+</header>
+<main><article><div class="meta"><span class="pub">Published Monday, December 21, 2026</span><span class="tag">Influenza</span><span class="tag">47 prefectures</span><span class="tag">Infectious disease</span><span class="tag">COVID-19</span><span class="tag">Income and region</span></div>
+<p class="hd-asof" data-asof="2026-12"><b>Data as of December 2026.</b> Patient counts are the government's preliminary figures (Week 49 of 2026, published December 15). The numbers on vaccines, COVID-19, income and regions come from government statistics and research. We checked them against the original documents on December 20, 2026. The date and source of each number are written next to it and under "Sources" below. When new figures come out, we check them before replacing the old ones.</p>
+
+<p>Every week, the Japanese government collects and publishes the number of flu patients who came to a fixed set of hospitals and clinics. Those numbers show that in the first week of December, patients across Japan rose sharply from the week before. The number went up in 45 of the 47 prefectures. <span class="src">[<a href="#src1">Source 1</a>]</span></p>
+
+<nav class="jump" aria-label="Contents of this article"><a href="#s1">Reading the numbers</a><a href="#s2">Japan now</a><a href="#s3">47 prefectures</a><a href="#s4">Past 5 weeks</a><a href="#s5">School closures</a><a href="#s6">Vs. other years</a><a href="#s7">Since September</a><a href="#s8">Types</a><a href="#s9">Vaccine strains</a><a href="#s10">Vaccination rate</a><a href="#s11">How well it works</a><a href="#s12">COVID-19</a><a href="#s13">Income and region</a><a href="#s14">Summary</a><a href="#sources">Source</a></nav>
+
+<h2 id="s1">1 | What is "patients per site"?</h2>
+<p>The government collects the number of flu patients seen in one week at a fixed set of hospitals and clinics around the country (called "sentinel sites"). Divide that number by the number of sites that reported, and you get "patients per site" (reports per sentinel site). <span class="src">[<a href="#src1">Source 1</a>]</span></p>
+<p>This is not the number of patients in all of Japan. It only counts the fixed set of hospitals and clinics, so it is used to compare how widely the flu is spreading between years and prefectures.</p>
+
+<h2 id="s2">2 | Japan now</h2>
+<p>These are the numbers for the one week from November 30 to December 6. <span class="src">[<a href="#src1">Source 1</a>, <a href="#src2">Source 2</a>]</span></p>
+<div class="big3">
+<div><span class="k">Japan overall (per site)</span><span class="v">22.63 people</span><span class="s">Up 44% from 15.74 the week before</span><span class="s">84,539 patients reported</span></div>
+<div><span class="k">Prefectures up from the week before</span><span class="v">45</span><span class="s">Out of 47. Akita and Shimane went down</span></div>
+<div><span class="k">Highest and lowest</span><span class="v">Nagano 50.98</span><span class="s">Lowest: Kagawa 11.30</span><span class="s">8 prefectures at 30 or more, 32 prefectures at 20 or more</span></div>
+</div>
+<p class="note">We calculated the increase (44%) from the government's numbers (22.63 ÷ 15.74). The prefecture counts are ours, from the prefecture tables in Source 1 and Source 2.</p>
+
+<h2 id="s3">3 | All 47 prefectures</h2>
+<h3>On the map (patients per site)</h3>
+<div class="tmap" role="img" aria-label="A map with the 47 prefectures arranged in the shape of Japan, colored by the number of patients per site">
+<div class="tc l5" style="grid-column:12;grid-row:1" title="Hokkaido: 31.22 patients"><b><em class="f">Hokkaido</em><em class="s">Hokkaido</em></b><span>31.2</span></div>
+<div class="tc l3" style="grid-column:12;grid-row:3" title="Aomori: 20.57 patients"><b><em class="f">Aomori</em><em class="s">Aomori</em></b><span>20.6</span></div>
+<div class="tc l2" style="grid-column:11;grid-row:4" title="Akita: 17.96 patients"><b><em class="f">Akita</em><em class="s">Akita</em></b><span>18.0</span></div>
+<div class="tc l4" style="grid-column:12;grid-row:4" title="Iwate: 25.29 patients"><b><em class="f">Iwate</em><em class="s">Iwate</em></b><span>25.3</span></div>
+<div class="tc l4" style="grid-column:7;grid-row:5" title="Ishikawa: 28.17 patients"><b><em class="f">Ishikawa</em><em class="s">Ishikawa</em></b><span>28.2</span></div>
+<div class="tc l3" style="grid-column:8;grid-row:5" title="Toyama: 21.10 patients"><b><em class="f">Toyama</em><em class="s">Toyama</em></b><span>21.1</span></div>
+<div class="tc l4" style="grid-column:10;grid-row:5" title="Niigata: 27.85 patients"><b><em class="f">Niigata</em><em class="s">Niigata</em></b><span>27.9</span></div>
+<div class="tc l4" style="grid-column:11;grid-row:5" title="Yamagata: 26.08 patients"><b><em class="f">Yamagata</em><em class="s">Yamagata</em></b><span>26.1</span></div>
+<div class="tc l5" style="grid-column:12;grid-row:5" title="Miyagi: 31.91 patients"><b><em class="f">Miyagi</em><em class="s">Miyagi</em></b><span>31.9</span></div>
+<div class="tc l2" style="grid-column:7;grid-row:6" title="Fukui: 18.85 patients"><b><em class="f">Fukui</em><em class="s">Fukui</em></b><span>18.9</span></div>
+<div class="tc l3" style="grid-column:8;grid-row:6" title="Gifu: 24.98 patients"><b><em class="f">Gifu</em><em class="s">Gifu</em></b><span>25.0</span></div>
+<div class="tc l5" style="grid-column:9;grid-row:6" title="Nagano 50.98"><b><em class="f">Nagano</em><em class="s">Nagano</em></b><span>51.0</span></div>
+<div class="tc l5" style="grid-column:10;grid-row:6" title="Gunma: 30.00 patients"><b><em class="f">Gunma</em><em class="s">Gunma</em></b><span>30.0</span></div>
+<div class="tc l4" style="grid-column:11;grid-row:6" title="Tochigi: 28.00 patients"><b><em class="f">Tochigi</em><em class="s">Tochigi</em></b><span>28.0</span></div>
+<div class="tc l5" style="grid-column:12;grid-row:6" title="Fukushima: 31.46 patients"><b><em class="f">Fukushima</em><em class="s">Fukushima</em></b><span>31.5</span></div>
+<div class="tc l2" style="grid-column:3;grid-row:7" title="Shimane: 16.25 patients"><b><em class="f">Shimane</em><em class="s">Shimane</em></b><span>16.2</span></div>
+<div class="tc l2" style="grid-column:4;grid-row:7" title="Tottori: 16.69 patients"><b><em class="f">Tottori</em><em class="s">Tottori</em></b><span>16.7</span></div>
+<div class="tc l2" style="grid-column:5;grid-row:7" title="Hyogo: 19.17 patients"><b><em class="f">Hyogo</em><em class="s">Hyogo</em></b><span>19.2</span></div>
+<div class="tc l3" style="grid-column:6;grid-row:7" title="Kyoto: 23.30 patients"><b><em class="f">Kyoto</em><em class="s">Kyoto</em></b><span>23.3</span></div>
+<div class="tc l3" style="grid-column:7;grid-row:7" title="Shiga: 22.13 patients"><b><em class="f">Shiga</em><em class="s">Shiga</em></b><span>22.1</span></div>
+<div class="tc l3" style="grid-column:8;grid-row:7" title="Aichi: 23.61 patients"><b><em class="f">Aichi</em><em class="s">Aichi</em></b><span>23.6</span></div>
+<div class="tc l5" style="grid-column:9;grid-row:7" title="Yamanashi: 34.09 patients"><b><em class="f">Yamanashi</em><em class="s">Yamanashi</em></b><span>34.1</span></div>
+<div class="tc l5" style="grid-column:10;grid-row:7" title="Saitama: 37.59 patients"><b><em class="f">Saitama</em><em class="s">Saitama</em></b><span>37.6</span></div>
+<div class="tc l4" style="grid-column:11;grid-row:7" title="Ibaraki: 26.57 patients"><b><em class="f">Ibaraki</em><em class="s">Ibaraki</em></b><span>26.6</span></div>
+<div class="tc l5" style="grid-column:2;grid-row:8" title="Yamaguchi: 30.64 patients"><b><em class="f">Yamaguchi</em><em class="s">Yamaguchi</em></b><span>30.6</span></div>
+<div class="tc l4" style="grid-column:3;grid-row:8" title="Hiroshima: 26.73 patients"><b><em class="f">Hiroshima</em><em class="s">Hiroshima</em></b><span>26.7</span></div>
+<div class="tc l4" style="grid-column:4;grid-row:8" title="Okayama: 27.06 patients"><b><em class="f">Okayama</em><em class="s">Okayama</em></b><span>27.1</span></div>
+<div class="tc l2" style="grid-column:5;grid-row:8" title="Osaka: 15.24 patients"><b><em class="f">Osaka</em><em class="s">Osaka</em></b><span>15.2</span></div>
+<div class="tc l3" style="grid-column:6;grid-row:8" title="Nara: 23.57 patients"><b><em class="f">Nara</em><em class="s">Nara</em></b><span>23.6</span></div>
+<div class="tc l3" style="grid-column:7;grid-row:8" title="Mie: 20.60 patients"><b><em class="f">Mie</em><em class="s">Mie</em></b><span>20.6</span></div>
+<div class="tc l2" style="grid-column:8;grid-row:8" title="Shizuoka: 19.07 patients"><b><em class="f">Shizuoka</em><em class="s">Shizuoka</em></b><span>19.1</span></div>
+<div class="tc l2" style="grid-column:9;grid-row:8" title="Tokyo: 15.37 patients"><b><em class="f">Tokyo</em><em class="s">Tokyo</em></b><span>15.4</span></div>
+<div class="tc l3" style="grid-column:10;grid-row:8" title="Chiba: 20.34 patients"><b><em class="f">Chiba</em><em class="s">Chiba</em></b><span>20.3</span></div>
+<div class="tc l4" style="grid-column:1;grid-row:9" title="Saga: 27.04 patients"><b><em class="f">Saga</em><em class="s">Saga</em></b><span>27.0</span></div>
+<div class="tc l3" style="grid-column:2;grid-row:9" title="Fukuoka: 24.39 patients"><b><em class="f">Fukuoka</em><em class="s">Fukuoka</em></b><span>24.4</span></div>
+<div class="tc l2" style="grid-column:4;grid-row:9" title="Ehime: 15.61 patients"><b><em class="f">Ehime</em><em class="s">Ehime</em></b><span>15.6</span></div>
+<div class="tc l1" style="grid-column:5;grid-row:9" title="Kagawa: 11.30 patients"><b><em class="f">Kagawa</em><em class="s">Kagawa</em></b><span>11.3</span></div>
+<div class="tc l2" style="grid-column:6;grid-row:9" title="Wakayama: 15.68 patients"><b><em class="f">Wakayama</em><em class="s">Wakayama</em></b><span>15.7</span></div>
+<div class="tc l2" style="grid-column:9;grid-row:9" title="Kanagawa: 17.80 patients"><b><em class="f">Kanagawa</em><em class="s">Kanagawa</em></b><span>17.8</span></div>
+<div class="tc l4" style="grid-column:1;grid-row:10" title="Nagasaki: 25.51 patients"><b><em class="f">Nagasaki</em><em class="s">Nagasaki</em></b><span>25.5</span></div>
+<div class="tc l3" style="grid-column:2;grid-row:10" title="Kumamoto: 21.68 patients"><b><em class="f">Kumamoto</em><em class="s">Kumamoto</em></b><span>21.7</span></div>
+<div class="tc l3" style="grid-column:3;grid-row:10" title="Oita: 23.81 patients"><b><em class="f">Oita</em><em class="s">Oita</em></b><span>23.8</span></div>
+<div class="tc l1" style="grid-column:4;grid-row:10" title="Kochi: 14.85 patients"><b><em class="f">Kochi</em><em class="s">Kochi</em></b><span>14.8</span></div>
+<div class="tc l2" style="grid-column:5;grid-row:10" title="Tokushima: 15.45 patients"><b><em class="f">Tokushima</em><em class="s">Tokushima</em></b><span>15.4</span></div>
+<div class="tc l3" style="grid-column:2;grid-row:11" title="Kagoshima: 21.25 patients"><b><em class="f">Kagoshima</em><em class="s">Kagoshima</em></b><span>21.2</span></div>
+<div class="tc l4" style="grid-column:3;grid-row:11" title="Miyazaki: 26.67 patients"><b><em class="f">Miyazaki</em><em class="s">Miyazaki</em></b><span>26.7</span></div>
+<div class="tc l1" style="grid-column:1;grid-row:12" title="Okinawa: 13.18 patients"><b><em class="f">Okinawa</em><em class="s">Okinawa</em></b><span>13.2</span></div>
+</div>
+<p class="legend"><span><i class="l1"></i>Under 15</span><span><i class="l2"></i>15–20</span><span><i class="l3"></i>20–25</span><span><i class="l4"></i>25–30</span><span><i class="l5"></i>30 or more</span></p>
+<p class="note">One square is one prefecture. Darker means more patients. The layout is close to the shape of Japan but does not show the real sizes.</p>
+<details class="more"><summary>See all 47 prefectures, highest first (tap to open)</summary>
+<p>Listed from the most patients per site to the fewest. The number in parentheses is the week before. <span class="src">[<a href="#src1">Source 1</a>, <a href="#src2">Source 2</a>]</span></p>
+<div class="box">
+<div class="row"><span class="k">Nagano</span><span class="v">50.98 <small>(week before: 32.60)</small></span><div class="bar"><i style="width:98.0%"></i></div></div>
+<div class="row"><span class="k">Saitama</span><span class="v">37.59 <small>(week before: 22.94)</small></span><div class="bar"><i style="width:72.3%"></i></div></div>
+<div class="row"><span class="k">Yamanashi</span><span class="v">34.09 <small>(week before: 18.15)</small></span><div class="bar"><i style="width:65.6%"></i></div></div>
+<div class="row"><span class="k">Miyagi</span><span class="v">31.91 <small>(week before: 26.31)</small></span><div class="bar"><i style="width:61.4%"></i></div></div>
+<div class="row"><span class="k">Fukushima</span><span class="v">31.46 <small>(week before: 30.50)</small></span><div class="bar"><i style="width:60.5%"></i></div></div>
+<div class="row"><span class="k">Hokkaido</span><span class="v">31.22 <small>(week before: 30.93)</small></span><div class="bar"><i style="width:60.0%"></i></div></div>
+<div class="row"><span class="k">Yamaguchi</span><span class="v">30.64 <small>(week before: 15.59)</small></span><div class="bar"><i style="width:58.9%"></i></div></div>
+<div class="row"><span class="k">Gunma</span><span class="v">30.00 <small>(week before: 16.62)</small></span><div class="bar"><i style="width:57.7%"></i></div></div>
+<div class="row"><span class="k">Ishikawa</span><span class="v">28.17 <small>(week before: 20.66)</small></span><div class="bar"><i style="width:54.2%"></i></div></div>
+<div class="row"><span class="k">Tochigi</span><span class="v">28.00 <small>(week before: 20.87)</small></span><div class="bar"><i style="width:53.8%"></i></div></div>
+<div class="row"><span class="k">Niigata</span><span class="v">27.85 <small>(week before: 22.51)</small></span><div class="bar"><i style="width:53.6%"></i></div></div>
+<div class="row"><span class="k">Okayama</span><span class="v">27.06 <small>(week before: 19.98)</small></span><div class="bar"><i style="width:52.0%"></i></div></div>
+<div class="row"><span class="k">Saga</span><span class="v">27.04 <small>(week before: 16.75)</small></span><div class="bar"><i style="width:52.0%"></i></div></div>
+<div class="row"><span class="k">Hiroshima</span><span class="v">26.73 <small>(week before: 18.76)</small></span><div class="bar"><i style="width:51.4%"></i></div></div>
+<div class="row"><span class="k">Miyazaki</span><span class="v">26.67 <small>(week before: 16.19)</small></span><div class="bar"><i style="width:51.3%"></i></div></div>
+<div class="row"><span class="k">Ibaraki</span><span class="v">26.57 <small>(week before: 19.07)</small></span><div class="bar"><i style="width:51.1%"></i></div></div>
+<div class="row"><span class="k">Yamagata</span><span class="v">26.08 <small>(week before: 17.90)</small></span><div class="bar"><i style="width:50.2%"></i></div></div>
+<div class="row"><span class="k">Nagasaki</span><span class="v">25.51 <small>(week before: 16.16)</small></span><div class="bar"><i style="width:49.1%"></i></div></div>
+<div class="row"><span class="k">Iwate</span><span class="v">25.29 <small>(week before: 25.02)</small></span><div class="bar"><i style="width:48.6%"></i></div></div>
+<div class="row"><span class="k">Gifu</span><span class="v">24.98 <small>(week before: 19.60)</small></span><div class="bar"><i style="width:48.0%"></i></div></div>
+<div class="row"><span class="k">Fukuoka</span><span class="v">24.39 <small>(week before: 15.57)</small></span><div class="bar"><i style="width:46.9%"></i></div></div>
+<div class="row"><span class="k">Oita</span><span class="v">23.81 <small>(week before: 15.52)</small></span><div class="bar"><i style="width:45.8%"></i></div></div>
+<div class="row"><span class="k">Aichi</span><span class="v">23.61 <small>(week before: 15.64)</small></span><div class="bar"><i style="width:45.4%"></i></div></div>
+<div class="row"><span class="k">Nara</span><span class="v">23.57 <small>(week before: 16.60)</small></span><div class="bar"><i style="width:45.3%"></i></div></div>
+<div class="row"><span class="k">Kyoto</span><span class="v">23.30 <small>(week before: 16.47)</small></span><div class="bar"><i style="width:44.8%"></i></div></div>
+<div class="row"><span class="k">Shiga</span><span class="v">22.13 <small>(week before: 19.08)</small></span><div class="bar"><i style="width:42.6%"></i></div></div>
+<div class="row"><span class="k">Kumamoto</span><span class="v">21.68 <small>(week before: 12.44)</small></span><div class="bar"><i style="width:41.7%"></i></div></div>
+<div class="row"><span class="k">Kagoshima</span><span class="v">21.25 <small>(week before: 13.58)</small></span><div class="bar"><i style="width:40.9%"></i></div></div>
+<div class="row"><span class="k">Toyama</span><span class="v">21.10 <small>(week before: 14.46)</small></span><div class="bar"><i style="width:40.6%"></i></div></div>
+<div class="row"><span class="k">Mie</span><span class="v">20.60 <small>(week before: 13.00)</small></span><div class="bar"><i style="width:39.6%"></i></div></div>
+<div class="row"><span class="k">Aomori</span><span class="v">20.57 <small>(week before: 19.86)</small></span><div class="bar"><i style="width:39.6%"></i></div></div>
+<div class="row"><span class="k">Chiba</span><span class="v">20.34 <small>(week before: 13.15)</small></span><div class="bar"><i style="width:39.1%"></i></div></div>
+<div class="row"><span class="k">Hyogo</span><span class="v">19.17 <small>(week before: 11.19)</small></span><div class="bar"><i style="width:36.9%"></i></div></div>
+<div class="row"><span class="k">Shizuoka</span><span class="v">19.07 <small>(week before: 13.53)</small></span><div class="bar"><i style="width:36.7%"></i></div></div>
+<div class="row"><span class="k">Fukui</span><span class="v">18.85 <small>(week before: 15.10)</small></span><div class="bar"><i style="width:36.3%"></i></div></div>
+<div class="row"><span class="k">Akita</span><span class="v">17.96 <small>(week before: 20.08)</small></span><div class="bar"><i style="width:34.5%"></i></div></div>
+<div class="row"><span class="k">Kanagawa</span><span class="v">17.80 <small>(week before: 11.24)</small></span><div class="bar"><i style="width:34.2%"></i></div></div>
+<div class="row"><span class="k">Tottori</span><span class="v">16.69 <small>(week before: 11.72)</small></span><div class="bar"><i style="width:32.1%"></i></div></div>
+<div class="row"><span class="k">Shimane</span><span class="v">16.25 <small>(week before: 18.25)</small></span><div class="bar"><i style="width:31.2%"></i></div></div>
+<div class="row"><span class="k">Wakayama</span><span class="v">15.68 <small>(week before: 12.16)</small></span><div class="bar"><i style="width:30.2%"></i></div></div>
+<div class="row"><span class="k">Ehime</span><span class="v">15.61 <small>(week before: 10.68)</small></span><div class="bar"><i style="width:30.0%"></i></div></div>
+<div class="row"><span class="k">Tokushima</span><span class="v">15.45 <small>(week before: 10.03)</small></span><div class="bar"><i style="width:29.7%"></i></div></div>
+<div class="row"><span class="k">Tokyo</span><span class="v">15.37 <small>(week before: 9.55)</small></span><div class="bar"><i style="width:29.6%"></i></div></div>
+<div class="row"><span class="k">Osaka</span><span class="v">15.24 <small>(week before: 9.47)</small></span><div class="bar"><i style="width:29.3%"></i></div></div>
+<div class="row"><span class="k">Kochi</span><span class="v">14.85 <small>(week before: 10.23)</small></span><div class="bar"><i style="width:28.6%"></i></div></div>
+<div class="row"><span class="k">Okinawa</span><span class="v">13.18 <small>(week before: 9.61)</small></span><div class="bar"><i style="width:25.3%"></i></div></div>
+<div class="row"><span class="k">Kagawa</span><span class="v">11.30 <small>(week before: 8.83)</small></span><div class="bar"><i style="width:21.7%"></i></div></div>
+</div>
+</details>
+
+<h2 id="s4">4 | The past 5 weeks across Japan</h2>
+<p>Since November began, the national number has crept up every week, and it jumped in the first week of December. <span class="src">[<a href="#src1">Source 1</a>, <a href="#src2">Source 2</a>]</span></p>
+<div class="box">
+<div class="row"><span class="k">November 2–8</span><span class="v">11.00 people</span><div class="bar"><i style="width:44.0%"></i></div></div>
+<div class="row"><span class="k">November 9–15</span><span class="v">11.94 people</span><div class="bar"><i style="width:47.8%"></i></div></div>
+<div class="row"><span class="k">November 16–22</span><span class="v">13.51 people</span><div class="bar"><i style="width:54.0%"></i></div></div>
+<div class="row"><span class="k">November 23–29</span><span class="v">15.74 people</span><div class="bar"><i style="width:63.0%"></i></div></div>
+<div class="row"><span class="k">November 30 – December 6</span><span class="v">22.63 people</span><div class="bar"><i style="width:90.5%"></i></div></div>
+</div>
+
+<h2 id="s5">5 | Closures at schools and daycare centers</h2>
+<p>Every week, the government also counts the daycare centers, kindergartens, and elementary, junior high and high schools that closed the whole school, a grade or a class because of the flu. These figures are one week newer than the preliminary patient counts and are available up to December 7–13. <span class="src">[<a href="#src6">Source 6</a>]</span></p>
+<div class="big3">
+<div><span class="k">Schools with closures (December 7–13)</span><span class="v">2,960</span><span class="s">The week before (November 30 – December 6): 2,750</span></div>
+<div><span class="k">Breakdown (December 7–13)</span><span class="v">Class closures 2,297</span><span class="s">Grade closures 630, whole-school closures 33</span></div>
+<div><span class="k">Total since September (to December 13)</span><span class="v">20,359</span><span class="s">Last winter, up to the same week: 43,413</span></div>
+</div>
+<div class="box">
+<div class="row"><span class="k">This year, November 30 – December 6</span><span class="v">2,750 schools</span><div class="bar"><i style="width:46.2%"></i></div></div>
+<div class="row"><span class="k">This year, December 7–13</span><span class="v">2,960 schools</span><div class="bar"><i class="b2" style="width:49.7%"></i></div></div>
+<div class="row"><span class="k">Last winter, December 8–14, 2025</span><span class="v">5,955 schools</span><div class="bar"><i style="width:100%"></i></div></div>
+<p class="note">In the one week of December 7–13, 38,447 children were counted as patients in those classes or grades just before they closed. In the same week last winter, it was 95,152. All of these are from the "total" rows of the government's tables.</p>
+</div>
+
+<h2 id="s6">6 | Compared with the same week in other years</h2>
+<p>For every year, this is the national number for "Week 49" (the first week of December). This year is higher than 2016–2019 and 2024. The numbers in 2023 and 2025 were higher than this year. From 2020 to 2022, the number was almost 0. <span class="src">[<a href="#src3">Source 3</a>]</span></p>
+<div class="box">
+<div class="row"><span class="k">2016</span><span class="v">3.31 people</span><div class="bar"><i class="" style="width:8.3%"></i></div></div>
+<div class="row"><span class="k">2017</span><span class="v">4.06 people</span><div class="bar"><i class="" style="width:10.1%"></i></div></div>
+<div class="row"><span class="k">2018</span><span class="v">1.70 people</span><div class="bar"><i class="" style="width:4.2%"></i></div></div>
+<div class="row"><span class="k">2019</span><span class="v">9.52 people</span><div class="bar"><i class="" style="width:23.8%"></i></div></div>
+<div class="row"><span class="k">2020</span><span class="v">0.01 people</span><div class="bar"><i class="" style="width:0.5%"></i></div></div>
+<div class="row"><span class="k">2021</span><span class="v">0.01 people</span><div class="bar"><i class="" style="width:0.5%"></i></div></div>
+<div class="row"><span class="k">2022</span><span class="v">0.25 people</span><div class="bar"><i class="" style="width:0.6%"></i></div></div>
+<div class="row"><span class="k">2023</span><span class="v">33.72 people</span><div class="bar"><i class="" style="width:84.3%"></i></div></div>
+<div class="row"><span class="k">2024</span><span class="v">9.03 people</span><div class="bar"><i class="" style="width:22.6%"></i></div></div>
+<div class="row"><span class="k">2025</span><span class="v">38.51 people</span><div class="bar"><i class="" style="width:96.3%"></i></div></div>
+<div class="row"><span class="k">2026</span><span class="v">22.63 people</span><div class="bar"><i class="b2" style="width:56.6%"></i></div></div>
+<p class="note">The red bar is this year (2026). The government's table says its numbers after 2010 are "values as of each week's tally date" and "provisional values."</p>
+</div>
+
+<h3 class="first">Weekly numbers, September to December (Japan overall, by year)</h3>
+<p class="legend"><span><i style="background:#9c3f24"></i>2026 (this year)</span><span><i style="background:#1d4f7a"></i>2025</span><span><i style="background:#c9a227"></i>2024</span><span><i style="background:#6b8f71"></i>2023</span><span><i style="background:#8a97a8"></i>2019</span></p>
+<div class="lc" id="lc" role="img" aria-label="Line graph of flu patients per site across Japan from Week 36 to Week 52, for 2019 and 2023–2026"></div>
+<p class="note">The thick line is this year. In 2025, the number climbed to 51.12 in Week 47 (late November). In 2024, it was 64.39 in Week 52. Across: week (Week 36 = early September, Week 52 = late December). Up: patients per site across Japan. This year's numbers go up to Week 49. <span class="src">[<a href="#src3">Source 3</a>]</span></p>
+<script>{const D={"2019": [[36, 0.77], [37, 1.17], [38, 1.16], [39, 0.92], [40, 0.99], [41, 0.9], [42, 0.72], [43, 0.8], [44, 0.95], [45, 1.03], [46, 1.84], [47, 3.11], [48, 5.52], [49, 9.52], [50, 15.62], [51, 21.22], [52, 23.24]], "2023": [[36, 4.48], [37, 7.03], [38, 7.09], [39, 9.57], [40, 9.99], [41, 11.07], [42, 16.41], [43, 19.68], [44, 21.13], [45, 17.35], [46, 21.66], [47, 28.3], [48, 26.72], [49, 33.72], [50, 29.94], [51, 23.13], [52, 21.65]], "2024": [[36, 0.45], [37, 0.51], [38, 0.55], [39, 0.63], [40, 0.77], [41, 0.89], [42, 0.73], [43, 0.87], [44, 1.04], [45, 1.06], [46, 1.88], [47, 2.36], [48, 4.86], [49, 9.03], [50, 19.06], [51, 42.66], [52, 64.39]], "2025": [[36, 0.5], [37, 0.72], [38, 0.8], [39, 1.04], [40, 1.56], [41, 2.36], [42, 3.26], [43, 6.29], [44, 14.9], [45, 21.82], [46, 37.73], [47, 51.12], [48, 44.99], [49, 38.51], [50, 36.96], [51, 32.73], [52, 22.77]], "2026": [[36, 3.29], [37, 5.54], [38, 8.48], [39, 7.17], [40, 11.35], [41, 12.81], [42, 9.08], [43, 9.49], [44, 10.26], [45, 11.0], [46, 11.94], [47, 13.51], [48, 15.74], [49, 22.63]]};const C={"2019":"#8a97a8","2023":"#6b8f71","2024":"#c9a227","2025":"#1d4f7a","2026":"#9c3f24"};
+const el=document.getElementById('lc');const NS='http://www.w3.org/2000/svg';
+const draw=()=>{const W=el.clientWidth,H=Math.max(240,Math.min(340,W*0.6)),m={t:12,r:16,b:30,l:34};el.replaceChildren();
+const s=document.createElementNS(NS,'svg');s.setAttribute('width',W);s.setAttribute('height',H);s.setAttribute('viewBox','0 0 '+W+' '+H);
+const x=w=>m.l+(w-36)/(52-36)*(W-m.l-m.r),y=v=>H-m.b-v/70*(H-m.t-m.b);
+const add=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;s.appendChild(e);return e};
+[0,10,20,30,40,50,60,70].forEach(v=>{add('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:'#d8cdb8'});add('text',{x:m.l-5,y:y(v)+4,'text-anchor':'end','font-size':13,fill:'#3f4f66'},v)});
+[36,40,44,48,52].forEach(w=>add('text',{x:x(w),y:H-8,'text-anchor':'middle','font-size':13,fill:'#3f4f66'},w+' wk'));
+const ends=[];for(const yr in D){const p=D[yr];add('polyline',{points:p.map(q=>x(q[0])+','+y(q[1])).join(' '),fill:'none',stroke:C[yr],'stroke-width':yr==='2026'?4:2.5});const l=p[p.length-1];ends.push([yr,x(l[0])+4,y(l[1])])}
+
+el.appendChild(s)};const ro=new ResizeObserver(draw);ro.observe(el);}</script>
+
+<h2 id="s7">7 | This year was already high in September</h2>
+<p>Comparing the national numbers for "Week 36" (the first week of September), this year was 3.29. From 2016 to 2019 it was between 0.05 and 0.77, in 2024 it was 0.45, and in 2025 it was 0.50, so this year is higher than those. In 2023 it was 4.48, higher than this year. <span class="src">[<a href="#src3">Source 3</a>]</span></p>
+<div class="box">
+<div class="row"><span class="k">2016</span><span class="v">0.05 people</span><div class="bar"><i class="" style="width:1.0%"></i></div></div>
+<div class="row"><span class="k">2017</span><span class="v">0.18 people</span><div class="bar"><i class="" style="width:3.6%"></i></div></div>
+<div class="row"><span class="k">2018</span><span class="v">0.07 people</span><div class="bar"><i class="" style="width:1.4%"></i></div></div>
+<div class="row"><span class="k">2019</span><span class="v">0.77 people</span><div class="bar"><i class="" style="width:15.4%"></i></div></div>
+<div class="row"><span class="k">2023</span><span class="v">4.48 people</span><div class="bar"><i class="" style="width:89.6%"></i></div></div>
+<div class="row"><span class="k">2024</span><span class="v">0.45 people</span><div class="bar"><i class="" style="width:9.0%"></i></div></div>
+<div class="row"><span class="k">2025</span><span class="v">0.50 people</span><div class="bar"><i class="" style="width:10.0%"></i></div></div>
+<div class="row"><span class="k">2026</span><span class="v">3.29 people</span><div class="bar"><i class="b2" style="width:65.8%"></i></div></div>
+<p class="note">We left out 2020–2022 because the numbers were almost 0.</p>
+</div>
+
+<h2 id="s8">8 | Which types are going around?</h2>
+<p>Flu viruses come in types such as type A and type B. Type A is divided further into "A(H1)pdm09," "A(H3)" and others, and type B has the "Victoria lineage" and the "Yamagata lineage." The government collects and publishes the number of viruses of each type identified by regional public health laboratories and others across Japan. <span class="src">[<a href="#src4">Source 4</a>]</span></p>
+<div class="big3">
+<div><span class="k">Share of A(H1)pdm09 in Japan this season (2026/27)</span><span class="v">98%</span><span class="s">A(H1)pdm09: 1,732; A(H3): 15; type B: 19</span></div>
+<div><span class="k">Prefectures that reported a type</span><span class="v">42</span><span class="s">Out of 47. Fukushima, Tokyo, Yamanashi, Kumamoto and Oita are still at 0 in this table</span></div>
+<div><span class="k">Last winter (2025/26 season), Japan overall</span><span class="v">A(H3): 56%</span><span class="s">Type B 40%, A(H1)pdm09 4%</span></div>
+</div>
+<p>Season by season, the most common type changes from year to year. This year, most are A(H1)pdm09, and there are very few of the A(H3) and type B viruses that were common last winter. The type B Yamagata lineage has not been found since the 2020/21 season. <span class="src">[<a href="#src4">Source 4</a>]</span></p>
+<div class="box">
+<p class="key"><i style="background:var(--navy)"></i>A(H1)pdm09 <i style="background:var(--brick)"></i>A(H3) <i style="background:#c9a227"></i>Type B</p>
+<div class="row"><span class="k">2016/17 season</span><span class="v">H1 4% / H3 78% / B 18%</span><div class="bar"><i style="width:4.0%"></i><i class="b2" style="width:77.6%"></i><i class="b3" style="width:18.4%"></i></div></div>
+<div class="row"><span class="k">2017/18 season</span><span class="v">H1 23% / H3 32% / B 45%</span><div class="bar"><i style="width:22.7%"></i><i class="b2" style="width:32.3%"></i><i class="b3" style="width:45.0%"></i></div></div>
+<div class="row"><span class="k">2018/19 season</span><span class="v">H1 36% / H3 56% / B 8%</span><div class="bar"><i style="width:36.4%"></i><i class="b2" style="width:55.8%"></i><i class="b3" style="width:7.8%"></i></div></div>
+<div class="row"><span class="k">2019/20 season</span><span class="v">H1 85% / H3 2% / B 13%</span><div class="bar"><i style="width:84.6%"></i><i class="b2" style="width:2.2%"></i><i class="b3" style="width:13.2%"></i></div></div>
+<div class="row"><span class="k">2022/23 season</span><span class="v">H1 6% / H3 92% / B 2%</span><div class="bar"><i style="width:5.5%"></i><i class="b2" style="width:92.2%"></i><i class="b3" style="width:2.3%"></i></div></div>
+<div class="row"><span class="k">2023/24 season</span><span class="v">H1 27% / H3 46% / B 27%</span><div class="bar"><i style="width:27.2%"></i><i class="b2" style="width:45.6%"></i><i class="b3" style="width:27.2%"></i></div></div>
+<div class="row"><span class="k">2024/25 season</span><span class="v">H1 75% / H3 13% / B 13%</span><div class="bar"><i style="width:74.6%"></i><i class="b2" style="width:12.8%"></i><i class="b3" style="width:12.7%"></i></div></div>
+<div class="row"><span class="k">2025/26 season</span><span class="v">H1 4% / H3 56% / B 40%</span><div class="bar"><i style="width:4.2%"></i><i class="b2" style="width:55.8%"></i><i class="b3" style="width:40.0%"></i></div></div>
+<div class="row"><span class="k">2026/27 season</span><span class="v">H1 98% / H3 1% / B 1%</span><div class="bar"><i style="width:98.1%"></i><i class="b2" style="width:0.8%"></i><i class="b3" style="width:1.1%"></i></div></div>
+<p class="note">Shares among viruses whose type was fully identified (rounded). We left out 2020/21 and 2021/22 because there were very few (6 and 55). The 2026/27 figures are from a table made on December 18, partway through the season. Type A viruses not identified further and type C are not included. These are counts of the viruses that were tested, not the types of every patient.</p>
+</div>
+<details class="more"><summary>See the types by prefecture (tap to open)</summary>
+<p class="note">2026/27 season, from the table made on December 18.</p>
+<div class="scroll"><table class="tt"><thead><tr><th>Prefecture</th><th>A(H1)pdm09</th><th>A(H3)</th><th>Type B</th></tr></thead><tbody>
+<tr><td>Hokkaido</td><td>37</td><td>1</td><td>0</td></tr>
+<tr><td>Aomori</td><td>13</td><td>0</td><td>0</td></tr>
+<tr><td>Iwate</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Miyagi</td><td>86</td><td>2</td><td>3</td></tr>
+<tr><td>Akita</td><td>9</td><td>0</td><td>0</td></tr>
+<tr><td>Yamagata</td><td>76</td><td>1</td><td>0</td></tr>
+<tr><td>Fukushima</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Ibaraki</td><td>37</td><td>0</td><td>0</td></tr>
+<tr><td>Tochigi</td><td>107</td><td>1</td><td>0</td></tr>
+<tr><td>Gunma</td><td>18</td><td>0</td><td>0</td></tr>
+<tr><td>Saitama</td><td>23</td><td>0</td><td>0</td></tr>
+<tr><td>Chiba</td><td>117</td><td>2</td><td>0</td></tr>
+<tr><td>Tokyo</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Kanagawa</td><td>374</td><td>2</td><td>1</td></tr>
+<tr><td>Niigata</td><td>95</td><td>0</td><td>1</td></tr>
+<tr><td>Toyama</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Ishikawa</td><td>41</td><td>1</td><td>1</td></tr>
+<tr><td>Fukui</td><td>5</td><td>0</td><td>0</td></tr>
+<tr><td>Yamanashi</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Nagano</td><td>44</td><td>0</td><td>1</td></tr>
+<tr><td>Gifu</td><td>50</td><td>0</td><td>0</td></tr>
+<tr><td>Shizuoka</td><td>22</td><td>0</td><td>0</td></tr>
+<tr><td>Aichi</td><td>4</td><td>0</td><td>0</td></tr>
+<tr><td>Mie</td><td>23</td><td>0</td><td>2</td></tr>
+<tr><td>Shiga</td><td>10</td><td>0</td><td>0</td></tr>
+<tr><td>Kyoto</td><td>14</td><td>0</td><td>0</td></tr>
+<tr><td>Osaka</td><td>77</td><td>0</td><td>0</td></tr>
+<tr><td>Hyogo</td><td>8</td><td>1</td><td>0</td></tr>
+<tr><td>Nara</td><td>23</td><td>0</td><td>1</td></tr>
+<tr><td>Wakayama</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>Tottori</td><td>8</td><td>0</td><td>0</td></tr>
+<tr><td>Shimane</td><td>43</td><td>0</td><td>0</td></tr>
+<tr><td>Okayama</td><td>28</td><td>0</td><td>0</td></tr>
+<tr><td>Hiroshima</td><td>55</td><td>2</td><td>2</td></tr>
+<tr><td>Yamaguchi</td><td>17</td><td>0</td><td>1</td></tr>
+<tr><td>Tokushima</td><td>10</td><td>0</td><td>3</td></tr>
+<tr><td>Kagawa</td><td>3</td><td>0</td><td>0</td></tr>
+<tr><td>Ehime</td><td>23</td><td>1</td><td>0</td></tr>
+<tr><td>Kochi</td><td>3</td><td>0</td><td>1</td></tr>
+<tr><td>Fukuoka</td><td>50</td><td>1</td><td>0</td></tr>
+<tr><td>Saga</td><td>22</td><td>0</td><td>0</td></tr>
+<tr><td>Nagasaki</td><td>71</td><td>0</td><td>1</td></tr>
+<tr><td>Kumamoto</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Oita</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Miyazaki</td><td>25</td><td>0</td><td>0</td></tr>
+<tr><td>Kagoshima</td><td>16</td><td>0</td><td>0</td></tr>
+<tr><td>Okinawa</td><td>43</td><td>0</td><td>0</td></tr>
+<tr class="sum"><td>Total</td><td>1,732</td><td>15</td><td>19</td></tr>
+</tbody></table></div>
+</details>
+<p class="note">In 41 of the 42 prefectures that sent reports, A(H1)pdm09 was the most common. Wakayama reported just 1 virus, type B. The numbers in the table are counts of viruses tested, not patients. <span class="src">[<a href="#src4">Source 4</a>]</span></p>
+<p>Japan's national research institute writes that among the types reported from June 29 to September 13, 2026, A(H1N1)pdm09 made up 94.5%, A(H3N2) 5.5% and type B (Victoria lineage) 0%. It also writes that about 90% of the A(H1N1)pdm09 viruses examined in August had a change called "G155E." <span class="src">[<a href="#src5">Source 5</a>]</span></p>
+
+<h2 id="s9">9 | What is in the vaccine (vaccine strains)</h2>
+<p>Every year, the government decides which kinds of virus (vaccine strains) go into the flu vaccine, to match the viruses likely to spread that winter. <span class="src">[<a href="#src7">Source 7</a>]</span></p>
+<div class="box">
+<div class="row"><span class="k">A(H1N1) strain</span><span class="v">This year: A/Switzerland/6849/2025</span></div>
+<p class="note">Last winter (2025/26): A/Victoria/4897/2022</p>
+<div class="row"><span class="k">A(H3N2) strain</span><span class="v">This year: A/Michigan/105/2025</span></div>
+<p class="note">Last winter: A/Perth/722/2024</p>
+<div class="row"><span class="k">Type B strain</span><span class="v">This year: B/Tokyo/EIS13-175/2025</span></div>
+<p class="note">Victoria lineage. Last winter: B/Austria/1359417/2021 (Victoria lineage)</p>
+</div>
+<p>Until the 2024/25 season, the vaccine also had a strain of the type B Yamagata lineage. Since the 2025/26 season, there has been no Yamagata strain in it. As section 8 above shows, Yamagata lineage viruses have not been found since the 2020/21 season. <span class="src">[<a href="#src7">Source 7</a>, <a href="#src4">Source 4</a>]</span></p>
+<p>The national research institute writes that the A(H1N1)pdm09 viruses spreading this year with the "G155E" change reacted poorly with serum against last winter's vaccine strain (A/Victoria/4897/2022), at levels 8 to 16 times lower. The A(H1N1) strain in this year's vaccine was changed to a different one from last winter's. <span class="src">[<a href="#src5">Source 5</a>, <a href="#src7">Source 7</a>]</span></p>
+
+<h2 id="s10">10 | How many people got the vaccine</h2>
+<p>Each fiscal year, the government publishes how many people got the flu vaccine through the "routine vaccinations" run by municipalities, and what share of the eligible people that was (the vaccination rate). Routine flu vaccination is for people aged 65 and over, and for people aged 60 to 64 with serious disabilities of the heart, kidneys, lungs or similar. <span class="src">[<a href="#src8">Source 8</a>, <a href="#src9">Source 9</a>]</span></p>
+<div class="big3"><div><span class="k">Vaccination rate in FY2024</span><span class="v">50.4%</span><span class="s">18,302,029 of 36,279,300 eligible people</span></div><div><span class="k">Highest year</span><span class="v">65.6%</span><span class="s">FY2020</span></div><div><span class="k">First year in the table</span><span class="v">28.0%</span><span class="s">FY2001</span></div></div>
+<p>The rate was 28.0% in FY2001 and passed 50% in FY2007. From FY2009 to FY2019 it stayed between 47.9% and 53.0%. In FY2020 it was 65.6%, the highest in the table. It has come down since then, and in FY2024 it was 50.4%. <span class="src">[<a href="#src8">Source 8</a>]</span></p>
+<div class="box"><p class="key"><i style="background:var(--navy)"></i>Routine vaccination rate (people vaccinated ÷ people eligible)</p><div class="row"><span class="k">FY2024<small></small></span><span class="v">50.4%</span><div class="bar"><i style="width:50.4%"></i></div></div><div class="row"><span class="k">FY2023<small></small></span><span class="v">54.3%</span><div class="bar"><i style="width:54.3%"></i></div></div><div class="row"><span class="k">FY2022<small></small></span><span class="v">57.8%</span><div class="bar"><i style="width:57.8%"></i></div></div><div class="row"><span class="k">FY2021<small></small></span><span class="v">55.7%</span><div class="bar"><i style="width:55.7%"></i></div></div><div class="row"><span class="k">FY2020<small></small></span><span class="v">65.6%</span><div class="bar"><i style="width:65.6%"></i></div></div><div class="row"><span class="k">FY2019<small></small></span><span class="v">50.4%</span><div class="bar"><i style="width:50.4%"></i></div></div><div class="row"><span class="k">FY2018<small></small></span><span class="v">47.9%</span><div class="bar"><i style="width:47.9%"></i></div></div><div class="row"><span class="k">FY2017<small></small></span><span class="v">48.2%</span><div class="bar"><i style="width:48.2%"></i></div></div><div class="row"><span class="k">FY2016<small></small></span><span class="v">50.2%</span><div class="bar"><i style="width:50.2%"></i></div></div><div class="row"><span class="k">FY2015<small></small></span><span class="v">50.9%</span><div class="bar"><i style="width:50.9%"></i></div></div>
+<details class="more"><summary>See FY2014 and earlier (tap to open)</summary><div class="row"><span class="k">FY2014<small></small></span><span class="v">50.6%</span><div class="bar"><i style="width:50.6%"></i></div></div><div class="row"><span class="k">FY2013<small></small></span><span class="v">49.7%</span><div class="bar"><i style="width:49.7%"></i></div></div><div class="row"><span class="k">FY2012<small></small></span><span class="v">49.6%</span><div class="bar"><i style="width:49.6%"></i></div></div><div class="row"><span class="k">FY2011<small></small></span><span class="v">51.7%</span><div class="bar"><i style="width:51.7%"></i></div></div><div class="row"><span class="k">FY2010<small></small></span><span class="v">53.0%</span><div class="bar"><i style="width:53.0%"></i></div></div><div class="row"><span class="k">FY2009<small></small></span><span class="v">49.5%</span><div class="bar"><i style="width:49.5%"></i></div></div><div class="row"><span class="k">FY2008<small></small></span><span class="v">55.9%</span><div class="bar"><i style="width:55.9%"></i></div></div><div class="row"><span class="k">FY2007<small></small></span><span class="v">52.8%</span><div class="bar"><i style="width:52.8%"></i></div></div><div class="row"><span class="k">FY2006<small></small></span><span class="v">48.3%</span><div class="bar"><i style="width:48.3%"></i></div></div><div class="row"><span class="k">FY2005<small></small></span><span class="v">48.8%</span><div class="bar"><i style="width:48.8%"></i></div></div><div class="row"><span class="k">FY2004<small></small></span><span class="v">47.6%</span><div class="bar"><i style="width:47.6%"></i></div></div><div class="row"><span class="k">FY2003<small></small></span><span class="v">43.4%</span><div class="bar"><i style="width:43.4%"></i></div></div><div class="row"><span class="k">FY2002<small></small></span><span class="v">35.4%</span><div class="bar"><i style="width:35.4%"></i></div></div><div class="row"><span class="k">FY2001<small></small></span><span class="v">28.0%</span><div class="bar"><i style="width:28.0%"></i></div></div></details>
+<p class="note">The vaccination rate is "people vaccinated" divided by "eligible population" in the government's table. The number of people vaccinated in FY2023 (19,685,944) matched the number in a separate government report (the Report on Regional Public Health Services and Health Promotion Services).</p></div>
+<h3>What we could not find in the government's tables</h3>
+<div class="box">
+<div class="row"><span class="k">Vaccination rates for children and for adults not eligible for routine vaccination</span><span class="v">Not published</span></div>
+<div class="row"><span class="k">Vaccination rates by prefecture</span><span class="v">Not published</span></div>
+<div class="row"><span class="k">This year's vaccination rate (FY2026)</span><span class="v">Not out yet</span></div>
+<p class="note">"Not published" here means it was not in the government documents we checked for this article (Sources 8–10). Flu shots for children are not a routine vaccination, so they are not in the government table above. <span class="src">[<a href="#src8">Source 8</a>, <a href="#src9">Source 9</a>, <a href="#src10">Source 10</a>]</span></p></div>
+
+<h2 id="s11">11 | How well does the vaccine work? What research shows</h2>
+<p>About the flu vaccine, the government writes, "Getting vaccinated does not mean you will never catch the flu." It says the vaccine helps prevent people from getting sick and also helps prevent serious illness. <span class="src">[<a href="#src9">Source 9</a>]</span></p>
+<h3>How to read "effectiveness"</h3>
+<p>Effectiveness shows how much lower the share of people who got sick was among vaccinated people, compared with unvaccinated people. In an example from the government's Q&amp;A, 30 of 100 unvaccinated people got sick (30%), and 24 of 200 vaccinated people got sick (12%). In that case, effectiveness is 60%. It does not mean that "60% of vaccinated people won't catch it." <span class="src">[<a href="#src9">Source 9</a>]</span></p>
+<div class="box"><p class="key">Example from the government's Q&amp;A</p>
+<div class="row"><span class="k">Not vaccinated</span><span class="v">30% got sick</span><div class="bar"><i class="b2" style="width:30%"></i></div></div>
+<div class="row"><span class="k">Vaccinated</span><span class="v">12% got sick</span><div class="bar"><i style="width:12%"></i></div></div>
+<p class="note">12 is 60% less than 30, so effectiveness is 60%. <span class="src">[<a href="#src9">Source 9</a>]</span></p></div>
+<h3>Studies cited in the government's Q&amp;A</h3>
+<div class="box">
+<div class="row"><span class="k">Aged 65 and over (living in care facilities)</span><span class="v">Prevented 34–55% of illness and 82% of deaths</span></div>
+<div class="row"><span class="k">Children under 6 (2015/16 season)</span><span class="v">Effectiveness against illness: 60%</span></div>
+<p class="note">The government's Q&amp;A gives the figures for older people as results of an FY1999 government study (Hitoshi Kamiya) and those for children as results of an FY2016 government study (Yoshio Hirota). <span class="src">[<a href="#src9">Source 9</a>]</span></p></div>
+<h3>Newer government research</h3>
+<p>From the FY2024 report of a government research group (led by Wakaba Fukushima, Osaka Metropolitan University). The numbers are the effectiveness and the statistically calculated "likely range" (95% confidence interval). <span class="src">[<a href="#src11">Source 11</a>]</span></p>
+<div class="box"><div class="row"><span class="k">Children under 6 (2023/24 season, 1 dose)</span><span class="v">71%</span><div class="bar"><i style="width:71%"></i></div><span class="k" style="grid-column:1/-1;font-weight:400;font-size:.9rem">Likely range: 14–90%</span></div><div class="row"><span class="k">Children under 6 (2023/24 season, 2 doses)</span><span class="v">69%</span><div class="bar"><i style="width:69%"></i></div><span class="k" style="grid-column:1/-1;font-weight:400;font-size:.9rem">Likely range: 31–86%</span></div><div class="row"><span class="k">Aged 65 and over (2017/18 season)</span><span class="v">6.6%</span><div class="bar"><i style="width:6.6%"></i></div><span class="k" style="grid-column:1/-1;font-weight:400;font-size:.9rem">Likely range: −8.4% to 19.6%. Not a clear difference</span></div>
+<p class="note">The study on children looked at 513 children under 6 who came to 6 pediatric clinics in Osaka and Fukuoka prefectures (Konishi et al.). The study on people aged 65 and over (Kasamatsu et al.) writes that no clear effect was seen, and that conditions it could not fully examine may have affected the result. <span class="src">[<a href="#src11">Source 11</a>]</span></p></div>
+<p>In a study of children aged 0 to 1 in the 2024/25 season, only 24 children had the flu, and the difference between vaccinated and unvaccinated children was not clear (not statistically significant). <span class="src">[<a href="#src12">Source 12</a>]</span></p>
+<p>Studies differ in who was examined, the year, the virus types and the methods, so their effectiveness numbers cannot be compared directly with each other. <span class="src">[<a href="#src11">Source 11</a>]</span></p>
+
+<h2 id="s12">12 | Compared with COVID-19</h2>
+<p>The flu is not the only respiratory illness that spreads in winter. The government also gives numbers for COVID-19 in the same weekly tables. <span class="src">[<a href="#src1">Source 1</a>]</span></p>
+<h3>The way of counting changed on May 8, 2023</h3>
+<p>On May 8, 2023, COVID-19 became a "Class 5 infectious disease" in Japan. The government wrote at the time that, from May 8, it would track the spread based on the number of new patients reported by a fixed set of medical institutions (sentinel sites). It also said it would cross-check this with blood surveys, wastewater surveys and other studies. <span class="src">[<a href="#src13">Source 13</a>]</span></p>
+<p>The government's weekly table also says, "From May 8, 2023, 'COVID-19' was added to the 'sentinel-reported diseases.'" That is why COVID-19 "patients per site" exists only from May 2023 on. It is counted differently from the daily case numbers announced before that, so the two cannot be compared directly. <span class="src">[<a href="#src3">Source 3</a>, <a href="#src13">Source 13</a>]</span></p>
+<h3>Japan now (November 30 – December 6)</h3>
+<div class="big3"><div><span class="k">COVID-19 (per site)</span><span class="v">1.02 people</span><span class="s">Week before 0.81; 3,801 reported</span></div><div><span class="k">Flu (per site)</span><span class="v">22.63 people</span><span class="s">Week before 15.74; 84,539 reported</span></div><div><span class="k">Of the 47 prefectures</span><span class="v">31</span><span class="s">COVID-19 rose from the week before</span></div></div>
+<p>That week, COVID-19 patients per site came to 1.02 across Japan, up from 0.81 the week before. The flu number for the same week was 22.63, about 22 times the COVID-19 number. In all 47 prefectures, the flu number was at least 5 times the COVID-19 number. <span class="src">[<a href="#src1">Source 1</a>, <a href="#src2">Source 2</a>]</span></p>
+<p class="note">Dividing the number of reported patients by the number per site gives about 3,700 sites for both the flu and COVID-19. The reports come from about the same number of medical institutions.</p>
+<h3>Weekly numbers since September (2026, Japan overall)</h3>
+<p class="legend"><span><i style="background:#9c3f24"></i>Influenza</span><span><i style="background:#1d4f7a"></i>COVID-19</span></p>
+<div class="lc" id="lc2" role="img" aria-label="Patients per site across Japan from Week 36 to Week 49 of 2026. Line graph of flu and COVID-19"></div>
+<script>{const D={"flu": [[36, 3.29], [37, 5.54], [38, 8.48], [39, 7.17], [40, 11.35], [41, 12.81], [42, 9.08], [43, 9.49], [44, 10.26], [45, 11.0], [46, 11.94], [47, 13.51], [48, 15.74], [49, 22.63]], "covid": [[36, 2.08], [37, 2.44], [38, 2.65], [39, 1.25], [40, 1.51], [41, 1.44], [42, 0.89], [43, 0.83], [44, 0.8], [45, 0.76], [46, 0.78], [47, 0.84], [48, 0.81], [49, 1.02]]};const C={"flu": "#9c3f24", "covid": "#1d4f7a"};const el=document.getElementById('lc2');const NS='http://www.w3.org/2000/svg';const draw=()=>{const W=el.clientWidth,H=Math.max(240,Math.min(340,W*0.6)),m={t:12,r:16,b:30,l:34};el.replaceChildren();const s=document.createElementNS(NS,'svg');s.setAttribute('width',W);s.setAttribute('height',H);s.setAttribute('viewBox','0 0 '+W+' '+H);const x=w=>m.l+(w-36)/(49-36)*(W-m.l-m.r),y=v=>H-m.b-v/25*(H-m.t-m.b);const add=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;s.appendChild(e);return e};[0, 5, 10, 15, 20, 25].forEach(v=>{add('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:'#d8cdb8'});add('text',{x:m.l-5,y:y(v)+4,'text-anchor':'end','font-size':13,fill:'#3f4f66'},v)});[36, 40, 44, 48].forEach(w=>add('text',{x:x(w),y:H-8,'text-anchor':'middle','font-size':13,fill:'#3f4f66'},w+' wk'));for(const k in D){const p=D[k];add('polyline',{points:p.map(q=>x(q[0])+','+y(q[1])).join(' '),fill:'none',stroke:C[k],'stroke-width':k==='flu'?4:2.5})}el.appendChild(s)};new ResizeObserver(draw).observe(el);}</script>
+<p class="note">Up: patients per site across Japan. COVID-19 rose to 2.65 in Week 38 (mid-September) and has been around 1 since then. <span class="src">[<a href="#src3">Source 3</a>]</span></p>
+<h3>COVID-19 compared by year</h3>
+<p>Until now, COVID-19 had big rises in summer. The summer-to-fall peaks were 20.50 in 2023 (Week 35), 14.58 in 2024 (Week 30) and 8.73 in 2025 (Week 34). This year it was 2.65 (Week 38), the lowest since 2023. <span class="src">[<a href="#src3">Source 3</a>]</span></p>
+<p class="legend"><span><i style="background:#9c3f24"></i>2026 (this year)</span><span><i style="background:#1d4f7a"></i>2025</span><span><i style="background:#c9a227"></i>2024</span><span><i style="background:#6b8f71"></i>2023</span></p>
+<div class="lc" id="lc3" role="img" aria-label="Line graph of weekly COVID-19 patients per site across Japan, 2023–2026"></div>
+<script>{const D={"2023": [[19, 2.63], [20, 3.56], [21, 3.63], [22, 4.55], [23, 5.11], [24, 5.6], [25, 6.13], [26, 7.24], [27, 9.14], [28, 11.04], [29, 13.91], [30, 15.91], [31, 15.81], [32, 14.16], [33, 17.84], [34, 19.07], [35, 20.5], [36, 20.19], [37, 17.54], [38, 11.01], [39, 8.83], [40, 5.2], [41, 3.76], [42, 3.25], [43, 2.86], [44, 2.44], [45, 2.01], [46, 1.95], [47, 2.33], [48, 2.75], [49, 3.52], [50, 4.15], [51, 4.57], [52, 5.79]], "2024": [[1, 6.96], [2, 8.96], [3, 12.23], [4, 14.93], [5, 16.15], [6, 13.75], [7, 10.1], [8, 7.92], [9, 6.99], [10, 6.53], [11, 6.15], [12, 5.21], [13, 5.1], [14, 4.26], [15, 3.71], [16, 3.64], [17, 3.22], [18, 2.27], [19, 2.76], [20, 3.28], [21, 3.35], [22, 3.52], [23, 3.99], [24, 4.16], [25, 4.61], [26, 5.79], [27, 8.07], [28, 11.18], [29, 13.62], [30, 14.58], [31, 13.29], [32, 10.48], [33, 8.5], [34, 8.8], [35, 7.46], [36, 6.57], [37, 5.28], [38, 4.35], [39, 3.58], [40, 3.07], [41, 2.38], [42, 1.86], [43, 1.69], [44, 1.57], [45, 1.47], [46, 1.9], [47, 1.81], [48, 2.42], [49, 3.07], [50, 3.89], [51, 5.48], [52, 7.01]], "2025": [[1, 5.32], [2, 7.08], [3, 5.62], [4, 6.06], [5, 6.06], [6, 5.82], [7, 5.15], [8, 4.95], [9, 4.42], [10, 4.07], [11, 3.85], [12, 3.23], [13, 2.92], [14, 2.14], [15, 2.1], [16, 1.77], [17, 1.39], [18, 1.1], [19, 0.94], [20, 0.96], [21, 0.84], [22, 0.84], [23, 0.92], [24, 0.9], [25, 1.0], [26, 1.4], [27, 1.97], [28, 2.4], [29, 3.13], [30, 4.12], [31, 5.53], [32, 6.13], [33, 6.3], [34, 8.73], [35, 8.37], [36, 8.12], [37, 8.43], [38, 6.93], [39, 5.87], [40, 4.82], [41, 3.72], [42, 2.57], [43, 2.25], [44, 2.28], [45, 1.95], [46, 1.91], [47, 1.64], [48, 1.44], [49, 1.26], [50, 1.21], [51, 1.24], [52, 1.32]], "2026": [[1, 1.13], [2, 1.58], [3, 1.54], [4, 1.99], [5, 2.49], [6, 2.71], [7, 2.13], [8, 1.83], [9, 1.34], [10, 1.26], [11, 1.18], [12, 1.07], [13, 0.96], [14, 0.77], [15, 0.63], [16, 0.68], [17, 0.68], [18, 0.59], [19, 0.34], [20, 0.37], [21, 0.36], [22, 0.36], [23, 0.42], [24, 0.58], [25, 0.85], [26, 1.08], [27, 1.47], [28, 1.87], [29, 2.12], [30, 1.53], [31, 1.7], [32, 1.79], [33, 1.12], [34, 1.18], [35, 1.47], [36, 2.08], [37, 2.44], [38, 2.65], [39, 1.25], [40, 1.51], [41, 1.44], [42, 0.89], [43, 0.83], [44, 0.8], [45, 0.76], [46, 0.78], [47, 0.84], [48, 0.81], [49, 1.02]]};const C={"2023": "#6b8f71", "2024": "#c9a227", "2025": "#1d4f7a", "2026": "#9c3f24"};const el=document.getElementById('lc3');const NS='http://www.w3.org/2000/svg';const draw=()=>{const W=el.clientWidth,H=Math.max(240,Math.min(340,W*0.6)),m={t:12,r:16,b:30,l:34};el.replaceChildren();const s=document.createElementNS(NS,'svg');s.setAttribute('width',W);s.setAttribute('height',H);s.setAttribute('viewBox','0 0 '+W+' '+H);const x=w=>m.l+(w-1)/(52-1)*(W-m.l-m.r),y=v=>H-m.b-v/25*(H-m.t-m.b);const add=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;s.appendChild(e);return e};[0, 5, 10, 15, 20, 25].forEach(v=>{add('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:'#d8cdb8'});add('text',{x:m.l-5,y:y(v)+4,'text-anchor':'end','font-size':13,fill:'#3f4f66'},v)});[1, 10, 20, 30, 40, 52].forEach(w=>add('text',{x:x(w),y:H-8,'text-anchor':'middle','font-size':13,fill:'#3f4f66'},w+' wk'));for(const k in D){const p=D[k];add('polyline',{points:p.map(q=>x(q[0])+','+y(q[1])).join(' '),fill:'none',stroke:C[k],'stroke-width':k==='2026'?4:2.5})}el.appendChild(s)};new ResizeObserver(draw).observe(el);}</script>
+<p class="note">Across: week (Week 1 = early January, Week 52 = late December). 2023 starts at Week 19 (May). <span class="src">[<a href="#src3">Source 3</a>]</span></p>
+<div class="box"><p class="key">COVID-19 across Japan in the same Week 49 (early December)</p>
+<div class="row"><span class="k">2023</span><span class="v">3.52 people</span><div class="bar"><i style="width:88.0%"></i></div></div>
+<div class="row"><span class="k">2024</span><span class="v">3.07 people</span><div class="bar"><i style="width:76.8%"></i></div></div>
+<div class="row"><span class="k">2025</span><span class="v">1.26 people</span><div class="bar"><i style="width:31.5%"></i></div></div>
+<div class="row"><span class="k">2026</span><span class="v">1.02 people</span><div class="bar"><i class="b2" style="width:25.5%"></i></div></div>
+<p class="note">This year's Week 49 number is lower than in the same week of 2023–2025. <span class="src">[<a href="#src3">Source 3</a>]</span></p></div>
+<h3>By prefecture</h3>
+<p>Hokkaido has the most COVID-19 patients per site at 4.56, followed by Aomori at 4.02 and Iwate at 2.21. Shimane has the fewest, at 0.25. <span class="src">[<a href="#src1">Source 1</a>]</span></p>
+<div class="box"><p class="key"><i style="background:var(--brick)"></i>Flu <i style="background:var(--navy)"></i>COVID-19 (same scale)</p>
+<div class="row"><span class="k">Hokkaido</span><span class="v">COVID 4.56 / Flu 31.22</span><div class="bar"><i class="b2" style="width:60.0%"></i></div><div class="bar"><i style="width:8.8%"></i></div></div><div class="row"><span class="k">Aomori</span><span class="v">COVID 4.02 / Flu 20.57</span><div class="bar"><i class="b2" style="width:39.6%"></i></div><div class="bar"><i style="width:7.7%"></i></div></div><div class="row"><span class="k">Iwate</span><span class="v">COVID 2.21 / Flu 25.29</span><div class="bar"><i class="b2" style="width:48.6%"></i></div><div class="bar"><i style="width:4.2%"></i></div></div><div class="row"><span class="k">Saitama</span><span class="v">COVID 1.69 / Flu 37.59</span><div class="bar"><i class="b2" style="width:72.3%"></i></div><div class="bar"><i style="width:3.2%"></i></div></div><div class="row"><span class="k">Yamanashi</span><span class="v">COVID 1.58 / Flu 34.09</span><div class="bar"><i class="b2" style="width:65.6%"></i></div><div class="bar"><i style="width:3.0%"></i></div></div>
+<p class="note">The 5 prefectures with the most COVID-19. Both bars use the same scale (full width = 52 patients). <span class="src">[<a href="#src1">Source 1</a>]</span></p></div>
+<details class="more"><summary>See COVID-19 numbers for all 47 prefectures (tap to open)</summary>
+<div class="scroll"><table class="tt"><thead><tr><th>Prefecture</th><th>COVID-19</th><th>Week before</th><th>Flu</th></tr></thead><tbody><tr><td>Hokkaido</td><td>4.56</td><td>3.89</td><td>31.22</td></tr><tr><td>Aomori</td><td>4.02</td><td>3.02</td><td>20.57</td></tr><tr><td>Iwate</td><td>2.21</td><td>1.24</td><td>25.29</td></tr><tr><td>Saitama</td><td>1.69</td><td>1.30</td><td>37.59</td></tr><tr><td>Yamanashi</td><td>1.58</td><td>0.58</td><td>34.09</td></tr><tr><td>Niigata</td><td>1.45</td><td>1.04</td><td>27.85</td></tr><tr><td>Fukushima</td><td>1.29</td><td>0.98</td><td>31.46</td></tr><tr><td>Miyagi</td><td>1.24</td><td>1.05</td><td>31.91</td></tr><tr><td>Nagano</td><td>1.24</td><td>1.12</td><td>50.98</td></tr><tr><td>Kanagawa</td><td>1.19</td><td>0.80</td><td>17.80</td></tr><tr><td>Yamagata</td><td>1.18</td><td>0.59</td><td>26.08</td></tr><tr><td>Tochigi</td><td>1.09</td><td>1.00</td><td>28.00</td></tr><tr><td>Gifu</td><td>1.02</td><td>0.56</td><td>24.98</td></tr><tr><td>Ibaraki</td><td>0.97</td><td>0.87</td><td>26.57</td></tr><tr><td>Chiba</td><td>0.88</td><td>0.73</td><td>20.34</td></tr><tr><td>Tokyo</td><td>0.83</td><td>0.62</td><td>15.37</td></tr><tr><td>Gunma</td><td>0.82</td><td>0.56</td><td>30.00</td></tr><tr><td>Toyama</td><td>0.77</td><td>0.94</td><td>21.10</td></tr><tr><td>Nara</td><td>0.76</td><td>0.71</td><td>23.57</td></tr><tr><td>Kyoto</td><td>0.74</td><td>0.83</td><td>23.30</td></tr><tr><td>Osaka</td><td>0.73</td><td>0.41</td><td>15.24</td></tr><tr><td>Shizuoka</td><td>0.72</td><td>0.62</td><td>19.07</td></tr><tr><td>Aichi</td><td>0.69</td><td>0.65</td><td>23.61</td></tr><tr><td>Okayama</td><td>0.66</td><td>0.74</td><td>27.06</td></tr><tr><td>Akita</td><td>0.64</td><td>0.56</td><td>17.96</td></tr><tr><td>Ehime</td><td>0.63</td><td>0.63</td><td>15.61</td></tr><tr><td>Miyazaki</td><td>0.63</td><td>0.11</td><td>26.67</td></tr><tr><td>Hiroshima</td><td>0.60</td><td>0.35</td><td>26.73</td></tr><tr><td>Hyogo</td><td>0.59</td><td>0.51</td><td>19.17</td></tr><tr><td>Kochi</td><td>0.59</td><td>0.23</td><td>14.85</td></tr><tr><td>Shiga</td><td>0.56</td><td>0.59</td><td>22.13</td></tr><tr><td>Nagasaki</td><td>0.53</td><td>0.16</td><td>25.51</td></tr><tr><td>Okinawa</td><td>0.52</td><td>0.41</td><td>13.18</td></tr><tr><td>Kumamoto</td><td>0.46</td><td>0.24</td><td>21.68</td></tr><tr><td>Wakayama</td><td>0.39</td><td>0.43</td><td>15.68</td></tr><tr><td>Tokushima</td><td>0.39</td><td>0.48</td><td>15.45</td></tr><tr><td>Ishikawa</td><td>0.34</td><td>0.68</td><td>28.17</td></tr><tr><td>Mie</td><td>0.34</td><td>0.37</td><td>20.60</td></tr><tr><td>Fukui</td><td>0.33</td><td>0.44</td><td>18.85</td></tr><tr><td>Yamaguchi</td><td>0.33</td><td>0.46</td><td>30.64</td></tr><tr><td>Kagoshima</td><td>0.33</td><td>0.37</td><td>21.25</td></tr><tr><td>Tottori</td><td>0.31</td><td>0.52</td><td>16.69</td></tr><tr><td>Fukuoka</td><td>0.31</td><td>0.34</td><td>24.39</td></tr><tr><td>Oita</td><td>0.31</td><td>0.16</td><td>23.81</td></tr><tr><td>Saga</td><td>0.29</td><td>0.25</td><td>27.04</td></tr><tr><td>Kagawa</td><td>0.26</td><td>0.35</td><td>11.30</td></tr><tr><td>Shimane</td><td>0.25</td><td>0.30</td><td>16.25</td></tr></tbody></table></div>
+<p class="note">Patients per site. Week of November 30 – December 6. Highest first. <span class="src">[<a href="#src1">Source 1</a>, <a href="#src2">Source 2</a>]</span></p></details>
+<p>These are the numbers of patients reported by a fixed set of medical institutions. That is as far as the government's figures can take us. This table cannot tell us how many people were never reported. <span class="src">[<a href="#src13">Source 13</a>]</span></p>
+
+<h2 id="s13">13 | Do vaccination rates differ by money or place?</h2>
+<p>Some people think that "families with less income may often not get their children vaccinated," or that "vaccination rates may be lower in the countryside." We looked at how far government statistics and research done in Japan can confirm this.</p>
+<h3>What government statistics have and don't have</h3>
+<div class="box">
+<div class="row"><span class="k">Older people who got routine vaccinations (by municipality)</span><span class="v">Published</span></div>
+<div class="row"><span class="k">Routine vaccination rate for older people (by municipality and prefecture)</span><span class="v">Not published</span></div>
+<div class="row"><span class="k">Vaccination rate for children (Japan, prefectures, municipalities)</span><span class="v">Not published</span></div>
+<div class="row"><span class="k">Vaccination rate by household income</span><span class="v">Not published</span></div>
+<div class="row"><span class="k">Number of municipalities that help pay for children's shots</span><span class="v">Not published</span></div>
+<p class="note">"Not published" here means it was not in the government documents we checked for this article (Sources 8–10 and 14). The government's table does not list the number of eligible people aged 65 and over for each municipality (it only lists the number of eligible people aged 60 to 64). Flu shots for children are not a routine vaccination, so they are not in the government's table. <span class="src">[<a href="#src8">Source 8</a>, <a href="#src14">Source 14</a>]</span></p></div>
+<h3>Children and household income: studies in Japan</h3>
+<p>Studies in Japan on children's flu shots and household income do not agree with each other.</p>
+<div class="box">
+<div class="row"><span class="k">555 parents across Japan (2013, online survey)</span><span class="v">Higher income, more shots</span></div>
+<p class="note">The study writes that vaccination of the youngest child was linked to household income. It also writes that support for lower-income families might raise the vaccination rate. The parents were not chosen at random. <span class="src">[<a href="#src18">Source 18</a>]</span></p>
+<div class="row"><span class="k">1,282 children aged 1 year 6 months in Kanazawa (2017–2018)</span><span class="v">No link with income</span></div>
+<p class="note">49.3% had a flu shot. Low household income and relative poverty showed no link with flu vaccination. In the same study, fewer children in low-income families got the rotavirus vaccine, which families paid for themselves. <span class="src">[<a href="#src19">Source 19</a>]</span></p>
+<div class="row"><span class="k">10,524 elementary school children in Matsumoto (2014/15 season)</span><span class="v">Lower with more siblings</span></div>
+<p class="note">48.1% were vaccinated. The rate was 51.2% for children with 1 sibling, 42.7% for those with 3 and 30.6% for those with 4 or more. This survey did not ask about income. It puts the cost of one shot at about ¥3,000 and writes that helping larger families with the cost might raise the vaccination rate. <span class="src">[<a href="#src20">Source 20</a>]</span></p></div>
+<div class="box"><p class="key">Matsumoto elementary school children: vaccination rate by number of siblings</p>
+<div class="row"><span class="k">1 sibling</span><span class="v">51.2%</span><div class="bar"><i class="" style="width:56.0%"></i></div></div><div class="row"><span class="k">2 people</span><span class="v">51.4%</span><div class="bar"><i class="" style="width:57.0%"></i></div></div><div class="row"><span class="k">3 people</span><span class="v">42.7%</span><div class="bar"><i class="b2" style="width:13.5%"></i></div></div><div class="row"><span class="k">4 or more</span><span class="v">30.6%</span><div class="bar"><i class="b2" style="width:0.0%"></i></div></div>
+<p class="note">The bars stretch out only the part above 40%. 30.6% is below 40%, so it has no bar. <span class="src">[<a href="#src20">Source 20</a>]</span></p></div>
+<h3>Town size and vaccination rates for older people</h3>
+<p>For routine vaccination of older people, we calculated the rate for each municipality by dividing the "number of people aged 65 and over who were vaccinated" in the government's table (FY2024) by the number of people aged 65 and over in the Basic Resident Register (January 1, 2025). Grouped by population, the smaller the town, the higher the vaccination rate. It was 54.2% where the population is under 10,000, and 49.8% where it is 500,000 or more. <span class="src">[<a href="#src14">Source 14</a>, <a href="#src16">Source 16</a>]</span></p>
+<div class="box"><p class="key">Routine vaccination rate, aged 65 and over (FY2024, by town population)</p><div class="row"><span class="k">500,000 or more <small>(34 municipalities)</small></span><span class="v">49.8%</span><div class="bar"><i class="" style="width:49.0%"></i></div></div><div class="row"><span class="k">100,000–500,000 <small>(241 municipalities)</small></span><span class="v">51.3%</span><div class="bar"><i class="" style="width:56.5%"></i></div></div><div class="row"><span class="k">30,000–100,000 <small>(473 municipalities)</small></span><span class="v">52.0%</span><div class="bar"><i class="" style="width:60.0%"></i></div></div><div class="row"><span class="k">10,000–30,000 <small>(446 municipalities)</small></span><span class="v">52.7%</span><div class="bar"><i class="" style="width:63.5%"></i></div></div><div class="row"><span class="k">Under 10,000 <small>(536 municipalities)</small></span><span class="v">54.2%</span><div class="bar"><i class="" style="width:71.0%"></i></div></div>
+<p class="note">For each group, this is "total people vaccinated ÷ total people aged 65 and over." The bars show the part above 40%. We left out 6 municipalities that reported 0 people vaccinated and 1 regional union of municipalities. For 2 towns or villages, the calculation came out above 100% (we used the population as of January 1, 2025). Japan overall is 50.4%. <span class="src">[<a href="#src14">Source 14</a>, <a href="#src16">Source 16</a>]</span></p></div>
+<p>In this data, we did not see a pattern of "lower vaccination rates for older people in the countryside." But these are routine vaccinations for people aged 65 and over, and children's shots are not included.</p>
+<h3>Prefecture income and vaccination rates for older people</h3>
+<p>For each prefecture, we lined up the vaccination rate for people aged 65 and over (FY2024) and prefectural income per person (FY2022). The highest vaccination rate was 58.3% in Tottori, and the lowest was 44.4% in Okinawa. <span class="src">[<a href="#src14">Source 14</a>, <a href="#src15">Source 15</a>, <a href="#src17">Source 17</a>]</span></p>
+<div class="big3"><div><span class="k">Average, 10 lowest-income prefectures</span><span class="v">52.2%</span><span class="s">Vaccination rate (simple average)</span></div><div><span class="k">Average, 10 highest-income prefectures</span><span class="v">53.0%</span><span class="s">Vaccination rate (simple average)</span></div><div><span class="k">Correlation</span><span class="v">−0.18</span><span class="s">0.08 without Tokyo</span></div></div>
+<p>The correlation coefficient shows how closely two numbers move together, from −1 to 1. The closer to 0, the weaker the link. By prefecture, we saw no clear link between income and vaccination rates for older people.</p>
+<div class="box"><p class="key">Highest 5 and lowest 5 prefectures for vaccination, aged 65 and over (FY2024)</p>
+<div class="row"><span class="k">Tottori <small>(income ¥2.49 million)</small></span><span class="v">58.3%</span><div class="bar"><i class="" style="width:91.5%"></i></div></div><div class="row"><span class="k">Ishikawa <small>(income ¥2.98 million)</small></span><span class="v">57.9%</span><div class="bar"><i class="" style="width:89.5%"></i></div></div><div class="row"><span class="k">Toyama <small>(income ¥3.35 million)</small></span><span class="v">57.2%</span><div class="bar"><i class="" style="width:86.0%"></i></div></div><div class="row"><span class="k">Gunma <small>(income ¥3.47 million)</small></span><span class="v">56.8%</span><div class="bar"><i class="" style="width:84.0%"></i></div></div><div class="row"><span class="k">Iwate <small>(income ¥2.71 million)</small></span><span class="v">56.3%</span><div class="bar"><i class="" style="width:81.5%"></i></div></div>
+<div class="row"><span class="k">Tokushima <small>(income ¥3.17 million)</small></span><span class="v">47.2%</span><div class="bar"><i class="b2" style="width:36.0%"></i></div></div><div class="row"><span class="k">Saitama <small>(income ¥3.14 million)</small></span><span class="v">46.7%</span><div class="bar"><i class="b2" style="width:33.5%"></i></div></div><div class="row"><span class="k">Tokyo <small>(income ¥6.04 million)</small></span><span class="v">45.9%</span><div class="bar"><i class="b2" style="width:29.5%"></i></div></div><div class="row"><span class="k">Kanagawa <small>(income ¥3.18 million)</small></span><span class="v">44.5%</span><div class="bar"><i class="b2" style="width:22.5%"></i></div></div><div class="row"><span class="k">Okinawa <small>(income ¥2.25 million)</small></span><span class="v">44.4%</span><div class="bar"><i class="b2" style="width:22.0%"></i></div></div>
+<p class="note">We calculated the vaccination rate by dividing the number of people aged 65 and over vaccinated, from the government's table, by the population aged 65 and over in the Population Estimates (October 1, 2024). <span class="src">[<a href="#src14">Source 14</a>, <a href="#src15">Source 15</a>, <a href="#src17">Source 17</a>]</span></p></div>
+<details class="more"><summary>See vaccination rates and income for all 47 prefectures (tap to open)</summary>
+<div class="scroll"><table class="tt"><thead><tr><th>Prefecture</th><th>Vaccination rate</th><th>Income (¥ million)</th></tr></thead><tbody><tr><td>Tottori</td><td>58.3%</td><td>2.49</td></tr><tr><td>Ishikawa</td><td>57.9%</td><td>2.98</td></tr><tr><td>Toyama</td><td>57.2%</td><td>3.35</td></tr><tr><td>Gunma</td><td>56.8%</td><td>3.47</td></tr><tr><td>Iwate</td><td>56.3%</td><td>2.71</td></tr><tr><td>Fukushima</td><td>55.8%</td><td>2.90</td></tr><tr><td>Yamanashi</td><td>55.2%</td><td>3.36</td></tr><tr><td>Yamaguchi</td><td>55.2%</td><td>3.07</td></tr><tr><td>Aomori</td><td>54.5%</td><td>2.70</td></tr><tr><td>Shimane</td><td>54.4%</td><td>3.03</td></tr><tr><td>Niigata</td><td>54.3%</td><td>2.93</td></tr><tr><td>Ehime</td><td>53.9%</td><td>2.76</td></tr><tr><td>Oita</td><td>53.8%</td><td>2.87</td></tr><tr><td>Nagasaki</td><td>53.5%</td><td>2.57</td></tr><tr><td>Shiga</td><td>53.2%</td><td>3.29</td></tr><tr><td>Hiroshima</td><td>53.2%</td><td>3.27</td></tr><tr><td>Tochigi</td><td>53.0%</td><td>3.44</td></tr><tr><td>Kagawa</td><td>53.0%</td><td>3.00</td></tr><tr><td>Ibaraki</td><td>52.9%</td><td>3.48</td></tr><tr><td>Aichi</td><td>52.7%</td><td>3.82</td></tr><tr><td>Kagoshima</td><td>52.7%</td><td>2.72</td></tr><tr><td>Yamagata</td><td>52.1%</td><td>2.99</td></tr><tr><td>Wakayama</td><td>52.1%</td><td>3.38</td></tr><tr><td>Okayama</td><td>52.1%</td><td>2.55</td></tr><tr><td>Chiba</td><td>52.0%</td><td>3.16</td></tr><tr><td>Mie</td><td>51.8%</td><td>3.23</td></tr><tr><td>Saga</td><td>51.7%</td><td>3.10</td></tr><tr><td>Nagano</td><td>51.6%</td><td>3.11</td></tr><tr><td>Fukuoka</td><td>51.5%</td><td>2.81</td></tr><tr><td>Kumamoto</td><td>51.2%</td><td>2.86</td></tr><tr><td>Shizuoka</td><td>51.1%</td><td>3.48</td></tr><tr><td>Akita</td><td>50.9%</td><td>2.77</td></tr><tr><td>Gifu</td><td>50.7%</td><td>3.19</td></tr><tr><td>Kochi</td><td>50.5%</td><td>2.70</td></tr><tr><td>Miyazaki</td><td>50.4%</td><td>2.45</td></tr><tr><td>Miyagi</td><td>50.1%</td><td>2.87</td></tr><tr><td>Fukui</td><td>50.1%</td><td>3.10</td></tr><tr><td>Nara</td><td>48.9%</td><td>2.76</td></tr><tr><td>Osaka</td><td>48.8%</td><td>3.26</td></tr><tr><td>Hyogo</td><td>48.8%</td><td>3.15</td></tr><tr><td>Hokkaido</td><td>48.7%</td><td>2.89</td></tr><tr><td>Kyoto</td><td>48.5%</td><td>3.13</td></tr><tr><td>Tokushima</td><td>47.2%</td><td>3.17</td></tr><tr><td>Saitama</td><td>46.7%</td><td>3.14</td></tr><tr><td>Tokyo</td><td>45.9%</td><td>6.04</td></tr><tr><td>Kanagawa</td><td>44.5%</td><td>3.18</td></tr><tr><td>Okinawa</td><td>44.4%</td><td>2.25</td></tr></tbody></table></div>
+<p class="note">Vaccination rate: routine vaccination, aged 65 and over (FY2024). Income: prefectural income per person (FY2022). <span class="src">[<a href="#src14">Source 14</a>, <a href="#src15">Source 15</a>, <a href="#src17">Source 17</a>]</span></p></details>
+<p>What this shows is averages for each area. Area averages cannot tell us how each family's income relates to vaccination. For children, there are no nationwide numbers, so government statistics cannot confirm whether rates differ by income or region.</p>
+
+<h2 id="s14">14 | Summary: what we know and what we don't know yet</h2>
+<div class="matome">
+<p class="mlead">Here we sum up what the government statistics and research in the sections above told us, and <u>what is still unknown</u>.</p>
+<h3>What we know</h3>
+<ol class="mlist">
+<li><b>The current outbreak:</b> In the first week of December, patients per site across Japan came to <u>22.63</u>, a sharp rise from the week before. The number went up in <u>45 of the 47 prefectures</u>. <span class="src">[<a href="#s2">Section 2</a>, <a href="#src1">Source 1</a>]</span></li>
+<li><b>The type going around:</b> <u>98% of the viruses tested were A(H1)pdm09</u>. That is different from the types that were common last winter. <span class="src">[<a href="#s8">Section 8</a>, <a href="#src4">Source 4</a>]</span></li>
+<li><b>How many people got the vaccine:</b> The routine vaccination rate for older people was <u>50.4%</u> in FY2024. The government does not publish a rate for children. <span class="src">[<a href="#s10">Section 10</a>, <a href="#src8">Source 8</a>]</span></li>
+<li><b>COVID-19:</b> In the same week, COVID-19 was at 1.02 patients per site, <u>about 1/22 of the flu number</u>. <span class="src">[<a href="#s12">Section 12</a>, <a href="#src1">Source 1</a>]</span></li>
+<li><b>Income and place:</b> The vaccination rate for older people was <u>higher in towns with fewer people</u>. There was <u>no clear link</u> with prefecture income. <span class="src">[<a href="#s13">Section 13</a>, <a href="#src14">Source 14</a>]</span></li>
+</ol>
+<h3>What we don't know yet</h3>
+<ol class="mlist q">
+<li><b>Why the flu came early this year:</b> The national research institute points to two things: this type hardly spread last winter, so <u>some people did not have enough immunity</u>, and <u>viruses with changed properties appeared</u>. Both are "possibilities," and <u>nothing is settled</u>. <span class="src">[<a href="#src5">Source 5</a>]</span></li>
+<li><b>Each patient's type:</b> The type counts are <u>counts of viruses that were tested</u>, not the types of every patient. The counts for each prefecture are also small, so we do not give shares by prefecture. <span class="src">[<a href="#src4">Source 4</a>]</span></li>
+<li><b>Children's vaccination rate:</b> The government <u>does not publish a rate for children, either nationwide or by prefecture</u>. So <u>government statistics cannot confirm</u> whether children's vaccination differs by income or place. <span class="src">[<a href="#src8">Source 8</a>, <a href="#src14">Source 14</a>]</span></li>
+<li><b>Household income and children's shots:</b> Among studies in Japan, <u>some found a link with income and some did not</u>. The government does not publish vaccination rates by household income. <span class="src">[<a href="#src18">Source 18</a>, <a href="#src19">Source 19</a>, <a href="#src20">Source 20</a>]</span></li>
+<li><b>The vaccine and the size of outbreaks:</b> This article did not examine how years when the vaccination rate rose or fell relate to the size of the outbreak that winter. <u>Just lining up the two numbers cannot tell us that the vaccine made outbreaks bigger or smaller</u>.</li>
+<li><b>COVID-19 patients who are not reported:</b> The COVID-19 numbers are patients reported by a fixed set of medical institutions. <u>The government's tables cannot tell us how many people were not reported</u>. <span class="src">[<a href="#src13">Source 13</a>]</span></li>
+<li><b>More people going without masks, and the number of people who get sick:</b> The government said that <u>from March 13, 2023, wearing a mask is basically up to each person</u>. In the 2020/21 season, when COVID-19 was spreading, <u>about 14,000 people went to a doctor with the flu (about 7.29 million the season before)</u>. The national research institute writes that the spread of COVID-19 "may" have had an effect, but it does not say how well each measure, such as masks, worked. In an Osaka University survey of the same 291 people, the share who often wore a mask fell from 67% in April 2023 to 59% in June. However, <u>we found no nationwide government statistics on mask wearing</u>. <u>We also found no government document confirming that more people caught the flu because more people stopped wearing masks</u>. <span class="src">[<a href="#src21">Source 21</a>, <a href="#src22">Source 22</a>, <a href="#src23">Source 23</a>]</span></li>
+<li><b>Numbers can change later:</b> The patient counts are preliminary, and the government's page says they "may be corrected later in the weekly or annual reports." <u>The numbers in this article may be corrected later</u>. <span class="src">[<a href="#src1">Source 1</a>]</span></li>
+</ol>
+</div>
+
+<h2 id="sources">Source</h2>
+<p class="note">All "Checked" times are Japan time.</p>
+<ol class="srclist">
+<li id="src1"><b><a href="https://id-info.jihs.go.jp/surveillance/idwr/provisional/2026/49/index.html">IDWR Preliminary Data, Week 49 of 2026</a></b><dl><dt>Published by</dt><dd>Japan Institute for Health Security (JIHS), infectious disease information site</dd><dt>Published / updated</dt><dd>December 15, 2026 (tables made on December 9, 2026)</dd><dt>Part used</dt><dd>Influenza and COVID-19 in the table of sentinel-reported diseases (weekly reports), number of reports, reports per sentinel site, by prefecture (CSV). Notes on the page (that the figures are preliminary, and the next update date)</dd><dt>Checked</dt><dd>December 20, 2026, 12:43–12:47</dd></dl></li>
+<li id="src2"><b><a href="https://id-info.jihs.go.jp/surveillance/idwr/provisional/2026/45/index.html">IDWR Preliminary Data, Weeks 45–48 of 2026</a></b><dl><dt>Published by</dt><dd>Japan Institute for Health Security (JIHS), infectious disease information site</dd><dt>Published / updated</dt><dd>Dates each week's tables were made: November 11, November 18, November 25 and December 2, 2026</dd><dt>Part used</dt><dd>Influenza and COVID-19 for Japan overall and the 47 prefectures in each week's table of sentinel-reported diseases by prefecture (CSV). The pages for Weeks 46–48 are at the same address with "45" changed to "46," "47" and "48"</dd><dt>Checked</dt><dd>December 20, 2026, 12:43</dd></dl></li>
+<li id="src3"><b><a href="https://id-info.jihs.go.jp/surveillance/idwr/provisional/2026/49/index.html">Reports per Sentinel Site by Disease: Comparison with the Past 10 Years (Week 49)</a></b><dl><dt>Published by</dt><dd>Japan Institute for Health Security (JIHS), infectious disease information site</dd><dt>Published / updated</dt><dd>December 15, 2026 (tables made on December 9, 2026)</dd><dt>Part used</dt><dd>Influenza in Weeks 36 and 49 of 2016–2026, COVID-19 in each week of 2023–2026, and Note 8 (COVID-19 added from May 8, 2023)</dd><dt>Checked</dt><dd>December 20, 2026, 12:43</dd></dl></li>
+<li id="src4"><b><a href="https://id-info.jihs.go.jp/surveillance/iasr/data/reported-number-of-influenza-virus-isolation-and-detections/index.html">Influenza Virus Isolation and Detection: Preliminary Report</a></b><dl><dt>Published by</dt><dd>Japan Institute for Health Security (JIHS), Infectious Agents Surveillance Report (IASR)</dd><dt>Published / updated</dt><dd>Table made on December 18, 2026 (an automatically generated preliminary table)</dd><dt>Part used</dt><dd>Virus detections by season (2016/17–2026/27), and influenza virus isolation and detection reports by prefecture (2026/2027), for Japan overall and the 47 prefectures</dd><dt>Checked</dt><dd>December 20, 2026, 13:04–13:05</dd></dl></li>
+<li id="src5"><b><a href="https://id-info.jihs.go.jp/surveillance/iasr/pathogens/vol47/561/561p01.html">The Start of the Influenza Season in Summer 2026 and Influenza Viruses</a></b><dl><dt>Published by</dt><dd>National Institute of Infectious Diseases, Japan Institute for Health Security (IASR Vol. 47, November 2026)</dd><dt>Published / updated</dt><dd>Early web release, October 16, 2026</dd><dt>Part used</dt><dd>Shares of types in Weeks 27–37, the G155E mutation, and possible reasons the season started early</dd><dt>Checked</dt><dd>December 20, 2026, 13:05</dd></dl></li>
+<li id="src6"><b><a href="https://id-info.jihs.go.jp/surveillance/idwr/diseases/influenza/school/flulike.html">Reports of Influenza-like Illness Outbreaks (school absences)</a></b><dl><dt>Published by</dt><dd>Infectious Disease Control Division, Department of Infectious Disease Prevention and Control, Public Health Bureau, MHLW (posted on the JIHS website)</dd><dt>Published / updated</dt><dd>2026/27 season Report 14 (made December 11, 2026) and Report 15 (made December 18, 2026), and 2025/26 season Report 15</dd><dt>Part used</dt><dd>The "total" rows of the tables (number of facilities, school closures, schools with grade or class closures, patients)</dd><dt>Checked</dt><dd>December 20, 2026, 20:14–20:16</dd></dl></li>
+<li id="src7"><b><a href="https://id-info.jihs.go.jp/immunization/vaccines/influenza/vaccine-strain/index.html">Influenza Vaccine Strains</a></b><dl><dt>Published by</dt><dd>Japan Institute for Health Security (JIHS), infectious disease information site</dd><dt>Published / updated</dt><dd>June 2, 2026</dd><dt>Part used</dt><dd>Vaccine strains for the 2026/27, 2025/26 and 2024/25 seasons</dd><dt>Checked</dt><dd>December 20, 2026, 20:13</dd></dl></li>
+
+<li id="src8"><b><a href="https://www.mhlw.go.jp/topics/bcg/other/5.html">Number of People Who Received Routine Vaccinations</a></b><dl><dt>Published by</dt><dd>Ministry of Health, Labour and Welfare (MHLW)</dd><dt>Published / updated</dt><dd>No update date on the page (the table runs to FY2024)</dd><dt>Part used</dt><dd>Eligible population, people vaccinated and vaccination rate in the influenza column (FY2001–FY2024), and Note 6 (who is eligible)</dd><dt>Checked</dt><dd>December 20, 2026, 21:20</dd></dl></li>
+<li id="src9"><b><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/vaccine/influenza/index.html">Influenza Vaccine (Seasonal) (Q&amp;A, December 19, 2025 edition)</a></b><dl><dt>Published by</dt><dd>Ministry of Health, Labour and Welfare (MHLW)</dd><dt>Published / updated</dt><dd>Q&amp;A is the December 19, 2025 edition</dd><dt>Part used</dt><dd>Who is eligible for routine vaccination, what the vaccine does, the meaning and an example of effectiveness, and studies on older people and children under 6</dd><dt>Checked</dt><dd>December 20, 2026, 21:16</dd></dl></li>
+<li id="src10"><b><a href="https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/23/dl/R05houdou.pdf">Summary of the FY2023 Report on Regional Public Health Services and Health Promotion Services</a></b><dl><dt>Published by</dt><dd>Ministry of Health, Labour and Welfare (MHLW)</dd><dt>Published / updated</dt><dd>March 25, 2025</dd><dt>Part used</dt><dd>Number of people who received routine influenza vaccinations (19,685,944)</dd><dt>Checked</dt><dd>December 20, 2026, 21:19</dd></dl></li>
+<li id="src11"><b><a href="https://mhlw-grants.niph.go.jp/system/files/report_pdf/202418035A-sokatsu2.pdf">Research on Epidemiological Evaluation of Vaccine Effectiveness and Safety and on Improving Vaccination Policy (overall research report)</a></b><dl><dt>Published by</dt><dd>MHLW research grant program (policy research on emerging and re-emerging infectious diseases and immunization); principal investigator Wakaba Fukushima (Osaka Metropolitan University)</dd><dt>Published / updated</dt><dd>FY2024 report</dd><dt>Part used</dt><dd>Effectiveness in children under 6 (2023/24 season, Konishi et al.) and in people aged 65 and over (2017/18 season, Kasamatsu et al.)</dd><dt>Checked</dt><dd>December 20, 2026, 21:17</dd></dl></li>
+<li id="src12"><b><a href="https://mhlw-grants.niph.go.jp/system/files/report_pdf/202518030A-buntan10.pdf">Epidemiological Study on Preventing Acute Febrile Respiratory Illness in Children Aged 0–1 (partial research report)</a></b><dl><dt>Published by</dt><dd>MHLW research program (policy research on emerging and re-emerging infectious diseases and immunization); Satoko Ohfuji (Osaka Metropolitan University) et al.</dd><dt>Published / updated</dt><dd>FY2025 report</dd><dt>Part used</dt><dd>Results for the 2024/25 season (Table 3)</dd><dt>Checked</dt><dd>December 20, 2026, 21:16</dd></dl></li>
+
+<li id="src13"><b><a href="https://www.mhlw.go.jp/content/001091810.pdf">On Moving COVID-19 from "Novel Influenza and Other Infectious Diseases" to a Class 5 Infectious Disease</a></b><dl><dt>Published by</dt><dd>Ministry of Health, Labour and Welfare (MHLW)</dd><dt>Published / updated</dt><dd>April 27, 2023</dd><dt>Part used</dt><dd>That COVID-19 moves to Class 5 on May 8, and that tracking is based on new patients reported by sentinel medical institutions, cross-checked with blood antibody surveys, wastewater surveillance research and other studies</dd><dt>Checked</dt><dd>December 20, 2026, 21:45</dd></dl></li>
+
+<li id="src14"><b><a href="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040423516&amp;fileKind=1">FY2024 Report on Regional Public Health Services and Health Promotion Services (regional public health), Municipalities, Tables 71 and 72</a></b><dl><dt>Published by</dt><dd>Ministry of Health, Labour and Welfare (e-Stat, the portal site for Japan's government statistics)</dd><dt>Published / updated</dt><dd>March 17, 2026</dd><dt>Part used</dt><dd>People vaccinated and people eligible for routine vaccinations run by municipalities (people aged 65 and over who got the influenza vaccine, by prefecture and municipality). Table 71 is statInfId=000040423515</dd><dt>Checked</dt><dd>December 20, 2026, 21:56</dd></dl></li>
+<li id="src15"><b><a href="https://www.stat.go.jp/data/jinsui/2024np/index.html">Population Estimates (as of October 1, 2024), Table 3</a></b><dl><dt>Published by</dt><dd>Statistics Bureau, MIC</dd><dt>Published / updated</dt><dd>April 2025</dd><dt>Part used</dt><dd>Population aged 65 and over, from the table by prefecture and age (3 groups)</dd><dt>Checked</dt><dd>December 20, 2026, 21:58</dd></dl></li>
+<li id="src16"><b><a href="https://www.soumu.go.jp/menu_news/s-news/01gyosei02_02000389.html">Population, Vital Events and Number of Households Based on the Basic Resident Register (as of January 1, 2025)</a></b><dl><dt>Published by</dt><dd>Ministry of Internal Affairs and Communications (MIC)</dd><dt>Published / updated</dt><dd>2025</dd><dt>Part used</dt><dd>People aged 65 and over and total population, from [Total] Population by Age Group (by municipality)</dd><dt>Checked</dt><dd>December 20, 2026, 21:59</dd></dl></li>
+<li id="src17"><b><a href="https://www.esri.cao.go.jp/jp/sna/data/data_list/kenmin/files/contents/main_2022.html">Prefectural Accounts (FY2011–FY2022)</a></b><dl><dt>Published by</dt><dd>Economic and Social Research Institute, Cabinet Office</dd><dt>Published / updated</dt><dd>FY2022 figures</dd><dt>Part used</dt><dd>FY2022 figures in the summary table "Prefectural Income per Person"</dd><dt>Checked</dt><dd>December 20, 2026, 21:58</dd></dl></li>
+<li id="src18"><b><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4335773/">Factors associated with seasonal influenza vaccine uptake among children in Japan</a></b><dl><dt>Published by</dt><dd>Shono A, Kondo M. BMC Infectious Diseases 15:72 (2015)</dd><dt>Published / updated</dt><dd>February 18, 2015</dd><dt>Part used</dt><dd>Who was studied (555 parents of children under 13, online survey in January 2013), the link between household income and vaccination, and the conclusion</dd><dt>Checked</dt><dd>December 20, 2026, 21:55</dd></dl></li>
+<li id="src19"><b><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7526161">Determinants of self-paid rotavirus vaccination status in Kanazawa, Japan, including socioeconomic factors</a></b><dl><dt>Published by</dt><dd>Hara M, et al. BMC Infectious Diseases (2020)</dd><dt>Published / updated</dt><dd>September 29, 2020</dd><dt>Part used</dt><dd>1,282 children at the 18-month (1 year 6 months) health checkup in Kanazawa; flu vaccination rate and its link with household income and relative poverty</dd><dt>Checked</dt><dd>December 20, 2026, 21:58</dd></dl></li>
+<li id="src20"><b><a href="https://pubmed.ncbi.nlm.nih.gov/28916276/">Individual background factors associated with vaccination for seasonal influenza in Japanese schoolchildren</a></b><dl><dt>Published by</dt><dd>Uchida M (Shinshu University). Journal of Infection and Chemotherapy 24(1):36-39 (2018)</dd><dt>Published / updated</dt><dd>2017 (online)</dd><dt>Part used</dt><dd>Children at 29 public elementary schools in Matsumoto, vaccination by number of siblings, and the passage on cost</dd><dt>Checked</dt><dd>December 20, 2026, 21:58</dd></dl></li>
+
+<li id="src21"><b><a href="https://h-crisis.niph.go.jp/wp-content/uploads/2023/10/fludoko2021.pdf">Influenza This Winter (2020/21 Season)</a></b><dl><dt>Published by</dt><dd>National Institute of Infectious Diseases; Tuberculosis and Infectious Diseases Control Division, MHLW</dd><dt>Published / updated</dt><dd>December 10, 2021</dd><dt>Part used</dt><dd>Estimated total number of people who saw a doctor (about 14,000 in 2020/21, about 7.29 million in 2019/20), and the possibility that the spread of COVID-19 affected the smaller flu season</dd><dt>Checked</dt><dd>December 20, 2026, 22:10</dd></dl></li>
+<li id="src22"><b><a href="https://www.mhlw.go.jp/content/001067788.pdf">COVID-19: On Wearing Masks</a></b><dl><dt>Published by</dt><dd>Ministry of Health, Labour and Welfare (MHLW)</dd><dt>Published / updated</dt><dd>Made on February 10, 2023</dd><dt>Part used</dt><dd>That from March 13, 2023, wearing a mask is basically up to each person</dd><dt>Checked</dt><dd>December 20, 2026, 22:11</dd></dl></li>
+<li id="src23"><b><a href="https://www.cider.osaka-u.ac.jp/news/pdf/release20231027.pdf">A Longitudinal Study of the Two-Way Link Between Mask Wearing and Reasons for It Before and After the Change in COVID-19's Legal Status in Japan (presentation material)</a></b><dl><dt>Published by</dt><dd>Center for Infectious Disease Education and Research, Osaka University (Michio Murakami). The paper is in the International Journal of Disaster Risk Reduction (2023)</dd><dt>Published / updated</dt><dd>October 27, 2023</dd><dt>Part used</dt><dd>Online surveys in April and June 2023 (291 people who answered both), and the share who wore a mask often in the past 1 week</dd><dt>Checked</dt><dd>December 20, 2026, 22:10</dd></dl></li>
+</ol>
+
+</article></main>
+<div class="back" style="text-align:center;padding:1rem"><a href="/en/tokushu/">← Back to all features</a></div>
+<footer>HiroDesk | Winter in Numbers</footer>
+<p id="hdEnNote" style="max-width:860px;margin:18px auto 14px;padding:10px 16px;font-size:14px;line-height:1.7;opacity:.85;box-sizing:border-box">This page is an English translation of the <a href="/tokushu/influenza/" hreflang="ja" style="text-decoration:underline;color:inherit">Japanese page</a>. Most of the linked sources are in Japanese. If the two ever differ, the Japanese page is the correct one.</p><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>

@@ -1,0 +1,1 @@
+window.HDEN&&HDEN.walk(window.EARTH_FLOW,{"日本周辺1度": "Around Japan, 1°", "全世界7.5度": "Whole world, 7.5°", "伊勢湾・熊野灘0.1度": "Ise Bay and Kumano Sea, 0.1°", "日本近海0.5度": "Seas near Japan, 0.5°", "全世界5度：無料枠の残りが足りないので次回に取得": "Whole world, 5°: not enough free quota left, will load next time"});

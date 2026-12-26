@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script src="/en/pub/en.js?v=20261226"></script><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="/en/pub/pub_nav.js?v=202612030654"></script><title>The Periodic Table | What Are Rocks and Water Made Of? | HiroDesk</title>
+<meta name="description" content="See the 118 elements in the periodic table. We explain in simple words what the things around you are made of.">
+<link rel="canonical" href="https://hirodesk.jp/en/elements/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HiroDesk">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The Periodic Table | What Are Rocks and Water Made Of? | HiroDesk">
+<meta property="og:description" content="See the 118 elements in the periodic table. We explain in simple words what the things around you are made of.">
+<meta property="og:url" content="https://hirodesk.jp/en/elements/">
+<meta property="og:image" content="https://hirodesk.jp/img/door_element.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+
+html,body{margin:0;height:100%;background:#070a12;color:#dfe6f5;font-family:"Yu Gothic UI","Meiryo",sans-serif}
+#wrap{display:grid;grid-template-columns:1fr 330px;gap:14px;padding:10px 14px;height:100vh;box-sizing:border-box}
+#main{display:flex;flex-direction:column;min-height:0;height:100%}
+h1{font-size:20px;margin:0 12px 0 0;display:inline-block}
+#bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;padding-right:2px}
+button,select{background:#141b2e;color:#dfe6f5;border:1px solid #2c3a5e;border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+button:hover{background:#1e2946}button.on{background:#27407a;border-color:#5b83d8}
+.sl{display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0;color:#b9c6e6}.sl input{flex:1;accent-color:#5b83d8}.sl b{min-width:250px;color:#dfe6f5;font-weight:600}
+#grid{display:grid;grid-template-columns:repeat(18,1fr);grid-template-rows:repeat(7,1fr) 6px repeat(2,1fr);gap:3px;margin-top:4px;flex:1 1 auto;min-height:0}
+.c{position:relative;min-height:0;border-radius:5px;padding:2px 3px;box-sizing:border-box;cursor:pointer;overflow:hidden;transition:opacity .25s,transform .1s;border:1px solid #0000}
+.c:hover{transform:scale(1.12);z-index:2;border-color:#fff}.c.sel{border-color:#fff;box-shadow:0 0 0 2px #fff8}
+.c .z{font-size:min(.62vw,1.05vh);opacity:.85}.c .s{font-size:min(1.22vw,2.15vh);font-weight:700;line-height:1.05}.c .j{font-size:min(.52vw,.95vh);white-space:nowrap;opacity:.9}.c .v{font-size:min(.55vw,.95vh);opacity:.9;position:absolute;right:3px;top:2px}
+.c.dim{opacity:.1}.gap{grid-column:1/-1;height:6px}.lab{font-size:.6vw;color:#8fa3cf;display:flex;align-items:center;justify-content:center;text-align:center}
+#legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;color:#d6def3;margin:4px 0 2px;align-items:center;min-height:22px}
+#legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+#ramp{width:220px;height:12px;border-radius:6px;display:inline-block}
+#exwrap{display:flex;gap:10px;flex:0 0 auto;height:31vh;min-height:190px;margin-top:8px}
+#chart{flex:1 1 auto;min-width:0;height:100%;background:#0d1428;border:1px solid #2c3a5e;border-radius:10px;display:block}
+#ex{flex:0 0 36%;box-sizing:border-box;background:#0d1428;border:1px solid #2c3a5e;border-radius:10px;padding:10px 16px;overflow:auto;font-size:clamp(11px,1.13vh,14px);line-height:1.65;color:#e6ecfa}
+#ex h3{margin:0 0 2px;font-size:clamp(13px,1.38vh,17px);color:#ffd76a}#ex .one{color:#8ff0b5;font-weight:700;margin-bottom:6px}#ex b{color:#ffffff}
+#ex .tip{margin-top:8px;padding:6px 10px;border-radius:8px;background:#16203a;color:#c9d6f5;font-size:clamp(10.5px,1.05vh,13px)}
+#side{background:#0b1020;border:1px solid #2c3a5e;border-radius:12px;padding:12px 14px;align-self:start;margin-top:50px;max-height:calc(100vh - 70px);overflow:auto;box-sizing:border-box}
+#side h2{margin:0;font-size:44px;line-height:1}#side .nm{font-size:18px;margin:2px 0 6px}#side table{width:100%;border-collapse:collapse;font-size:13px}
+#side td{padding:3px 2px;border-bottom:1px solid #1b2440;vertical-align:top}#side td:first-child{color:#8fa3cf;white-space:nowrap;padding-right:8px}
+#bohr{display:block;margin:4px auto}#note{font-size:11.5px;color:#9fadd0;line-height:1.4;margin-top:4px;flex:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#quiz{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:9}
+#qb{background:#0b1020;border:1px solid #2c3a5e;border-radius:14px;padding:22px 26px;width:420px;text-align:center}
+#qq{font-size:40px;font-weight:700;margin:10px 0 14px}#qo button{display:block;width:100%;margin:6px 0;font-size:16px;padding:9px}
+#qo button.ok{background:#1f6b45;border-color:#3fbf7f}#qo button.ng{background:#7a2b2b;border-color:#d86b6b}
+
+/* ELEM-MOBILE-20261206 携帯用 */
+@media (max-width:760px){
+ html,body{height:auto}
+ #wrap{display:flex;flex-direction:column;height:auto;padding:52px 8px 14px;gap:0}
+ #main{display:contents}
+ #bar{order:1}.sl{order:2}#legend{order:3}#grid{order:4}#side{order:5}#exwrap{order:6}#note{order:7}  /* ELEM-MOBILE2-20261206 */
+ #bar h1{font-size:19px;margin-right:6px}
+ #bar button,#bar select{font-size:13px;padding:6px 9px}
+ .sl{font-size:12.5px}.sl b{min-width:0;flex:0 0 auto;max-width:58%;font-size:12.5px}
+ #legend{font-size:12px;gap:6px}#ramp{width:150px}
+ #legend::after{content:"Swipe the table sideways ⇆";flex-basis:100%;color:#8fa3cf;font-size:12px}
+ #grid{display:grid;grid-template-columns:repeat(18,50px);grid-template-rows:repeat(7,58px) 6px repeat(2,58px);gap:3px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;height:auto;flex:none}
+ .c:hover{transform:none}
+ .c .z{font-size:9px}.c .s{font-size:16px}.c .j{font-size:8.5px;white-space:normal;line-height:1.1;word-break:break-all}.c .v{font-size:8.5px}
+ .lab{font-size:9px}
+ #exwrap{display:flex;flex-direction:column;height:auto;min-height:0}
+ #chart{height:230px;flex:none;width:100%}
+ #ex{flex:none;font-size:13.5px;max-height:none}
+ #ex h3{font-size:15px}#ex .tip{font-size:12.5px}
+ #note{white-space:normal;font-size:12px}
+ #side{margin-top:12px;max-height:none}
+ #side h2{font-size:38px}
+ #qb{width:min(420px,92vw);box-sizing:border-box;padding:18px}
+}
+</style><style>.meta .upd,.meta .pub{white-space:normal!important}.nw,.nw1,.nb{white-space:normal!important}h1,h2,h3,p,li,td,th,summary,figcaption,label{overflow-wrap:break-word}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/elements/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/elements/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/elements/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head><body><!--HDLANG--><a id="hdLang" href="/elements/" hreflang="ja" lang="ja" title="このページを日本語で読む"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>日本語</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+<div id="wrap"><div id="main">
+ <div id="bar"><h1>The Periodic Table</h1><span id="modes"></span><button id="bQuiz">Quiz</button></div>
+ <div class="sl"><b id="yl"></b><input id="year" type="range" min="1660" max="2025" value="2025" step="1"></div>
+ <div class="sl" id="tsl"><b id="tl"></b><input id="temp" type="range" min="0" max="6000" value="298" step="1"></div>
+ <div id="legend"></div>
+ <div id="grid"></div>
+ <div id="exwrap"><canvas id="chart"></canvas><div id="ex"></div></div>
+ <div id="note"></div>
+</div>
+<div id="side"><h2 id="ds"></h2><div class="nm" id="dn"></div><canvas id="bohr" width="280" height="280"></canvas><table id="dt"></table></div></div>
+<div id="quiz"><div id="qb"><div id="qh" style="color:#8fa3cf;font-size:13px"></div><div id="qq"></div><div id="qo"></div>
+ <div style="margin-top:12px;display:flex;gap:6px;justify-content:center"><select id="qr"><option value="20">Nos. 1–20</option><option value="36" selected>Nos. 1–36</option><option value="56">Nos. 1–56</option><option value="118">All</option></select><button id="qx">Close</button></div></div></div>
+<script src="/elements/elements.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),E=window.ELEMS||[];
+const JP="Hydrogen,Helium,Lithium,Beryllium,Boron,Carbon,Nitrogen,Oxygen,Fluorine,Neon,Sodium,Magnesium,Aluminum,Silicon,Phosphorus,Sulfur,Chlorine,Argon,Potassium,Calcium,Scandium,Titanium,Vanadium,Chromium,Manganese,Iron,Cobalt,Nickel,Copper,Zinc,Gallium,Germanium,Arsenic,Selenium,Bromine,Krypton,Rubidium,Strontium,Yttrium,Zirconium,Niobium,Molybdenum,Technetium,Ruthenium,Rhodium,Palladium,Silver,Cadmium,Indium,Tin,Antimony,Tellurium,Iodine,Xenon,Cesium,Barium,Lanthanum,Cerium,Praseodymium,Neodymium,Promethium,Samarium,Europium,Gadolinium,Terbium,Dysprosium,Holmium,Erbium,Thulium,Ytterbium,Lutetium,Hafnium,Tantalum,Tungsten,Rhenium,Osmium,Iridium,Platinum,Gold,Mercury,Thallium,Lead,Bismuth,Polonium,Astatine,Radon,Francium,Radium,Actinium,Thorium,Protactinium,Uranium,Neptunium,Plutonium,Americium,Curium,Berkelium,Californium,Einsteinium,Fermium,Mendelevium,Nobelium,Lawrencium,Rutherfordium,Dubnium,Seaborgium,Bohrium,Hassium,Meitnerium,Darmstadtium,Roentgenium,Copernicium,Nihonium,Flerovium,Moscovium,Livermorium,Tennessine,Oganesson".split(',');
+E.forEach((e,i)=>e.jp=JP[i]);const BY={};E.forEach(e=>BY[e.s]=e);
+const CAT={'Nonmetal':['Nonmetals','#3f8f5f'],'Noble gas':['Noble gases','#7a5fc7'],'Alkali metal':['Alkali metals','#c7524f'],'Alkaline earth metal':['Alkaline earth metals','#c98a3a'],'Metalloid':['Metalloids','#3f8f96'],'Halogen':['Halogens','#2f8fcf'],'Post-transition metal':['Other metals','#6b7a99'],'Transition metal':['Transition metals','#3f5fa8'],'Lanthanide':['Lanthanides','#a8527f'],'Actinide':['Actinides','#8f4f9f']};
+const ST={'Gas':'Gas','Solid':'Solid','Liquid':'Liquid','Expected to be a Gas':'Gas (predicted)','Expected to be a Solid':'Solid (predicted)'};
+const MODES={cat:{n:'Category'},eneg:{n:'Electronegativity',u:'',d:2},ie:{n:'Ionization energy',u:' eV',d:2},rad:{n:'Atomic radius',u:' pm',d:0},mp:{n:'Melting point',u:' K',d:0},bp:{n:'Boiling point',u:' K',d:0},den:{n:'Density',u:' g/cm³',d:2,log:1},ea:{n:'Electron affinity',u:' eV',d:2},state:{n:'State (change temp)'}};
+const HELP={cat:'Elements with similar properties line up in columns (groups).',eneg:'How strongly an atom attracts electrons (Pauling scale). Higher toward the upper right; noble gases have no value.',ie:'The energy needed to remove 1 electron from an atom. It rises to the right within a period and falls going down a group. 1 eV = 96.485 kJ/mol.',rad:'The atomic radius here is the van der Waals radius (PubChem values). The numbers differ from the pictures in textbooks (covalent radius and so on).',mp:'Melting point (at 1 atmosphere). Among metals, tungsten is the highest (the highest in the data is carbon).',bp:'Boiling point (at 1 atmosphere).',den:'Density (colors use a logarithmic scale). Gases are extremely low.',ea:'The energy released when an atom takes in 1 electron. Halogens have large values.',state:'Move the temperature slider below to change each element\'s state (solid, liquid or gas) at that temperature. Elements with no melting or boiling point data are gray.'};
+const RAMP=[[13,8,135],[84,2,163],[139,10,165],[185,50,137],[219,92,104],[244,136,73],[254,188,43],[240,249,33]];
+function ramp(t){t=Math.max(0,Math.min(1,t))*(RAMP.length-1);const i=Math.min(RAMP.length-2,Math.floor(t)),f=t-i,a=RAMP[i],b=RAMP[i+1];return [0,1,2].map(k=>Math.round(a[k]+(b[k]-a[k])*f));}
+const css=c=>'rgb('+c.join(',')+')',lum=c=>(0.299*c[0]+0.587*c[1]+0.114*c[2]);
+function hex(h){return [1,3,5].map(i=>parseInt(h.substr(i,2),16));}
+function pos(z){if(z===1)return[1,1];if(z===2)return[1,18];if(z>=57&&z<=71)return[9,z-54];if(z>=89&&z<=103)return[10,z-86];
+ for(const p of [[3,10,2],[11,18,3],[19,36,4],[37,54,5],[55,86,6],[87,118,7]])if(z>=p[0]&&z<=p[1]){const i=z-p[0],r=p[2];return [r,r<=3?(i<2?i+1:i+11):r<=5?i+1:(i<2?i+1:i-13)];}}
+function fullCfg(e){let c=e.cfg.replace(/\(.*?\)/g,'').trim();const m=c.match(/^\[(\w+)\]/);if(m&&BY[m[1]])c=fullCfg(BY[m[1]])+' '+c.slice(m[0].length);return c;}
+function shells(e){const sh=[];for(const m of fullCfg(e).matchAll(/(\d)([spdf])(\d+)/g)){const n=+m[1];sh[n-1]=(sh[n-1]||0)+(+m[3]);}return sh.map(x=>x||0);}
+let mode='cat',sel=BY.H?1:0,year=2025,temp=298;
+const rng={};for(const k of ['eneg','ie','rad','mp','bp','den','ea']){const v=E.map(e=>e[k]).filter(x=>x!=null&&(k!=='den'||x>0));rng[k]=[Math.min(...v),Math.max(...v)];}
+function tnorm(k,x){const r=rng[k];if(MODES[k].log)return (Math.log(x)-Math.log(r[0]))/(Math.log(r[1])-Math.log(r[0]));return (x-r[0])/(r[1]-r[0]);}
+function stateAt(e,T){if(e.mp==null||e.bp==null)return null;return T<e.mp?'s':T<e.bp?'l':'g';}
+const SC={s:[92,108,140],l:[58,150,255],g:[255,150,80]};
+function colorOf(e){if(mode==='cat')return hex(CAT[e.blk]?CAT[e.blk][1]:'#444444');if(mode==='state'){const s=stateAt(e,temp);return s?SC[s]:[40,44,56];}const x=e[mode];return x==null?[40,44,56]:ramp(tnorm(mode,x));}
+function fmtv(e){if(mode==='cat'||mode==='state')return '';const x=e[mode];if(x==null)return '—';const d=MODES[mode].d;return (mode==='den'&&x<0.01)?x.toExponential(1):x.toFixed(d);}
+function build(){const g=$('grid');g.innerHTML='';const cells={};E.forEach(e=>{const p=pos(e.z),d=document.createElement('div');d.className='c';d.style.gridRow=p[0]>=9?p[0]+0:p[0];d.style.gridColumn=p[1];d.dataset.z=e.z;
+  d.innerHTML='<div class="z">'+e.z+'</div><div class="s">'+e.s+'</div><div class="j">'+e.jp+'</div><div class="v"></div>';d.onclick=()=>{sel=e.z;paint();detail();};g.appendChild(d);cells[e.z]=d;});
+ const gp=document.createElement('div');gp.className='gap';gp.style.gridRow=8;g.appendChild(gp);
+ for(const [r,t,c] of [[6,'57–71',3],[7,'89–103',3],[9,'Lanthanides',1],[10,'Actinides',1]]){const l=document.createElement('div');l.className='lab';l.style.gridRow=r;l.style.gridColumn=c===1?'1 / span 2':c;l.textContent=t;g.appendChild(l);}
+ build.cells=cells;const m=$('modes');for(const k in MODES){const b=document.createElement('button');b.textContent=MODES[k].n;b.dataset.k=k;b.title=(EX[k]||{}).one||'';b.onclick=()=>{mode=k;paint();};m.appendChild(b);m.appendChild(document.createTextNode(' '));}}
+function paint(){let known=0;E.forEach(e=>{const d=build.cells[e.z],c=colorOf(e);d.style.background=css(c);d.style.color=lum(c)>150?'#0a0d16':'#f2f5ff';d.querySelector('.v').textContent=fmtv(e);const k=e.yr!=null&&e.yr<=year;if(k)known++;d.classList.toggle('dim',!k);d.classList.toggle('sel',e.z===sel);});
+ document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.k===mode));
+ $('yl').textContent=(year>=2025?'Year discovered: show all':year+': discovered by this year')+' ('+known+' elements)';$('tl').textContent='Temperature '+temp+' K ('+(temp-273.15).toFixed(0)+' °C)';$('tsl').style.display=mode==='state'?'flex':'none';
+ let h='';if(mode==='cat'){for(const k in CAT)h+='<span><i style="background:'+CAT[k][1]+'"></i>'+CAT[k][0]+'</span>';}
+ else if(mode==='state'){const n={s:0,l:0,g:0};E.forEach(e=>{const s=stateAt(e,temp);if(s)n[s]++;});h='<span><i style="background:'+css(SC.s)+'"></i>Solid '+n.s+'</span><span><i style="background:'+css(SC.l)+'"></i>Liquid '+n.l+'</span><span><i style="background:'+css(SC.g)+'"></i>Gas '+n.g+'</span><span><i style="background:#282c38"></i>No data</span>';}
+ else{const r=rng[mode];h='<span>'+r[0]+MODES[mode].u+'</span><span id="ramp" style="background:linear-gradient(90deg,'+RAMP.map(css).join(',')+')"></span><span>'+r[1]+MODES[mode].u+'</span><span><i style="background:#282c38"></i>No value</span>';}
+ $('legend').innerHTML=h+'<span style="color:#c3cff0"> '+HELP[mode]+'</span>';chart();explain();}
+const EX={
+cat:{one:'These colors sort the elements into families with similar properties.',
+ body:'The periodic table is arranged so that <b>elements in the same column (group) have very similar properties</b>. That is because they have the same number of electrons on the outside (outermost shell electrons).<br>• <b>Alkali metals</b> (Group 1): sodium, potassium and others. They react violently with water.<br>• <b>Alkaline earth metals</b> (Group 2): magnesium, calcium and others. Found in bones and lime.<br>• <b>Transition metals</b> (Groups 3–12): iron, copper, gold and many other familiar metals.<br>• <b>Other metals</b>: aluminum, tin, lead and others.<br>• <b>Metalloids</b>: silicon and others. In between metals and nonmetals, and used in semiconductors.<br>• <b>Nonmetals</b>: hydrogen, carbon, nitrogen, oxygen and others. The main materials of living bodies.<br>• <b>Halogens</b> (Group 17): fluorine, chlorine and others. They easily take in 1 electron and react readily.<br>• <b>Noble gases</b> (Group 18): helium, neon and others. They hardly react at all.<br>• <b>Lanthanides and actinides</b>: the bottom 2 rows. Neodymium (strong magnets), uranium (nuclear power) and others.',
+ tip:'"Category" has no numbers, so the chart below shows ionization energy instead.'},
+eneg:{one:'This is how strongly an atom pulls electrons toward itself from the atom it is bonded to.',
+ body:'When atoms share electrons to bond (a <b>covalent bond</b>), the electrons shift toward the atom that pulls harder. Electronegativity puts that strength into a number. It has no unit (Pauling scale).<br>• <b>The highest is fluorine (3.98)</b>, followed by oxygen. In the periodic table it is <b>higher toward the upper right and lower toward the lower left</b>.<br>• The bigger the difference between 2 atoms, the more the electrons shift. In water (H₂O), oxygen pulls electrons strongly, so the molecule has a slightly positive side and a slightly negative side.<br>• When the difference is very big (roughly 2 or more), the electrons move over completely and form an <b>ionic bond</b> (example: table salt, NaCl).<br>• Noble gases hardly ever bond, so they have no value.',
+ tip:'On the chart, each period is high on the right side (halogens) and low at the left end (alkali metals).'},
+ie:{one:'This is the energy needed to tear 1 electron away from an atom.',
+ body:'An atom that has lost 1 electron becomes a <b>positive ion (cation)</b>, which carries a positive charge. <b>The smaller this value, the more easily the element lets go of an electron and becomes a positive ion</b> (in other words, the more metallic it is). The unit is eV (electron volts).<br>• <b>The highest is helium (about 24.6 eV)</b>. Noble gases have a stable arrangement of electrons and do not let go of them easily.<br>• <b>Alkali metals are very low</b> (sodium is about 5.1 eV). That is why they easily become positive ions such as Na⁺.<br>• It rises to the right within a period and falls going down a group (because the electrons are farther from the nucleus and are held less tightly).',
+ tip:'The chart keeps repeating: a peak at each noble gas, then a valley at the next alkali metal. This is the proof that the "periodic" table really is periodic.'},
+rad:{one:'This is the size (radius) of an atom.',
+ body:'The unit is pm (picometer). 1 pm is a very tiny length: 1 trillionth of 1 meter.<br>• The value here is the <b>van der Waals radius</b>: half the distance that two unbonded atoms can approach without bumping into each other. Note that the numbers differ from the "covalent radius" often seen in textbooks.<br>• <b>Larger going down a group</b>: because electron shells (the K, L, M shells and so on) are added 1 at a time.<br>• <b>Tends to get smaller to the right within a period</b>: because the nucleus becomes more positive and pulls the electrons inward more strongly.',
+ tip:'On the chart, the start of each period (alkali metals) forms a big peak.'},
+mp:{one:'This is the temperature at which a solid melts into a liquid (at 1 atmosphere).',
+ body:'The unit of temperature is K (kelvin). <b>K = °C + 273.15</b>, and 0 K (−273.15 °C) is "absolute zero," the coldest anything can get.<br>• <b>Tungsten is very high</b> (about 3700 K), so it was used for the filaments of old light bulbs.<br>• <b>Mercury melts at about 234 K (−39 °C)</b>, so it is a liquid at ordinary temperatures.<br>• Gallium melts at about 30 °C, so it melts when you hold it in your palm.<br>• The middle of the periodic table (transition metals) has high melting points, and the noble gases at the right end have very low ones.',
+ tip:'Click an element to see the temperature in °C in the details on the right.'},
+bp:{one:'This is the temperature at which a liquid boils into a gas (at 1 atmosphere).',
+ body:'The range between the melting point and the boiling point is where the element <b>can stay a liquid</b>. The unit is K (K = °C + 273.15).<br>• For comparison: water (which is not an element) boils at 373 K = 100 °C.<br>• <b>Nitrogen boils at about 77 K (−196 °C)</b>. Cool it further and it becomes "liquid nitrogen."<br>• <b>Helium, at about 4 K</b>, is the lowest of all the elements.<br>• Metals are very high; rhenium and tungsten are above 5800 K.',
+ tip:'Noble gases have very low boiling points and form the valleys on the chart.'},
+den:{one:'This is the weight (g) of 1 cm³ (a cube 1 cm on each side).',
+ body:'<b>Water is about 1 g/cm³</b>. Solids with a higher value sink in water, and those with a lower value float.<br>• <b>The heaviest is osmium (about 22.6)</b>. Gold is 19.3, iron 7.9 and aluminum 2.7.<br>• <b>Lithium is about 0.53</b>, a metal that floats on water (though it reacts with water).<br>• Gases are very light; hydrogen is about 0.00009 g/cm³. The differences are so large that the colors and the chart use a scale where <b>every 10 times takes the same space</b> (a logarithmic scale).',
+ tip:'The places where the chart drops sharply are the elements that are gases.'},
+ea:{one:'This is the energy an atom gives off when it takes in 1 electron.',
+ body:'An atom that has taken in 1 electron becomes a <b>negative ion (anion)</b>, which carries a negative charge. <b>The larger this value, the more easily the element takes in an electron</b>. The unit is eV.<br>• <b>The highest is chlorine (about 3.6 eV)</b>. Halogens (Group 17) need just 1 more electron for a stable arrangement, so their values are very large. That is why they easily become negative ions such as Cl⁻.<br>• Noble gases and Group 2 elements do not take in electrons easily, so their values are close to 0 or there is no data.<br>• <b>How it differs from ionization energy</b>: ionization energy is for when an electron is "taken away," and electron affinity is for when an electron is "received."',
+ tip:'On the chart, the halogen in each period forms a peak.'},
+state:{one:'This mode shows in color whether each element is a solid, a liquid or a gas at that temperature.',
+ body:'Move the temperature slider above and the colors change. <b>Below the melting point is solid, between the melting and boiling points is liquid, and above the boiling point is gas</b>.<br>• The starting temperature, 298 K, is 25 °C (ordinary room temperature). At this temperature <b>only 2 elements are liquid: mercury and bromine</b>.<br>• As you raise the temperature, metals melt into liquids, and higher still they become gases. The surface of the Sun is about 5800 K.<br>• Elements with no melting or boiling point data (such as artificial elements with large atomic numbers) are gray.',
+ tip:'"State" has no numbers, so the chart below shows ionization energy instead.'}
+};
+function explain(){const x=EX[mode];if(!x)return;$('ex').innerHTML='<h3>'+MODES[mode].n.replace(' (change temp)','')+': what is it?</h3><div class="one">'+x.one+'</div><div>'+x.body+'</div>'+(x.tip?'<div class="tip">'+x.tip+'</div>':'');$('ex').scrollTop=0;}
+function row(a,b){return '<tr><td>'+a+'</td><td>'+b+'</td></tr>';}
+const nv=(x,d,u)=>x==null?'– (no data)':x.toFixed(d)+u;
+function detail(){const e=E[sel-1];if(!e)return;$('ds').textContent=e.s;$('ds').style.color=e.cpk?'#'+(e.cpk==='000000'?'9aa':e.cpk):'#dfe6f5';$('dn').textContent=e.z+'  '+e.jp;const sh=shells(e),p=pos(e.z);
+ let h=row('Category',CAT[e.blk]?CAT[e.blk][0]:e.blk)+row('Period, group',(p[0]>=9?(p[0]-3):p[0])+' (period)'+(p[0]>=9?' (Group 3 box)':', '+p[1]+' (group)'))+row('Atomic weight',e.w==null?'—':String(e.w))+row('Electron configuration',e.cfg.replace('(predicted)','(predicted)').replace('(calculated)','(calculated)'))+row('Electrons per shell','KLMNOPQ'.split('').slice(0,sh.length).map((k,i)=>k+sh[i]).join(' '))
+ +row('Outermost electrons',sh[sh.length-1]+' e⁻')+row('Electronegativity',nv(e.eneg,2,''))+row('Ionization energy',e.ie==null?'– (no data)':e.ie.toFixed(3)+' eV ('+(e.ie*96.485).toFixed(0)+' kJ/mol)')+row('Electron affinity',nv(e.ea,3,' eV'))+row('Atomic radius',nv(e.rad,0,' pm'))
+ +row('Melting point',e.mp==null?'– (no data)':e.mp+' K ('+(e.mp-273.15).toFixed(1)+' °C)')+row('Boiling point',e.bp==null?'– (no data)':e.bp+' K ('+(e.bp-273.15).toFixed(1)+' °C)')+row('Density',e.den==null?'– (no data)':e.den+' g/cm³')+row('Main oxidation states',e.ox||'—')+row('State at room temp',ST[e.st]||e.st)+row('Discovered',e.yr===0?'Known since ancient times':e.yr);
+ $('dt').innerHTML=h;}
+const bc=$('bohr').getContext('2d');
+function bohr(t){const e=E[sel-1];if(!e)return;const sh=shells(e),g=bc,cx=140,cy=140;g.fillStyle='#0b1020';g.fillRect(0,0,280,280);const n=sh.length,r0=20,dr=(128-r0)/Math.max(n,1);
+ const gr=g.createRadialGradient(cx-4,cy-4,2,cx,cy,r0-4);gr.addColorStop(0,'#ffd9a0');gr.addColorStop(1,'#c7524f');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,r0-5,0,7);g.fill();g.fillStyle='#fff';g.font='600 11px Meiryo';g.textAlign='center';g.fillText('+'+e.z,cx,cy+4);
+ sh.forEach((k,i)=>{const r=r0+dr*(i+0.75);g.strokeStyle='#2c3a5e';g.lineWidth=1;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();const sp=(i%2?-1:1)*t*0.0004/(1+i*0.5);for(let j=0;j<k;j++){const a=sp+j/k*Math.PI*2;g.fillStyle=i===n-1?'#ffd76a':'#6fb0ff';g.beginPath();g.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),k>18?2:3,0,7);g.fill();}});
+ g.fillStyle='#6f7fa6';g.font='11px Meiryo';g.fillText('Electrons in each shell (yellow = outermost)',cx,274);requestAnimationFrame(bohr);}
+function chart(){const cv=$('chart'),k=(mode==='cat'||mode==='state')?'ie':mode,dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ const L=66,R=14,T=40,B=30,x=z=>L+(z-1)/117*(W-L-R),y=v=>H-B-tnorm(k,v)*(H-T-B),r=rng[k],u=MODES[k].u.trim();
+ const PB=[[1,2],[3,10],[11,18],[19,36],[37,54],[55,86],[87,118]];
+ g.textAlign='center';PB.forEach((p,i)=>{const x0=x(p[0]-0.5),x1=x(p[1]+0.5);if(i%2){g.fillStyle='rgba(120,150,235,0.09)';g.fillRect(x0,T,x1-x0,H-T-B);}
+  g.fillStyle='#9fb2dd';g.font='11px Meiryo';g.fillText(x1-x0>46?'Period '+(i+1):String(i+1),(x0+x1)/2,T-6);});
+ const ft=v=>Math.abs(v)<0.01&&v!==0?v.toExponential(0):Math.abs(v)<10?v.toFixed(Math.abs(v)<1?2:1):String(Math.round(v));
+ g.font='12px Meiryo';for(let i=0;i<=4;i++){const s=i/4,v=MODES[k].log?Math.exp(Math.log(r[0])+s*(Math.log(r[1])-Math.log(r[0]))):r[0]+s*(r[1]-r[0]),yy=H-B-s*(H-T-B);
+  g.strokeStyle='rgba(170,190,240,0.17)';g.lineWidth=1;g.beginPath();g.moveTo(L,yy);g.lineTo(W-R,yy);g.stroke();g.fillStyle='#cdd8f5';g.textAlign='right';g.fillText(ft(v),L-8,yy+4);}
+ g.textAlign='left';g.font='bold 14px Meiryo';g.fillStyle='#f1f5ff';const ttl=MODES[k].n+(u?' ('+u+')':'')+' vs. atomic number';g.fillText(ttl,L,18);
+ const tw=g.measureText(ttl).width;g.font='12px Meiryo';g.fillStyle='#aebde6';g.fillText((mode==='cat'||mode==='state')?'* No numbers here, so ionization energy is shown':'The same peaks and valleys repeat each period',L+tw+16,18);
+ g.textAlign='center';g.fillStyle='#cdd8f5';[1,10,18,36,54,86,118].forEach(z=>g.fillText(z,x(z),H-10));g.textAlign='right';g.fillStyle='#8fa3cf';g.fillText('Atomic number →',W-R,H-10);
+ g.strokeStyle='rgba(140,180,255,0.8)';g.lineWidth=2;g.beginPath();let st=false;E.forEach(e=>{const v=e[k];if(v==null||(k==='den'&&v<=0)){st=false;return;}st?g.lineTo(x(e.z),y(v)):g.moveTo(x(e.z),y(v));st=true;});g.stroke();
+ const MARK=new Set([2,10,18,36,54,86,3,11,19,37,55,87]);chart.pts=[];g.textAlign='center';
+ E.forEach(e=>{const v=e[k];if(v==null||(k==='den'&&v<=0))return;const px=x(e.z),py=y(v);chart.pts.push([px,py,e.z]);g.globalAlpha=(e.yr!=null&&e.yr<=year)?1:0.18;g.fillStyle=css(ramp(tnorm(k,v)));g.beginPath();g.arc(px,py,4.5,0,7);g.fill();g.strokeStyle='#0b1020';g.lineWidth=1;g.stroke();
+  if(MARK.has(e.z)&&e.z!==sel){g.font='bold 11px Meiryo';g.fillStyle='#e8eeff';g.fillText(e.s,px,py<T+16?py+16:py-8);}});
+ g.globalAlpha=1;const se=E[sel-1];if(se&&se[k]!=null&&!(k==='den'&&se[k]<=0)){const px=x(se.z),py=y(se[k]);g.beginPath();g.arc(px,py,8,0,7);g.strokeStyle='#ffffff';g.lineWidth=2;g.stroke();g.font='bold 13px Meiryo';g.fillStyle='#ffffff';g.textAlign='left';g.fillText(se.s+'  '+fmtv2(se,k),Math.min(px+11,W-R-90),py<T+20?py+18:py-10);}}
+function fmtv2(e,k){const v=e[k],d=MODES[k].d;return ((k==='den'&&v<0.01)?v.toExponential(1):v.toFixed(d))+MODES[k].u;}
+$('chart').onclick=ev=>{const r=$('chart').getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top;let b=null,bd=400;for(const p of chart.pts||[]){const d=(p[0]-mx)**2+(p[1]-my)**2;if(d<bd){bd=d;b=p[2];}}if(b){sel=b;paint();detail();}};
+$('year').oninput=e=>{year=+e.target.value;paint();};$('temp').oninput=e=>{temp=+e.target.value;paint();};addEventListener('resize',chart);
+// quiz
+let qs={ok:0,n:0};
+function qnext(){const n=+$('qr').value,pool=E.slice(0,n),e=pool[Math.floor(Math.random()*pool.length)],rev=Math.random()<0.5,opts=[e];while(opts.length<4){const o=pool[Math.floor(Math.random()*pool.length)];if(!opts.includes(o))opts.push(o);}opts.sort(()=>Math.random()-0.5);
+ $('qh').textContent=(rev?'What is this element\'s symbol?':'Which element has this symbol?')+' Correct: '+qs.ok+' / '+qs.n;$('qq').textContent=rev?e.jp:e.s;const o=$('qo');o.innerHTML='';opts.forEach(x=>{const b=document.createElement('button');b.textContent=rev?x.s:x.jp;b.onclick=()=>{if(o.dataset.lock)return;o.dataset.lock=1;qs.n++;if(x===e){qs.ok++;b.className='ok';}else{b.className='ng';[...o.children][opts.indexOf(e)].className='ok';}setTimeout(()=>{delete o.dataset.lock;qnext();},x===e?600:1500);};o.appendChild(b);});}
+$('bQuiz').onclick=()=>{qs={ok:0,n:0};$('quiz').style.display='flex';qnext();};$('qx').onclick=()=>{$('quiz').style.display='none';};$('qr').onchange=qnext;
+if(E.length===118&&JP.length===118){build();paint();detail();requestAnimationFrame(bohr);
+ $('note').textContent='Where the numbers come from: periodic table data from PubChem (National Center for Biotechnology Information, NCBI, at the U.S. National Library of Medicine, NLM). The provider does not guarantee that the content is accurate. Blanks mean the original data has no value (we did not fill them in by hand). "Predicted" for atomic number 104 and later and so on is kept as written in the original data. Japanese element names follow the usage of the Chemical Society of Japan.';
+ const q=new URLSearchParams(location.search);if(q.get('mode')&&MODES[q.get('mode')]){mode=q.get('mode');}if(q.get('z')){sel=+q.get('z');}if(q.get('temp')){temp=+q.get('temp');$('temp').value=temp;}paint();detail();
+ if(q.get('check')){const fe=BY.Fe,au=BY.Au;document.title='CHECK n='+E.length+' Fe='+shells(fe).join('-')+' Au='+shells(au).join('-')+' pos26='+pos(26)+' pos72='+pos(72)+' pos118='+pos(118)+' pos71='+pos(71)+' liq298='+E.filter(e=>stateAt(e,298)==='l').map(e=>e.s).join('');}}
+else{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Could not load elements.js.</p>');}
+</script><script id="hdBackJs">(function(){var mode="bar";var b=document.createElement("button");b.id="hdBackBtn";
+b.textContent="\u25c0 \u64cd\u4f5c\u76e4";b.title="\u3053\u306e\u7a93\u3092\u9589\u3058\u3066\u64cd\u4f5c\u76e4\u306b\u623b\u308a\u307e\u3059";
+b.style.cssText="background:#b3261e;color:#fff;border:0;border-radius:8px;padding:6px 14px;font-size:14px;font-weight:bold;cursor:pointer;z-index:99;margin-right:10px";
+b.onclick=function(){window.close();setTimeout(function(){b.textContent="\u53f3\u4e0a\u306e \u00d7 \u3067\u9589\u3058\u3066\u304f\u3060\u3055\u3044";},500);};
+var bar=(mode==="bar")?document.getElementById("bar"):null;
+if(bar){bar.insertBefore(b,bar.firstChild);}else{b.style.position="fixed";b.style.top="10px";b.style.left="50%";b.style.transform="translateX(-50%)";b.style.marginRight="0";document.body.appendChild(b);}
+})();</script>
+<script id="hdFitJs">
+(function(){var w=document.getElementById("wrap"),s=document.getElementById("side");if(!w)return;var busy=false,last="";
+function fit(){if(busy)return;busy=true;try{
+  w.style.zoom="";w.style.height="";if(s)s.style.maxHeight="";
+  if(window.innerWidth<760)return;
+  document.body.style.boxSizing="border-box";
+  var need=Math.max(w.scrollWidth,document.documentElement.scrollWidth),z=Math.min(1,document.documentElement.clientWidth/need);
+  if(z<1)w.style.zoom=z;
+  var top=w.getBoundingClientRect().top+window.scrollY,h=(window.innerHeight-top)/z;
+  w.style.height=h+"px";if(s)s.style.maxHeight=(h-70)+"px";
+  var k=z.toFixed(3)+"/"+Math.round(h);if(k!==last){last=k;window.dispatchEvent(new Event("resize"))}
+}finally{busy=false}}
+var t=0;function later(){clearTimeout(t);t=setTimeout(fit,120)}
+window.addEventListener("resize",later);window.addEventListener("load",function(){fit();setTimeout(fit,500);setTimeout(fit,1500)});
+document.addEventListener("fullscreenchange",later);document.addEventListener("click",function(){setTimeout(fit,60)},true);
+fit();})();
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
+
+<!-- build 202612030654 -->

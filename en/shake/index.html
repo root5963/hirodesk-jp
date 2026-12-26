@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script src="/en/pub/en.js?v=20261226"></script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="/en/pub/pub_nav.js?v=202612062141"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch the ground shake | From NIED records | HiroDesk</title>
+<meta name="description" content="A page about shaking in earthquakes, based on records from Japan's National Research Institute for Earth Science and Disaster Resilience (K-NET and KiK-net). Videos of how the shaking spreads are coming soon.">
+<link rel="canonical" href="https://hirodesk.jp/en/shake/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HiroDesk">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Watch the ground shake | From NIED records | HiroDesk">
+<meta property="og:description" content="A page about shaking in earthquakes, based on records from Japan's National Research Institute for Earth Science and Disaster Resilience (K-NET and KiK-net). Videos of how the shaking spreads are coming soon.">
+<meta property="og:url" content="https://hirodesk.jp/en/shake/">
+<meta property="og:image" content="https://hirodesk.jp/img/door_earth.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+
+<link rel="stylesheet" href="/shake/quake_anim/lib/leaflet.css">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1020;color:#dfe6f5;font:14px/1.4 "Yu Gothic UI","Meiryo",sans-serif}
+#wrap{display:flex;height:100%}
+#side{width:340px;min-width:340px;background:#111830;border-right:1px solid #243052;display:flex;flex-direction:column}
+#side.fold{width:44px;min-width:44px}
+#side.fold #list,#side.fold #sideT{display:none}
+#sideH{display:flex;align-items:center;gap:6px;padding:8px;border-bottom:1px solid #243052}
+#sideT{font-weight:bold}
+#list{flex:1;overflow:hidden;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start}
+.ev{padding:5px 8px;border-bottom:1px solid #1a2440;cursor:pointer;white-space:nowrap;width:324px;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
+.ev:hover{background:#1a2546}.ev.on{background:#24356a}
+.ev .d{display:inline-block;width:86px;color:#9fb0d6}
+.ev .i{float:right;margin-left:6px;padding:0 6px;border-radius:4px;color:#000;font-weight:bold}
+#main{flex:1;position:relative;min-width:0}
+#map{position:absolute;inset:0;background:#0b1020}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.55)}
+.leaflet-container{font:inherit}
+.leaflet-control-attribution{background:rgba(10,16,32,.75)!important;color:#9fb0d6!important}
+.leaflet-control-attribution a{color:#cfe0ff!important}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:450}
+#info{position:absolute;left:12px;top:10px;z-index:1000;background:rgba(10,16,32,.85);padding:10px 16px;border-radius:10px;pointer-events:none;max-width:calc(100% - 90px)}
+#bigDate{font-size:30px;font-weight:bold;color:#fff;letter-spacing:.02em}
+#bigPlace{font-size:30px;font-weight:bold;color:#ffd36b}
+#sub{font-size:15px;margin-top:2px}
+#clockRow{margin-top:4px;font-size:15px;color:#cfd8ee}#clock{font-size:22px;font-weight:bold;color:#fff;margin-right:10px}
+#key{width:190px;min-width:190px;background:#111830;border-left:1px solid #243052;padding:58px 12px 10px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px}
+#key h3{margin:0 0 2px;font-size:16px}
+#key .ends{font-size:13px;color:#9fb0d6}
+#key .row{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:bold;padding:1px 2px}
+#key .sw{width:46px;height:26px;border-radius:5px;border:1px solid rgba(255,255,255,.35)}
+#key .row.now{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
+#key .note{font-size:12px;color:#9fb0d6;line-height:1.6;margin-top:6px}
+#bar{position:absolute;left:0;right:0;bottom:0;z-index:1000;display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(10,16,32,.92);border-top:1px solid #243052}
+#bar input[type=range]{flex:1;min-width:80px}
+button{background:#1f2b4d;color:#dfe6f5;border:1px solid #33467a;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer;white-space:nowrap}
+button.on{background:#3a5bb0;border-color:#5c7fd6}
+#play{font-size:18px;width:52px}
+#credit{position:absolute;right:12px;bottom:74px;z-index:1000;font-size:12px;color:#9fb0d6;text-align:right;background:rgba(10,16,32,.78);padding:4px 8px;border-radius:6px;pointer-events:none}
+#msg{position:absolute;left:50%;top:45%;z-index:1000;transform:translate(-50%,-50%);font-size:18px;color:#9fb0d6;pointer-events:none}
+.leaflet-bottom.leaflet-right{bottom:52px}
+/* 録画用（?rec=倍速）：一覧・操作ボタン・拡大縮小を消して、地図と「色と震度」と出典だけにする */
+body.rec #side,body.rec #bar,body.rec .leaflet-control-zoom,body.rec .norec{display:none}
+body.rec #credit{bottom:30px}
+body.rec .leaflet-bottom.leaflet-right{bottom:0}
+body.rec #key{padding-top:16px}
+
+#mHead,#mTabs,#mInfo,#shade,#spd,#bar .brk,.sheetX,#pager,.mOnly{display:none}
+@media (max-width:759px){
+html,body{height:100%;height:100dvh}
+#wrap{flex-direction:column;height:100%}
+#mHead{display:block;order:0;flex:none;padding:6px 10px 6px;background:#0f1630;border-bottom:1px solid #243052}
+#mHead #info{position:static;max-width:none;padding:0;background:none;border-radius:0}
+#mHead #bigDate{font-size:15px;line-height:1.3;min-height:32px;padding-right:92px;display:flex;align-items:center}
+#mHead #bigPlace{font-size:18px;line-height:1.3}
+#mHead #sub{font-size:12.5px;line-height:1.4;color:#cfd8ee;margin-top:2px}
+#mHead #clockRow{font-size:12.5px;margin-top:1px;white-space:nowrap}#mHead #clock{font-size:15px}
+#main{order:1;flex:1 1 auto;min-height:160px}
+.leaflet-top.leaflet-right{top:0}.leaflet-bottom.leaflet-right{bottom:0}
+.leaflet-control-attribution{font-size:9px!important;line-height:1.3}
+#key{order:2;flex:none;width:auto;min-width:0;padding:5px 10px 4px;border-left:0;border-top:1px solid #243052;flex-direction:row;align-items:center;gap:8px}
+#key h3{font-size:12px;margin:0;white-space:nowrap;flex:none}#key h3 .pcOnly{display:none}
+#key .ends,#key .note{display:none}
+#keyRows{flex:1;min-width:0;display:flex;flex-direction:row-reverse;gap:3px}
+#key .row{flex:1 1 0;min-width:0;flex-direction:column;align-items:stretch;gap:2px;padding:1px 0;font-size:11px;line-height:1.15;text-align:center;font-weight:bold}
+#key .row .kl{display:none}
+#key .sw{width:auto;height:12px;border-radius:3px}
+#key .row.now{outline:2px solid #fff;outline-offset:1px;border-radius:4px}
+#bar{order:3;position:static;flex:none;flex-wrap:wrap;gap:6px 8px;padding:7px 10px;background:#0f1630;border-top:1px solid #243052}
+#bar .sp{display:none}
+#bar button{min-height:40px;font-size:14px;padding:0 8px}
+#play{width:48px;flex:none;font-size:17px}
+#bar input[type=range]{flex:1 1 0;min-width:0;margin:0;height:40px}
+#spd{display:block;flex:none;width:88px}
+#bar .brk{display:block;flex-basis:100%;height:0}
+#bMode{flex:1.7 1 0;min-width:0}#bRing,#bZoom{flex:1 1 0;min-width:0}
+#mTabs{display:flex;order:4;flex:none;gap:8px;padding:6px 10px calc(8px + env(safe-area-inset-bottom));background:#0b1020;border-top:1px solid #243052}
+#mTabs button{flex:1 1 0;min-width:0;min-height:44px;font-size:14px;font-weight:bold;background:#24356a;border-color:#5c7fd6}
+/* 下から出る板（地震の一覧・見かたと出典） */
+#side,#mInfo{position:fixed;left:0;right:0;bottom:0;z-index:4000;height:72%;height:72dvh;width:auto;min-width:0;max-height:none;
+  background:#111830;border:0;border-top:2px solid #5c7fd6;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.6);
+  display:none;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+#side.open,#mInfo.open{display:flex}
+#shade.open{display:block;position:fixed;inset:0;z-index:3900;background:rgba(0,0,0,.55)}
+#sideH,.shH{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #243052;flex:none}
+#sideT,.shH b{font-size:15px;font-weight:bold}
+#fold{display:none}
+.sheetX{display:block;margin-left:auto;min-height:38px;font-size:14px}
+#list{flex:1;min-height:0;overflow:hidden;display:block}
+.ev{width:auto;height:46px;line-height:46px;font-size:14px;padding:0 12px;flex:none}
+.ev .d{width:96px}
+.ev .i{line-height:24px;margin-top:11px;min-width:30px;text-align:center}
+#pager{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid #243052;flex:none}
+#pager button{flex:1 1 0;min-height:42px;font-size:14px}
+#pager button:disabled{opacity:.35}
+#pgN{flex:none;min-width:64px;text-align:center;font-size:14px;color:#cfd8ee}
+.shB{flex:1;min-height:0;overflow:auto;padding:10px 14px}
+.shB h4{margin:12px 0 4px;font-size:14px;color:#ffd36b}
+#mInfo .note{display:block;font-size:13.5px;line-height:1.75;color:#dfe6f5}
+#mInfo #credit{position:static;max-width:none;background:none;padding:0;font-size:12px;line-height:1.6;text-align:left;opacity:1;color:#9fb0d6;pointer-events:auto}
+.pcOnly{display:none}.mOnly{display:inline}
+}
+/* 携帯を横にしたとき（幅が 760 未満）：地図を左に大きく、右の細い列に上から順に並べる */
+@media (max-width:759px) and (orientation:landscape){
+#wrap{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto auto auto 1fr auto;
+  grid-template-areas:"map head" "map key" "map bar" "map gap" "map tabs"}
+#main{grid-area:map;min-height:0}#mHead{grid-area:head}#key{grid-area:key}#bar{grid-area:bar}#mTabs{grid-area:tabs}
+#mHead #bigPlace{font-size:15px}#mHead #bigDate{font-size:13px}
+#key .row{font-size:10px}
+#bar button{min-height:34px;font-size:13px}#bar input[type=range]{height:34px}#spd{width:76px}
+#mTabs button{min-height:38px;font-size:13px}
+#side,#mInfo{left:auto;width:min(440px,100%);height:92%;height:92dvh}
+#bMode{flex:1 1 100%}   /* 横向きの細い列では「色：これまでの最大」を1行まるごとに（文字が切れないように） */
+}
+/* 幅のせまい携帯（360 未満）：ボタンの文字を少し小さくして、切れないように */
+@media (max-width:359px){#bar button{font-size:12.5px;padding:0 4px}#spd{width:78px}#mTabs button{font-size:13px}#mHead #bigDate{font-size:14px}}
+/* MOBILE-QUAKE3-20261206 携帯を横にしたとき：一覧と「色と震度」を細くして、地図を広く。文字を小さく */
+@media (max-height:500px) and (min-width:760px){
+#side{width:210px;min-width:210px}
+.ev{width:200px;font-size:12px;padding:4px 6px}.ev .d{width:70px}
+#sideH{padding:4px 6px}#sideT{font-size:12px}
+#key{width:118px;min-width:118px;padding:52px 8px 6px;gap:2px}
+#key h3{font-size:12px}#key .ends,#key .note{display:none}
+#key .row{font-size:11px;gap:5px}#key .sw{width:22px;height:14px}
+#info{padding:5px 9px;max-width:calc(100% - 70px)}
+#bigDate,#bigPlace{font-size:16px}#sub,#clockRow{font-size:11px}#clock{font-size:14px}
+#credit{font-size:8.5px;line-height:1.3;max-width:48%;padding:2px 5px;bottom:66px;opacity:.85}.leaflet-bottom.leaflet-right{bottom:44px}   /* MOBILE-QUAKE4-20261206 出典と地図の出典を重ねない */
+#bar{padding:4px 8px;gap:5px}#bar button{padding:3px 8px;font-size:12px}#play{width:40px}
+.leaflet-top.leaflet-right{top:52px}
+.leaflet-control-attribution{font-size:9px!important}
+}
+</style><style>.meta .upd,.meta .pub{white-space:normal!important}.nw,.nw1,.nb{white-space:normal!important}h1,h2,h3,p,li,td,th,summary,figcaption,label{overflow-wrap:break-word}</style><style>@media (max-width:759px){#mTabs button,#bar button{white-space:normal!important;line-height:1.2;font-size:13px!important;padding:2px 6px!important}}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/shake/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/shake/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/shake/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head><body><!--HDLANG--><a id="hdLang" href="/shake/" hreflang="ja" lang="ja" title="このページを日本語で読む"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>日本語</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+<div id="wrap">
+ <div id="mHead"></div>
+ <div id="side">
+  <div id="sideH"><button id="fold" title="Fold / open the list">≡</button><span id="sideT">List of earthquakes (newest first)</span><button class="sheetX">× Close</button></div>
+  <div id="list"></div>
+  <div id="pager"><button id="pgPrev">◀ Newer</button><span id="pgN"></span><button id="pgNext">Older ▶</button></div>
+ </div>
+ <div id="main">
+  <div id="map"></div>
+  <canvas id="cv"></canvas>
+  <div id="info"><div id="bigDate"> </div><div id="bigPlace"> </div><div id="sub"></div><div id="clockRow"><span id="clock">--:--:--</span><span id="since"></span></div></div>
+  <div id="msg">Loading…</div>
+  <div id="credit">Strength of shaking calculated from: National Research Institute for Earth Science and Disaster Resilience (2019), NIED K-NET, KiK-net, doi:10.17598/NIED.0004 (https://www.kyoshin.bosai.go.jp/)<br>Names of epicenters: Japan Meteorological Agency<br>Intensity is estimated from acceleration (it is not the intensity announced by the JMA) / Shape of the land: Natural Earth</div>
+  <div id="bar">
+   <button id="play">▶</button>
+   <button class="sp" data-v="1">1x</button><button class="sp on" data-v="2">2x</button><button class="sp" data-v="5">5x</button><button class="sp" data-v="10">10x</button>
+   <input id="seek" type="range" min="0" max="1" value="0">
+   <button id="spd" title="Change the speed (1x → 2x → 5x → 10x)">Speed 2x</button><i class="brk"></i>
+   <button id="bMode" class="on" title="Color = strongest shaking so far (spreads and stays) / shaking now (fades after it passes)">Color: strongest so far</button>
+   <button id="bRing" title="Show rings for the estimated spread of the waves (P and S waves)">Wave rings</button>
+   <button id="bZoom" title="Around the epicenter / all Japan">Japan overall</button>
+  </div>
+ </div>
+ <div id="key"><h3><span class="pcOnly">Color and </span>intensity</h3><div class="ends">▲ Strong shaking</div><div id="keyRows"></div><div class="ends">▼ Weak shaking</div>
+  <div class="note"><b style="color:#ff4040;font-size:15px">×</b> = epicenter (where the quake happened).<br>Color = how strongly that place shook (a guide to JMA seismic intensity).<br>Between stations, colors are blended smoothly from the nearest ones.<br>Small dots = stations (shaking now).<br>White frame = the strongest intensity on the map now.<br><b style="color:#a0dcff">Dotted ring</b> = the fast waves that arrive first (P waves).<br><b style="color:#ffaa50">Orange ring</b> = the waves that carry strong shaking (S waves). The rings are estimated from the records.<span class="norec pcOnly"><br>Move the map with your mouse (wheel = zoom).</span><span class="mOnly"><br>Move the map with your finger (spread two fingers = zoom in).</span></div>
+ </div>
+ <div id="mTabs"><button id="tList">Choose another earthquake</button><button id="tInfo">How to read this, and sources</button></div>
+</div>
+<div id="mInfo"><div class="shH"><b>How to read this, and where the data comes from</b><button class="sheetX">× Close</button></div><div class="shB"><div id="mInfoNote"></div><h4>Where the data comes from</h4><div id="mInfoCred"></div></div></div>
+<div id="shade"></div>
+<script src="/shake/quake_anim/lib/leaflet.js"></script>
+<script src="/shake/quake_anim/base.js"></script>
+<script src="/en/shake/quake_anim/index.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+// 震度の色（気象庁の震度の色分けにならう）：震度1 白・2 水色・3 青・4 淡い黄・5弱 黄・5強 だいだい・6弱 赤・6強 えんじ・7 紫
+const CL=[[0.5,"0","#5a6478"],[1.5,"1","#f2f2ff"],[2.5,"2","#00aaff"],[3.5,"3","#0041ff"],[4.5,"4","#fae696"],[5.0,"5 lower","#ffe600"],[5.5,"5 upper","#ff9900"],[6.0,"6 lower","#ff2800"],[6.5,"6 upper","#a50021"],[99,"7","#b40068"]];
+const RGB=CL.map(c=>[parseInt(c[2].slice(1,3),16),parseInt(c[2].slice(3,5),16),parseInt(c[2].slice(5,7),16)]);
+const ci=I=>{for(let i=0;i<CL.length;i++)if(I<CL[i][0])return i;return CL.length-1};
+const cls=I=>CL[ci(I)];
+const WD=HDEN.W;
+const MQ=matchMedia("(max-width:759px)"),isM=()=>MQ.matches;   // MOBILE-QUAKE5-20261206
+function setSub(){if(!EV)return;const j=META&&META.jma_maxi?META.jma_maxi.replace("-"," lower").replace("+"," upper"):"";
+  $("sub").textContent=isM()?`Magnitude ${EV.mag.toFixed(1)}  depth ${EV.depth} km  max. intensity ${j||cls(EV.imax)[1]}`+(j?" (JMA)":" (estimate)")
+    :`Magnitude ${EV.mag.toFixed(1)}  depth ${EV.depth} km  stations: ${EV.n}  strongest: intensity ${cls(EV.imax)[1]} (estimate)`+(j?`  Max. intensity (JMA): ${j}`:"")}
+const cv=$("cv"),cx=cv.getContext("2d");
+const off=document.createElement("canvas"),ox=off.getContext("2d");
+let EV=null,META=null,f=0,playing=false,speed=2,last=0,maxI=null,maxF=-1,zoomAll=false,W=0,H=0,DPR=1,moving=false;
+let G=null,LAND=null;
+const CELL=5,K=6,RKM=38;
+// 色と震度：上が強い揺れ、下が弱い揺れ
+$("keyRows").innerHTML=CL.slice(1).map((c,i)=>[c,i+1]).reverse().map(([c,k])=>`<div class="row" data-k="${k}"><span class="sw" style="background:${c[2]}"></span><span><span class="kl">Intensity </span>${c[1]}</span></div>`).join("");
+const Q=new URLSearchParams(location.search);   // ?ev=地震の番号&t=秒&all=1（全国）&mode=now&rec=倍速（録画用の表示）
+if(Q.has("rec"))document.body.classList.add("rec");
+// ---- 地図：国土地理院 地理院タイル（淡色地図を暗く表示） ----
+const map=L.map("map",{zoomSnap:0.25,zoomDelta:0.5,minZoom:4,maxZoom:14,worldCopyJump:false});
+L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{maxZoom:18,maxNativeZoom:18,
+  attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">GSI Tiles</a> (Geospatial Information Authority of Japan)'}).addTo(map);
+map.zoomControl.setPosition("topright");
+map.fitBounds([[24,122],[46,149]]);
+map.on("movestart zoomstart",()=>{moving=true;draw()});
+map.on("move",()=>{if(!playing)draw()});
+map.on("moveend zoomend",()=>{moving=false;prep();draw()});
+const PX=(lo,la)=>{const p=map.latLngToContainerPoint([la,lo]);return [p.x,p.y]};
+function fmtDate(o){ // "2026/11/19 02:22:00" → 2026年11月19日（水）2時22分ごろ
+  const m=o.match(/(\d+)\/(\d+)\/(\d+) (\d+):(\d+)/);if(!m)return o;
+  const d=new Date(+m[1],+m[2]-1,+m[3]);
+  return `${+m[2]}/${+m[3]} (${WD[d.getDay()]}) about ${+m[4]}:${m[5]}`;
+}
+function lst(){
+  const L=window.QA_INDEX||[];
+  if(!L.length){$("msg").textContent="No earthquake data yet (added every night at 3:37)";return}
+  $("list").innerHTML=L.map(m=>{const c=cls(m.imax);const d=m.origin.slice(5,16).replace("/","/");
+    return `<div class="ev" data-id="${m.id}" title="Earthquake: ${m.place||""} M${m.mag.toFixed(1)}"><span class="d">${d}</span><span class="i" style="background:${c[2]}">${c[1]}</span>${m.place||"–"}  M${m.mag.toFixed(1)}</div>`}).join("");
+  document.querySelectorAll(".ev").forEach(e=>e.onclick=()=>{load(e.dataset.id);if(isM())closeSheets()});
+  const best=L.slice().sort((a,b)=>b.imax-a.imax||b.n-a.n)[0];
+  load(Q.get("ev")&&L.some(m=>m.id===Q.get("ev"))?Q.get("ev"):best.id);
+}
+function load(id){
+  document.querySelectorAll(".ev").forEach(e=>e.classList.toggle("on",e.dataset.id===id));
+  $("msg").textContent="Loading…";$("msg").style.display="";
+  META=(window.QA_INDEX||[]).find(m=>m.id===id)||{};
+  const go=()=>{EV=window.QA_EV[id];f=0;maxI=new Float32Array(EV.st.length).fill(-1);maxF=-1;$("seek").max=EV.frames-1;$("seek").value=0;
+    $("bigDate").textContent=fmtDate(EV.origin);
+    $("bigPlace").textContent=(META.place||`${EV.lat}°N ${EV.lon}°E`)+": how the earthquake spread";
+    setSub();
+    $("msg").style.display="none";
+    if(Q.get("all")==="1"&&!zoomAll){zoomAll=true;$("bZoom").classList.add("on")}
+    if(Q.get("mode")==="now"&&$("bMode").classList.contains("on"))$("bMode").click();
+    if(Q.get("ring")==="1")$("bRing").classList.add("on");
+    playing=true;$("play").textContent="❚❚";
+    if(Q.has("t")){f=Math.min(EV.frames-1,Math.max(0,(+Q.get("t")+(EV.fit?EV.fit.t0:0))*EV.fps));playing=false;$("play").textContent="▶";Q.delete("t")}
+    fitView()};
+  if(window.QA_EV&&window.QA_EV[id])return go();
+  $("bigDate").textContent=fmtDate(META.origin||"");$("bigPlace").textContent=(META.place||"")+" ";$("sub").textContent=META.mag?"Magnitude "+META.mag.toFixed(1)+"  depth "+META.depth+"km"+(META.jma_maxi?"  Max. intensity (JMA): "+META.jma_maxi.replace("-"," lower").replace("+"," upper"):""):"";$("msg").textContent="The public version does not show records for each station. We are preparing videos of how the shaking spreads.";/* CREDITFIX-20261210 */
+}
+function fitView(){
+  let b;
+  if(zoomAll||!EV)b=[[24,122],[46,149]];
+  else{let x0=EV.lon,x1=EV.lon,y0=EV.lat,y1=EV.lat;for(const s of EV.st){if(s[4]<0.5)continue;x0=Math.min(x0,s[2]);x1=Math.max(x1,s[2]);y0=Math.min(y0,s[1]);y1=Math.max(y1,s[1])}
+    const cxm=(x0+x1)/2,cym=(y0+y1)/2,span=Math.max(3,x1-x0+1,y1-y0+1)/2;b=[[cym-span,cxm-span],[cym+span,cxm+span]]}
+  map.fitBounds(b,isM()?{padding:[14,14],animate:false}:{paddingTopLeft:[20,150],paddingBottomRight:[60,60],animate:false});
+  prep();draw();
+}
+function prep(){
+  DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+  prepLand();prepGrid();
+}
+function prepLand(){
+  const B=window.QA_BASE||{};LAND=null;if(!B.land||!B.land.length)return;
+  const bb=map.getBounds().pad(0.2);LAND=new Path2D();
+  for(const r of B.land){let inb=false;for(let i=0;i<r.length&&!inb;i+=2)if(bb.contains([r[i+1],r[i]]))inb=true;if(!inb&&r.length<2000)continue;
+    for(let i=0;i<r.length;i+=2){const [x,y]=PX(r[i],r[i+1]);i?LAND.lineTo(x,y):LAND.moveTo(x,y)}LAND.closePath()}
+}
+function prepGrid(){
+  if(!EV){G=null;return}
+  const gw=Math.ceil(W/CELL),gh=Math.ceil(H/CELL),n=gw*gh,lat0=map.getCenter().lat,kx=Math.cos(lat0*Math.PI/180)*111,ky=111;
+  const sx=EV.st.map(s=>s[2]*kx),sy=EV.st.map(s=>s[1]*ky);
+  const idx=new Int32Array(n*K).fill(-1),wt=new Float32Array(n*K);
+  const R2=RKM*RKM,bd=new Float32Array(K),bj=new Int32Array(K);
+  const p0=map.containerPointToLatLng([0,0]),p1=map.containerPointToLatLng([CELL,CELL]);
+  for(let gy=0;gy<gh;gy++){const la=map.containerPointToLatLng([0,(gy+.5)*CELL]).lat,py=la*ky;
+    for(let gx=0;gx<gw;gx++){const lo=p0.lng+(gx+.5)*(p1.lng-p0.lng),px=lo*kx;
+      let m=0;
+      for(let j=0;j<sx.length;j++){const dx=sx[j]-px,dy=sy[j]-py,d=dx*dx+dy*dy;if(d>R2)continue;
+        if(m<K){let t=m++;while(t>0&&bd[t-1]>d){bd[t]=bd[t-1];bj[t]=bj[t-1];t--}bd[t]=d;bj[t]=j}
+        else if(d<bd[K-1]){let t=K-1;while(t>0&&bd[t-1]>d){bd[t]=bd[t-1];bj[t]=bj[t-1];t--}bd[t]=d;bj[t]=j}}
+      const c=(gy*gw+gx)*K;
+      for(let t=0;t<m;t++){idx[c+t]=bj[t];wt[c+t]=1/(bd[t]+36)*(1-Math.sqrt(bd[t])/RKM)}}}
+  off.width=gw;off.height=gh;G={gw,gh,idx,wt,img:ox.createImageData(gw,gh)};
+}
+function at(s,i){const c=s[3].charCodeAt(i);return c>=35?(c-35)/10:-1}
+function upMax(F){
+  if(F<maxF){maxI.fill(-1);maxF=-1}
+  for(let j=0;j<EV.st.length;j++){const s=EV.st[j];let m=maxI[j];const e=Math.min(F,s[3].length-1);for(let i=maxF+1;i<=e;i++){const v=at(s,i);if(v>m)m=v}maxI[j]=m}
+  maxF=F;
+}
+function paint(vals){
+  if(!G||moving)return -1;
+  const d=G.img.data,{idx,wt}=G,n=G.gw*G.gh;let top=-1;
+  for(let c=0;c<n;c++){let sw=0,sv=0;const b=c*K;
+    for(let t=0;t<K;t++){const j=idx[b+t];if(j<0)break;const v=vals[j];if(v<0)continue;const w=wt[b+t];sw+=w;sv+=w*v}
+    const o=c*4;
+    if(sw<=0){d[o+3]=0;continue}
+    const k=ci(sv/sw);
+    if(k===0){d[o+3]=0;continue}
+    if(k>top)top=k;
+    const r=RGB[k];d[o]=r[0];d[o+1]=r[1];d[o+2]=r[2];d[o+3]=185}
+  ox.putImageData(G.img,0,0);
+  cx.save();if(LAND)cx.clip(LAND,"evenodd");cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality="high";
+  cx.drawImage(off,0,0,G.gw*CELL,G.gh*CELL);cx.restore();
+  return top;
+}
+function draw(){
+  cx.clearRect(0,0,W,H);if(!EV)return;
+  const F=Math.floor(f);upMax(F);
+  const cur=new Float32Array(EV.st.length);for(let j=0;j<EV.st.length;j++)cur[j]=at(EV.st[j],F);
+  const top=paint($("bMode").classList.contains("on")?maxI:cur);
+  if(top>=0)document.querySelectorAll("#keyRows .row").forEach(r=>r.classList.toggle("now",+r.dataset.k===top));
+  const tsec=F/EV.fps,[ex,ey]=PX(EV.lon,EV.lat),kmPx=(PX(EV.lon,EV.lat)[1]-PX(EV.lon,EV.lat+1)[1])/111;
+  if($("bRing").classList.contains("on")&&EV.fit){
+    const tt=tsec-EV.fit.t0;
+    for(const [v,col,dash] of [[EV.fit.vp,"rgba(160,220,255,.85)",[6,5]],[EV.fit.vp/1.73,"rgba(255,170,80,.95)",[]]]){
+      const R=v*tt;if(R<=EV.depth)continue;const r=Math.sqrt(R*R-EV.depth*EV.depth)*kmPx;
+      cx.setLineDash(dash);cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();cx.arc(ex,ey,r,0,7);cx.stroke()}
+    cx.setLineDash([]);
+  }
+  for(let j=0;j<EV.st.length;j++){const s=EV.st[j],[x,y]=PX(s[2],s[1]),I=cur[j];
+    if(I<0){cx.fillStyle="rgba(120,130,160,.7)";cx.fillRect(x-1,y-1,2,2);continue}
+    const c=cls(I);cx.fillStyle=c[2];cx.strokeStyle="rgba(0,0,0,.7)";cx.lineWidth=1;cx.beginPath();cx.arc(x,y,I<0.5?1.6:2.8,0,7);cx.fill();if(I>=0.5)cx.stroke()}
+  xmark(ex,ey,8);
+  const st=new Date(EV.start.replace(" ","T")+"+09:00"),now=new Date(st.getTime()+tsec*1000);
+  const p=n=>String(n).padStart(2,"0");
+  $("clock").textContent=`${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())}.${Math.floor(now.getMilliseconds()/100)}`;
+  $("since").textContent=(EV.fit?`About ${Math.max(0,tsec-EV.fit.t0).toFixed(1)} s after the quake began`:`${tsec.toFixed(1)} s from the start of the records`)+(Q.get("rec")?`  (${Q.get("rec")}x speed)  Color = ${$("bMode").classList.contains("on")?"strongest shaking so far":"shaking now"}`:"");
+  $("seek").value=F;
+}
+function xmark(x,y,r){cx.save();cx.lineCap="round";for(const [w,c] of [[7,"#ffffff"],[3.5,"#ff2a2a"]]){cx.lineWidth=w;cx.strokeStyle=c;cx.beginPath();cx.moveTo(x-r,y-r);cx.lineTo(x+r,y+r);cx.moveTo(x+r,y-r);cx.lineTo(x-r,y+r);cx.stroke()}cx.restore()}
+function star(x,y,r){cx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;cx.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}cx.closePath();cx.fill();cx.stroke()}
+function loop(ts){
+  if(playing&&EV){const dt=last?(ts-last)/1000:0;f+=dt*EV.fps*speed;if(f>=EV.frames-1){f=EV.frames-1;playing=false;$("play").textContent="▶"}draw()}
+  last=ts;requestAnimationFrame(loop);
+}
+$("play").onclick=()=>{if(!EV)return;if(f>=EV.frames-1){f=0}playing=!playing;$("play").textContent=playing?"❚❚":"▶"};
+document.querySelectorAll(".sp").forEach(b=>b.onclick=()=>{speed=+b.dataset.v;document.querySelectorAll(".sp").forEach(x=>x.classList.toggle("on",x===b));$("spd").textContent="Speed "+speed+"x"});
+$("spd").onclick=()=>{const v=[1,2,5,10],nx=v[(v.indexOf(speed)+1)%v.length];document.querySelector('.sp[data-v="'+nx+'"]').click()};
+$("seek").oninput=e=>{f=+e.target.value;draw()};
+$("bMode").onclick=e=>{const on=e.target.classList.toggle("on");e.target.textContent=on?"Color: strongest so far":"Color: shaking now";draw()};
+$("bRing").onclick=e=>{e.target.classList.toggle("on");draw()};
+$("bZoom").onclick=e=>{zoomAll=!zoomAll;e.target.classList.toggle("on",zoomAll);fitView()};
+// MOBILE-QUAKE5-20261206 携帯：部品を上から順に並べかえる（幅が変わったら PC の並びに戻す）
+const NOTE=document.querySelector("#key .note");
+function place(){
+  const m=isM();
+  if(m){$("mHead").appendChild($("info"));$("wrap").insertBefore($("bar"),$("mTabs"));$("mInfoNote").appendChild(NOTE);$("mInfoCred").appendChild($("credit"))}
+  else{$("main").insertBefore($("info"),$("msg"));$("main").appendChild($("credit"));$("main").appendChild($("bar"));$("key").appendChild(NOTE);closeSheets();
+    document.querySelectorAll(".ev").forEach(e=>e.style.display="")}
+  setSub();
+  setTimeout(()=>{map.invalidateSize();prep();if(EV)fitView();else draw()},80);
+}
+function openSheet(id){closeSheets();$(id).classList.add("open");$("shade").classList.add("open");if(id==="side")pageList(true)}
+function closeSheets(){["side","mInfo"].forEach(i=>$(i).classList.remove("open"));$("shade").classList.remove("open")}
+let lpage=0;
+function pageList(toCur){   // 一覧はスクロールさせず、板に入るだけの行をページで見せる
+  if(!isM())return;const ev=[...document.querySelectorAll(".ev")];if(!ev.length)return;
+  const n=Math.max(3,Math.floor(($("list").clientHeight||300)/46)),pages=Math.ceil(ev.length/n);
+  if(toCur){const i=ev.findIndex(e=>e.classList.contains("on"));if(i>=0)lpage=Math.floor(i/n)}
+  lpage=Math.min(Math.max(0,lpage),pages-1);
+  ev.forEach((e,i)=>e.style.display=(i>=lpage*n&&i<(lpage+1)*n)?"":"none");
+  $("pgN").textContent=(lpage+1)+" / "+pages;$("pgPrev").disabled=lpage===0;$("pgNext").disabled=lpage>=pages-1;
+}
+$("pgPrev").onclick=()=>{lpage--;pageList()};$("pgNext").onclick=()=>{lpage++;pageList()};
+$("tList").onclick=()=>openSheet("side");$("tInfo").onclick=()=>openSheet("mInfo");$("shade").onclick=closeSheets;
+document.querySelectorAll(".sheetX").forEach(b=>b.onclick=closeSheets);
+MQ.addEventListener?MQ.addEventListener("change",place):MQ.addListener(place);
+place();
+$("fold").onclick=()=>{$("side").classList.toggle("fold");setTimeout(()=>{map.invalidateSize();prep();draw()},0)};
+window.addEventListener("resize",()=>{map.invalidateSize();prep();draw()});
+document.addEventListener("keydown",e=>{if(e.code==="Space"){e.preventDefault();$("play").click()}});
+prep();lst();requestAnimationFrame(loop);
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
+
+<!-- build 202612062141 -->

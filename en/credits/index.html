@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><script src="/en/pub/en.js?v=20261226"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sources, Licenses and Privacy | HiroDesk</title>
+<meta name="description" content="The sources and licenses of the data used on HiroDesk, and how personal information is handled.">
+<link rel="canonical" href="https://hirodesk.jp/en/credits/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#B9D0E2;--card:#D2E1ED;--text:#3A444E;--head:#22313F;--sub:#526475;--line:#B3CDDF;--accent:#A8606B;--accent2:#3F7896;--ok:#3F6E55;--warn:#8A6A2A;--shadow:0 1px 6px rgba(70,60,40,.10)}
+[data-theme=dark]{--bg:#111926;--card:#1A2433;--text:#D9DEE5;--head:#F0F2F5;--sub:#A3ADBA;--line:#34435A;--accent:#D39AA5;--accent2:#8FB7BD;--ok:#8FD3AE;--warn:#E3C77E;--shadow:none}
+html[data-theme=light] body{background:
+ radial-gradient(ellipse 380px 90px at 12% 16%,rgba(255,255,255,.30),transparent 70%),
+ radial-gradient(ellipse 460px 100px at 82% 34%,rgba(255,255,255,.28),transparent 70%),
+ radial-gradient(ellipse 420px 90px at 30% 68%,rgba(255,255,255,.25),transparent 70%),
+ linear-gradient(180deg,#A6C2D9 0%,#B6CEE1 45%,#C4D8E7 100%);background-attachment:fixed}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 "Noto Sans JP","Yu Gothic UI","Hiragino Sans","Meiryo",sans-serif}
+a{color:var(--accent2);font-weight:600}
+.min{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+#bar{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
+#bar .wrap{display:flex;align-items:center;gap:10px;height:48px}
+#bar .logo{font-size:22px;font-weight:800;color:var(--head);letter-spacing:.5px;text-decoration:none;flex:1}
+#bar .logo b{color:var(--accent)}
+#bar .home{background:#a8606b;color:#fff;border:1px solid #f3c9d0;border-radius:8px;padding:5px 13px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+#bar .home:hover{background:#bb6f7b}
+#theme{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#theme button{white-space:nowrap;border:0;background:transparent;color:var(--text);font:inherit;font-size:13px;padding:4px 10px;cursor:pointer}
+#theme button.on{background:var(--accent2);color:#fff;font-weight:700}
+[data-theme=dark] #theme button.on{color:#10202a}
+#hero{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center;padding-top:16px}
+#hero .pic{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--line);box-shadow:var(--shadow)}
+#hero .pic img{width:100%;height:100%;object-fit:cover;display:block}
+[data-theme=dark] #hero .pic img{filter:brightness(.82) saturate(.9)}
+.en{font-size:12px;letter-spacing:.28em;color:var(--accent2);font-weight:700}
+h1{margin:4px 0 8px;font-size:30px;line-height:1.45;color:var(--head);font-weight:600}
+h1 em{font-style:normal;color:var(--accent)}
+#hero p{margin:0 0 6px;color:var(--sub)}
+.kid{margin-top:10px;padding:10px 14px;border-radius:12px;border:1px dashed var(--accent2);background:var(--card);color:var(--head);font-size:15.5px}
+.kid b{color:var(--accent)}
+h2{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;color:var(--head);margin:22px 0 8px}
+h2 small{font:700 11px/1 "Yu Gothic UI","Meiryo",sans-serif;letter-spacing:.22em;color:var(--accent2)}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 4px;font-size:16.5px;color:var(--head)}
+.card p{margin:0;font-size:14.5px;color:var(--sub);line-height:1.65}
+.card .ic{font-size:22px;margin-right:6px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.flow .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center;box-shadow:var(--shadow)}
+.flow .box b{display:block;color:var(--head);font-size:16px}
+.flow .box span{font-size:13.5px;color:var(--sub);line-height:1.5;display:block}
+.flow .box.me{border-color:var(--accent);border-width:2px}
+.flow .ar{align-self:center;font-size:22px;color:var(--accent2);font-weight:800}
+.note{font-size:14px;color:var(--sub);margin:8px 0 0}
+ul.safe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+ul.safe li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:9px 14px;font-size:14.5px;color:var(--sub);line-height:1.65}
+ul.safe li b{display:block;color:var(--head);font-size:15.5px}
+.honest{margin-top:10px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:10px;padding:9px 14px;font-size:14.5px;color:var(--sub)}
+.honest b{color:var(--head)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px 12px;font-size:14.5px;color:var(--sub);line-height:1.65;box-shadow:var(--shadow)}
+.steps li::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:800;margin-right:8px}
+.steps li b{color:var(--head)}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.now .card h3{font-size:16px}
+.btn{display:inline-block;margin-top:8px;background:var(--accent2);color:#fff;border-radius:999px;padding:8px 22px;font-weight:700;text-decoration:none}
+[data-theme=dark] .btn{color:#10202a}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:8px 0}
+details.q summary{cursor:pointer;font-weight:700;color:var(--head);padding:10px 0;list-style:none}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::before{content:"Q ";color:var(--accent)}
+details.q summary::after{content:"Open";float:right;font-size:12.5px;font-weight:600;color:var(--sub)}
+details.q[open] summary::after{content:"Close"}
+details.q p{margin:0 0 12px;font-size:15px;color:var(--sub)}
+#foot{margin-top:22px;padding:12px 0 24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
+#foot .home2{margin-left:auto}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.flow .ar{transform:rotate(90deg);justify-self:center}}
+@media (max-width:640px){.wrap{padding:0 12px}#hero{grid-template-columns:1fr;gap:10px}h1{font-size:23px}.grid,.steps,.now,ul.safe{grid-template-columns:1fr}#bar .wrap{gap:6px}#bar .logo{font-size:18px}#theme button{padding:4px 6px;font-size:12px}#bar .home{padding:5px 8px;font-size:12.5px}}
+@media print{#bar{position:static}#theme,.home,.btn{display:none}}
+#lead{margin:14px 0 10px;color:var(--sub)}#lead b{color:var(--head)}
+#formbox{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+#formbox iframe{display:block;width:100%;height:900px;border:0}
+.alt{font-size:14px;color:var(--sub);margin:10px 0 0}
+#bar .logo{color:#E0711C}#bar .logo b{color:#22313F}[data-theme=dark] #bar .logo{color:#FFA54D}[data-theme=dark] #bar .logo b{color:#FFFFFF}
+
+
+html[data-theme=light] #hero .pic img,html[data-theme=light] .door .pic img,html[data-theme=light] #hero>.pic img{filter:brightness(.93) saturate(.95)}
+h1,h2{text-wrap:balance}
+</style><style>.meta .upd,.meta .pub{white-space:normal!important}.nw,.nw1,.nb{white-space:normal!important}h1,h2,h3,p,li,td,th,summary,figcaption,label{overflow-wrap:break-word}</style><style>html[lang=en] body,html[lang=en] button,html[lang=en] select,html[lang=en] input{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:normal}.v,.k{white-space:normal!important}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/credits/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/credits/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/credits/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head><body><!--HDLANG--><a id="hdLang" href="/credits/" hreflang="ja" lang="ja" title="このページを日本語で読む"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>日本語</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+<div id="bar"><div class="wrap">
+ <a class="logo" href="/en/">Hiro<b>Desk</b></a>
+ <div id="theme"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="auto">Auto</button></div>
+ <a class="home" href="/en/" title="Go back to the front page">⌂ Back to Home</a>
+</div></div>
+<div class="wrap">
+<div class="en" style="margin-top:16px">CREDITS &amp; PRIVACY</div>
+<h1 class="min">Sources, Licenses and Privacy</h1>
+<p id="lead">This site uses data published by governments, research institutes and others, following the terms of use of each. Detailed sources are also given on each page.</p>
+<h2>Data we use</h2>
+<ul>
+<li><b>Earthquake shaking</b>: Shaking strength is calculated from National Research Institute for Earth Science and Disaster Resilience (2019), NIED K-NET, KiK-net, doi:<a href="https://doi.org/10.17598/NIED.0004" target="_blank" rel="noopener">10.17598/NIED.0004</a>. The seismic intensities are estimates from acceleration, not the intensities announced by the Japan Meteorological Agency. Epicenter names: Japan Meteorological Agency. Land shapes: Natural Earth (public domain).</li>
+<li><b>Earthquakes and the Earth, World Map</b>: U.S. Geological Survey (USGS), Japan Meteorological Agency (JMA), EMSC (European-Mediterranean Seismological Centre, EMSC-CSEM SeismicPortal https://www.seismicportal.eu , CC BY 4.0), P2P Earthquake Information (P2P Jishin Joho), plate boundaries PB2002 (Bird, P. (2003) An updated digital model of plate boundaries, Geochemistry, Geophysics, Geosystems 4(3), 1027, doi:10.1029/2001GC000252), crust CRUST1.0 (Laske et al. 2013), land and sea elevation NOAA ETOPO1, clouds NASA GIBS (JMA's Himawari-9), satellite orbits CelesTrak.<br>Satellite photos and sea temperatures use imagery from NASA's Global Imagery Browse Services (GIBS, ESDIS). Wind and ocean currents: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>; processed for display; ocean currents are Generated using E.U. Copernicus Marine Service Information, doi:10.48670/moi-00016, doi:10.48670/moi-00017), world ocean currents NOAA CoastWatch. Typhoon positions are those announced by JMA, shown through the JMA website and the map service of NIED (we do not show forecast circles or predicted tracks; please check tracks and forecast circles at <a href="https://www.jma.go.jp/bosai/map.html#contents=typhoon" target="_blank" rel="noopener">JMA's typhoon information</a>). Star positions and constellation lines are from d3-celestial (© 2015 Olaf Frohn, BSD-3-Clause; full terms below).<br>Active faults: GEM Global Active Faults (Styron &amp; Pagani 2020, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>). <b>The active fault line data we made from it is also provided under the same CC BY-SA 4.0.</b></li>
+<li><b>Stars and planets</b>: NASA/JPL-Caltech/USGS/Space Science Institute, NASA Earth Observatory (Blue Marble), NASA SDO (Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams), NOAA SWPC, CelesTrak, asteroid orbits from the NASA/JPL Small-Body Database (SBDB), star positions and constellation lines from d3-celestial (© 2015 Olaf Frohn, BSD-3-Clause; the stars are based on XHIP, the Extended Hipparcos Compilation, and the constellation lines on the IAU).</li>
+<li><b>Planes in the air right now</b>: <a href="https://adsb.lol/" target="_blank" rel="noopener">ADSB.lol</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>; the aircraft position data published by this site is also provided under the same ODbL 1.0). Positions come from volunteers' receivers, so some are missing or late. Please do not use them for flight operations or safety decisions.</li>
+<li><b>Elements</b>: PubChem (National Center for Biotechnology Information, NCBI, at the U.S. National Library of Medicine, NLM. Source: National Library of Medicine). Paper: Kim S, et al. PubChem 2025 update. Nucleic Acids Research 53(D1):D1516–D1525 (2025), doi:10.1093/nar/gkae1059. The provider does not guarantee that the content is accurate.</li>
+<li><b>Connection Forecast (Noritsugi Yoho)</b>: data from each company listed in the GTFS Data Repository (CC BY 4.0 / CC0; the credit for each operator is on its page), the Public Transportation Open Data Center, and National Land Numerical Information (Ministry of Land, Infrastructure, Transport and Tourism). We refer to the timetables published by Kintetsu Railway. We do not reproduce delay certificates; we only link to <a href="https://www.kintetsu.co.jp/gyoumu/delay/" target="_blank" rel="noopener">Kintetsu's delay certificate page</a>. Uno Jidosha (Uno Bus) data follows the license of its distributor (the terms listed in the data catalog of the Public Transportation Open Data Center). The transfer figures made from the timetables of eight railways in the Kanto region (JR East, Tobu, Seibu, Tokyu, Keio, Keikyu, Sotetsu and Odakyu) use data received under a limited license for the Open Data Challenge for Public Transportation 2026 (this license lasts until March 12, 2027). Full terms: <a href="https://developer.odpt.org/terms/data_basic_license.html" target="_blank" rel="noopener">Public Transportation Open Data Basic License</a>, <a href="https://developer.odpt.org/terms/data_basic_use_guideline.html" target="_blank" rel="noopener">Developer Guidelines</a>, <a href="https://developer.odpt.org/challenge_license" target="_blank" rel="noopener">Challenge Limited License</a>, <a href="http://docs.gtfs-data.jp/site/kiyaku.pdf" target="_blank" rel="noopener">GTFS Data Repository Terms of Use (PDF)</a>.</li>
+<li><b>Maps</b>: <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">GSI Tiles (Geospatial Information Authority of Japan)</a>. The maps are displayed with Leaflet (BSD-2), and orbits are calculated with satellite.js (MIT).</li>
+<li><b>World earthquakes</b>: real-time earthquake feeds from the U.S. Geological Survey (USGS) (public domain).</li>
+<li><b>Weather forecast</b>: forecasts from the <a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">Japan Meteorological Agency website</a> (Public Data License (Version 1.0). Source: Japan Meteorological Agency website (https://www.jma.go.jp/)). We rearrange JMA's announcements to make them easier to read (processed). This site does not issue any forecasts or warnings of its own.</li>
+<li><b>Compare Prefectures</b>: Statistics Dashboard (Statistics Bureau, Ministry of Internal Affairs and Communications). This service uses the API of the Statistics Dashboard, but its content is not guaranteed by the government of Japan.</li>
+<li><b>Calendar</b>: sunrise, moon phases and so on are calculated with Astronomy Engine (Don Cross, MIT License).</li>
+<li><b>Masterpiece Gallery</b>: open access from the Art Institute of Chicago. We use only images and data of works in the public domain (CC0).</li>
+<li><b>List of art museums and museums</b>: Wikidata (CC0), © OpenStreetMap contributors (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>; the list data made from OpenStreetMap is provided under the same ODbL 1.0). Photos of the museums are from Wikimedia Commons, and under each photo we show who took it and the terms of use. The museums' collections (images of the works) are not shown on this site.</li>
+<li><b>Pictures</b>: the pictures on title pages and headings were made with ChatGPT.</li>
+</ul>
+<h2>Please note</h2>
+<ul>
+<li>The weather, wind, ocean current, typhoon and earthquake displays on this site are not forecasts, warnings or earthquake information from the Japan Meteorological Agency. For decisions about safety in a disaster, please use the latest official information, such as from the <a href="https://www.jma.go.jp/" target="_blank" rel="noopener">Japan Meteorological Agency</a>.</li>
+<li>Wind and ocean currents are values from numerical forecast models and contain errors. We publish only values "up to now" and show no predictions of what comes next.</li>
+<li>Data may be late or missing depending on the provider. The author cannot take responsibility for any damage that results from using the information on this site.</li>
+<li>Names such as NASA, NOAA and the Japan Meteorological Agency are given only as sources. This does not mean that these organizations recommend or endorse this site.</li>
+</ul>
+<details><summary>Full text of the d3-celestial license (BSD-3-Clause)</summary><pre style="white-space:pre-wrap;font-size:12px">Copyright (c) 2015, Olaf Frohn
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></details>
+<h2>How we handle personal information</h2>
+<ul>
+<li>To adjust the home page to the rough area you are viewing from (about the level of a prefecture), we ask an outside service (GeoJS) for the area based on your IP address. This site never stores the result.</li>
+<li>To count visits, we use Cloudflare Web Analytics on every page. It uses no cookies and does not follow individual people. It counts only rough numbers, such as which pages were viewed, whether on a phone or a computer, and the country. Only the author sees the results.</li>
+<li>We receive inquiries through a Google Form and use what you send only to reply to you.</li>
+<li>Your screen brightness preference is saved only inside your own browser.</li>
+</ul>
+<p>If you notice a missing or incorrect source, please let us know through <a href="/en/contact/">Contact</a>. We will fix it right away.</p>
+<div id="foot"><span>Made by one person as a hobby and free for everyone. There are no ads.</span><a class="home2" href="/en/">⌂ Back to Home</a></div>
+</div>
+<script>
+"use strict";
+(function(){
+  const R=document.documentElement,B=[...document.querySelectorAll("#theme button")];
+  let t="light";try{t=localStorage.getItem("hd_theme")||"light"}catch(e){}
+  function apply(v){t=v;const dark=v==="dark"||(v==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+    R.dataset.theme=dark?"dark":"light";B.forEach(b=>b.classList.toggle("on",b.dataset.t===v));try{localStorage.setItem("hd_theme",v)}catch(e){}}
+  B.forEach(b=>b.onclick=()=>apply(b.dataset.t));apply(t);
+})();
+</script>
+<p id="hdEnNote" style="max-width:860px;margin:18px auto 14px;padding:10px 16px;font-size:14px;line-height:1.7;opacity:.85;box-sizing:border-box">This page is an English translation of the <a href="/credits/" hreflang="ja" style="text-decoration:underline;color:inherit">Japanese page</a>. Most of the linked sources are in Japanese. If the two ever differ, the Japanese page is the correct one.</p><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
+
+<!-- build 202612030654 -->

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script src="/en/pub/en.js?v=20261226"></script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="/en/pub/pub_nav.js?v=202612062213"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Weather forecast (from the Japan Meteorological Agency) | Easy to read, by prefecture | HiroDesk</title>
+<meta name="description" content="Forecasts issued by the Japan Meteorological Agency, laid out clearly for each prefecture: today, tomorrow, the day after and the week ahead, chance of rain, and temperatures.">
+<link rel="canonical" href="https://hirodesk.jp/en/tenki/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HiroDesk">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Weather forecast (from the Japan Meteorological Agency) | Easy to read, by prefecture | HiroDesk">
+<meta property="og:description" content="Forecasts issued by the Japan Meteorological Agency, laid out clearly for each prefecture: today, tomorrow, the day after and the week ahead, chance of rain, and temperatures.">
+<meta property="og:url" content="https://hirodesk.jp/en/tenki/">
+<meta property="og:image" content="https://hirodesk.jp/img/head_light.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+:root{--bg:#0f1418;--card:#18212a;--card2:#1f2b36;--line:#2a3742;--tx:#e6edf3;--sub:#a9b8c6;--ac:#ffd36b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Yu Gothic UI","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit}
+a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 64px) max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{margin:0;font-size:26px;color:var(--ac)}
+.lead{margin:4px 0 12px;color:var(--sub);font-size:14px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.pick label{color:var(--sub);font-size:14px}
+select{min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);padding:6px 12px;max-width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px;min-width:0}
+.card h2{margin:0 0 8px;font-size:18px}
+.card h2 small{color:var(--sub);font-weight:400;font-size:13px;margin-left:8px}
+.warn{border-color:#6b5a2a;background:#231f14}
+.warn p{margin:0 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:11px;border:1px solid #e3b25a;background:#3a3020;color:#fff3d6;text-decoration:none;font-weight:700}
+.btns a.sub{border-color:#33467a;background:#1f2b4d;color:#e6edf3}
+#gaikyo{white-space:pre-wrap;font-size:14.5px;line-height:1.85;color:#dfe6f5}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.day{display:grid;grid-template-columns:64px 52px 1fr;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.day:first-of-type{border-top:0}
+.day .d{font-weight:700}
+.day .i{font-size:30px;text-align:center;line-height:1}
+.day .w{font-weight:700;overflow-wrap:anywhere}
+.day .x{grid-column:2/4;color:var(--sub);font-size:13px;overflow-wrap:anywhere}
+.pops{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pops span{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:2px 8px;font-size:13px}
+.week{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.week table{border-collapse:collapse;min-width:560px;width:100%}
+.week th,.week td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center;white-space:nowrap}
+.week th{color:var(--sub);font-weight:400;font-size:13px}
+.week td.i{font-size:26px}
+.hi{color:#ff9f80;font-weight:700}.lo{color:#8fc1ff;font-weight:700}
+.scroll-hint{color:var(--sub);font-size:12.5px;margin-top:6px}
+#credit{font-size:12px;color:#8fa0c6;line-height:1.75;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+#credit a{color:#9fd3ff}
+#msg{color:#dfe6f5}
+@media (max-width:600px){h1{font-size:21px}.day{grid-template-columns:56px 44px 1fr}}
+</style><style>.meta .upd,.meta .pub{white-space:normal!important}.nw,.nw1,.nb{white-space:normal!important}h1,h2,h3,p,li,td,th,summary,figcaption,label{overflow-wrap:break-word}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/tenki/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/tenki/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/tenki/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head><body><!--HDLANG--><a id="hdLang" href="/tenki/" hreflang="ja" lang="ja" title="このページを日本語で読む"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>日本語</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+<div class="wrap">
+ <h1>Weather Forecast</h1>
+ <p class="lead">Forecasts issued by the Japan Meteorological Agency (JMA), laid out so they are easy to read.</p>
+ <div class="pick"><label for="sel">Regions</label><select id="sel"></select><span id="msg" role="status" aria-live="polite">Loading…</span></div>
+
+ <div class="card warn">
+  <h2>Warnings, advisories and Kikikuru (real-time risk maps)</h2>
+  <p>For your safety, always check the newest information on the JMA website (this page does not create or change any warnings or advisories).</p>
+  <div class="btns"><a id="lnkWarn" href="https://www.jma.go.jp/bosai/warning/" target="_blank" rel="noopener">See JMA warnings and advisories</a><a class="sub" href="https://www.jma.go.jp/bosai/risk/" target="_blank" rel="noopener">Kikikuru (real-time risk maps)</a><a class="sub" id="lnkFc" href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">JMA weather forecast page</a></div>
+ </div>
+
+ <div class="card"><h2>Weather overview (in Japanese)<small id="gaiT"></small></h2><div id="gaikyo">Loading…</div></div>
+ <h2 style="font-size:18px;margin:18px 0 10px">Today, tomorrow and the day after<small id="fcT" style="color:var(--sub);font-weight:400;font-size:13px;margin-left:8px"></small></h2>
+ <div class="areas" id="areas"></div>
+ <div class="card"><h2>The week ahead<small id="wkT"></small></h2><div class="week"><table id="week"></table></div><div class="scroll-hint">You can slide the table sideways. The number beside ☂ is the chance of rain or snow (%), and temperatures are in °C.</div></div>
+
+ <div id="credit">Source: <a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">Japan Meteorological Agency website (weather forecasts, in Japanese)</a>. This page rearranges the text and figures of forecasts issued by the JMA so they are easier to read (processed for display from JMA forecasts; this page is not made by the JMA). The weather marks (☀☁☂❄) were added by this page.<br>This page makes no forecasts of its own. There may be information newer than the time of issue shown.</div>
+</div>
+<script src="/en/tenki/stn.js"></script><script src="/en/tenki/pref.js"></script>
+<script>
+"use strict";
+(function(){
+const $=id=>document.getElementById(id);
+const B="https://www.jma.go.jp/bosai/";
+const WD=HDEN.W;
+const OFFICE_ALIAS={"Hokkaido":"016000","Okinawa":"471000"};   // 北海道は石狩・空知・後志地方、沖縄は沖縄本島地方を最初に出す
+let OFF={},AR={};const an=x=>AR[x.code]&&AR[x.code].enName||(window.HD_STN||{})[x.code]||x.name;
+function icon(code){const c=String(code||"")[0];return {"1":"☀️","2":"☁️","3":"☂️","4":"❄️"}[c]||" "}
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function dlab(s){const d=new Date(s);return `${HDEN.M[d.getMonth()]} ${d.getDate()} (${WD[d.getDay()]})`}
+function tlab(s){const d=new Date(s);return `${HDEN.M[d.getMonth()]} ${d.getDate()}, ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`}
+function clean(t){return String(t||"").replace(/　/g," ").replace(/\s+/g," ").trim()}
+fetch(B+"common/const/area.json").then(r=>r.json()).then(a=>{
+ OFF=a.offices||{};AR=Object.assign({},a.class10s,a.offices,a.centers);const sel=$("sel");const centers=a.centers||{};
+ Object.keys(centers).forEach(ck=>{const g=document.createElement("optgroup");g.label=centers[ck].enName;(centers[ck].children||[]).forEach(oc=>{if(!OFF[oc])return;const o=document.createElement("option");o.value=oc;o.textContent=OFF[oc].enName;g.appendChild(o)});sel.appendChild(g)});
+ let start=null;try{start=localStorage.getItem("hd_tenki_office")}catch(e){}
+ if(!start||!OFF[start]){const pref=HD_PICK_PREF();start=OFFICE_ALIAS[pref]||Object.keys(OFF).find(k=>OFF[k].enName===pref)||"130000"}
+ sel.value=start;sel.onchange=()=>{try{localStorage.setItem("hd_tenki_office",sel.value)}catch(e){}load(sel.value)};load(start);
+}).catch(()=>{$("msg").textContent="Could not connect to the JMA"});
+function load(code){
+ $("msg").textContent="Loading…";
+ $("lnkWarn").href=B+"warning/#area_type=offices&area_code="+code;$("lnkFc").href=B+"forecast/#area_type=offices&area_code="+code;
+ fetch(B+"forecast/data/overview_forecast/"+code+".json").then(r=>r.json()).then(o=>{$("gaikyo").lang="ja";$("gaikyo").textContent=String(o.text||"").replace(/\\n/g,"\n").replace(/\n\s*\n+/g,"\n").trim()||"(nothing has been issued)";$("gaiT").textContent=o.publishingOffice?`Issued by ${HDEN.office(o.publishingOffice)}, ${tlab(o.reportDatetime)}`:""}).catch(()=>{$("gaikyo").textContent="Could not load"});
+ fetch(B+"forecast/data/forecast/"+code+".json").then(r=>r.json()).then(f=>{draw(f);$("msg").textContent=""}).catch(()=>{$("msg").textContent="Could not load the forecast"});
+}
+function draw(f){
+ const a=f[0],w=f[1];
+ $("fcT").textContent=`Issued by ${HDEN.office(a.publishingOffice)}, ${tlab(a.reportDatetime)}`;
+ const ts=a.timeSeries,box=$("areas");box.innerHTML="";
+ const pops={};(ts[1]&&ts[1].areas||[]).forEach(x=>pops[x.area.code]=x.pops);
+ const temps=(ts[2]&&ts[2].areas)||[];
+ ts[0].areas.forEach(ar=>{
+  const c=document.createElement("div");c.className="card";
+  let h=`<h2>${esc(an(ar.area))}</h2>`;
+  ts[0].timeDefines.forEach((t,i)=>{h+=`<div class="day"><span class="d">${dlab(t)}</span><span class="i" aria-hidden="true">${icon(ar.weatherCodes&&ar.weatherCodes[i])}</span><span class="w">${esc(HDEN.wx(ar.weatherCodes&&ar.weatherCodes[i],clean(ar.weathers&&ar.weathers[i])))}</span><span class="x">Wind: ${esc(HDEN.wind(clean(ar.winds&&ar.winds[i])))}${ar.waves&&ar.waves[i]?" / Waves: "+esc(HDEN.wave(clean(ar.waves[i]))):""}</span></div>`});
+  const p=pops[ar.area.code];
+  if(p){h+=`<div class="pops" aria-label="Chance of rain or snow">`+ts[1].timeDefines.map((t,i)=>{const d=new Date(t);return p[i]!==""&&p[i]!=null?`<span>${HDEN.M[d.getMonth()]} ${d.getDate()}, ${d.getHours()}:00– ☂${p[i]}%</span>`:""}).join("")+`</div>`}
+  c.innerHTML=h;box.appendChild(c)});
+ if(temps.length){const c=document.createElement("div");c.className="card";
+  c.innerHTML=`<h2>Temperature forecast<small>°C</small></h2>`+temps.map(x=>`<div class="day" style="grid-template-columns:1fr auto"><span class="w">${esc(an(x.area))}</span><span>`+ts[2].timeDefines.map((t,i)=>{const d=new Date(t);const v=x.temps[i];return v===""||v==null?"":`<span style="margin-left:10px">${d.getMonth()+1}/${d.getDate()} ${d.getHours()===0?'<span class="lo">Morning low':'<span class="hi">Daytime high'} ${esc(v)}</span></span>`}).join("")+`</span></div>`).join("");box.appendChild(c)}
+ if(!w){$("week").innerHTML="<tr><td>There is no forecast for the week ahead</td></tr>";return}
+ $("wkT").textContent=`Issued by ${HDEN.office(w.publishingOffice)}, ${tlab(w.reportDatetime)}`;
+ const s0=w.timeSeries[0],s1=w.timeSeries[1];let rows="";
+ s0.areas.forEach((ar,ai)=>{
+  const tA=s1&&s1.areas[ai]||s1&&s1.areas[0];
+  rows+=`<tr><th style="text-align:left">${esc(an(ar.area))}</th>`+s0.timeDefines.map(t=>`<th>${dlab(t)}</th>`).join("")+`</tr>`;
+  rows+=`<tr><th style="text-align:left">Weather</th>`+s0.timeDefines.map((t,i)=>`<td class="i" aria-label="Weather mark">${icon(ar.weatherCodes[i])}</td>`).join("")+`</tr>`;
+  rows+=`<tr><th style="text-align:left">Chance of rain</th>`+s0.timeDefines.map((t,i)=>`<td>${ar.pops&&ar.pops[i]?"☂"+esc(ar.pops[i])+"%":"—"}</td>`).join("")+`</tr>`;
+  if(tA){rows+=`<tr><th style="text-align:left">Temperature (${esc(an(tA.area))})</th>`+s0.timeDefines.map((t,i)=>`<td><span class="hi">${esc(tA.tempsMax[i]||"—")}</span> / <span class="lo">${esc(tA.tempsMin[i]||"—")}</span></td>`).join("")+`</tr>`}
+ });
+ $("week").innerHTML=rows;
+}
+})();
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
+
+<!-- build 202612062213 -->

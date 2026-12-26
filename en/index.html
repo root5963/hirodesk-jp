@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><script src="/en/pub/en.js?v=20261226"></script><meta name="google-site-verification" content="PMoMovBZUPRLFvLUfuGTlXYYtDQu_NI1ujKKltRNdU4">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HiroDesk | A learning site for children and grown-ups</title>
+<meta name="description" content="A free learning site that children and grown-ups can both enjoy: earthquakes and the Earth, videos of shaking ground, a world map, stars and planets, the elements, weather forecasts, earthquakes around the world, a calendar, Japan's prefectures compared, a gallery of famous paintings, a directory of the world's museums, connection forecasts for trains and buses, and more.">
+<link rel="canonical" href="https://hirodesk.jp/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HiroDesk">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="HiroDesk | A learning site for children and grown-ups">
+<meta property="og:description" content="A free learning site that children and grown-ups can both enjoy: earthquakes and the Earth, videos of shaking ground, a world map, stars and planets, the elements, weather forecasts, earthquakes around the world, a calendar, Japan's prefectures compared, a gallery of famous paintings, a directory of the world's museums, connection forecasts for trains and buses, and more.">
+<meta property="og:url" content="https://hirodesk.jp/en/">
+<meta property="og:image" content="https://hirodesk.jp/img/head_light.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HiroDesk","alternateName":"HiroDesk: A Doorway to Learning","url":"https://hirodesk.jp/en/","inLanguage":"en","description":"A free learning site that children and grown-ups can both enjoy: earthquakes and the Earth, videos of shaking ground, a world map, stars and planets, the elements, weather forecasts, earthquakes around the world, a calendar, Japan's prefectures compared, a gallery of famous paintings, a directory of the world's museums, connection forecasts for trains and buses, and more."}</script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E">
+
+<style>
+:root{--bg:#B9D0E2;--card:#D2E1ED;--text:#3A444E;--head:#22313F;--sub:#526475;--line:#B3CDDF;--accent:#A8606B;--accent2:#3F7896;
+ --chipbg:rgba(210,225,237,.94);--chipOn:#3F6E55;--chipOff:#8A6A2A;--shadow:0 1px 6px rgba(70,60,40,.10);--hover:0 6px 18px rgba(70,60,40,.18)}
+[data-theme=dark]{--bg:#111926;--card:#1A2433;--text:#D9DEE5;--head:#F0F2F5;--sub:#A3ADBA;--line:#34435A;--accent:#D39AA5;--accent2:#8FB7BD;
+ --chipbg:rgba(20,28,40,.88);--chipOn:#8FD3AE;--chipOff:#E3C77E;--shadow:none;--hover:0 0 0 2px #5d7391}
+
+html[data-theme=light] body{background:
+ radial-gradient(ellipse 380px 90px at 12% 16%,rgba(255,255,255,.30),transparent 70%),
+ radial-gradient(ellipse 300px 70px at 20% 20%,rgba(255,255,255,.22),transparent 70%),
+ radial-gradient(ellipse 460px 100px at 82% 34%,rgba(255,255,255,.28),transparent 70%),
+ radial-gradient(ellipse 320px 80px at 70% 40%,rgba(255,255,255,.2),transparent 70%),
+ radial-gradient(ellipse 420px 90px at 30% 68%,rgba(255,255,255,.25),transparent 70%),
+ radial-gradient(ellipse 360px 80px at 88% 86%,rgba(255,255,255,.25),transparent 70%),
+ linear-gradient(180deg,#A6C2D9 0%,#B6CEE1 45%,#C4D8E7 100%);background-attachment:fixed}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Noto Sans JP","Yu Gothic UI","Hiragino Sans","Meiryo",sans-serif}
+a{color:inherit;text-decoration:none}
+.min{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+#bar{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
+#bar .wrap{display:flex;align-items:center;gap:6px;height:46px}
+#bar .logo{font-size:22px;font-weight:800;color:var(--head);letter-spacing:.5px}
+#bar .logo b{color:var(--accent)}
+#bar .tag{font-size:12px;letter-spacing:.2em;color:var(--sub);margin:4px 16px 0 8px}
+#bar nav{display:flex;gap:2px;flex:1;flex-wrap:wrap}
+#bar nav a{padding:4px 12px;border-radius:999px;font-weight:600;font-size:15px}
+#bar nav a:hover{background:var(--bg)}
+#theme{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#theme button{border:0;background:transparent;color:var(--text);font:inherit;font-size:13px;padding:4px 10px;cursor:pointer}
+#theme button.on{background:var(--accent2);color:#fff;font-weight:700}
+[data-theme=dark] #theme button.on{color:#10202a}
+#hero{display:grid;grid-template-columns:54% 1fr;gap:26px;align-items:center;padding-top:12px}
+#hero .pic{border-radius:14px;overflow:hidden;aspect-ratio:3/1;background:var(--line);box-shadow:var(--shadow)}
+#hero .pic img{width:100%;height:100%;object-fit:cover;display:block}
+#hero .pic{position:relative}
+/* NAV-JUMP-20261201：上の「地球と宇宙・身のまわり・道具・お問い合わせ」。上の帯に隠れないよう少し下で止め、行き先のわくを光らせる。
+   ページが短く、下の方の見出しが画面の上まで来られないときも、光るので「ここです」と分かる */
+.sec,#contact{scroll-margin-top:62px}
+@keyframes navflash{0%,100%{box-shadow:0 0 0 0 rgba(63,120,150,0)}25%,75%{box-shadow:0 0 0 4px rgba(63,120,150,.85)}}
+.sec.flash>.row>.door,a.door.flash{animation:navflash 1.6s ease-in-out}
+.sec.flash>summary{color:var(--accent)}
+#hero .ttl{position:absolute;left:50%;top:9%;transform:translateX(-50%);text-align:center;color:#fff;white-space:nowrap;pointer-events:none;
+ text-shadow:0 2px 12px rgba(24,62,104,.6),0 0 3px rgba(24,62,104,.75),0 1px 0 rgba(24,62,104,.35)}
+#hero .ttl .w{display:block;font-size:clamp(11px,1.25vw,17px);letter-spacing:.5em;margin-right:-.5em;font-weight:600;opacity:.96}
+#hero .ttl b{display:block;font-size:clamp(30px,4.5vw,60px);line-height:1.12;font-weight:700;letter-spacing:.07em}
+#hero .ttl .s{display:inline-block;margin-top:.25em;padding:.18em 1.1em .22em 1.5em;font-size:clamp(11px,1.3vw,18px);letter-spacing:.42em;font-weight:600;border-top:1px solid var(--ttlLine);border-bottom:1px solid var(--ttlLine)}
+
+
+:root{--ttlLine:#E0711C;--ttlMain:#E0711C;--ttlDesk:#1E3A5F}
+[data-theme=dark]{--ttlLine:#FFA54D;--ttlMain:#FFA54D;--ttlDesk:#FFFFFF}
+#hero .ttl{color:var(--ttlMain)}
+html[data-theme=light] #hero .ttl{text-shadow:0 0 14px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9),0 1px 0 rgba(255,255,255,.8)}
+#hero .ttl b i{font-style:normal;color:var(--ttlDesk)}
+#bar .logo{color:var(--ttlMain)}#bar .logo b{color:var(--ttlDesk)}
+html[data-theme=light] #bar .logo b{color:#22313F}
+#hero .pic .dk,[data-theme=dark] #hero .pic .lt{display:none}
+[data-theme=dark] #hero .pic .dk{display:block}
+#hero .en{font-size:12px;letter-spacing:.28em;color:var(--accent2);font-weight:700}
+#hero h1{margin:4px 0 8px;font-size:29px;line-height:1.45;color:var(--head);font-weight:600;letter-spacing:.02em}
+#hero h1 em{font-style:normal;color:var(--accent)}
+#hero p{margin:0;font-size:15.5px;color:var(--sub);line-height:1.75}
+.sec{margin-top:10px}
+.sec>summary{list-style:none;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;color:var(--head);padding:2px 0 6px;cursor:default}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary small{font:700 11px/1 "Yu Gothic UI","Meiryo",sans-serif;letter-spacing:.22em;color:var(--accent2)}
+.sec>summary::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.door{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+a.door[href]:hover{transform:translateY(-3px);box-shadow:var(--hover)}
+a.door[href]:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.door .pic{position:relative;height:104px;overflow:hidden;background:var(--line)}
+.door .pic svg,.door .pic img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.door .pic img{object-fit:cover}
+.door .pic img[src*="door_bus"]{object-position:50% 78%}.door .pic img[src*="door_sky"]{object-position:50% 12%}.door .pic img[src*="door_earth"]{object-position:50% 30%}
+.door .pic img[src*="door_koyomi"]{object-position:50% 18%}.door .pic img[src*="door_toukei"]{object-position:50% 42%}.door .pic img[src*="door_sekai"]{object-position:50% 45%}.door .pic img[src*="door_meiga"]{object-position:50% 40%}.door .pic img[src*="door_star"]{object-position:50% 22%}.door .pic img[src*="door_bird"]{object-position:50% 34%}.door .pic img[src*="door_art"]{object-position:50% 46%}.door .pic img[src*="door_element"]{object-position:50% 42%}
+[data-theme=dark] .door .pic img,[data-theme=dark] .door .pic svg{filter:brightness(.8) saturate(.88)}
+.chip{position:absolute;left:8px;top:8px;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--chipbg);color:var(--chipOff)}
+.chip.on{color:var(--chipOn)}
+.door .tx{padding:7px 14px 10px;position:relative}
+.door .en{font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--accent2)}
+.door .n{font-size:20px;font-weight:800;color:var(--head);line-height:1.75;letter-spacing:.03em}
+.door .n rt{font-size:9.5px;font-weight:500;color:var(--sub);letter-spacing:0}
+.door .q{font-size:14.5px;color:var(--sub);line-height:1.5}
+.door .go{position:absolute;right:12px;bottom:9px;font-size:20px;font-weight:800;color:var(--accent)}
+.door.wait{opacity:.86;cursor:default}
+#tools .row{grid-template-columns:1fr 1fr}
+#tools .door{display:grid;grid-template-columns:150px 1fr;align-items:stretch}
+#tools .door .pic{height:auto;min-height:92px}
+#tools .door .tx{padding:10px 16px}
+#tools .door .n{font-size:19px}
+#foot{margin-top:12px;padding-top:10px;padding-bottom:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub);display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+#foot b{color:var(--head);font-weight:700}
+@media (max-width:980px){.row{grid-template-columns:1fr 1fr}#hero{grid-template-columns:1fr;gap:10px}#hero h1{font-size:25px}}
+@media (max-width:640px){.wrap{padding:0 12px}#bar nav,#bar .tag{display:none}#bar .logo{flex:1}
+ #hero h1{font-size:22px}#hero p{font-size:14.5px}
+ .row,#tools .row{grid-template-columns:1fr;gap:9px}
+ .door,#tools .door{display:grid;grid-template-columns:112px 1fr}.door .pic{height:auto;min-height:86px}
+ .sec>summary{cursor:pointer}.door .q{padding-right:20px}
+ .sec>summary::after{content:"Close";flex:none;white-space:nowrap;height:auto;background:none;margin-left:auto;font:600 12.5px/1 "Yu Gothic UI","Meiryo",sans-serif;color:var(--sub)}
+ .sec:not([open])>summary::after{content:"Open"}
+ #foot{grid-template-columns:1fr}}
+#place{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;padding:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14.5px}
+#place .pl-l{font-weight:700;color:var(--head)}
+#place select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+#place label{display:flex;align-items:center;gap:5px;cursor:pointer}
+#plNote{color:var(--sub);font-size:13px}
+
+
+html[data-theme=light] #hero .pic img,html[data-theme=light] .door .pic img,html[data-theme=light] #hero>.pic img{filter:brightness(.93) saturate(.95)}
+
+/* SUBJ-20261207 教科ボタン・見出しの折り返し */
+.subj span[data-s]{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:2px 14px;-webkit-tap-highlight-color:rgba(0,0,0,.1)}
+.subj span[data-s]:hover,.subj span[data-s]:focus-visible{background:var(--accent,#2f6fff);color:#fff;outline:none}
+.sec>summary{flex-wrap:wrap;row-gap:2px}.sec>summary small{white-space:nowrap}
+.n,.q,.sec>summary{line-break:strict;word-break:auto-phrase;text-wrap:balance}
+</style><style id="s0fix">/* S0-FEATURE-20261207 まなびの森の扉：絵が切れない並べ方 */
+#s0 .door{display:grid;grid-template-columns:minmax(260px,42%) 1fr;align-items:stretch}
+#s0 .door .pic{height:auto;min-height:0;aspect-ratio:16/10}
+#s0 .door .tx{display:flex;flex-direction:column;justify-content:center;padding:16px 24px 18px}
+#s0 .door .n{font-size:27px}
+#s0 .door .q{font-size:15px;line-height:1.8}
+#s0 .subj{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#s0 .subj-hint{margin-top:12px;font-size:13px;font-weight:700;color:var(--head)}#s0 .subj-hint+.subj{margin-top:6px}#s0 .subj span[data-s]{border-color:var(--accent2,#6f9bd6)}
+#s0 .subj{padding-right:22px}#s0 .subj span{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--head);white-space:nowrap}
+@media (max-width:640px){#s0 .door{grid-template-columns:1fr}#s0 .door .pic{aspect-ratio:16/10}#s0 .door .tx{padding:12px 16px 14px}#s0 .door .n{font-size:23px}}
+</style>
+<style>/* TOKUSHU-PUB-20261214 */#tokushubar{margin:14px 0 4px}/* TOKUSHUFRAME-20261215 */#tokushubar a{display:block;padding:12px 16px;border-radius:14px;border:2px solid var(--head);background:var(--card,var(--bg));color:var(--head);text-decoration:none}#tokushubar a b::after{content:' ›';}#tokushubar a b{display:block;font-size:18px}#tokushubar a span{font-size:14px;line-height:1.6}#tokushubar a:hover{border-color:var(--accent)}</style><style>/* CHIIKI-PUB-20261214 */#mokujibar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}#mokujibar a{flex:1 1 260px;display:block;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card,var(--bg));color:var(--head);text-decoration:none}#mokujibar a b{display:block;font-size:18px}#mokujibar a span{font-size:13px;opacity:.8}#mokujibar a:hover{border-color:var(--accent)}</style><style>.meta .upd,.meta .pub{white-space:normal!important}.nw,.nw1,.nb{white-space:normal!important}h1,h2,h3,p,li,td,th,summary,figcaption,label{overflow-wrap:break-word}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}@media (min-width:641px) and (max-width:1120px){#bar .wrap{flex-wrap:wrap;height:auto;padding-top:6px;padding-bottom:4px}#bar nav{order:9;flex:1 0 100%}#bar .logo{flex:none}#bar .tag{flex:1}}#bar .tag{letter-spacing:.08em}@media (min-width:1121px){#bar .tag{display:none}#bar .logo{margin-right:14px}}</style><!--/HDLANG--></head><body><!--HDLANG--><a id="hdLang" href="/" hreflang="ja" lang="ja" title="このページを日本語で読む"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>日本語</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+<div id="bar"><div class="wrap">
+ <a class="logo" href="#top">Hiro<b>Desk</b></a><span class="tag">A Doorway to Learning</span>
+ <nav><a href="/en/mokuji/">What You Can Find Out</a><a href="#s0">Study</a><a href="#s1">Earth &amp; Space</a><a href="#s3">Every Day</a><a href="#s2">Around You</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav>
+ <div id="theme"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="auto">Auto</button></div>
+</div></div>
+<div class="wrap">
+<div id="tokushubar"><a href="/en/tokushu/"><b>Features</b><span>What the numbers published by governments and organizations tell us, explained in plain words.</span></a></div><div id="mokujibar"><a href="/en/mokuji/"><b>What You Can Find Out (index by topic)</b><span>Population, towns, the economy, health care, weather, disaster safety, transport, culture. A list of everything you can look up here. You can print it too.</span></a><a href="/en/chiiki/"><b>Look Up Your Area</b><span>Type the name of a prefecture or town in Japan to see its numbers in one list, each with its source.</span></a></div>
+<div id="hero">
+ <div class="pic"><img class="lt" src="/img/head_light.jpg?v=1" alt="A painting of the Earth with a bus, a train, a plane and a ship in a landscape"><img class="dk" src="/img/head_dark.jpg?v=1" alt="A painting of the Earth at night with vehicles in a landscape"><div class="ttl min" aria-hidden="true"><span class="w">Welcome</span><b>Hiro<i>Desk</i></b><span class="s">A Doorway to Learning</span></div></div>
+ <div><div class="en">LEARNING FOR EVERYONE</div>
+  <h1 id="top" class="min">A <em>learning</em> site<br>for children and grown-ups alike.</h1>
+  <p>We hope it helps with your studies and your curiosity.<br>Tap any picture that interests you to open its page.</p></div>
+</div>
+
+<div id="place"><span class="pl-l">Your area in Japan</span><select id="plSel" aria-label="Choose a prefecture"></select><label><input type="checkbox" id="plFix"> Always use this area</label><span id="plNote"></span></div>
+
+<details class="sec" id="s0" open><summary class="min">All of High School in One Place<small>STUDY</small></summary>
+<div class="row" style="grid-template-columns:1fr">
+ <a class="door wait" data-href="/en/manabi/"><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#DCEBD8"/><path d="M0 84c30-6 60-8 160-4v20H0z" fill="#A9C79A"/><g fill="#6E9F63"><circle cx="52" cy="52" r="15"/><circle cx="70" cy="42" r="18"/></g><g fill="#8A6A48"><rect x="67" y="56" width="6" height="28"/><rect x="49" y="62" width="5" height="22"/></g><rect x="84" y="50" width="38" height="28" rx="3" fill="#F7F1E1" stroke="#B9A98A" stroke-width="2"/><path d="M103 50v28" stroke="#B9A98A" stroke-width="2"/><g stroke="#8C7A5A" stroke-width="1.5"><path d="M88 57h11M88 63h11M88 69h9M107 57h11M107 63h11M107 69h8"/></g><text x="84" y="40" font-size="13" font-family="sans-serif" fill="#C9737D" font-weight="700">ABC</text><text x="80" y="26" font-size="13" font-family="sans-serif" fill="#4F7FB8" font-weight="700">x²+y²</text></svg><img src="/img/door_manabi.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">STUDY FOREST</div><div class="n">Forest of Learning</div><div class="q">All 12 high school subjects in one forest. From elementary to high school, learn at your own pace, with hints along the way</div><div class="subj-hint">👇 Tap a subject to go straight to it</div><div class="subj"><span role="link" tabindex="0" data-s="math">Math</span><span role="link" tabindex="0" data-s="eng">English</span><span role="link" tabindex="0" data-s="jpn">Japanese</span><span role="link" tabindex="0" data-s="jh">Japanese History</span><span role="link" tabindex="0" data-s="wh">World History</span><span role="link" tabindex="0" data-s="geo">Geography</span><span role="link" tabindex="0" data-s="civ">Civics</span><span role="link" tabindex="0" data-s="phy">Physics</span><span role="link" tabindex="0" data-s="chem">Chemistry</span><span role="link" tabindex="0" data-s="bio">Biology</span><span role="link" tabindex="0" data-s="earth">Earth Science</span><span role="link" tabindex="0" data-s="info">Computing</span></div><span class="go"></span></div></a>
+</div></details>
+
+<details class="sec" id="s1" open><summary class="min">Explore the Earth and Space<small>EARTH &amp; SPACE</small></summary>
+<div class="row">
+ <a class="door wait" data-href="/en/quake/"><div class="pic"><img src="/img/door_earth.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">EARTHQUAKE</div><div class="n">Earthquakes and the Earth</div><div class="q">Why does the ground shake?</div><span class="go"></span></div></a>
+ <a class="door wait" data-href="/en/earth/"><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#E9E1CF"/><path d="M28 30l35-8 34 8 35-8v50l-35 8-34-8-35 8z" fill="#F7F1E1" stroke="#B9A98A" stroke-width="2" stroke-linejoin="round"/><path d="M63 22v50M97 30v50" stroke="#B9A98A"/><path d="M38 42c6-5 13-3 15 2s-4 8-2 13-7 9-11 4-6-14-2-19zM72 38c7-3 15 0 17 6s-6 7-5 13-9 6-13 0-4-16 1-19zM106 44c5-4 12-2 14 3s-3 10-8 11-9-9-6-14z" fill="#A9BFA0"/><circle cx="124" cy="74" r="13" fill="#FFFDF8" stroke="#8C7A5A" stroke-width="2"/><path d="M124 64l4 10-4 10-4-10z" fill="#B5646E"/><path d="M124 74l4 0-4 10-4-10z" fill="#6A7078"/></svg><img src="/img/door_map.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">WORLD MAP</div><div class="n">World Map</div><div class="q">Where is the deepest sea?</div><span class="go"></span></div></a>
+ <a class="door wait" data-href="/en/stars/"><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#2C3A57"/><g fill="#F3E9C6"><circle cx="22" cy="18" r="1.6"/><circle cx="48" cy="34" r="1.1"/><circle cx="70" cy="14" r="1.4"/><circle cx="92" cy="26" r="1"/><circle cx="136" cy="16" r="1.6"/><circle cx="148" cy="44" r="1.1"/><circle cx="30" cy="52" r="1"/><circle cx="118" cy="62" r="1.2"/></g><g transform="rotate(-18 104 42)"><ellipse cx="104" cy="42" rx="27" ry="7" fill="none" stroke="#EADDBB" stroke-width="2.4"/><circle cx="104" cy="42" r="14" fill="#D9C39A"/><path d="M78 43a27 7 0 0 0 52 0" fill="none" stroke="#EADDBB" stroke-width="2.4"/></g><path d="M0 84c30-14 60-16 90-8s50 4 70-4v28H0z" fill="#1F2A40"/><path d="M36 76l16-12" stroke="#C9D3E2" stroke-width="4" stroke-linecap="round"/><path d="M42 72l-5 14M42 72l6 13" stroke="#C9D3E2" stroke-width="1.6"/></svg><img src="/img/door_star.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">STARS &amp; PLANETS</div><div class="n">Stars and Planets</div><div class="q">Where is Saturn right now?</div><span class="go"></span></div></a>
+ <a class="door wait" data-href="/en/elements/"><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#E6E2EC"/><ellipse cx="80" cy="84" rx="58" ry="7" fill="#D3CCDD"/><path d="M52 82l-8-34 12-18 12 18-6 34z" fill="#B9A6D3" stroke="#8E7BAE" stroke-width="1.5" stroke-linejoin="round"/><path d="M56 30v52" stroke="#8E7BAE"/><path d="M78 84l-6-46 12-22 12 22-6 46z" fill="#DAD2EA" stroke="#8E7BAE" stroke-width="1.5" stroke-linejoin="round"/><path d="M84 16v68" stroke="#8E7BAE"/><path d="M104 83l-4-28 10-14 10 14-5 28z" fill="#A9C7CF" stroke="#6E98A2" stroke-width="1.5" stroke-linejoin="round"/><path d="M110 41v42" stroke="#6E98A2"/><path d="M30 84l-3-14 8-9 8 9-3 14z" fill="#EDE2C4" stroke="#B9A56F" stroke-width="1.5" stroke-linejoin="round"/></svg><img src="/img/door_element.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">ELEMENTS</div><div class="n">The Elements</div><div class="q">What are rocks and water made of?</div><span class="go"></span></div></a>
+</div></details>
+
+<details class="sec" id="s3" open><summary class="min">See and Compare Every Day<small>DAILY &amp; DATA</small></summary>
+<div class="row">
+ <a class="door wait" data-href="/en/tenki/"><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#DDE8F0"/><circle cx="58" cy="40" r="16" fill="#F2C86B"/><g stroke="#E6B54F" stroke-width="3" stroke-linecap="round"><path d="M58 14v6M58 60v6M32 40h6M78 40h6M40 22l4 4M72 54l4 4M40 58l4-4M72 26l4-4"/></g><path d="M70 66c-10 0-16-6-14-14 2-7 10-10 16-7 3-9 15-13 24-8 6 3 9 9 8 15 8 0 12 5 12 9s-4 5-8 5z" fill="#F7F4EC" stroke="#AFC0CF" stroke-width="2"/><g stroke="#7FA2BF" stroke-width="2.5" stroke-linecap="round"><path d="M84 76l-3 8M98 76l-3 8M112 76l-3 8"/></g></svg><img src="/img/door_tenki.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">WEATHER</div><div class="n">Weather Forecast</div><div class="q">Will I need an umbrella tomorrow?</div><span class="go"></span></div></a>
+ <a class="door wait" data-href="/en/sekai_jishin/"><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#1F2B3E"/><circle cx="80" cy="50" r="36" fill="#3D5D7E"/><path d="M58 30c8 2 12 8 8 14s4 10-2 16-12 0-14-8 0-18 8-22zM88 22c10 0 18 6 16 12s-10 4-12 12 8 12 2 18-14-4-14-12 0-30 8-30z" fill="#8FB08A"/><g fill="none" stroke-width="2"><circle cx="96" cy="40" r="6" stroke="#F08C6A"/><circle cx="96" cy="40" r="12" stroke="#F08C6A" opacity=".6"/><circle cx="62" cy="58" r="4" stroke="#F2C86B"/><circle cx="62" cy="58" r="9" stroke="#F2C86B" opacity=".6"/></g><circle cx="96" cy="40" r="2.5" fill="#F08C6A"/><circle cx="62" cy="58" r="2" fill="#F2C86B"/></svg><img src="/img/door_sekai.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">WORLD QUAKES</div><div class="n">World Earthquakes</div><div class="q">Where in the world did it just shake?</div><span class="go"></span></div></a>
+ <a class="door wait" data-href="/en/koyomi/"><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#2C3A57"/><g fill="#F3E9C6"><circle cx="20" cy="20" r="1.4"/><circle cx="140" cy="18" r="1.6"/><circle cx="120" cy="40" r="1.1"/><circle cx="34" cy="48" r="1"/></g><circle cx="58" cy="44" r="20" fill="#F3E3B0"/><circle cx="66" cy="38" r="18" fill="#2C3A57"/><rect x="88" y="26" width="46" height="52" rx="5" fill="#F7F1E1" stroke="#B9A98A" stroke-width="2"/><rect x="88" y="26" width="46" height="13" rx="5" fill="#C9737D"/><g fill="#8C7A5A"><rect x="95" y="46" width="7" height="6"/><rect x="107" y="46" width="7" height="6"/><rect x="119" y="46" width="7" height="6"/><rect x="95" y="58" width="7" height="6"/><rect x="107" y="58" width="7" height="6" fill="#C9737D"/><rect x="119" y="58" width="7" height="6"/></g></svg><img src="/img/door_koyomi.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">CALENDAR</div><div class="n">Calendar</div><div class="q">What shape is the moon today?</div><span class="go"></span></div></a>
+ <a class="door wait" data-href="/en/toukei/"><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#E6EEE4"/><g stroke="#FFFDF8" stroke-width="2"><rect x="104" y="12" width="14" height="14" fill="#7FA8C9"/><rect x="96" y="28" width="14" height="14" fill="#9CC3A0"/><rect x="112" y="28" width="14" height="14" fill="#7FA8C9"/><rect x="80" y="44" width="14" height="14" fill="#E2C46E"/><rect x="96" y="44" width="14" height="14" fill="#E89A74"/><rect x="112" y="44" width="14" height="14" fill="#9CC3A0"/><rect x="64" y="60" width="14" height="14" fill="#9CC3A0"/><rect x="80" y="60" width="14" height="14" fill="#7FA8C9"/><rect x="48" y="60" width="14" height="14" fill="#E2C46E"/><rect x="32" y="76" width="14" height="14" fill="#7FA8C9"/><rect x="48" y="76" width="14" height="14" fill="#9CC3A0"/></g><g fill="#8C7A5A"><rect x="18" y="40" width="7" height="22"/><rect x="28" y="30" width="7" height="32"/><rect x="38" y="46" width="7" height="16"/></g></svg><img src="/img/door_toukei.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">PREFECTURES</div><div class="n">Compare Prefectures</div><div class="q">Which one has the most people?</div><span class="go"></span></div></a>
+</div></details>
+
+<details class="sec" id="s2" open><summary class="min">Discover What Is Around You<small>LIFE &amp; TRAVEL</small></summary>
+<div class="row">
+ <a class="door wait" data-href=""><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#E3EBDD"/><path d="M0 72c40-6 80-2 160-14" fill="none" stroke="#8A7458" stroke-width="5" stroke-linecap="round"/><path d="M112 62c8-8 18-8 22-14" fill="none" stroke="#8A7458" stroke-width="3" stroke-linecap="round"/><ellipse cx="128" cy="44" rx="7" ry="4" fill="#B7C9A4" transform="rotate(-30 128 44)"/><ellipse cx="76" cy="52" rx="22" ry="15" fill="#A9BE7A"/><ellipse cx="72" cy="58" rx="15" ry="9" fill="#EFEAD8"/><circle cx="58" cy="42" r="11" fill="#A9BE7A"/><circle cx="55" cy="40" r="4" fill="#FFFDF8"/><circle cx="55" cy="40" r="2" fill="#2B3640"/><path d="M47 43l-8 2 8 3z" fill="#5E5A4E"/><path d="M96 50l20-6-16 14z" fill="#8FA765"/><path d="M70 66v6M78 66v6" stroke="#6A7078" stroke-width="1.6"/></svg><img src="/img/door_bird.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">WILD BIRDS</div><div class="n">Wild Birds</div><div class="q">What is that bird in the garden? (592 species in Japan)</div><span class="go"></span></div></a>
+ <a class="door wait" data-href=""><div class="pic"><img src="/img/door_sky.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">SKY &amp; SEA</div><div class="n">Sky and Sea</div><div class="q">Where is that plane going?</div><span class="go"></span></div></a>
+ <a class="door wait" data-href="/noritsugi/"><div class="pic"><img src="/img/door_bus.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">TRANSFER</div><div class="n">Connection Forecast</div><div class="q">Will I make the next bus? (in Japanese)</div><span class="go"></span></div></a>
+ <a class="door wait" data-href="/en/museum/"><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#EBE5DA"/><rect y="78" width="160" height="22" fill="#D8CDB9"/><path d="M0 78h160" stroke="#B9A98A"/><rect x="16" y="22" width="36" height="42" fill="#DCE6EE" stroke="#A68B5B" stroke-width="3"/><path d="M19 56c8-10 14-4 18-10s8-2 12 2v13H19z" fill="#A9BFA0"/><rect x="64" y="16" width="34" height="48" fill="#E9DFCB" stroke="#A68B5B" stroke-width="3"/><circle cx="81" cy="36" r="8" fill="#D9A9A0"/><path d="M68 61c4-12 22-12 26 0z" fill="#9FB3C2"/><rect x="110" y="26" width="36" height="34" fill="#D9E3D4" stroke="#A68B5B" stroke-width="3"/><path d="M113 52l10-12 8 8 6-6 6 10v5h-30z" fill="#8FA9B5"/><rect x="58" y="84" width="46" height="5" rx="2" fill="#8C7A5A"/><path d="M62 89v7M100 89v7" stroke="#8C7A5A" stroke-width="2"/></svg><img src="/img/door_art.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">MUSEUM</div><div class="n">Museums</div><div class="q">Take a walk through the world's art</div><span class="go"></span></div></a>
+ <a class="door wait" data-href="/en/meiga/"><div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="#EBE5DA"/><rect x="46" y="14" width="68" height="56" fill="#C9A46A"/><rect x="52" y="20" width="56" height="44" fill="#9FBBD0"/><path d="M52 50c10-8 18-6 26-2s16 0 30-8v24H52z" fill="#8FA97C"/><circle cx="94" cy="32" r="6" fill="#F3E3B0"/><path d="M60 64c4-10 8-14 10-18 2 4 6 8 8 18z" fill="#6F8B66"/><rect y="80" width="160" height="20" fill="#D8CDB9"/><path d="M0 80h160" stroke="#B9A98A"/><rect x="62" y="84" width="36" height="5" rx="2" fill="#8C7A5A"/></svg><img src="/img/door_meiga.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">MASTERPIECES</div><div class="n">Gallery of Famous Paintings</div><div class="q">See Van Gogh and Hokusai up close</div><span class="go"></span></div></a>
+</div></details>
+
+<details class="sec" id="tools" open><summary class="min">The Tool Behind This Site<small>ABOUT</small></summary>
+<div class="row">
+ <a class="door wait" data-href="/en/hirodesk/"><div class="pic"><img src="/img/door_desk.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">HIRODESK</div><div class="n">What Is HiroDesk?</div><div class="q">A tool that lets AI work safely on your own home computer. This site is made with it.</div><span class="go"></span></div></a>
+ <a class="door wait" id="contact" data-href="/en/contact/"><div class="pic"><img src="/img/door_letter.jpg?v=1" alt="" onerror="this.remove()"><span class="chip">Coming soon</span></div>
+  <div class="tx"><div class="en">CONTACT</div><div class="n">Contact</div><div class="q">Comments, questions, or "I'd like to try it": write to us here.</div><span class="go"></span></div></a>
+</div></details>
+
+<div id="foot">
+ <div><b>About this site</b> Made by one person as a hobby and free for everyone. There are no ads.</div>
+ <div><b>Please note</b> The earthquake pages do not predict earthquakes. Forecasts are not a promise of what will happen.</div>
+ <div><b>Sources</b> Each page says where its data comes from. <a href="/en/credits/">Sources, licenses and privacy</a></div>
+ <div><b>Made by</b> Pictures: ChatGPT / Building: Claude / Planning: Hiro</div>
+ <div><b>Privacy</b> There are no ads. This front page does not use visitor analytics (only the Connection Forecast pages count visits; details are at the bottom of those pages). To suggest an area, we ask an outside service (GeoJS) for a rough location based on your internet address (IP address). The area you choose is saved only on this device. Messages come through a Google Form and are used only to reply to you.</div>
+ <div><b>About the pictures</b> The pictures were made with AI (ChatGPT). They do not copy real places or existing works.</div>
+</div>
+</div>
+<script>
+"use strict";
+(function(){
+  const R=document.documentElement,B=[...document.querySelectorAll("#theme button")];
+  const Q=new URLSearchParams(location.search);
+  let t="light";try{t=localStorage.getItem("hd_theme")||"light"}catch(e){}
+  if(Q.get("theme"))t=Q.get("theme");
+  function apply(v){t=v;const dark=v==="dark"||(v==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+    R.dataset.theme=dark?"dark":"light";B.forEach(b=>b.classList.toggle("on",b.dataset.t===v));try{localStorage.setItem("hd_theme",v)}catch(e){}}
+  B.forEach(b=>b.onclick=()=>apply(b.dataset.t));apply(t);
+  // 行き先が決まっている扉だけ押せるようにする（data-href に住所を入れると開く）
+  document.querySelectorAll("a.door").forEach(a=>{const h=a.dataset.href,c=a.querySelector(".chip");
+    if(h){const out=/^https?:/.test(h);a.href=h;if(out){a.target="_blank";a.rel="noopener"}a.classList.remove("wait");a.querySelector(".go").textContent="›";
+      c.textContent="Open";c.className="chip on"}
+    else a.addEventListener("click",e=>e.preventDefault())});
+  document.querySelectorAll(".subj [data-s]").forEach(s=>{const go=e=>{e.preventDefault();e.stopPropagation();location.href="manabi/#s="+s.dataset.s};s.addEventListener("click",go);s.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")go(e)})});   // SUBJ-20261207
+  // 携帯では、たたんで見られる。パソコンでは、いつも開いたまま
+  // 上の「地球と宇宙・身のまわり・道具・お問い合わせ」を押したら、その場所へ動いて、わくを光らせて知らせる
+  document.querySelectorAll("#bar nav a").forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(!t)return;
+    e.preventDefault();if(t.tagName==="DETAILS")t.open=true;t.scrollIntoView({behavior:"smooth",block:"start"});
+    t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash")}));
+  const wide=()=>window.innerWidth>640;
+  document.querySelectorAll("details.sec>summary").forEach(s=>s.addEventListener("click",e=>{if(wide())e.preventDefault()}));
+})();
+</script>
+<script>
+"use strict";
+// 地域えらび：(1)固定した地域 (2)インターネットの住所（IPアドレス）からのおおよその場所 (3)自分でえらぶ。ほかのページは localStorage「hd_place」か sessionStorage「hd_place_now」を読む。
+(function(){
+  var P="Hokkaido,Aomori,Iwate,Miyagi,Akita,Yamagata,Fukushima,Ibaraki,Tochigi,Gunma,Saitama,Chiba,Tokyo,Kanagawa,Niigata,Toyama,Ishikawa,Fukui,Yamanashi,Nagano,Gifu,Shizuoka,Aichi,Mie,Shiga,Kyoto,Osaka,Hyogo,Nara,Wakayama,Tottori,Shimane,Okayama,Hiroshima,Yamaguchi,Tokushima,Kagawa,Ehime,Kochi,Fukuoka,Saga,Nagasaki,Kumamoto,Oita,Miyazaki,Kagoshima,Okinawa".split(",");
+  var R="hokkaido,aomori,iwate,miyagi,akita,yamagata,fukushima,ibaraki,tochigi,gunma,saitama,chiba,tokyo,kanagawa,niigata,toyama,ishikawa,fukui,yamanashi,nagano,gifu,shizuoka,aichi,mie,shiga,kyoto,osaka,hyogo,nara,wakayama,tottori,shimane,okayama,hiroshima,yamaguchi,tokushima,kagawa,ehime,kochi,fukuoka,saga,nagasaki,kumamoto,oita,miyazaki,kagoshima,okinawa".split(",");
+  var sel=document.getElementById("plSel"),fix=document.getElementById("plFix"),note=document.getElementById("plNote");
+  sel.innerHTML='<option value="">Please choose</option>'+P.map(function(x){return '<option>'+x+'</option>'}).join("");
+  function say(s){note.textContent=s}
+  function load(){try{return JSON.parse(localStorage.getItem("hd_place")||"null")}catch(e){return null}}
+  function set(pref,fixed,how){window.HD_PLACE={pref:pref,fixed:fixed,how:how};
+    try{if(fixed)localStorage.setItem("hd_place",JSON.stringify({pref:pref,fixed:true}));else localStorage.removeItem("hd_place");sessionStorage.setItem("hd_place_now",pref||"")}catch(e){}}
+  var NG="We could not find your area. Please choose one on the left.",s=load();
+  if(s&&s.pref&&P.indexOf(s.pref)>=0){sel.value=s.pref;fix.checked=true;set(s.pref,true,"fixed");say("Using the area you saved.")}
+  else if((function(){try{var n=sessionStorage.getItem("hd_place_now")||"";if(P.indexOf(n)>=0){sel.value=n;set(n,false,"session");say("This is the area you chose. Save it and it will appear next time too.");return true}}catch(e){}return false})()){}
+  else{say("Finding your rough location…");var done=false,tm=setTimeout(function(){if(!done){done=true;say(NG)}},5000);
+    fetch("https://get.geojs.io/v1/ip/geo.json").then(function(r){return r.json()}).then(function(g){if(done)return;done=true;clearTimeout(tm);
+      var k=String(g.region||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ prefecture| ken| fu| to/g,"").trim(),i=R.indexOf(k);
+      if(g.country_code==="JP"&&i>=0){sel.value=P[i];set(P[i],false,"ip");say("A rough location based on your internet address. If it is wrong, please choose again.")}else say(NG)
+    }).catch(function(){if(done)return;done=true;clearTimeout(tm);say(NG)})}
+  sel.onchange=function(){var f=fix.checked&&!!sel.value;if(!sel.value)fix.checked=false;set(sel.value,f,"picked");say(f?"Saved. This area will appear next time too.":"The area you chose. Save it and it will appear next time too.")};
+  fix.onchange=function(){if(!sel.value){fix.checked=false;say("Please choose an area first.");return}set(sel.value,fix.checked,"picked");say(fix.checked?"Saved. This area will appear next time too.":"No longer saved.")};
+})();
+</script>
+<p id="hdEnNote" style="max-width:860px;margin:18px auto 14px;padding:10px 16px;font-size:14px;line-height:1.7;opacity:.85;box-sizing:border-box">This page is an English translation of the <a href="/" hreflang="ja" style="text-decoration:underline;color:inherit">Japanese page</a>. Most of the linked sources are in Japanese. If the two ever differ, the Japanese page is the correct one.</p><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
+
+<!-- build 202612062232 -->

@@ -1,0 +1,83 @@
+window.EXPLAIN_DATA = {
+  title: "Terms used on the globe",
+  example: "Magnitude",
+  groups: [
+    { name: "Earthquakes", items: [
+      { k: "Magnitude", a: ["M"], one: "The size of the earthquake itself (how much energy it released).",
+        body: "Each earthquake has just one magnitude (M). <b>Going up by 1 means about 32 times the energy, and going up by 2 means about 1,000 times</b>. An M7 releases about 1,000 times as much energy as an M5.<br>On this screen, the size of each circle shows the magnitude. Quakes of M2.5 and above are real measurements gathered from stations around the world.",
+        tip: "Shindo (seismic intensity) is how strongly each place shook. It is a different scale from magnitude." },
+      { k: "Shindo (intensity)", one: "How strongly a particular place shook.",
+        body: "Japan's shindo scale has <b>10 levels: 0, 1, 2, 3, 4, 5 Lower, 5 Upper, 6 Lower, 6 Upper and 7</b>. Even in the same earthquake (with the same magnitude), shindo is higher closer to the focus and where the ground is soft.",
+        tip: "Think of a light bulb: its power (watts) is like magnitude, and how bright it looks from a distance is like shindo." },
+      { k: "Focal depth", a: ["Depth", "shallow"], one: "How far below the ground the earthquake started.",
+        body: "Colors show the depth. <b>Shallow quakes (less than 70 km)</b> shake the area right above them hard. <b>Deep quakes (300 km or more)</b> happen inside a plate that has sunk into the Earth. The shaking is weaker, but it can spread over a wide area. On the east side of Japan, you can see deep quakes lined up so that they get deeper toward the west, which shows the plate sinking." },
+      { k: "Earthquake statistics", one: "Tables and graphs that sum up the earthquakes in the chosen period and area by number and size.",
+        body: "You get the number of quakes by magnitude, by depth and by day, the 10 largest, and the b-value. Normally, <b>the smaller the quakes, the more of them there are</b>: when M goes down by 1, the number goes up about 10 times." },
+      { k: "b-value", one: "A number that shows the balance between large and small earthquakes.",
+        body: "This number comes from the Gutenberg-Richter law, and it tells you how many times more quakes there are when M goes down by 1. It is usually <b>about 1</b> (about 10 times as many when M is 1 smaller).<br>A small b-value means a larger share of bigger quakes. Researchers are studying whether it is a sign of places where the stress underground is high. However, <b>it cannot predict earthquakes by itself</b>.",
+        tip: "The value is unsteady when there are few quakes, so this screen calculates it only when there are 30 or more." }
+    ]},
+    { name: "Space & satellites", items: [
+      { k: "Satellites & ISS", a: ["Satellites", "ISS"], one: "Human-made objects circling the Earth, and the International Space Station.",
+        body: "<b>The ISS (International Space Station)</b> flies about 400 km up and <b>goes around the Earth in about 90 minutes</b>. Japan's laboratory module, Kibo, is part of it.<br>At night, when sunlight hits the ISS, it looks like a bright star moving slowly across the sky. \"◎ Visible\" on this screen marks the times it passes over and can be seen like that." },
+      { k: "Starlink", one: "Satellites for internet from space, run by the American company SpaceX.",
+        body: "Thousands of them fly in low orbits, such as about 550 km up. <b>Right after launch they fly in a line</b>, so you can sometimes see a string of lights in the night sky (a \"Starlink train\"). As the days pass, they climb to higher orbits, spread out and grow dimmer." },
+      { k: "Space debris", a: ["Space junk", "Debris"], one: "Dead satellites, and pieces made by collisions and explosions.",
+        body: "It is also called space debris. It flies at <b>7 to 8 km per second, far faster than a bullet</b>, so even a small piece can do great damage if it hits a satellite or the ISS. The space junk on this screen shows the orbits of pieces made by past collisions and break-ups." },
+      { k: "Orbit prediction", a: ["Orbital elements"], one: "Where a satellite will pass from now on, calculated from the numbers that describe its orbit.",
+        body: "Satellite orbits are published as sets of numbers called orbital elements. From these, Newton's laws of motion let us work out where the satellite will be at any hour and minute. Air drag and other effects make the result drift a little each day, so the numbers are replaced with new ones as we go." },
+      { k: "Near-Earth asteroids", one: "Asteroids that pass near the Earth's orbit.",
+        body: "Tens of thousands of asteroids that come near the Earth have been found. None is known to be about to hit us, but telescopes around the world keep watch." }
+    ]},
+    { name: "The Sun and auroras", items: [
+      { k: "Auroral oval", one: "The ring-shaped areas around the North and South Poles where auroras often appear.",
+        body: "Electrically charged particles flying from the Sun (the solar wind) follow the Earth's magnetic field lines into the sky near the poles and make particles of air glow. That glow is the aurora. <b>The higher the Kp index, the wider the ring spreads</b>, and auroras can then be seen at lower latitudes." },
+      { k: "Kp", a: ["Kp index", "Follow Kp"], one: "A number from 0 to 9 that shows how disturbed the Earth's magnetic field is.",
+        body: "0 is quiet, and <b>5 or more is a \"geomagnetic storm.\"</b> During a very large storm, red auroras can sometimes be seen even in places like Hokkaido, in northern Japan. A strong storm can also affect GPS, radio and satellites." },
+      { k: "Solar wind", one: "A flow of electrically charged particles that is always blowing out from the Sun.",
+        body: "It reaches the Earth at around 400 km per second. When there is a big explosion (flare) on the Sun's surface, a strong solar wind arrives and causes auroras and geomagnetic storms." },
+      { k: "Point under the Sun", one: "The place where the Sun is straight overhead right now.",
+        body: "Because the Earth spins, this point goes around the Earth once a day. Through the seasons, it moves north and south between the Tropic of Cancer and the Tropic of Capricorn." },
+      { k: "Moon (point directly below)", a: ["Moon"], one: "The place where the Moon is straight overhead right now.",
+        body: "The Moon's gravity pulls up the seawater right below it and on the opposite side of the Earth. This is the main cause of the tides." }
+    ]},
+    { name: "Air and sea", items: [
+      { k: "Wind flow", a: ["Wind"], one: "The direction and strength of the wind 10 m above the ground.",
+        body: "Weather forecasting uses the wind <b>10 m above the ground</b> as its standard, where buildings and the like have less effect. The lines are the trails of drifting particles: the longer the line and the brighter the color, the faster the wind. You can clearly see the swirl of a typhoon and the direction of seasonal winds." },
+      { k: "Ocean & tidal currents", a: ["Current", "Tidal current"], one: "The flow of water in the sea.",
+        body: "<b>Ocean currents</b> are large flows that always run the same way, like the Kuroshio. The Kuroshio flows from west to east south of Japan and carries warm water. <b>Tidal currents</b> flow back and forth with the rise and fall of the tide." },
+      { k: "Tides", a: ["Tide"], one: "The rise and fall of the sea surface, about twice a day.",
+        body: "Tides are caused mainly by the Moon's gravity, and high and low tide repeat <b>about every 12 hours 25 minutes</b>. Around the new moon and full moon, the Sun's gravity adds to it, and we get \"spring tides,\" with a big difference between high and low.",
+        tip: "Set the wind and sea lines to 12 hours to see the tidal flow more easily." },
+      { k: "Sea temperature", one: "The temperature of the water at the surface of the sea.",
+        body: "It is calculated once a day from satellite, ship and buoy observations. When the sea is warm, typhoons grow more easily, and the places where fish are caught change too." },
+      { k: "Difference from normal", a: ["Sea temp. vs. normal", "About normal", "Below normal"], one: "How much higher or lower it is than in a usual year.",
+        body: "\"Normal\" means <b>the average of the past 30 years</b>. The redder, the higher above normal; the bluer, the lower. You can see El Niño (when the Pacific near the equator gets warmer) and changes from global warming." },
+      { k: "Himawari", a: ["Himawari clouds"], one: "The latest cloud picture taken by Japan's weather satellite, Himawari.",
+        body: "Himawari is a <b>geostationary weather satellite</b> about 36,000 km above the equator. It circles at the same speed as the Earth spins, so it can always watch the Earth from the same spot in the sky above the Japan region." },
+      { k: "City lights at night", one: "Lights on the ground, photographed by satellites at night.",
+        body: "Bright places are where many people live and the economy is busy. The islands of Japan, Europe and the eastern United States shine brightly." }
+    ]},
+    { name: "Sky and stars", items: [
+      { k: "Star chart", a: ["Sky in your area", "Star chart for this area"], one: "A map of the sky seen from this area now (or at the time you chose).",
+        body: "The outermost circle is the horizon, and the center is straight up (the zenith). <b>North is up and east is on the left</b>. East and west look swapped compared with a map, but if you hold it over your head and look up, it matches the real sky." },
+      { k: "Magnitude (star)", a: ["Visible stars"], one: "A number for how bright a star is. The smaller the number, the brighter the star.",
+        body: "<b>A difference of 1 magnitude is about 2.5 times the brightness, and 5 magnitudes is 100 times</b>. The faintest stars you can see with the naked eye are about magnitude 3 in a city, 4 to 5 in the suburbs, and about 6 in dark mountains." },
+      { k: "Altitude", a: ["Horizon", "Below the horizon"], one: "How high something is in the sky, given as an angle from the horizon.",
+        body: "The horizon is 0° and straight up is 90°. If the altitude is negative, the object is below the horizon and cannot be seen. The star chart has circles for altitudes such as 30° and 60°." },
+      { k: "New moon", a: ["Full moon"], one: "The start of the Moon's cycle (new moon) and the fully round Moon (full moon).",
+        body: "The Moon shines by reflecting sunlight. When it is in the same direction as the Sun, its dark side faces us and it is a <b>new moon</b>. When it is on the opposite side, it is a <b>full moon</b>. From one new moon to the next takes about 29.5 days." },
+      { k: "solar eclipse", one: "The Moon passes in front of the Sun, and part or all of the Sun looks hidden.",
+        body: "It happens <b>at new moon</b>. The Moon's path is slightly tilted, though, so it does not happen every month. It can be seen from only part of the Earth.",
+        tip: "Looking straight at the Sun damages your eyes. Always use eclipse glasses." },
+      { k: "lunar eclipse", one: "The Moon enters the Earth's shadow and looks partly hidden or dark red.",
+        body: "It happens <b>at full moon</b>. Anywhere on Earth where the Moon is up, people see it at the same time. The Moon looks red in a total lunar eclipse because red light that has passed through the Earth's atmosphere shines on it." },
+      { k: "Constellation", one: "Bright stars joined by lines and seen as shapes and stories.",
+        body: "Today there are <b>88</b> official constellations worldwide. Because the Earth goes around the Sun, the constellations we see at night change with the seasons." },
+      { k: "Planet paths", one: "How the Sun, Moon and planets move through the constellations.",
+        body: "The Japanese word for planet (惑星, wakusei) is written with characters that mean \"wandering star,\" and planets do move little by little among the stars of the constellations. Sometimes they even seem to move backward (retrograde motion)." },
+      { k: "Now (real time)", a: ["Real time", "NTP"], one: "The view at this very moment, matched to your computer's clock.",
+        body: "Your computer's clock is set to the correct time by a system called NTP. With fast-forward or \"Go to this date and time,\" you can also see the sky and the Earth in the past and future." }
+    ]}
+  ]
+};

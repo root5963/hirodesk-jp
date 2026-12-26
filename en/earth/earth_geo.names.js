@@ -1,0 +1,1 @@
+window.HDEN&&HDEN.walk(window.EARTH_GEO,{"プレート境界 Bird (2003) PB2002 ・ 活断層 GEM Global Active Faults (Styron & Pagani 2020, CC BY-SA 4.0) ・ モホ面 CRUST1.0 (Laske ほか 2013)": "Plate boundaries Bird (2003) PB2002, active faults GEM Global Active Faults (Styron & Pagani 2020, CC BY-SA 4.0), Moho CRUST1.0 (Laske et al. 2013)"});

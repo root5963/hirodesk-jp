@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script src="/en/pub/en.js?v=20261226"></script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="/en/pub/pub_nav.js?v=202612062213"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calendar | Sunrise, sunset, moon phases and tonight's planets | HiroDesk</title>
+<meta name="description" content="Sunrise and sunset, the shape and age of the moon, the planets you can see tonight, and the 24 solar terms, calculated for the prefecture you choose.">
+<link rel="canonical" href="https://hirodesk.jp/en/koyomi/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HiroDesk">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Calendar | Sunrise, sunset, moon phases and tonight's planets | HiroDesk">
+<meta property="og:description" content="Sunrise and sunset, the shape and age of the moon, the planets you can see tonight, and the 24 solar terms, calculated for the prefecture you choose.">
+<meta property="og:url" content="https://hirodesk.jp/en/koyomi/">
+<meta property="og:image" content="https://hirodesk.jp/img/head_light.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+:root{--bg:#0f1418;--card:#18212a;--card2:#1f2b36;--line:#2a3742;--tx:#e6edf3;--sub:#a9b8c6;--ac:#ffd36b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Yu Gothic UI","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a:focus-visible,select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 64px) max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{margin:0;font-size:26px;color:var(--ac)}
+.lead{margin:4px 0 12px;color:var(--sub);font-size:14px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.pick label{color:var(--sub);font-size:14px}
+select,input[type=date]{min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);padding:6px 12px;color-scheme:dark}
+.pick button{min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card2);padding:6px 14px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:18px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.kv span:nth-child(odd){color:var(--sub)}
+.kv b{font-size:20px;font-variant-numeric:tabular-nums}
+.moon{display:flex;gap:16px;align-items:center}
+.moon svg{flex:none}
+.big{font-size:28px;font-weight:800;color:var(--ac)}
+.pl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;font-size:15px}
+.pl .n{font-weight:700}.pl .s{color:var(--sub)}
+.week{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%}
+br.m{display:none}
+@media (max-width:560px){th,td{padding:7px 3px;font-size:14px}.wide,.sep{display:none}br.m{display:inline}}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:400;font-size:13px}
+tr.today td{background:#223246}
+.note{color:var(--sub);font-size:12.5px;margin-top:8px}
+#credit{font-size:12px;color:#8fa0c6;line-height:1.75;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+#credit a{color:#9fd3ff}
+@media (max-width:600px){h1{font-size:21px}.kv b{font-size:18px}}
+</style><style>.meta .upd,.meta .pub{white-space:normal!important}.nw,.nw1,.nb{white-space:normal!important}h1,h2,h3,p,li,td,th,summary,figcaption,label{overflow-wrap:break-word}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/koyomi/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/koyomi/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/koyomi/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head><body><!--HDLANG--><a id="hdLang" href="/koyomi/" hreflang="ja" lang="ja" title="このページを日本語で読む"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>日本語</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+<div class="wrap">
+ <h1>Calendar</h1>
+ <p class="lead">Sunrise and sunset, moon phases, and the planets you can see tonight, calculated for the place you choose.</p>
+ <div class="pick"><label for="sel">Place</label><select id="sel"></select><label for="day">Date</label><input type="date" id="day"><button type="button" id="prev" aria-label="Previous day">◀ Previous</button><button type="button" id="today">Today</button><button type="button" id="next" aria-label="Next day">Next ▶</button></div>
+ <div class="grid">
+  <div class="card"><h2>☀ Sun</h2><div class="kv" id="sun"></div></div>
+  <div class="card"><h2>🌙 Moon</h2><div class="moon"><svg id="moonSvg" width="104" height="104" viewBox="-52 -52 104 104" role="img" aria-label="Shape of the moon"></svg><div><div class="big" id="age"></div><div id="phase"></div></div></div><div class="kv" id="moon" style="margin-top:10px"></div></div>
+  <div class="card"><h2>🪐 Planets you can see tonight (9 p.m.)</h2><div class="pl" id="planets"></div><div class="note">We list those higher than 5 degrees. Directions are measured from true north. They may be hard to see in a bright city.</div></div>
+  <div class="card"><h2>🌸 Season (24 solar terms)</h2><div class="kv" id="sekki"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h2>1 week</h2><div class="week"><table id="week"></table></div></div>
+ <div id="credit">We calculate for a rough location near each prefectural office. Because of mountains, buildings and the air, what you actually see may differ by a few minutes. Times are Japan time.<br>Astronomy calculations: <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> (© Don Cross, MIT License. <a href="/koyomi/lib/LICENSE.txt" target="_blank">Full license text</a>), used inside this page.</div>
+</div>
+<script src="/en/koyomi/pref.js"></script>
+<script src="/koyomi/lib/astronomy.browser.min.js"></script>
+<script>
+"use strict";
+(function(){
+const $=id=>document.getElementById(id),A=window.Astronomy;
+const WD=HDEN.W,DIR=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const SEKKI={0:"Spring equinox (Shunbun)",15:"Clear and Bright (Seimei)",30:"Grain Rain (Kokuu)",45:"Start of Summer (Rikka)",60:"Lesser Fullness (Shoman)",75:"Grain in Ear (Boshu)",90:"Summer solstice (Geshi)",105:"Lesser Heat (Shosho)",120:"Greater Heat (Taisho)",135:"Start of Autumn (Risshu)",150:"End of Heat (Shosho)",165:"White Dew (Hakuro)",180:"Autumn equinox (Shubun)",195:"Cold Dew (Kanro)",210:"Frost Descends (Soko)",225:"Start of Winter (Ritto)",240:"Lesser Snow (Shosetsu)",255:"Greater Snow (Taisetsu)",270:"Winter solstice",285:"Lesser Cold (Shokan)",300:"Greater Cold (Daikan)",315:"Start of Spring (Risshun)",330:"Rain Water (Usui)",345:"Insects Awaken (Keichitsu)"};
+const PL=[["Mercury","Mercury"],["Venus","Venus"],["Mars","Mars"],["Jupiter","Jupiter"],["Saturn","Saturn"]];
+let pref=HD_PICK_PREF(),day=null;
+HD_FILL_PREFS($("sel"),pref);$("sel").onchange=()=>{pref=$("sel").value;HD_SAVE_PREF(pref);calc()};
+function jstNow(){const d=new Date(Date.now()+9*3600e3);return [d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()]}
+function iso(a){return `${a[0]}-${String(a[1]).padStart(2,"0")}-${String(a[2]).padStart(2,"0")}`}
+function midnight(a){return new Date(Date.UTC(a[0],a[1]-1,a[2])-9*3600e3)}            // その日の日本時間 0 時
+function hm(t){if(!t)return "—";const d=new Date((t.date||t).getTime()+9*3600e3);return `${d.getUTCHours()}:${String(d.getUTCMinutes()).padStart(2,"0")}`}
+function md(t){const d=new Date((t.date||t).getTime()+9*3600e3);return `${HDEN.M[d.getUTCMonth()]} ${d.getUTCDate()} (${WD[d.getUTCDay()]})`}
+function sameDay(t,a){if(!t)return false;const d=new Date(t.date.getTime()+9*3600e3);return d.getUTCFullYear()===a[0]&&d.getUTCMonth()+1===a[1]&&d.getUTCDate()===a[2]}
+function setDay(a){day=a;$("day").value=iso(a);calc()}
+$("day").onchange=()=>{const v=$("day").value.split("-").map(Number);if(v.length===3&&v[0])setDay(v)};
+function shift(n){const t=midnight(day).getTime()+n*86400e3+12*3600e3;const d=new Date(t+9*3600e3);setDay([d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()])}
+$("prev").onclick=()=>shift(-1);$("next").onclick=()=>shift(1);$("today").onclick=()=>setDay(jstNow());
+function obs(){const p=HD_PREFS.find(x=>x[0]===pref)||HD_PREFS[23];return new A.Observer(p[2],p[3],0)}
+function rs(body,o,dir,a){const t=A.SearchRiseSet(body,o,dir,midnight(a),1);return t&&sameDay(t,a)?t:null}
+function moonSvg(deg){
+ const r=46,p=deg*Math.PI/180,rx=Math.abs(r*Math.cos(p)).toFixed(2);let path;
+ if(deg<180){const sw=deg<90?0:1;path=`M0,${-r} A${r},${r} 0 0 1 0,${r} A${rx},${r} 0 0 ${sw} 0,${-r}Z`}
+ else{const sw=deg>270?1:0;path=`M0,${-r} A${r},${r} 0 0 0 0,${r} A${rx},${r} 0 0 ${sw} 0,${-r}Z`}
+ return `<circle r="${r}" fill="#2a3340"/><path d="${path}" fill="#f6e7b0"/><circle r="${r}" fill="none" stroke="#56647a"/>`}
+function phaseName(deg){const d=((deg%360)+360)%360;if(d<11.25||d>=348.75)return"New moon";if(d<78.75)return"Around the crescent (growing)";if(d<101.25)return"First quarter";if(d<168.75)return"Growing toward full";if(d<191.25)return"Full moon";if(d<258.75)return"Shrinking moon";if(d<281.25)return"Last quarter";return"Shrinking toward new"}
+function calc(){
+ if(!A){$("sun").textContent="Could not load the calculation library";return}
+ const o=obs(),a=day,m0=midnight(a);
+ const sr=rs("Sun",o,+1,a),ss=rs("Sun",o,-1,a);
+ const noon=A.SearchHourAngle("Sun",o,0,m0,+1);
+ const dawn=A.SearchAltitude("Sun",o,+1,m0,1,-6),dusk=A.SearchAltitude("Sun",o,-1,m0,1,-6);
+ const len=sr&&ss?(ss.date-sr.date)/60000:null;
+ $("sun").innerHTML=`<span>Sunrise</span><b>${hm(sr)}</b><span>Sunset</span><b>${hm(ss)}</b><span>Highest point</span><b>${hm(noon&&noon.time)}<small style="font-size:13px;color:var(--sub)">  ${noon?noon.hor.altitude.toFixed(0):"—"}° high</small></b><span>Length of day</span><b>${len?Math.floor(len/60)+" h "+Math.round(len%60)+" min":"—"}</b><span>Gets light</span><b>${hm(dawn&&sameDay(dawn,a)?dawn:null)}</b><span>Gets dark</span><b>${hm(dusk&&sameDay(dusk,a)?dusk:null)}</b>`;
+ const at=new Date(m0.getTime()+21*3600e3);   // 21時
+ const ph=A.MoonPhase(at);const ill=A.Illumination("Moon",at).phase_fraction;
+ const nm=A.SearchMoonPhase(0,new Date(at.getTime()-31*86400e3),31);const age=nm?(at-nm.date)/86400e3:null;
+ $("moonSvg").innerHTML=moonSvg(ph);$("age").textContent=age!=null?`Moon age ${age.toFixed(1)}`:"";$("phase").textContent=`${phaseName(ph)}, ${Math.round(ill*100)}% lit`;
+ const mr=rs("Moon",o,+1,a),ms=rs("Moon",o,-1,a);
+ let q=A.SearchMoonQuarter(m0);const qs=[];for(let i=0;i<4;i++){qs.push(q);q=A.NextMoonQuarter(q)}
+ const QN=["New moon","First quarter","Full moon","Last quarter"];
+ $("moon").innerHTML=`<span>Moonrise</span><b>${hm(mr)}</b><span>Moonset</span><b>${hm(ms)}</b>`+qs.map(x=>`<span>Next ${QN[x.quarter].toLowerCase()}</span><span>${md(x.time)} ${hm(x.time)}</span>`).join("");
+ // 惑星（21時）
+ const rows=PL.map(([b,n])=>{const eq=A.Equator(b,at,o,true,true),h=A.Horizon(at,o,eq.ra,eq.dec,"normal");return [n,h.altitude,h.azimuth]}).filter(x=>x[1]>5);
+ $("planets").innerHTML=rows.length?rows.map(x=>`<span class="n">${x[0]}</span><span>in the ${DIR[Math.round(x[2]/22.5)%16]}</span><span class="s">${x[1].toFixed(0)}° high</span>`).join(""):"<span style='grid-column:1/4;color:var(--sub)'>No planets are high in the sky at 9 p.m.</span>";
+ // 二十四節気
+ const lon=A.SunPosition(m0).elon;let k=Math.ceil((lon+0.0001)/15)*15%360;const nx=[];let t0=m0;
+ for(let i=0;i<3;i++){const t=A.SearchSunLongitude(k,t0,40);if(!t)break;nx.push([SEKKI[k],t]);t0=new Date(t.date.getTime()+86400e3);k=(k+15)%360}
+ const prevK=(Math.ceil((lon+0.0001)/15)*15-15+360)%360;
+ $("sekki").innerHTML=`<span>Season now</span><b>${SEKKI[prevK]}</b>`+nx.map(x=>`<span>Next</span><span><b style="font-size:17px">${x[0]}</b>  ${md(x[1])}</span>`).join("");
+ // 1週間
+ let h=`<tr><th>Date</th><th>Sunrise<span class="sep">–</span><br class="m">Sunset</th><th class="wide">Day length</th><th>Moonrise<span class="sep"> / </span><br class="m">Moonset</th><th>Moon age</th></tr>`;
+ const today=jstNow();
+ for(let i=0;i<7;i++){const t=new Date(m0.getTime()+i*86400e3+12*3600e3+9*3600e3);const b=[t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()];
+  const a1=rs("Sun",o,+1,b),a2=rs("Sun",o,-1,b),l=a1&&a2?(a2.date-a1.date)/60000:null;const mm=midnight(b),n2=A.SearchMoonPhase(0,new Date(mm.getTime()+21*3600e3-31*86400e3),31);
+  const ag=n2?((mm.getTime()+21*3600e3)-n2.date)/86400e3:null;
+  h+=`<tr${iso(b)===iso(today)?' class="today"':''}><td>${b[1]}/${b[2]}<small style="color:var(--sub)"> (${WD[t.getUTCDay()]})</small></td><td>${hm(a1)}<span class="sep">–</span><br class="m">${hm(a2)}</td><td class="wide">${l?Math.floor(l/60)+":"+String(Math.round(l%60)).padStart(2,"0"):"—"}</td><td>${hm(rs("Moon",o,+1,b))}<span class="sep"> / </span><br class="m">${hm(rs("Moon",o,-1,b))}</td><td>${ag!=null?ag.toFixed(1):"—"}</td></tr>`}
+ $("week").innerHTML=h;
+}
+setDay(jstNow());
+})();
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
+
+<!-- build 202612062213 -->

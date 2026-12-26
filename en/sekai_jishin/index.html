@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script src="/en/pub/en.js?v=20261226"></script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="/en/pub/pub_nav.js?v=202612062213"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>World Earthquakes (now) | Where did it shake? | HiroDesk</title>
+<meta name="description" content="See on a map and in a list where earthquakes have just happened around the world. Based on rapid reports from the U.S. Geological Survey (USGS), updated every 5 minutes.">
+<link rel="canonical" href="https://hirodesk.jp/en/sekai_jishin/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HiroDesk">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="World Earthquakes (now) | Where did it shake? | HiroDesk">
+<meta property="og:description" content="See on a map and in a list where earthquakes have just happened around the world. Based on rapid reports from the U.S. Geological Survey (USGS), updated every 5 minutes.">
+<meta property="og:url" content="https://hirodesk.jp/en/sekai_jishin/">
+<meta property="og:image" content="https://hirodesk.jp/img/head_light.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="/sekai_jishin/lib/leaflet.css">
+<style>
+:root{--bg:#0f1418;--card:#18212a;--card2:#1f2b36;--line:#2a3742;--tx:#e6edf3;--sub:#a9b8c6;--ac:#ffd36b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.5 "Yu Gothic UI","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100%}
+#main{position:relative;min-width:0}
+#map{position:absolute;inset:0;background:#0b1020}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.55)}
+.leaflet-container{font:inherit}
+.leaflet-control-attribution{background:rgba(10,16,32,.78)!important;color:#a9b8c6!important;font-size:11px}
+.leaflet-control-attribution a{color:#cfe0ff!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#18212a;color:#e6edf3;border:1px solid #2a3742}
+.leaflet-popup-content{margin:12px 14px;font-size:14px;line-height:1.6}
+.leaflet-popup-content a{color:#9fd3ff}
+#info{position:absolute;left:12px;top:10px;z-index:1000;background:rgba(10,16,32,.88);padding:10px 16px;border-radius:12px;max-width:calc(100% - 90px);pointer-events:none}
+#info h1{margin:0;font-size:22px;color:var(--ac)}
+#info .s{font-size:14px;color:#dfe6f5}
+#side{background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;padding-top:52px}
+.ctl{padding:10px 14px 4px}
+.lab{color:var(--sub);font-size:13px;margin:6px 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid #33467a;background:#1f2b4d;border-radius:10px;padding:8px 12px;min-height:40px;font-weight:700}
+.seg button[aria-pressed=true]{background:#3a5bb0;border-color:#7c9bea;color:#fff}
+#sum{padding:8px 14px;color:#dfe6f5;font-size:14px;border-bottom:1px solid var(--line)}
+#list{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.ev{display:grid;grid-template-columns:54px 1fr;gap:2px 10px;align-items:center;padding:9px 14px;border-bottom:1px solid #1e2a36;cursor:pointer;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.ev:hover,.ev.on{background:#223246}
+.ev .m{grid-row:span 2;font-weight:800;font-size:18px;text-align:center;border-radius:9px;padding:4px 0;color:#0b1020}
+.ev .p{font-weight:700;overflow-wrap:anywhere}
+.ev .t{color:var(--sub);font-size:13px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;padding:8px 14px;font-size:12.5px;color:var(--sub);border-top:1px solid var(--line)}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+#credit{padding:8px 14px calc(10px + env(safe-area-inset-bottom));font-size:11.5px;color:#8fa0c6;line-height:1.6;border-top:1px solid var(--line)}
+#credit a{color:#9fd3ff}
+#msg{position:absolute;left:50%;top:45%;z-index:1000;transform:translate(-50%,-50%);font-size:17px;color:#a9b8c6;pointer-events:none;text-align:center}
+.leaflet-top.leaflet-right{top:52px}
+@media (max-width:860px){
+ html,body{height:auto}
+ #wrap{display:block;height:auto}
+ #main{height:58vh;min-height:300px}
+ #side{border-left:0;border-top:1px solid var(--line);padding-top:0}
+ #list{max-height:none;overflow:visible}
+ #info{top:60px;padding:6px 10px;max-width:calc(100% - 24px)}#info h1{font-size:17px}#info .s{font-size:12px}
+ .leaflet-control-attribution{font-size:9px}
+}
+</style><style>.meta .upd,.meta .pub{white-space:normal!important}.nw,.nw1,.nb{white-space:normal!important}h1,h2,h3,p,li,td,th,summary,figcaption,label{overflow-wrap:break-word}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/sekai_jishin/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/sekai_jishin/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/sekai_jishin/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head><body><!--HDLANG--><a id="hdLang" href="/sekai_jishin/" hreflang="ja" lang="ja" title="このページを日本語で読む"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>日本語</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+<div id="wrap">
+ <div id="main">
+  <div id="map" role="application" aria-label="Map of earthquakes around the world"></div>
+  <div id="info"><h1>World Earthquakes (now)</h1><div class="s" id="sub">Loading…</div></div>
+  <div id="msg">Loading…</div>
+ </div>
+ <aside id="side" aria-label="List of earthquakes and options">
+  <div class="ctl">
+   <div class="lab">Since when</div>
+   <div class="seg" id="segT"><button type="button" data-v="day">Past day (24 hours)</button><button type="button" data-v="week">1 week</button><button type="button" data-v="month">30 days</button></div>
+   <div class="lab">Size (magnitude)</div>
+   <div class="seg" id="segM"><button type="button" data-v="2.5">M2.5 or more</button><button type="button" data-v="4.5">M4.5 or more</button><button type="button" data-v="significant">Large quakes only</button></div>
+  </div>
+  <div id="sum" role="status" aria-live="polite"></div>
+  <div id="list"></div>
+  <div class="leg" id="leg"></div>
+  <div id="credit">Data: <a href="https://earthquake.usgs.gov/earthquakes/feed/" target="_blank" rel="noopener">U.S. Geological Survey (USGS) earthquake feeds</a> (public domain). These are rapid values and may change later. Times are converted to Japan time. Place names are as given by the USGS.<br>Map: <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">GSI Tiles</a> (Geospatial Information Authority of Japan), recolored dark for display. Updated every 5 minutes.</div>
+ </aside>
+</div>
+<script src="/sekai_jishin/lib/leaflet.js"></script>
+<script>
+"use strict";
+(function(){
+const $=id=>document.getElementById(id);
+const FEED="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/";
+// 深さの色（地震と大地のページと同じ）
+const DC=[[30,"#ff5a4d","0–30 km (shallow)"],[70,"#ff9f40","30–70 km"],[150,"#ffe14d","70–150 km"],[300,"#5ad16a","150–300 km"],[9999,"#5b93ff","Deeper than 300 km"]];
+const dcol=d=>{for(const c of DC)if(d<c[0])return c[1];return DC[DC.length-1][1]};
+const mcol=m=>m>=7?"#ff5a4d":m>=6?"#ff9f40":m>=5?"#ffe14d":m>=4?"#9be38a":"#cfd8e3";
+$("leg").innerHTML="<b style='width:100%;color:#dfe6f5'>Color = depth of the quake / size of the circle = magnitude</b>"+DC.map(c=>`<span><i style="background:${c[1]}"></i>${c[2]}</span>`).join("");
+let S={t:"week",m:"4.5"};
+try{const v=JSON.parse(localStorage.getItem("sekaiJishin")||"null");if(v&&v.t&&v.m)S=v}catch(e){}
+const map=L.map("map",{zoomSnap:.25,minZoom:1.5,maxZoom:10,worldCopyJump:true});
+L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">GSI Tiles</a> (Geospatial Information Authority of Japan)'}).addTo(map);
+map.zoomControl.setPosition("topright");
+map.setView([20,150],window.innerWidth<860?1.5:2);
+const layer=L.layerGroup().addTo(map);
+const WD=HDEN.W;
+function jst(ms){const d=new Date(ms+9*3600e3);return `${HDEN.M[d.getUTCMonth()]} ${d.getUTCDate()} (${WD[d.getUTCDay()]}) ${d.getUTCHours()}:${String(d.getUTCMinutes()).padStart(2,"0")} JST`}
+function ago(ms){const s=(Date.now()-ms)/1000;if(s<3600)return Math.max(1,Math.round(s/60))+" min ago";if(s<86400)return Math.round(s/3600)+" h ago";return Math.round(s/86400)+" days ago"}
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function paintSeg(){[["segT","t"],["segM","m"]].forEach(([id,k])=>[...$(id).querySelectorAll("button")].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S[k]?"true":"false")))}
+[["segT","t"],["segM","m"]].forEach(([id,k])=>[...$(id).querySelectorAll("button")].forEach(b=>b.onclick=()=>{S[k]=b.dataset.v;try{localStorage.setItem("sekaiJishin",JSON.stringify(S))}catch(e){}load()}));
+let marks={},busy=false;
+function load(){
+ paintSeg();if(busy)return;busy=true;$("msg").textContent="Loading…";$("msg").style.display="";
+ const url=FEED+S.m+"_"+S.t+".geojson";
+ fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(draw).catch(e=>{$("msg").textContent="Could not connect to the USGS. Please wait a little and open the page again.";$("sub").textContent="Could not load"}).finally(()=>{busy=false});
+}
+function draw(j){
+ layer.clearLayers();marks={};const fs=(j.features||[]).filter(f=>f.geometry&&f.properties&&f.properties.mag!=null).sort((a,b)=>b.properties.time-a.properties.time);
+ const big=fs.reduce((a,f)=>!a||f.properties.mag>a.properties.mag?f:a,null);
+ $("msg").style.display=fs.length?"none":"";if(!fs.length)$("msg").textContent="No earthquakes match these settings";
+ const tl={day:"24 hours",week:"1 week",month:"30 days"}[S.t],ml={"2.5":"M2.5 or more","4.5":"M4.5 or more",significant:"Large quakes"}[S.m];
+ $("sub").textContent=`${tl}, ${ml}: ${fs.length} quakes`+(big?`  Largest: M${big.properties.mag.toFixed(1)}`:"");
+ $("sum").textContent=`${fs.length} quakes (newest first), loaded at ${jst(Date.now()).replace(/^.*?\) /,"")}`;
+ const list=$("list");list.innerHTML="";
+ [...fs].reverse().forEach(f=>{const p=f.properties,c=f.geometry.coordinates,d=c[2];
+  const r=Math.max(3,Math.pow(1.75,p.mag)*0.9);
+  const m=L.circleMarker([c[1],c[0]],{radius:r,color:"rgba(0,0,0,.55)",weight:1,fillColor:dcol(d),fillOpacity:.78}).addTo(layer);
+  m.bindPopup(`<b style="font-size:16px">M${p.mag.toFixed(1)}  ${esc(p.place||"")}</b><br>${jst(p.time)} (${ago(p.time)})<br>Depth ${d.toFixed(0)} km`+(p.tsunami?"<br><b style='color:#ffd36b'>This quake was covered by tsunami information (USGS flag)</b>":"")+`<br><a href="${esc(p.url)}" target="_blank" rel="noopener">Details on the USGS site</a>`);
+  marks[f.id]=m});
+ fs.forEach(f=>{const p=f.properties,c=f.geometry.coordinates;
+  const b=document.createElement("button");b.type="button";b.className="ev";
+  b.innerHTML=`<span class="m" style="background:${mcol(p.mag)}">${p.mag.toFixed(1)}</span><span class="p">${esc(p.place||"Place name not given")}</span><span class="t">${jst(p.time)}, depth ${c[2].toFixed(0)} km${p.tsunami?", tsunami flag":""}</span>`;
+  b.onclick=()=>{[...list.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");map.flyTo([c[1],c[0]],Math.max(map.getZoom(),4),{duration:.8});setTimeout(()=>marks[f.id]&&marks[f.id].openPopup(),850);if(window.innerWidth<860)window.scrollTo({top:0,behavior:"smooth"})};
+  list.appendChild(b)});
+}
+load();setInterval(()=>{if(!document.hidden)load()},300000);
+window.addEventListener("resize",()=>map.invalidateSize());
+})();
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
+
+<!-- build 202612062213 -->

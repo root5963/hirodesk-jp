@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script src="/en/pub/en.js?v=20261226"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Look Up Your Area | Numbers for prefectures and towns in Japan</title>
+<meta name="description" content="Type the name of a prefecture or town in Japan to see numbers by topic: population, daily life, work, education, health care and more. The source is mainly the Statistics Dashboard of the Statistics Bureau of Japan.">
+<style>
+:root{--bg:#0f1318;--p1:#171d24;--p2:#1f2730;--ln:#2c3642;--tx:#e8edf2;--t2:#a9b4c0;--t3:#7d8894;--ac:#5fb3ff;--hd:#e7a33e;--ok:#5ccf8a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:calc(8px + var(--hd-nav-h,0px)) 10px calc(6px + env(safe-area-inset-bottom))}
+header{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+h1{font-size:17px;margin:0 6px 0 0;white-space:nowrap}
+#q{flex:1 1 220px;min-width:0;font-size:16px;padding:7px 10px;border-radius:9px;border:1px solid var(--ln);background:var(--p1);color:var(--tx)}
+select{font-size:14px;padding:6px;border-radius:8px;border:1px solid var(--ln);background:var(--p1);color:var(--tx);max-width:46vw}
+.btn{font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--p2);color:var(--tx);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ac)}
+#sug{position:absolute;z-index:9;background:var(--p1);border:1px solid var(--ac);border-radius:9px;max-height:60vh;overflow:auto;display:none;min-width:240px}
+#sug div{padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--ln)}#sug div:hover,#sug div.on{background:var(--p2)}
+#sug small{color:var(--t3);margin-left:6px}
+#place{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px;min-height:28px;flex-wrap:wrap}
+#place b{font-size:21px}#place span{color:var(--t2);font-size:13px}#place a{color:var(--ac);font-size:13px;cursor:pointer}
+#chips{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 6px}
+.chip{font-size:13px;padding:4px 9px;border-radius:14px;background:var(--p2);border:1px solid var(--ln);cursor:pointer;white-space:nowrap}
+.chip.on{background:#21456a;border-color:var(--ac)}.chip i{font-style:normal;color:var(--t3);margin-left:3px}.chip.on i{color:#cfe6ff}
+#grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-rows:86px;gap:6px;align-content:start;overflow:hidden}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:6px 9px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.card .n{font-size:12.5px;color:var(--t2);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .v{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .v small{font-size:12px;font-weight:400;color:var(--t2);margin-left:3px}
+.card .s{font-size:10.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.hold{border-color:var(--hd)}.card.hold .s{color:var(--hd)}
+#msg{grid-column:1/-1;color:var(--t2);padding:20px;text-align:center;line-height:1.8}
+footer{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--t3)}
+footer .sp{flex:1;line-height:1.5;overflow-wrap:anywhere}
+#pg{white-space:nowrap}
+#info{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:20}
+#info>div{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:16px 18px;max-width:640px;width:92vw;max-height:86vh;overflow:auto;font-size:14px;line-height:1.7}
+#info h2{font-size:16px;margin:0 0 8px}
+@media (max-width:560px){h1{font-size:15px}#grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:104px}.card .v{font-size:17px}select{font-size:13px}.card .s{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}}
+.card{cursor:pointer}.card:hover{border-color:var(--ac)}
+</style><link rel="canonical" href="https://hirodesk.jp/en/chiiki/">
+<style>.meta .upd,.meta .pub{white-space:normal!important}.nw,.nw1,.nb{white-space:normal!important}h1,h2,h3,p,li,td,th,summary,figcaption,label{overflow-wrap:break-word}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/chiiki/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/chiiki/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/chiiki/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head><body><!--HDLANG--><a id="hdLang" href="/chiiki/" hreflang="ja" lang="ja" title="このページを日本語で読む"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>日本語</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG--><div id="app">
+<header>
+ <h1>Look Up Your Area</h1>
+ <input id="q" type="search" placeholder="e.g. Tsu, Sapporo, Chiyoda" autocomplete="off">
+ <select id="sp" aria-label="Prefecture"></select>
+ <select id="sc" aria-label="City or town"></select>
+</header>
+<div id="sug"></div>
+<div id="place"></div>
+<div id="chips"></div>
+<div id="grid"></div>
+<footer><span class="sp" id="cr"></span><button class="btn" id="bi">Sources and notes</button><span id="pg"><button class="btn" id="b0">◀</button> <span id="pn"></span> <button class="btn" id="b1">▶</button></span></footer>
+</div>
+<div id="info"><div><h2>Sources and notes</h2><div id="infot"></div><p style="text-align:right;margin:10px 0 0"><button class="btn" onclick="info.style.display='none'">Close</button></p></div></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+let IND={},REG=[],SRC={},DASH="",CREDIT="",MADE="",byCode={},cur=null,items=[],grp="",page=0,per=12;
+const GRP_ORDER=["Population and households","Land and weather","Work and wages","Business, households, economy","Shops and services","Farming, forestry, fishing","Mining and industry","Housing, land, construction","Energy and water","Transport and tourism","Information and science","Education, culture, sports, life","Social security and health","Justice, safety, environment","Government finance","International","Other"];
+function fmt(v){if(v==null||v==="")return"―";const a=Math.abs(v);const d=a>=1000?0:a>=100?1:2;return Number(v).toLocaleString("en-US",{maximumFractionDigits:d})}
+function yr(t){if(!t)return"";const m=/^(\d{4})(CY|FY|MM|M|Q)?(\d+)?/.exec(t);if(!m)return t;let y=m[1];if(m[2]==="FY")y="FY"+y;if((m[2]==="M"||m[2]==="MM")&&m[3]&&+m[3]>0)y=HDEN.M[parseInt(m[3],10)-1]+" "+y;if(m[2]==="Q"&&m[3]&&+m[3]>0)y="Q"+parseInt(m[3],10)+" "+y;return y}
+function lvName(l){return l===2?"All Japan":l===3?"Prefecture":l===5?"Ward":"City or town"}
+function srcOf(stat){return SRC[stat]||{pub:true}}
+async function j(u){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error(r.status);return r.json()}
+function prefs(){return REG.filter(r=>r[4]===3)}
+function kids(pc){return REG.filter(r=>r[4]>=4&&r[3]===pc)}
+function fillPref(){const sp=$("#sp");sp.innerHTML='<option value="">Prefecture</option>'+prefs().map(r=>`<option value="${r[0]}">${r[1]}</option>`).join("")}
+function fillCity(pc,sel){const sc=$("#sc");const k=pc?kids(pc):[];sc.innerHTML='<option value="">'+(pc?"Whole prefecture":"City or town")+'</option>'+k.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join("");sc.value=sel||""}
+function norm(s){return(s||"").replace(/[\s　]/g,"").replace(/ヶ/g,"ケ").toLowerCase()}
+function search(q){q=norm(q);if(!q)return[];const out=[];for(const r of REG){const p=byCode[r[3]];const full=norm((r[4]>=4&&p?p[1]:"")+r[1]);const nm=norm(r[1]),kn=norm(r[2]);let sc=-1;
+ if(full===q||nm===q)sc=0;else if(full.startsWith(q)||nm.startsWith(q)||kn.startsWith(q))sc=1;else if(full.includes(q)||kn.includes(q))sc=2;
+ if(sc>=0)out.push([sc,r[4],r])}out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return out.slice(0,12).map(x=>x[2])}
+let sugOn=-1,sugList=[];
+function showSug(){const q=$("#q"),s=$("#sug");sugList=search(q.value);if(!sugList.length){s.style.display="none";return}const b=q.getBoundingClientRect();s.style.left=b.left+"px";s.style.top=(b.bottom+3)+"px";s.style.width=Math.max(240,b.width)+"px";
+ s.innerHTML=sugList.map((r,i)=>{const p=byCode[r[3]];return`<div data-i="${i}" class="${i===sugOn?"on":""}">${r[1]+(r[4]>=4&&p?", "+p[1]:"")}<small>${lvName(r[4])}</small></div>`}).join("");s.style.display="block"}
+$("#q").addEventListener("input",()=>{sugOn=-1;showSug()});
+$("#q").addEventListener("keydown",e=>{if(e.key==="ArrowDown"){sugOn=Math.min(sugOn+1,sugList.length-1);showSug();e.preventDefault()}else if(e.key==="ArrowUp"){sugOn=Math.max(sugOn-1,0);showSug();e.preventDefault()}else if(e.key==="Enter"){const r=sugList[sugOn>=0?sugOn:0];if(r)go(r[0])}else if(e.key==="Escape"){$("#sug").style.display="none"}});
+$("#sug").addEventListener("click",e=>{const d=e.target.closest("div[data-i]");if(d)go(sugList[+d.dataset.i][0])});
+document.addEventListener("click",e=>{if(!e.target.closest("#sug")&&e.target!==$("#q"))$("#sug").style.display="none"});
+$("#sp").addEventListener("change",e=>{if(e.target.value)go(e.target.value)});
+$("#sc").addEventListener("change",e=>{go(e.target.value||$("#sp").value)});
+function go(code){$("#sug").style.display="none";$("#q").value="";$("#q").blur();if(location.hash.slice(1)===code)open(code);else location.hash=code}
+window.addEventListener("hashchange",()=>open(location.hash.slice(1)));
+async function open(code){const r=byCode[code];if(!r)return;cur=r;const pc=r[4]===3?r[0]:r[3];$("#sp").value=r[4]>=3?pc:"";fillCity(r[4]>=3?pc:"",r[4]>=4?r[0]:"");
+ const p=byCode[r[3]];$("#place").innerHTML=`<b>${r[1]}</b><span>${lvName(r[4])}${r[4]>=4&&p?" · "+p[1]:""}</span>`+(r[4]>=4&&p?` <a data-c="${p[0]}">See all of ${p[1]}</a>`:"");
+ const a=$("#place a");if(a)a.onclick=()=>go(a.dataset.c);
+ items=[];try{const d=await j("/chiiki/r/"+code+".json");items=d.items||[]}catch(e){items=null}
+ grp="";page=0;draw()}
+function groups(){const g={};for(const it of items||[]){const m=IND[it[0]];if(!m)continue;(g[m[2]]=g[m[2]]||[]).push(it)}return g}
+function draw(){const G=groups();const keys=GRP_ORDER.filter(k=>G[k]).concat(Object.keys(G).filter(k=>!GRP_ORDER.includes(k)));
+ if(!grp||!G[grp])grp=keys[0]||"";
+ $("#chips").innerHTML=keys.map(k=>`<span class="chip ${k===grp?"on":""}" data-g="${k}">${k}<i>${G[k].length}</i></span>`).join("");
+ $("#chips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{grp=c.dataset.g;page=0;draw()});
+ const grid=$("#grid");
+ if(!cur){grid.innerHTML='<div id="msg">Type a place name in the box above, or choose a prefecture and a city or town.<br>For example: Tsu, Sapporo, Chiyoda</div>';$("#pg").style.visibility="hidden";return}
+ if(items===null||!keys.length){grid.innerHTML='<div id="msg">'+cur[1]+': we are still collecting these numbers.<br>A few are added every day.</div>';$("#pg").style.visibility="hidden";return}
+ const list=G[grp];grid.innerHTML="";
+ const cs=getComputedStyle(grid);const cols=cs.gridTemplateColumns.split(" ").length;const rh=parseFloat(cs.gridAutoRows)||86;const gap=6;
+ const rows=Math.max(1,Math.floor((grid.clientHeight+gap)/(rh+gap)));per=Math.max(1,cols*rows);
+ const np=Math.max(1,Math.ceil(list.length/per));if(page>=np)page=np-1;
+ grid.innerHTML=list.slice(page*per,page*per+per).map(it=>{const m=IND[it[0]];const s=srcOf(m[3]);const unit=(m[1]&&m[1]!=="-")?m[1]:"";
+   return`<div class="card ${s.pub?"":"hold"}" data-k="${it[0]}" title="${m[0]} (${m[3]})"><div class="n">${m[0]}</div><div class="v">${fmt(it[2])}<small>${unit}</small></div><div class="s">${yr(it[1])} · ${s.pub?"Source: "+m[3]:"On hold (waiting for permission from "+s.owner+")"}</div></div>`}).join("");
+ $("#pg").style.visibility=np>1?"visible":"hidden";$("#pn").textContent=(page+1)+" / "+np}
+$("#b0").onclick=()=>{if(page>0){page--;draw()}};$("#b1").onclick=()=>{page++;draw()};
+let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150)});if(window.ResizeObserver){let lh=0;new ResizeObserver(e=>{const h=Math.round(e[0].contentRect.height);if(h!==lh){lh=h;clearTimeout(rt);rt=setTimeout(draw,80)}}).observe($("#body")||$("#grid"))}
+// カードを押すと、切れずに全部の文字を見られる
+$("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;const it=(items||[]).find(x=>String(x[0])===c.dataset.k);if(!it)return;const m=IND[it[0]];const s=srcOf(m[3]);const unit=(m[1]&&m[1]!=="-")?m[1]:"";
+ $("#infot").innerHTML=`<p style="font-size:13px;color:var(--t2)">${cur[1]} · ${m[2]}</p><p style="font-size:16px;font-weight:700">${m[0]}</p><p style="font-size:24px;font-weight:700">${fmt(it[2])} <small style="font-size:14px">${unit}</small></p><p>Value for ${yr(it[1])}</p><p>${s.pub?"Source: "+m[3]+" (via "+DASH+")":"<span style=\"color:var(--hd)\">On hold: asking "+s.owner+" for permission</span>"}</p>`;info.style.display="flex"});
+$("#bi").onclick=()=>{const hold=Object.entries(SRC).filter(([k,v])=>!v.pub);
+ $("#infot").innerHTML=`<p>The numbers come from the API of ${DASH}, and HiroDesk has rearranged them by area. The "Source" on each card is the name of the original government survey.</p><p>${CREDIT}</p><p>The year is the year (or fiscal year) of the survey. We show the newest value. Full definitions are on the Statistics Dashboard (dashboard.e-stat.go.jp).</p>`+(hold.length?`<p style="color:var(--hd)">Statistics waiting for permission (not shown on the public site):<br>${hold.map(([k,v])=>k+" ("+v.owner+")").join("<br>")}</p>`:"")+`<p>Made: ${MADE}</p>`;info.style.display="flex"};
+(async()=>{try{const [a,b]=await Promise.all([j("ind.json"),j("chiiki_src.json").catch(()=>({src:{}}))]);IND=a.ind;REG=a.regions;SRC=b.src||{};DASH=b.dash||"the Statistics Dashboard, Statistics Bureau of Japan (MIC)";CREDIT=b.credit||"";MADE=a.made||"";
+ for(const r of REG)byCode[r[0]]=r;
+ $("#cr").textContent="Source: "+DASH+" (government statistics), arranged by HiroDesk";
+ fillPref();fillCity("");const h=location.hash.slice(1);if(h&&byCode[h])open(h);else draw()}catch(e){$("#grid").innerHTML='<div id="msg">Could not read the data ('+e.message+')</div>'}})();
+</script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>

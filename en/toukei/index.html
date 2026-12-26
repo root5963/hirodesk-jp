@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script src="/en/pub/en.js?v=20261226"></script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script src="/en/pub/pub_nav.js?v=202612062213"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Compare Prefectures | Population, births, income and temperature on a map and in rankings | HiroDesk</title>
+<meta name="description" content="Using government statistics (the Statistics Dashboard), compare Japan's 47 prefectures on a map and in rankings. 12 topics including population, births, income, temperature and rainfall.">
+<link rel="canonical" href="https://hirodesk.jp/en/toukei/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HiroDesk">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Compare Prefectures | Population, births, income and temperature on a map and in rankings | HiroDesk">
+<meta property="og:description" content="Using government statistics (the Statistics Dashboard), compare Japan's 47 prefectures on a map and in rankings. 12 topics including population, births, income, temperature and rainfall.">
+<meta property="og:url" content="https://hirodesk.jp/en/toukei/">
+<meta property="og:image" content="https://hirodesk.jp/img/head_light.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+:root{--bg:#0f1418;--card:#18212a;--card2:#1f2b36;--line:#2a3742;--tx:#e6edf3;--sub:#a9b8c6;--ac:#ffd36b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Yu Gothic UI","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1300px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 64px) max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{margin:0;font-size:26px;color:var(--ac)}
+.lead{margin:4px 0 12px;color:var(--sub);font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.seg button{border:1px solid #33467a;background:#1f2b4d;border-radius:11px;padding:8px 13px;min-height:44px;font-weight:700}
+.seg button[aria-pressed=true]{background:#3a5bb0;border-color:#7c9bea;color:#fff}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 12px}
+.pick label{color:var(--sub);font-size:14px}
+select{min-height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);padding:6px 12px}
+#head{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:14px}
+#head b{font-size:20px}
+#head .big{font-size:30px;font-weight:800;color:var(--ac);margin:4px 0}
+#head .s{color:var(--sub);font-size:13.5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:17px}
+#tiles{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}
+.t{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font-size:clamp(8px,1.1vw,12px);font-weight:700;color:#0b1020;cursor:pointer;border:2px solid transparent;padding:0;line-height:1.05;text-align:center;overflow:hidden}
+.t.me{border-color:#fff;box-shadow:0 0 0 2px var(--ac)}
+.scale{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--sub)}
+.scale i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#2b4d7a,#4f8fc0,#9fd3a0,#f0d070,#ff8a5c)}
+#rank{max-height:620px;overflow:auto;-webkit-overflow-scrolling:touch}
+.r{display:grid;grid-template-columns:30px 76px 1fr;gap:6px;align-items:center;padding:3px 0;font-size:13.5px}
+.r.me{background:#2a3550;border-radius:8px}
+.r .n{color:var(--sub);text-align:right}
+.r .bar{position:relative;height:18px}
+.r .bar div{position:absolute;left:0;top:3px;height:12px;border-radius:4px;background:#4f8fc0}
+.r.me .bar div{background:var(--ac)}
+.r .bar span{position:absolute;right:0;top:0;font-size:12.5px;white-space:nowrap;background:var(--card);padding-left:4px}
+.r.me .bar span{background:#2a3550}
+#trend svg{width:100%;height:auto;display:block}
+#credit{font-size:12px;color:#8fa0c6;line-height:1.75;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+#credit a{color:#9fd3ff}
+@media (max-width:860px){.grid{grid-template-columns:1fr}#rank{max-height:none}h1{font-size:21px}#head .big{font-size:24px}}
+</style><style>.meta .upd,.meta .pub{white-space:normal!important}.nw,.nw1,.nb{white-space:normal!important}h1,h2,h3,p,li,td,th,summary,figcaption,label{overflow-wrap:break-word}</style><style>.t{font-size:clamp(7px,1.1vw,12px)!important;letter-spacing:-.4px}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/toukei/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/toukei/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/toukei/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head><body><!--HDLANG--><a id="hdLang" href="/toukei/" hreflang="ja" lang="ja" title="このページを日本語で読む"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>日本語</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+<div class="wrap">
+ <h1>Compare Prefectures</h1>
+ <p class="lead">Compare Japan's 47 prefectures using government statistics (the Statistics Dashboard). Each square on the map is one prefecture.</p>
+ <div class="seg" id="ind" role="group" aria-label="What to compare"></div>
+ <div class="pick"><label for="sel">My prefecture</label><select id="sel"></select><span id="msg" role="status" aria-live="polite"></span></div>
+ <div id="head"></div>
+ <div class="grid">
+  <div>
+   <div class="card"><h2>Map of Japan (the darker, the larger)</h2><div id="tiles" aria-label="Tile map of the prefectures"></div><div class="scale"><span>Small</span><i></i><span>Large</span></div></div>
+   <div class="card" style="margin-top:14px"><h2 id="trendT">Over time</h2><div id="trend"></div></div>
+  </div>
+  <div class="card"><h2 id="rankT">Ranking</h2><div id="rank"></div></div>
+ </div>
+ <div id="credit">This service uses the API of the Statistics Dashboard, but its content is not guaranteed by the government of Japan.<br>Source: <a href="https://dashboard.e-stat.go.jp/" target="_blank" rel="noopener">Statistics Dashboard (Statistics Bureau of Japan)</a>. The rankings, colors and graphs on this page are our own, made from those figures. We show the newest year available. The year differs by statistic.</div>
+</div>
+<script src="/en/toukei/pref.js"></script>
+<script>
+"use strict";
+(function(){
+const $=id=>document.getElementById(id);
+const API="https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=EN&RegionalRank=3&MetaGetFlg=Y&IndicatorCode=";
+// くらべるもの（系列コード, 周期 3=年 4=年度, 見出し, ひとこと）
+const IND=[
+ ["0201010000000010000","3","Population","Number of people living there"],["0201010000000030010","3","Population growth","Change in one year, % (− means it fell)"],
+ ["0203010010000020010","3","Births","Total fertility rate (a guide to how many children a woman has in her lifetime)"],["0203070000000020010","3","Marriages","Marriages per 1,000 people"],
+ ["0705100400020110010","4","Income per person","Prefectural income per person (2015 base)"],["0102010000000010010","3","Average temperature","Average temperature over the year (at the prefectural capital or similar)"],
+ ["0102020300000010010","3","Rainfall","Rain and snow that fell in one year"],["0101010200000010030","3","Forest area","Area of forest"],
+ ["1505020000000010000","3","Hospitals","Hospitals"],["1201010800000010000","3","Universities","Universities"],
+ ["1001040101000010010","3","Cars","Number of passenger cars owned"],["0701010000000010000","3","Businesses","Number of offices, shops and other business sites"]];
+// タイル地図の並び（列, 行）13×11
+const POS={"Hokkaido":[12,0],"Aomori":[11,2],"Akita":[10,3],"Iwate":[11,3],"Yamagata":[10,4],"Miyagi":[11,4],"Niigata":[9,4],"Fukushima":[11,5],
+ "Ishikawa":[7,4],"Toyama":[8,4],"Gunma":[9,5],"Tochigi":[10,5],"Ibaraki":[11,6],"Fukui":[7,5],"Nagano":[8,5],"Saitama":[9,6],"Tokyo":[10,6],"Chiba":[11,7],
+ "Gifu":[7,6],"Yamanashi":[8,6],"Kanagawa":[10,7],"Shizuoka":[9,7],"Aichi":[8,7],"Shiga":[6,6],"Kyoto":[5,6],"Mie":[7,7],"Nara":[6,7],"Osaka":[5,7],"Wakayama":[6,8],"Hyogo":[4,6],
+ "Tottori":[3,6],"Okayama":[3,7],"Shimane":[2,6],"Hiroshima":[2,7],"Yamaguchi":[1,7],"Kagawa":[4,8],"Tokushima":[4,9],"Ehime":[3,8],"Kochi":[3,9],
+ "Fukuoka":[0,8],"Oita":[1,8],"Saga":[0,9],"Kumamoto":[1,9],"Miyazaki":[1,10],"Nagasaki":[-1,9],"Kagoshima":[0,10],"Okinawa":[-1,10]};
+let me=HD_PICK_PREF(),ind=0,DATA=null;
+try{const v=+localStorage.getItem("hd_toukei_ind");if(v>=0&&v<IND.length)ind=v}catch(e){}
+HD_FILL_PREFS($("sel"),me);$("sel").onchange=()=>{me=$("sel").value;HD_SAVE_PREF(me);paint()};
+IND.forEach((x,i)=>{const b=document.createElement("button");b.type="button";b.textContent=x[2];b.title=x[3];b.onclick=()=>{ind=i;try{localStorage.setItem("hd_toukei_ind",i)}catch(e){}load()};$("ind").appendChild(b)});
+const SHORT=n=>({Hokkaido:"HKD",Aomori:"AOM",Iwate:"IWT",Miyagi:"MYG",Akita:"AKT",Yamagata:"YGT",Fukushima:"FKS",Ibaraki:"IBR",Tochigi:"TCG",Gunma:"GNM",Saitama:"STM",Chiba:"CHB",Tokyo:"TKY",Kanagawa:"KNG",Niigata:"NGT",Toyama:"TYM",Ishikawa:"ISK",Fukui:"FKI",Yamanashi:"YMN",Nagano:"NGN",Gifu:"GIF",Shizuoka:"SZO",Aichi:"AIC",Mie:"MIE",Shiga:"SIG",Kyoto:"KYT",Osaka:"OSK",Hyogo:"HYG",Nara:"NAR",Wakayama:"WKY",Tottori:"TTR",Shimane:"SMN",Okayama:"OKY",Hiroshima:"HRS",Yamaguchi:"YGC",Tokushima:"TKS",Kagawa:"KGW",Ehime:"EHM",Kochi:"KOC",Fukuoka:"FKO",Saga:"SAG",Nagasaki:"NGS",Kumamoto:"KMM",Oita:"OIT",Miyazaki:"MYZ",Kagoshima:"KGS",Okinawa:"OKN"})[n]||n;
+function col(t){const st=[[43,77,122],[79,143,192],[159,211,160],[240,208,112],[255,138,92]];const x=Math.max(0,Math.min(1,t))*(st.length-1),i=Math.min(st.length-2,Math.floor(x)),f=x-i;const c=st[i].map((v,k)=>Math.round(v+(st[i+1][k]-v)*f));return `rgb(${c})`}
+function fmt(v,u){if(u==="person")u=Math.abs(v)===1?"person":"people";if(v==null)return"—";const a=Math.abs(v);let s=a>=1e4?Math.round(v).toLocaleString("en-US"):(Math.round(v*100)/100).toLocaleString("en-US");return s+(u?" "+u:"")}
+function load(){
+ [...$("ind").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===ind?"true":"false"));
+ const x=IND[ind];$("msg").textContent="Loading…";
+ fetch(API+x[0]+"&Cycle="+x[1]).then(r=>r.json()).then(j=>{
+  const st=j.GET_STATS.STATISTICAL_DATA,cls=st.CLASS_INF.CLASS_OBJ;const find=id=>[].concat((cls.find(c=>c["@id"]===id)||{}).CLASS||[]);
+  const regs={};find("regionCode").forEach(c=>regs[c["@code"]]=c["@name"].replace(/-(ken|fu|to)$/,""));
+  const units={};find("unit").forEach(c=>units[c["@code"]]=c["@name"]||c["$"]);
+  const times={};find("time").forEach(c=>times[c["@code"]]=c["@name"]);
+  const by={};let unit="";
+  [].concat(st.DATA_INF.DATA_OBJ||[]).forEach(o=>{const v=o.VALUE;if(v["$"]===""||v["$"]==null)return;const n=regs[v["@regionCode"]];if(!n)return;unit=units[v["@unit"]]||unit;(by[v["@time"]]=by[v["@time"]]||{})[n]=+v["$"]});
+  const keys=Object.keys(by).sort();const latest=[...keys].reverse().find(k=>Object.keys(by[k]).length>=40);
+  if(!latest)throw 0;
+  DATA={x,unit,by,keys,latest,tname:times[latest]||latest};$("msg").textContent="";paint();
+ }).catch(()=>{$("msg").textContent="Could not connect to the Statistics Dashboard. Please wait a little and try again."});
+}
+function paint(){
+ if(!DATA)return;const {x,unit,by,keys,latest,tname}=DATA,cur=by[latest];
+ const list=Object.keys(cur).map(n=>[n,cur[n]]).sort((a,b)=>b[1]-a[1]);
+ const vals=list.map(a=>a[1]),mx=Math.max(...vals),mn=Math.min(...vals);
+ const rk=list.findIndex(a=>a[0]===me);const mv=cur[me];
+ const avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+ $("head").innerHTML=`<b>${me}: ${x[2]}</b><div class="big">${fmt(mv,unit)}</div><div class="s">${tname}, <b style="color:#fff">No. ${rk>=0?rk+1:"—"}</b> of the 47 prefectures (largest first), average ${fmt(avg,unit)}<br>${x[3]}</div>`;
+ const t=$("tiles");t.innerHTML="";
+ Object.keys(POS).forEach(n=>{const p=POS[n],v=cur[n];const b=document.createElement("button");b.type="button";b.className="t"+(n===me?" me":"");b.style.gridColumn=(p[0]+2);b.style.gridRow=(p[1]+1);
+  const f=v==null?null:(mx===mn?.5:(v-mn)/(mx-mn));b.style.background=f==null?"#333":col(f);b.textContent=SHORT(n).slice(0,3);b.title=`${n}: ${fmt(v,unit)}`;b.setAttribute("aria-label",`${n} ${fmt(v,unit)}`);
+  b.onclick=()=>{me=n;$("sel").value=n;HD_SAVE_PREF(n);paint()};t.appendChild(b)});
+ $("rankT").textContent=`Ranking (${tname}, largest first)`;
+ $("rank").innerHTML=list.map((a,i)=>{const w=mx>0&&mn>=0?a[1]/mx*100:((a[1]-mn)/((mx-mn)||1))*100;return `<div class="r${a[0]===me?" me":""}"><span class="n">${i+1}</span><span>${a[0]}</span><span class="bar"><div style="width:${Math.max(1,w*.62).toFixed(1)}%"></div><span>${fmt(a[1],unit)}</span></span></div>`}).join("");
+ // うつりかわり（わたしの都道府県と全国の平均）
+ const ys=keys.filter(k=>by[k][me]!=null).slice(-30);$("trendT").textContent=`${me} over time`;
+ if(ys.length<2){$("trend").innerHTML="<div style='color:var(--sub)'>Not enough years to compare</div>";return}
+ const W=640,H=240,L=64,R=16,T=14,Bm=34,pts=ys.map(k=>by[k][me]),avs=ys.map(k=>{const v=Object.values(by[k]);return v.reduce((a,b)=>a+b,0)/v.length});
+ const all=pts.concat(avs),lo=Math.min(...all),hi=Math.max(...all),sp=(hi-lo)||1;
+ const X=i=>L+(W-L-R)*i/(ys.length-1),Y=v=>T+(H-T-Bm)*(1-(v-lo)/sp);
+ const line=a=>a.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join("");
+ const yl=[lo,lo+sp/2,hi].map(v=>`<text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#a9b8c6">${fmt(v)}</text><line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a3742"/>`).join("");
+ const xl=[0,Math.floor((ys.length-1)/2),ys.length-1].map(i=>`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="12" fill="#a9b8c6">${(DATA.tname&&ys[i].slice(0,4))}</text>`).join("");
+ $("trend").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${me} and the national average over time">${yl}${xl}<path d="${line(avs)}" fill="none" stroke="#7c9bea" stroke-width="2" stroke-dasharray="5 4"/><path d="${line(pts)}" fill="none" stroke="#ffd36b" stroke-width="3"/></svg><div class="scale"><span style="color:#ffd36b">━ ${me}</span><span style="color:#7c9bea">┅ Average of 47 prefectures</span><span>(Unit: ${unit||"—"})</span></div>`;
+}
+load();
+})();
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
+
+<!-- build 202612062213 -->
