@@ -1,0 +1,7 @@
+/* 英語のときだけ使う見た目の直し（英語は長くなるため）  SKYSEA-EN-20261226 */
+details.sec>summary::after{content:"▸ Open"!important}
+details.sec[open]>summary::after{content:"▾ Close"!important}
+#legZ b,#legZ span>span:first-of-type{white-space:nowrap}
+.shapes div{font-size:11px}
+#hdPub select.pl{max-width:250px}
+#attr{text-align:left}

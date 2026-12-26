@@ -1,0 +1,372 @@
+{
+ "lm_castle_tsu": {
+  "order": 1,
+  "pri": "P1",
+  "kind": "城跡",
+  "name": "津城跡（お城公園）・丑寅櫓",
+  "short": "津城跡",
+  "place": "三重県津市丸之内",
+  "lat": 34.71791,
+  "lon": 136.50738
+ },
+ "lm_castle_igaueno": {
+  "order": 2,
+  "pri": "P1",
+  "kind": "城",
+  "name": "伊賀上野城（白鳳城）",
+  "short": "伊賀上野城",
+  "place": "三重県伊賀市上野丸之内",
+  "lat": 34.77016,
+  "lon": 136.12701
+ },
+ "lm_ise_ujibashi": {
+  "order": 3,
+  "pri": "P1",
+  "kind": "社寺",
+  "name": "伊勢神宮 内宮 宇治橋",
+  "short": "伊勢神宮 内宮 宇治橋",
+  "place": "三重県伊勢市宇治館町",
+  "lat": 34.45874,
+  "lon": 136.72323
+ },
+ "lm_meotoiwa": {
+  "order": 4,
+  "pri": "P1",
+  "kind": "名所",
+  "name": "夫婦岩（二見興玉神社）",
+  "short": "夫婦岩",
+  "place": "三重県伊勢市二見町江",
+  "lat": 34.50941,
+  "lon": 136.78831
+ },
+ "lm_castle_himeji": {
+  "order": 5,
+  "pri": "P2",
+  "kind": "城",
+  "name": "姫路城",
+  "short": "姫路城",
+  "place": "兵庫県姫路市本町",
+  "lat": 34.83944,
+  "lon": 134.69389
+ },
+ "lm_castle_osaka": {
+  "order": 6,
+  "pri": "P2",
+  "kind": "城",
+  "name": "大阪城 天守閣",
+  "short": "大阪城 天守閣",
+  "place": "大阪府大阪市中央区",
+  "lat": 34.68738,
+  "lon": 135.52584
+ },
+ "lm_castle_nagoya": {
+  "order": 7,
+  "pri": "P2",
+  "kind": "城",
+  "name": "名古屋城 天守",
+  "short": "名古屋城 天守",
+  "place": "愛知県名古屋市中区",
+  "lat": 35.18475,
+  "lon": 136.89969
+ },
+ "lm_castle_kumamoto": {
+  "order": 8,
+  "pri": "P2",
+  "kind": "城",
+  "name": "熊本城 天守閣",
+  "short": "熊本城 天守閣",
+  "place": "熊本県熊本市中央区",
+  "lat": 32.80603,
+  "lon": 130.7059
+ },
+ "lm_castle_matsumoto": {
+  "order": 9,
+  "pri": "P2",
+  "kind": "城",
+  "name": "松本城",
+  "short": "松本城",
+  "place": "長野県松本市丸の内",
+  "lat": 36.23889,
+  "lon": 137.96917
+ },
+ "lm_tower_skytree": {
+  "order": 10,
+  "pri": "P2",
+  "kind": "塔",
+  "name": "東京スカイツリー",
+  "short": "東京スカイツリー",
+  "place": "東京都墨田区押上",
+  "lat": 35.7101,
+  "lon": 139.8107
+ },
+ "lm_tower_tokyotower": {
+  "order": 11,
+  "pri": "P2",
+  "kind": "塔",
+  "name": "東京タワー",
+  "short": "東京タワー",
+  "place": "東京都港区芝公園",
+  "lat": 35.65861,
+  "lon": 139.74556
+ },
+ "lm_fujisan": {
+  "order": 12,
+  "pri": "P2",
+  "kind": "山",
+  "name": "富士山（剣ヶ峰）",
+  "short": "富士山",
+  "place": "静岡県・山梨県",
+  "lat": 35.36083,
+  "lon": 138.7275
+ },
+ "lm_shrine_itsukushima_torii": {
+  "order": 13,
+  "pri": "P2",
+  "kind": "社寺",
+  "name": "嚴島神社 大鳥居",
+  "short": "嚴島神社 大鳥居",
+  "place": "広島県廿日市市宮島町",
+  "lat": 34.2972,
+  "lon": 132.3187
+ },
+ "lm_temple_kinkaku": {
+  "order": 14,
+  "pri": "P2",
+  "kind": "社寺",
+  "name": "金閣（鹿苑寺 舎利殿）",
+  "short": "金閣",
+  "place": "京都府京都市北区",
+  "lat": 35.0395,
+  "lon": 135.7285
+ },
+ "lm_castle_shuri": {
+  "order": 15,
+  "pri": "P3",
+  "kind": "城",
+  "name": "首里城 正殿",
+  "short": "首里城 正殿",
+  "place": "沖縄県那覇市首里当蔵町",
+  "lat": 26.217,
+  "lon": 127.71937
+ },
+ "lm_castle_hirosaki": {
+  "order": 16,
+  "pri": "P3",
+  "kind": "城",
+  "name": "弘前城",
+  "short": "弘前城",
+  "place": "青森県弘前市下白銀町",
+  "lat": 40.60694,
+  "lon": 140.46444
+ },
+ "lm_castle_maruoka": {
+  "order": 17,
+  "pri": "P3",
+  "kind": "城",
+  "name": "丸岡城",
+  "short": "丸岡城",
+  "place": "福井県坂井市丸岡町",
+  "lat": 36.15235,
+  "lon": 136.2721
+ },
+ "lm_castle_inuyama": {
+  "order": 18,
+  "pri": "P3",
+  "kind": "城",
+  "name": "犬山城",
+  "short": "犬山城",
+  "place": "愛知県犬山市",
+  "lat": 35.38833,
+  "lon": 136.93917
+ },
+ "lm_castle_hikone": {
+  "order": 19,
+  "pri": "P3",
+  "kind": "城",
+  "name": "彦根城",
+  "short": "彦根城",
+  "place": "滋賀県彦根市金亀町",
+  "lat": 35.27639,
+  "lon": 136.25167
+ },
+ "lm_castle_matsue": {
+  "order": 20,
+  "pri": "P3",
+  "kind": "城",
+  "name": "松江城",
+  "short": "松江城",
+  "place": "島根県松江市殿町",
+  "lat": 35.47498,
+  "lon": 133.05056
+ },
+ "lm_castle_bitchumatsuyama": {
+  "order": 21,
+  "pri": "P3",
+  "kind": "城",
+  "name": "備中松山城",
+  "short": "備中松山城",
+  "place": "岡山県高梁市内山下",
+  "lat": 34.80908,
+  "lon": 133.6223
+ },
+ "lm_castle_marugame": {
+  "order": 22,
+  "pri": "P3",
+  "kind": "城",
+  "name": "丸亀城",
+  "short": "丸亀城",
+  "place": "香川県丸亀市一番丁",
+  "lat": 34.28629,
+  "lon": 133.8001
+ },
+ "lm_castle_iyomatsuyama": {
+  "order": 23,
+  "pri": "P3",
+  "kind": "城",
+  "name": "松山城（伊予）",
+  "short": "松山城",
+  "place": "愛媛県松山市丸之内",
+  "lat": 33.84554,
+  "lon": 132.76572
+ },
+ "lm_castle_uwajima": {
+  "order": 24,
+  "pri": "P3",
+  "kind": "城",
+  "name": "宇和島城",
+  "short": "宇和島城",
+  "place": "愛媛県宇和島市丸之内",
+  "lat": 33.21948,
+  "lon": 132.56524
+ },
+ "lm_castle_kochi": {
+  "order": 25,
+  "pri": "P3",
+  "kind": "城",
+  "name": "高知城",
+  "short": "高知城",
+  "place": "高知県高知市丸ノ内",
+  "lat": 33.56111,
+  "lon": 133.53139
+ },
+ "lm_bldg_tokyostation": {
+  "order": 26,
+  "pri": "P3",
+  "kind": "建物",
+  "name": "東京駅丸の内駅舎",
+  "short": "東京駅丸の内駅舎",
+  "place": "東京都千代田区丸の内",
+  "lat": 35.6811,
+  "lon": 139.7653
+ },
+ "lm_temple_kaminarimon": {
+  "order": 27,
+  "pri": "P3",
+  "kind": "社寺",
+  "name": "浅草寺 雷門",
+  "short": "浅草寺 雷門",
+  "place": "東京都台東区浅草",
+  "lat": 35.71111,
+  "lon": 139.79639
+ },
+ "lm_temple_kiyomizu": {
+  "order": 28,
+  "pri": "P3",
+  "kind": "社寺",
+  "name": "清水寺 本堂（舞台）",
+  "short": "清水寺 本堂",
+  "place": "京都府京都市東山区",
+  "lat": 34.995,
+  "lon": 135.785
+ },
+ "lm_temple_daibutsuden": {
+  "order": 29,
+  "pri": "P3",
+  "kind": "社寺",
+  "name": "東大寺 大仏殿",
+  "short": "東大寺 大仏殿",
+  "place": "奈良県奈良市雑司町",
+  "lat": 34.68917,
+  "lon": 135.83972
+ },
+ "lm_temple_horyuji_pagoda": {
+  "order": 30,
+  "pri": "P3",
+  "kind": "社寺",
+  "name": "法隆寺 五重塔",
+  "short": "法隆寺 五重塔",
+  "place": "奈良県斑鳩町",
+  "lat": 34.6144,
+  "lon": 135.7342
+ },
+ "lm_temple_byodoin": {
+  "order": 31,
+  "pri": "P3",
+  "kind": "社寺",
+  "name": "平等院 鳳凰堂",
+  "short": "平等院 鳳凰堂",
+  "place": "京都府宇治市宇治蓮華",
+  "lat": 34.88944,
+  "lon": 135.80778
+ },
+ "lm_shrine_yomeimon": {
+  "order": 32,
+  "pri": "P3",
+  "kind": "社寺",
+  "name": "日光東照宮 陽明門",
+  "short": "日光東照宮 陽明門",
+  "place": "栃木県日光市山内",
+  "lat": 36.75806,
+  "lon": 139.59896
+ },
+ "lm_bldg_genbakudome": {
+  "order": 33,
+  "pri": "P3",
+  "kind": "建物",
+  "name": "原爆ドーム",
+  "short": "原爆ドーム",
+  "place": "広島県広島市中区大手町",
+  "lat": 34.39556,
+  "lon": 132.45361
+ },
+ "lm_tower_tsutenkaku": {
+  "order": 34,
+  "pri": "P3",
+  "kind": "塔",
+  "name": "通天閣",
+  "short": "通天閣",
+  "place": "大阪府大阪市浪速区",
+  "lat": 34.6525,
+  "lon": 135.5063
+ },
+ "lm_bridge_akashi": {
+  "order": 35,
+  "pri": "P3",
+  "kind": "橋",
+  "name": "明石海峡大橋",
+  "short": "明石海峡大橋",
+  "place": "兵庫県神戸市垂水区〜淡路市",
+  "lat": 34.61667,
+  "lon": 135.02111
+ },
+ "lm_bldg_sapporo_clock": {
+  "order": 36,
+  "pri": "P3",
+  "kind": "建物",
+  "name": "札幌市時計台",
+  "short": "札幌市時計台",
+  "place": "北海道札幌市中央区北1条西2丁目",
+  "lat": 43.06253,
+  "lon": 141.35361
+ },
+ "lm_fort_goryokaku": {
+  "order": 37,
+  "pri": "P3",
+  "kind": "城跡",
+  "name": "五稜郭",
+  "short": "五稜郭",
+  "place": "北海道函館市五稜郭町",
+  "lat": 41.79694,
+  "lon": 140.75694
+ }
+}

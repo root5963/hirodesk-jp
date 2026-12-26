@@ -1,0 +1,37 @@
+/* 公開用の「空と海」の並び（日本語・英語とも同じ）  SKYSEA-EN-20261226 */
+:root{--hd-nav-h:46px}
+#hdPub.row{position:fixed!important;left:0;right:0;top:0;height:calc(46px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 10px 0!important;box-sizing:border-box;background:rgba(11,15,23,.94);border-bottom:1px solid #2c3648;z-index:2147482500!important}
+#hdPub .ttl{margin-right:auto;font-size:19px;letter-spacing:.06em;color:#fff;white-space:nowrap}
+#pubSnap{position:fixed!important;top:13px!important;bottom:auto!important;left:140px!important;transform:none!important;z-index:2147482501!important;font:600 13px 'Yu Gothic UI','Hiragino Sans','Noto Sans JP',system-ui,sans-serif!important;background:none!important;padding:0!important;color:#ffd27a}
+@media (min-width:760px){#crowdLeg{left:190px!important;bottom:var(--at-h,40px)!important;max-width:calc(100vw - 560px)!important;z-index:0!important}
+#head{max-height:calc(100vh - 112px - var(--at-h,40px))!important}
+#head>.dk-item{max-height:calc(100vh - 118px - var(--at-h,40px))!important;overflow:auto!important}
+#head details.sec[open]{max-height:calc(100vh - 118px - var(--at-h,40px))!important;overflow:auto!important}
+#head details.sec[open] .secIn{max-height:none!important;overflow:visible!important}}
+#head{z-index:5}
+#attr{right:10px;line-height:1.5;font-size:12px}
+#gpsFixBox{z-index:4!important;left:10px!important;bottom:var(--at-h,40px)!important}
+@media (max-width:1180px) and (min-width:760px){#pubSnap{top:52px!important;left:50%!important;transform:translateX(-50%)!important;background:rgba(11,15,23,.85)!important;padding:3px 12px!important;border-radius:10px!important;white-space:nowrap}}
+#inNote,#jmaNote{font-size:12px!important}
+@media (min-width:760px){#jmaNote{left:190px!important;bottom:calc(var(--at-h,40px) + 30px)!important}#inNote{left:190px!important;bottom:calc(var(--at-h,40px) + 56px)!important}}
+@media (max-width:759px){
+  #jmaNote{bottom:92px!important}#inNote{top:calc(84px + env(safe-area-inset-top,0px))!important;bottom:auto!important}
+  #info{left:8px!important;right:8px!important;width:auto!important;bottom:66px!important;top:auto!important;max-height:38vh!important;min-height:0!important;box-sizing:border-box;z-index:6}
+  #info[style*="block"]~#crowdLeg{display:none!important}
+  #hdPub.row{justify-content:space-between;gap:6px;padding-left:8px!important;padding-right:8px!important}
+  #hdPub .ttl{display:none}
+  #hdPub select.pl{flex:1 1 auto;min-width:0;max-width:none!important;font-size:14px!important;padding:7px 6px!important}
+  #hdPub a.home,#hdPub button.ex{min-width:40px;text-align:center;font-size:17px!important;padding:5px 8px!important}
+  #pubSnap{top:calc(52px + env(safe-area-inset-top,0px))!important;left:8px!important;right:8px!important;text-align:center;background:rgba(11,15,23,.8)!important;padding:4px 8px!important;border-radius:9px!important;font-size:12.5px!important}
+  #gpsFixBox{bottom:12px!important}
+  #crowdLeg{bottom:62px!important}
+  #hdmSheet .zbg-cols{width:100%}#hdmSheet .zbg-col{flex:1 1 0!important}
+  #hdmSheet #attr{font-size:13px;line-height:1.7;background:none}
+  #hdmSheet #head{width:auto!important;max-height:none!important}
+  #hdmSheet #head details.sec,#hdmSheet #head details.sec:not([open]),#hdmSheet #head>.dk-item{width:100%!important;max-width:100%!important;max-height:none!important}
+  #hdmSheet #head details.sec[open] .secIn{max-height:none!important}
+}
+
+/* INFO-TOP 押して開いた説明は、左の札より手前に出す（英語は札が長く、重なることがある） */
+@media (min-width:601px){#info{z-index:40!important;background:rgba(11,16,24,.96)!important}}
+#info td:first-child{padding-right:12px!important}

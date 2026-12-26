@@ -1,0 +1,2008 @@
+<!doctype html>
+<html lang="ja"><!--g:skysea-->
+<head>
+<meta charset="utf-8"><script>window.HD_PUB_HOME="https://hirodesk.jp/";window.__hubNav=window.__hubYomi=window.__mobfix=true;</script><script>window.HD_LANG_PAGE="ja";window.HD_LANG_URL={ja:"./",en:"../en/skysea/"};</script><meta name="description" content="飛行機、電車、バス、天気、地震、火山、土地の成り立ちを、日本と世界の1枚の地図で見られます。"><link rel="canonical" href="https://hirodesk.jp/skysea/"><!--c--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/skysea/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/skysea/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/skysea/"><script src="lang/lang.js?v=202612262149"></script><script src="lang/button.js?v=202612262149"></script><style id="pubHide">#shapesS,#mShapesS,#mWorld,#mAprs,#mTrack,#mGps,#mStuck,#aprsB,#digiB,#gpsB,#satOldB,#noritsuB,#p3dB,#trafficLink,#airBackB,.seg[aria-label="表示の切り替え"],#busBoxNone,#medBox [data-b=foot],#daichiBox [data-a=point],.zbg-s:has(+#satOldB),.zbg-s:has(+#aprsB){display:none!important}</style><link rel="stylesheet" href="pub_layout.css?v=202612262149"><script src="pub_layout.js?v=202612262149"></script><script>/* SKYSEA-PUB shim: 家のサーバーへの問い合わせを、公開した時点の保存に置きかえる */
+(function(){var B=new URL(".",document.baseURI).pathname,of=window.fetch.bind(window);
+function m(u){try{var x=new URL(u,document.baseURI);if(x.origin!==location.origin)return null;var p=x.pathname;if(p.indexOf(B)===0)return null;
+if(/^\/api\/(gps|phone|watch)(\/|$)/.test(p)||/^\/api\/sky\/(track|route|photo|aprs)/.test(p)||p.indexOf("/p/apis/")===0)return "EMPTY";
+if(p.indexOf("/api/")===0)return B+"apisnap/"+p.slice(5).replace(/\//g,"_")+".json";
+if(/^\/p\/(chikyu|earth|transit)\//.test(p))return B+"ext/"+p.slice(3);
+if(p.indexOf("/p/skysea/")===0)return B+p.slice(10)+x.search;
+if(p.indexOf("/p/")===0||p.indexOf("/hub/")===0)return "EMPTY";}catch(e){}return null}
+window.fetch=function(u,o){var s=typeof u==="string"?u:(u&&u.url)||"",r=m(s);
+if(r==="EMPTY")return Promise.resolve(new Response("{}",{status:200,headers:{"Content-Type":"application/json"}}));
+return of(r||u,o)};
+var _op=window.open;window.open=function(u){var r=u?m(u):null;if(r==="EMPTY")return null;return _op.apply(window,arguments)};
+document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");
+d.textContent="飛行機・電車・地震・火山は 2026-12-26 21:12 時点です";
+d.style.cssText="position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9999;background:rgba(20,24,32,.85);color:#ffd27a;font:12px sans-serif;padding:3px 10px;border-radius:10px;pointer-events:none";
+d.id="pubSnap";document.body.appendChild(d)});})();</script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script>window.HD_PUB_USES_PLACE=1;window.HD_PUB_ROW=1;</script><script src="../pub/pub_nav.js?v=202612262112"></script>
+<title>空と海</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="darkreader-lock">
+
+<style>
+html,body{margin:0;height:100%;background:#0a0d13;color:#fff;overflow:hidden;
+  font-family:'Yu Gothic UI','Hiragino Sans','Noto Sans JP',system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#map{position:fixed;left:0;top:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#map.drag{cursor:grabbing}
+.box{position:fixed;background:rgba(13,17,25,.92);border:1px solid #2c3648;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.55)}
+#head{left:10px;top:10px;padding:10px 14px 12px;width:330px}
+#head h1{margin:0 0 4px;font-size:20px;font-weight:700;letter-spacing:.06em}
+#stat{font-size:14px;line-height:1.5;color:#fff}
+#stat .warn{color:#ffb4a8}
+.seg{display:flex;gap:6px;margin:8px 0 8px}
+.seg button{all:unset;cursor:pointer;flex:1;text-align:center;padding:6px 0;border-radius:10px;border:1px solid #3a465c;
+  background:#1b2332;color:#fff;font-size:14px;font-weight:600}
+.seg button.on{background:#38bdf8;color:#06121c;border-color:#fff}
+.seg button:focus-visible,.zb button:focus-visible,#close:focus-visible{outline:2px solid #6ea8fe}
+#legend{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 10px;font-size:13px}
+#legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#legend i{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+#legT{font-size:13px;margin:2px 0 4px;color:#fff;font-weight:600}
+#note{font-size:13px;margin-top:6px;color:#fff}
+.legT2{font-size:13px;margin:8px 0 2px;color:#fff;font-weight:600}
+.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 4px}
+.shapes div{display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#fff;text-align:center;line-height:1.2}
+.shapes canvas{width:46px;height:46px}
+#head{max-height:calc(100% - 20px);overflow:auto;box-sizing:border-box}
+.zb{right:10px;top:8px;bottom:auto;display:flex;flex-direction:column;padding:6px;gap:5px;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);overflow-y:auto;overscroll-behavior:contain}
+.zb button{padding:6px 6px!important;flex:0 0 auto}
+.zb button{all:unset;cursor:pointer;min-width:52px;text-align:center;padding:8px 6px;border-radius:10px;background:#1b2332;
+  border:1px solid #3a465c;color:#fff;font-size:15px;font-weight:700}
+.zb button:hover,.seg button:hover{background:#27324a}
+.zb button.on{background:#c2410c;border-color:#fdba74;color:#fff}
+.zb button.on:hover{background:#ea580c}
+.zb button.off{background:#0b0f16;border-color:#232c3a;color:#6b7686}
+.zb button.off:hover{background:#151c28;color:#9aa5b5}
+.seg button.on:hover{background:#38bdf8}
+.seg button[data-l]{font-size:13px;padding:5px 0}
+#info{right:10px;top:64px;width:340px;max-height:calc(100% - 380px);min-height:120px;overflow:auto;padding:12px 14px;display:none}
+#info h2{margin:0;font-size:24px;font-weight:700;letter-spacing:.04em}
+#info .sub{font-size:14px;margin:2px 0 8px;color:#fff}
+#rt{font-size:17px;font-weight:700;line-height:1.45;margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:#16202f;border:1px solid #2c3648}
+#rt small{display:block;font-size:13px;font-weight:400;color:#fff}
+#info table{border-collapse:collapse;width:100%;font-size:15px}
+#info td{padding:3px 0;vertical-align:top}
+#info td:first-child{width:92px;color:#fff;opacity:.85}
+#info .foot{font-size:12.5px;margin-top:8px;color:#fff;opacity:.9;line-height:1.45}
+#ph{display:block;width:100%;border-radius:10px;margin:22px 0 2px;background:#16202f;min-height:60px}
+.cred{font-size:11.5px;color:#fff;opacity:.85;margin-bottom:6px}
+#info{width:380px}
+#close{z-index:2;background:rgba(13,17,25,.9);all:unset;cursor:pointer;position:absolute;right:10px;top:8px;padding:2px 10px;border-radius:8px;border:1px solid #3a465c;font-size:15px;color:#fff}
+details.fq{margin:6px 0;border:1px solid #2c3648;border-radius:10px;background:#141c29}
+details.fq>summary{cursor:pointer;list-style:none;padding:7px 10px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+details.fq>summary::-webkit-details-marker{display:none}
+details.fq>summary::after{content:"▸";opacity:.8}
+details.fq[open]>summary::after{content:"▾"}
+details.fq>summary small{font-weight:400;font-size:12.5px;opacity:.9}
+details.fq>.in{padding:0 10px 8px}
+#attr{position:fixed;left:10px;bottom:6px;font-size:12px;color:#fff;background:rgba(10,13,19,.75);padding:2px 8px;border-radius:8px}
+#attr a{color:#fff}
+@media (max-width:760px){#head{width:250px}#info{left:10px;right:10px;top:auto;bottom:34px;width:auto;max-height:46%}.zb{bottom:auto;top:64px}}
+/* 2026-11-22 左の説明を「空と海」「陸路」の2つに分けて、たためるように */
+#head{width:350px}
+details.sec{margin:6px 0 0;border:1px solid #2c3648;border-radius:12px;background:rgba(20,28,41,.6)}
+details.sec>summary{cursor:pointer;list-style:none;padding:8px 10px;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"▸ 開く";font-size:12.5px;font-weight:600;white-space:nowrap;padding:2px 8px;border:1px solid #3a465c;border-radius:8px;background:#1b2332}
+details.sec[open]>summary::after{content:"▾ たたむ"}
+details.sec>summary:hover::after{background:#27324a}
+.secT small{font-weight:400;font-size:12.5px;opacity:.9}
+.secSum{display:block;font-size:12.5px;font-weight:400;line-height:1.4;margin-top:2px;color:#ffe08a}
+details.sec[open] .secSum{display:none}
+.secIn{padding:0 10px 8px;overflow:auto;box-sizing:border-box}
+details.mini{margin:4px 0 0;border-top:1px solid #253044}
+details.mini>summary{cursor:pointer;list-style:none;font-size:13px;font-weight:600;padding:5px 0 2px;display:flex;justify-content:space-between;gap:6px}
+details.mini>summary::-webkit-details-marker{display:none}
+details.mini>summary::after{content:"▸";opacity:.8}
+details.mini[open]>summary::after{content:"▾"}
+.lgRow{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.35;margin:3px 0}
+.lgRow img{flex:none;width:52px;height:16px}
+.opChips{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12.5px;margin:2px 0 4px}
+.opChips span{display:flex;align-items:center;gap:4px}
+.opChips i{display:inline-block;width:14px;height:3px;border-radius:2px}
+#head{max-height:calc(100% - 48px)}
+@media (max-width:760px){#head{width:270px}}
+
+#head{background:none;border:0;box-shadow:none;padding:0;width:auto;max-height:none;overflow:visible;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#head>h1{display:none}
+#head details.sec{pointer-events:auto;margin:0;width:340px;background:rgba(13,17,25,.93);border:1px solid #2c3648;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.55)}
+#head #secLand{width:320px}
+#head details.sec:not([open]){width:230px}
+#head .secIn{overflow:visible}
+@media (max-width:760px){#head{flex-direction:column}#head details.sec,#head #secLand{width:270px}}
+@media (min-width:601px){#head{top:calc(var(--hd-nav-h,0px) + 8px)!important}}/* FITSCALE-20261215 上の帯にかからない */
+</style>
+<script src="ext/chikyu/relief.js?v=c3"></script>
+</head>
+<body>
+<canvas id="map" aria-label="飛行機と電車の地図"></canvas>
+<div id="head" class="box">
+  <h1>空と海・陸路</h1>
+  <details class="sec" id="secAir" open>
+    <summary><span class="secT">✈ 空と海 <small>飛行機</small><span class="secSum" id="airSum"></span></span></summary>
+    <div class="secIn">
+  <div id="stat">読み込んでいます…</div>
+  <div class="seg" role="group" aria-label="表示の切り替え">
+    <button type="button" data-m="both">両方</button><button type="button" data-m="air">飛行機だけ</button><button type="button" data-m="sea">船だけ</button>
+  </div>
+  <div class="seg" role="group" aria-label="飛行機の見た目">
+    <button type="button" data-l="real">実機の見た目</button><button type="button" data-l="alt">高さで色分け</button>
+  </div>
+  <div id="legT">高さの色（機体のまわりの光）</div>
+  <div id="legend"></div>
+  <details class="mini keep" id="mShapesA" open><summary>飛行機の形＝機体の種類</summary><div id="shapesA" class="shapes"></div></details>
+  <details class="mini keep" id="mShapesS" open><summary>船の形＝船の種類</summary><div id="shapesS" class="shapes"></div></details>
+  
+  <details class="mini" id="mZone"><summary>網目＝注意空域（危なさのレベル）</summary>
+  <div id="legZ" style="display:grid;grid-template-columns:1fr;gap:2px;font-size:13px"></div>
+  <div style="font-size:13px;line-height:1.5">紛争などで、欧州航空安全機関（EASA）が飛ばないよう勧告・注意を出している空域です。EASA の最新の一覧を自動で読み、出ている所だけ網目にします（形はおおよそ）。</div>
+  <div id="zoneNote" style="font-size:12.5px;line-height:1.5;margin-top:3px"></div></details>
+  <details class="mini" id="mRadio"><summary>無線の周波数</summary>
+  <div style="font-size:13px;line-height:1.5">地図を右クリック（スマホは長押し）すると、そのまわりの空港の管制・ATIS と、伊勢湾・名古屋港の船の無線（なごやハーバーレーダーなど）の周波数が出ます。</div></details>
+  
+  
+  <details class="mini" id="mRelief" open><summary>地図の色＝海の深さ・陸の高さ</summary>
+  <div style="font-size:13px;line-height:1.5"><canvas id="reliefLg" width="320" height="44" style="width:100%;max-width:320px;display:block;margin:4px 0"></canvas>海は深いほど濃い青、陸は高いほど濃い茶色、平野は緑です。</div></details>
+  
+  
+  <div id="note"></div>
+    </div>
+  </details>
+  <details class="sec" id="secLand" open>
+    <summary><span class="secT">🚃 陸路 <small>鉄道・バス</small><span class="secSum" id="landSum"></span></span></summary>
+    <div class="secIn" id="landBody"></div>
+  </details>
+</div>
+<div id="info" class="box" aria-live="polite">
+  <button id="close" type="button" title="閉じる">閉じる</button>
+  <div id="infoBody"></div>
+</div>
+<div class="box zb" role="group" aria-label="地図の操作">
+  <button type="button" id="zi" title="拡大">＋</button>
+  <button type="button" id="zo" title="縮小">－</button>
+  <button type="button" id="goJ" title="日本全体を見る">日本</button>
+  <button type="button" id="goT" title="えらんだ地域のまわりを見る">地域</button>
+  <button type="button" id="goW" title="世界全体を見る">世界</button>
+  <button type="button" id="zoneB" title="紛争などの注意空域の表示を切り替え">注意空域</button>
+  <button type="button" id="aprsB" title="アマチュア無線の位置情報（APRS）の表示を切り替え">APRS</button>
+  <button type="button" id="digiB" title="APRS の中継局・ゲートウェイ（電波の輪の付いた局）の表示を切り替え">中継局</button>
+  <button type="button" id="wxB" title="空港の天気・横風の表示を切り替え">天気</button>
+  <button type="button" id="placeB" title="国・都市・県の名前の表示を切り替え">地名</button>
+  <button type="button" id="gpsB" title="携帯のGPSでたどった、自分の移動のあと">足あと</button>
+  <button type="button" id="guideB" title="通った跡（実線）と、これから進む見込み（点線）の表示を切り替え">進路線</button>
+<button type="button" id="dayB" title="地図の明るさを切り替え（自動＝日の出・日の入りに合わせる → 昼 → 明るい地図 → 夜）">昼夜：自動</button>
+</div>
+<div id="attr">地図 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors・<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>・<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>・<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> ／ 飛行機 <a href="https://adsb.lol/" target="_blank" rel="noopener">ADSB.lol</a>（<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>） ／ 注意空域 <a href="https://www.easa.europa.eu/en/domains/air-operations/czibs" target="_blank" rel="noopener">EASA</a> ／ 空港の天気 <a href="https://aviationweather.gov/" target="_blank" rel="noopener">NOAA/NWS</a></div>
+<script src="skysea_crowd.js?v=c5"></script><script src="skysea_shapes.js?v=20261215ak"></script>
+<script src="aprs_sprite.js?v=20261124a"></script>
+<script>
+(function () {
+"use strict";
+var cv = document.getElementById("map"), g = cv.getContext("2d");
+var W = 0, H = 0, DPR = 1, dirty = true, frame = 0, lastDraw = 0;
+var view = { cx: 0, cy: 0, z: 5.6 };
+var zAnim = { on: false, t: 0, x: 0, y: 0, last: 0 }, lastZoomT = 0, lastMoveT = 0, zIdleT = 0, fly = null;   // 2026-11-24 ホイールでなめらかに拡大縮小
+var ZMIN = 1, ZMAX = 18;
+var HOME_J = [36.2, 137.6, 5.6], HOME_T = [(window.HD_PUB_PLACE||{}).lat||35.68, (window.HD_PUB_PLACE||{}).lon||139.77, 8.6];
+
+// ---------- 地図の計算（メルカトル） ----------
+function px(lon) { return (lon + 180) / 360; }
+function py(lat) { var s = Math.sin(lat * Math.PI / 180); s = Math.max(-0.9999, Math.min(0.9999, s)); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); }
+function S() { return 256 * Math.pow(2, view.z); }
+function toScr(lat, lon) { var s = S(); return [(px(lon) - view.cx) * s + W / 2, (py(lat) - view.cy) * s + H / 2]; }
+function toScrW(lat, lon) { var s = S(), dx = px(lon) - view.cx; dx -= Math.round(dx); return [dx * s + W / 2, (py(lat) - view.cy) * s + H / 2]; }   // WRAP-20261130 点の乗り物（飛行機・船）は、画面のまん中にいちばん近い周に描く
+function wrapDraw(fn) { var cx = view.cx, hw = W / 2 / S(); try { if (cx - hw < 0) { view.cx = cx + 1; fn(); } if (cx + hw > 1) { view.cx = cx - 1; fn(); } } catch (e) { } view.cx = cx; fn(); }   // WRAP-20261130 線で描く層（鉄道・バスなど）を、画面に見えているとなりの周にも描く
+function clampView() {
+  view.z = Math.max(ZMIN, Math.min(ZMAX, view.z));
+  view.cx = view.cx - Math.floor(view.cx);
+  view.cy = Math.max(0.05, Math.min(0.95, view.cy));
+}
+function setView(lat, lon, z) { fly = null; zAnim.on = false; view.cx = px(lon); view.cy = py(lat); view.z = z; clampView(); dirty = true; saveView(); }
+function zoomAt(x, y, nz) {
+  var s0 = S(), wx = view.cx + (x - W / 2) / s0, wy = view.cy + (y - H / 2) / s0;
+  view.z = Math.max(ZMIN, Math.min(ZMAX, nz));
+  var s1 = S(); view.cx = wx - (x - W / 2) / s1; view.cy = wy - (y - H / 2) / s1; lastMoveT = performance.now(); lastZoomT = Date.now();
+  clampView(); dirty = true; saveView();
+}
+// 2026-11-24 ホイール1目盛りぶんを、すべるように少しずつ動かす（カクカクさせない）
+function zoomSmooth(x, y, dz) {
+  fly = null; var base = zAnim.on ? zAnim.t : view.z;
+  zAnim.t = Math.max(ZMIN, Math.min(ZMAX, base + dz)); zAnim.x = x; zAnim.y = y; zAnim.on = true; dirty = true;
+  clearTimeout(zIdleT); zIdleT = setTimeout(function () { dirty = true; }, 130);
+}
+// 2026-11-24 世界⇔日本⇔津：ぱっと切り替えず、縮尺と場所をいっしょにすべらせて移る
+function prefetch(cx, cy, z) {   // 行き先の絵を先に取りはじめる
+  var tz = Math.max(2, Math.min(18, Math.round(z))), n = Math.pow(2, tz), ts = 256 * Math.pow(2, z) / n, x0 = cx * n - W / 2 / ts, y0 = cy * n - H / 2 / ts;
+  for (var ty = Math.floor(y0); ty <= Math.floor(y0 + H / ts); ty++) { if (ty < 0 || ty >= n) continue; for (var tx = Math.floor(x0); tx <= Math.floor(x0 + W / ts); tx++) tile(tz, ((tx % n) + n) % n, ty, true); }
+}
+function flyTo(lat, lon, z) {
+  z = Math.max(ZMIN, Math.min(ZMAX, z)); zAnim.on = false;
+  var x1 = px(lon), y1 = py(lat), dz = Math.abs(z - view.z), dist = Math.hypot(x1 - view.cx, y1 - view.cy) * S();
+  if (dz < 0.02 && dist < 2) { setView(lat, lon, z); return; }
+  x1 += Math.round(view.cx - x1);   /* WRAP-20261130 近いほうの回り方で飛ぶ */ fly = { x0: view.cx, y0: view.cy, z0: view.z, x1: x1, y1: y1, z1: z, t0: 0, dur: Math.min(1600, 450 + 220 * dz + Math.min(500, dist / 4)) };
+  try { prefetch(x1, y1, z); } catch (e) { }
+  dirty = true;
+}
+function stepZoom(t) {
+  if (fly) {
+    if (!fly.t0) fly.t0 = t;
+    var p = Math.min(1, (t - fly.t0) / fly.dur), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    var zz = fly.z0 + (fly.z1 - fly.z0) * e, s1 = Math.pow(2, fly.z0 - fly.z1), w = Math.abs(1 - s1) < 1e-6 ? 1 - e : (Math.pow(2, fly.z0 - zz) - s1) / (1 - s1);
+    view.z = zz; view.cx = fly.x1 + (fly.x0 - fly.x1) * w; view.cy = fly.y1 + (fly.y0 - fly.y1) * w; clampView(); dirty = true; lastMoveT = performance.now(); lastZoomT = Date.now();
+    if (p >= 1) { fly = null; saveView(); clearTimeout(zIdleT); zIdleT = setTimeout(function () { dirty = true; }, 130); }
+    zAnim.last = t; return;
+  }
+  if (!zAnim.on) { zAnim.last = t; return; }
+  var dt = Math.min(100, Math.max(1, t - (zAnim.last || t))); zAnim.last = t;
+  var d = zAnim.t - view.z;
+  if (Math.abs(d) < 0.004) { zoomAt(zAnim.x, zAnim.y, zAnim.t); zAnim.on = false; clearTimeout(zIdleT); zIdleT = setTimeout(function () { dirty = true; }, 130); return; }
+  zoomAt(zAnim.x, zAnim.y, view.z + d * (1 - Math.exp(-dt / 60)));
+}
+var saveT = 0;
+var apT = 0;
+function saveView() { clearTimeout(apT); apT = setTimeout(function () { if (typeof loadAprs === "function") loadAprs(); loadShipsNear(); loadWx(); }, 700); saveView2(); }
+function saveView2() { clearTimeout(saveT); saveT = setTimeout(function () { try { localStorage.setItem("skyseaView", JSON.stringify(view)); } catch (e) { } }, 600); }
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); dirty = true;
+}
+
+// ---------- 地図のタイル（暗い色の地図） ----------
+var tiles = new Map(), tileTry = {}, bgMiss = 0;
+function tile(z, x, y, want) {
+  var atlas = true, k0 = z + "/" + x + "/" + y, k = (atlas ? "a" : "o") + k0, t = tiles.get(k);
+  if (t && t.bad && want && Date.now() > t.next) { tiles.delete(k); t = null; }   // 2026-11-24 まだ無かった絵は少し待って取り直す
+  if (t) { t.used = frame; return t; }
+  if (!want) return null;
+  if (window.HDRelief) {   // 2026-11-24 色は画面の側で塗る（サーバーで絵を作って貼らない）
+    t = { im: null, ok: false, used: frame };
+    (function (t, k) { t.im = HDRelief.tile(z, x, y, function (ok) { if (ok) { t.ok = true; tileGen++; dirty = true; } else { t.bad = true; tileTry[k] = (tileTry[k] || 0) + 1; t.next = Date.now() + Math.min(20000, 2000 * tileTry[k]); } }); })(t, k);
+  } else {
+  var im = new Image(); t = { im: im, ok: false, used: frame };
+  im.onload = function () { t.ok = true; tileGen++; dirty = true; };
+  im.onerror = function () { t.bad = true; tileTry[k] = (tileTry[k] || 0) + 1; t.next = Date.now() + Math.min(20000, 2000 * tileTry[k]); };
+  im.src = (atlas ? "https://cyberjapandata.gsi.go.jp/xyz/std/" : "https://tile.openstreetmap.org/") + k0 + (atlas ? ".png?v=c3" + (tileTry[k] ? "&r=" + tileTry[k] : "") : ".png");   // 2026-11-23 地図帳ふう（海の深さの青・陸の高さの色）はサーバーで作る
+  }
+  tiles.set(k, t);
+  if (tiles.size > 420) {
+    var old = []; tiles.forEach(function (v, kk) { if (frame - v.used > 40) old.push(kk); });
+    old.slice(0, 160).forEach(function (kk) { tiles.delete(kk); });
+  }
+  return t;
+}
+// 2026-11-22 昼夜の切り替え：auto＝太陽の高さで自動／day＝昼（暗くしない）／light＝明るい地図／night＝夜
+var dayMode = "auto"; try { dayMode = localStorage.getItem("skyseaDay") || "auto"; } catch (e) { }
+(function () { var m = /[?&]day=(auto|day|light|night)/.exec(location.search); if (m) dayMode = m[1]; })();
+// 2026-11-24 軽くする：下地は別の画用紙に描いてためておき、変わったときだけ描き直す
+var bgCv = document.createElement("canvas"), bgG = bgCv.getContext("2d"), bgKey = "", tileGen = 0, LIGHT_IDLE_MS = 400;
+var showZ = null, wantZ = 0, wantSince = 0, fadeCv = document.createElement("canvas"), fadeG = fadeCv.getContext("2d"), fadeT0 = 0, fadeV = "", bgV = "";
+function pickLevel() {
+  var want = Math.max(2, Math.min(18, Math.round(view.z))), now = Date.now();
+  if (want !== wantZ) { wantZ = want; wantSince = now; }
+  if (showZ == null) { showZ = want; return false; }
+  if (showZ === want) return false;
+  if (showZ - want > 1) showZ = want + 1; else if (want - showZ > 3) showZ = want - 3;
+  if (now - lastZoomT < 90 && Math.abs(view.z - showZ) < 1.3) return false;   // まだ回している最中は取りに行かない
+  var n = Math.pow(2, want), ts = S() / n, x0 = view.cx * n - W / 2 / ts, y0 = view.cy * n - H / 2 / ts, all = true;
+  for (var ty = Math.floor(y0); ty <= Math.floor(y0 + H / ts); ty++) {
+    if (ty < 0 || ty >= n) continue;
+    for (var tx = Math.floor(x0); tx <= Math.floor(x0 + W / ts); tx++) { var t = tile(want, ((tx % n) + n) % n, ty, true); if (!t || !t.ok) all = false; }
+  }
+  if (all || now - wantSince > 2500) { showZ = want; return true; }
+  return false;
+}
+function drawTiles() {
+  var lvSw = pickLevel(), vNow = view.cx.toFixed(7) + "|" + view.cy.toFixed(7) + "|" + view.z.toFixed(4);
+  var key = [view.cx.toFixed(7), view.cy.toFixed(7), view.z.toFixed(4), W, H, DPR, dayMode, tileGen, Math.floor(Date.now() / 60000), bgMiss ? Math.floor(Date.now() / 1200) : 0, showZ].join("|");
+  if (key !== bgKey) {
+    if (lvSw && bgKey && bgV === vNow && bgCv.width === cv.width && bgCv.height === cv.height) {   // 切り替わる瞬間は、前の絵からふわっと変える
+      if (fadeCv.width !== cv.width || fadeCv.height !== cv.height) { fadeCv.width = cv.width; fadeCv.height = cv.height; }
+      fadeG.drawImage(bgCv, 0, 0); fadeT0 = performance.now(); fadeV = vNow;
+    }
+    if (bgCv.width !== cv.width || bgCv.height !== cv.height) { bgCv.width = cv.width; bgCv.height = cv.height; }
+    var g0 = g; g = bgG; g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    try { drawTilesRaw(); } finally { g.filter = "none"; g.globalCompositeOperation = "source-over"; g = g0; }
+    bgKey = key; bgV = vNow;
+  }
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(bgCv, 0, 0);
+  if (fadeT0) { var fa = 1 - (performance.now() - fadeT0) / 240; if (fa > 0 && fadeV === vNow && fadeCv.width === cv.width) { g.globalAlpha = fa; g.drawImage(fadeCv, 0, 0); g.globalAlpha = 1; dirty = true; } else fadeT0 = 0; }
+  g.restore();
+}
+function drawTilesRaw() {
+  bgMiss = 0;
+  g.fillStyle = dayMode === "light" ? "#8fb3bd" : "#1f6fa8"; g.fillRect(0, 0, W, H); if (dayMode === "light") g.filter = "brightness(.8) contrast(1.12) saturate(1.25)";   /* 明るい地図：色の濃さはそのまま、まぶしさだけ落とす */
+  var tz = showZ == null ? Math.max(2, Math.min(18, Math.round(view.z))) : showZ, n = Math.pow(2, tz), ts = S() / n;
+  var x0 = view.cx * n - W / 2 / ts, y0 = view.cy * n - H / 2 / ts;
+  for (var ty = Math.floor(y0); ty <= Math.floor(y0 + H / ts); ty++) {
+    if (ty < 0 || ty >= n) continue;
+    for (var tx = Math.floor(x0); tx <= Math.floor(x0 + W / ts); tx++) {
+      var wx = ((tx % n) + n) % n, t = tile(tz, wx, ty, tz === wantZ);
+      var sx = Math.floor((tx - x0) * ts), sy = Math.floor((ty - y0) * ts);
+      var sw = Math.floor((tx + 1 - x0) * ts) - sx, sh = Math.floor((ty + 1 - y0) * ts) - sy;
+      if (t && t.ok) { g.drawImage(t.im, sx, sy, sw, sh); continue; }
+      bgMiss++;   // 2026-11-24 まだ届いていない所は、保存済みの広い範囲の絵を引き伸ばしてすぐ埋める（7段上まで）
+      for (var d = 1; d <= 7 && tz - d >= 2; d++) {
+        var p = tile(tz - d, wx >> d, ty >> d, d === 3 || tz - d === 5);
+        if (p && p.ok) { var m = 1 << d, pw = p.im.width / m, ph = p.im.height / m; g.drawImage(p.im, (wx & (m - 1)) * pw, (ty & (m - 1)) * ph, pw, ph, sx, sy, sw, sh); break; }
+      }
+    }
+  }
+  g.filter = "none";
+  // ふつうの明るい地図を、画面の中で暗い色に変える（白黒を反転 → 色を抜く → 青みを足す）
+  if (dayMode !== "light" && window.SkyWorld) { try { SkyWorld.draw(); } catch (e2) { } }   // 2026-11-23 世界を引いて見たときの国の色分け
+  // 明るい地図は、まぶしくないよう少しだけ落とす
+  g.globalCompositeOperation = "source-over";
+  // 2026-11-22 夜：地図の中心で日が沈んでいたら地図を暗くする（灯りが目立つように）
+  var cl = scrToLL(W / 2, H / 2), el = sunElev(cl[0], cl[1], Date.now()), nf = dayMode === "night" || /[?&]night=1/.test(location.search) ? 1 : dayMode === "day" || dayMode === "light" ? 0 : Math.max(0, Math.min(1, (2 - el) / 8));
+  window.SKY_NIGHT = nf;
+  if (nf > 0) { g.fillStyle = "rgba(2,5,16," + (0.2 * nf) + ")"; g.fillRect(0, 0, W, H); }
+}
+function sunElev(lat, lon, ms) {   // 太陽の高さ（度）。簡単な式で十分
+  var d = ms / 86400000 + 2440587.5 - 2451545.0, gq = (357.529 + 0.98560028 * d) * Math.PI / 180, q = 280.459 + 0.98564736 * d;
+  var L = (q + 1.915 * Math.sin(gq) + 0.02 * Math.sin(2 * gq)) * Math.PI / 180, e = (23.439 - 0.00000036 * d) * Math.PI / 180;
+  var dec = Math.asin(Math.sin(e) * Math.sin(L)), ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L));
+  var gmst = ((18.697374558 + 24.06570982441908 * d) % 24 + 24) % 24, ha = (gmst * 15 + lon) * Math.PI / 180 - ra, la = lat * Math.PI / 180;
+  return Math.asin(Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(ha)) * 180 / Math.PI;
+}
+
+// ---------- 飛行機 ----------
+var BANDS = [
+  [-1, "#9aa3b2", "地上"], [1000, "#ff8a3d", "1,000m まで"], [3000, "#ffd23d", "3,000m まで"], [6000, "#7be05a", "6,000m まで"],
+  [9000, "#35d6c9", "9,000m まで"], [11000, "#5aa9ff", "11,000m まで"], [1e9, "#d19bff", "それより高い"]];
+function altM(p) { return p.al == null ? null : p.al * 0.3048; }
+function color(p) {
+  if (p.g) return BANDS[0][1];
+  var m = altM(p); if (m == null) return "#ffffff";
+  for (var i = 1; i < BANDS.length; i++) if (m <= BANDS[i][0]) return BANDS[i][1];
+  return BANDS[BANDS.length - 1][1];
+}
+var planes = [], byHex = {}, offset = 0, stat = { n: 0 }, lastGot = 0, shown = [], shipInfo = { ready: false, msg: "" };
+var sel = null, selRoute = null, selTrack = [], selPhoto = null, mode = "both", look = "real";
+var localPlanes = [], worldPlanes = [], worldStat = null, ships = [], shownS = [], selShip = null, showZones = true;
+function nowS() { return Date.now() / 1000 + offset; }
+//   前は受信から60秒で止めていたので、15分ごとの世界の飛行機は地図の上で止まって見えた。
+//   空を飛んでいる機は速さ（ノット）と向きのまま、世界の飛行機は最大20分・近くの飛行機は最大3分ぶん進める。
+//   低い所（1500m未満＝空港の近く）は90秒まで。新しい受信が来たら、前の位置から4秒かけて滑らかに移す。
+var PLANE_BLEND = 4;
+function pos0(p) {
+  var dt = nowS() - p.pt, m = altM(p), cap = p.w ? 1200 : 180; if (m != null && m < 1500) cap = 90; if (dt < 0) dt = 0; if (dt > cap) dt = cap;
+  if (!p.gs || p.g || p.tr == null) return [p.la, p.lo];
+  var d = p.gs * 0.514444 * dt, r = p.tr * Math.PI / 180;
+  return [p.la + d * Math.cos(r) / 111320, p.lo + d * Math.sin(r) / (111320 * Math.max(0.05, Math.cos(p.la * Math.PI / 180)))];
+}
+window.SkyPlaneList = function () { return planes.filter(function (p) { return !p.g && p.gs > 150 && !p.w; }).map(function (p) { var a = pos(p); return [p.f || p.h, +a[0].toFixed(4), +a[1].toFixed(4), p.al]; }); };   /* PLANEGROW-20261215 試験用 */
+window.SkyGoPlane = function (id, z) { var p = planes.filter(function (q) { return (q.f || q.h) === id; })[0]; if (!p) return null; var a = pos(p); setView(a[0], a[1], z || view.z); return a; };   /* PLANEGROW-20261215 試験用 */
+window.SkyPlaneDbg = function () { var w = planes.filter(function (p) { return p.w && p.gs > 200 && !p.g && p.tr != null; }), l = planes.filter(function (p) { return !p.w && p.gs > 200 && !p.g; }); function km(p) { var a = pos(p); return Math.round(Math.hypot(a[0] - p.la, (a[1] - p.lo) * Math.cos(p.la * Math.PI / 180)) * 111); } return { world: w.length, local: l.length, wAge: w[0] ? Math.round(nowS() - w[0].pt) : null, wKm: w[0] ? km(w[0]) : null, lAge: l[0] ? Math.round(nowS() - l[0].pt) : null, lKm: l[0] ? km(l[0]) : null }; };   // KNOTMOVE 確かめ用
+function pos(p) {
+  var q = pos0(p);
+  if (p._off) { var f = 1 - (Date.now() / 1000 - p._off[2]) / PLANE_BLEND; if (f <= 0) p._off = null; else { f = f * f * (3 - 2 * f); q = [q[0] + p._off[0] * f, q[1] + p._off[1] * f]; dirty = true; } }
+  return q;
+}
+//   旅客機1機の長さ（px）は 引いた地図 22 → 町 46 まで少しずつ。実物の大きさ（縮尺どおり）より小さくはしない。
+//   空港で止まっている機は 0.72 倍、さらに寄るほど実物の大きさに近づける。
+var PREALM = { heavy4: 70, wide2: 64, narrow: 38, bizjet: 20, prop2: 25, light: 9, heli: 14, fighter: 18 };
+var PLANE_K = /[?&]psize=1(&|$)/.test(location.search) ? 1 : 0.7; window.SkyPlaneK = PLANE_K;
+
+var GROW_Z0 = 9, GROW_K = 1.4;
+function vehGrow(base, z, capFrac) { z = z == null ? view.z : z; if (z <= GROW_Z0) return base; var v = base * Math.pow(GROW_K, z - GROW_Z0), cap = Math.min(W, H) * (capFrac || 0.45); return Math.max(base, Math.min(v, cap)); }
+window.SkyGrow = vehGrow; window.SkyPlaneBase = function () { return planeBase(); };   /* ZOOMGROW-20261220 国際線の層からも同じ大きさの式を使う（前は planeBase が外から見えず、140px で止まる別の式になっていた） */
+function airKz(z) { return (1 + 0.5 * Math.max(0, Math.min(1, (z - 10) / 2))) * (1 + 0.5 * Math.max(0, Math.min(1, (z - 6) / 2))); }
+function planeBase0(z) { return Math.max(22, 22 + (z - 5) * 24 / 7) * PLANE_K; }
+function planeBase() { var z = view.z; if (z <= GROW_Z0) return planeBase0(z); return vehGrow(planeBase0(GROW_Z0) * airKz(GROW_Z0), z) / airKz(z); }   /* ZOOMGROW-20261220 飛んでいる機の長さ＝拡大9の大きさ×1.4倍ずつ（airK を掛けた後の長さで決める） */
+function planeBaseOld() { var z = view.z; if (z <= 12) return Math.max(22, 22 + (z - 5) * 24 / 7) * PLANE_K; return Math.min(Math.max(140, Math.min(W, H) * 0.5), 46 * Math.pow(1.35, z - 12)) * PLANE_K; }   
+function airK() { return (1 + 0.5 * Math.max(0, Math.min(1, (view.z - 10) / 2))) * (1 + 0.5 * Math.max(0, Math.min(1, (view.z - 6) / 2))); }    window.SkyAirK = airK;   
+function planeLen(p, PB, mpp) {
+  var A = PB; if (!p.g) A *= airK(); if (p.g) A *= view.z < 12 ? 0.72 : 0.72 * Math.pow(0.9, view.z - 12);   /* PLANEGROW-20261215 地上の機も寄るほど大きく（前は0.82で縮んでいた） */
+  var cls = "narrow"; try { cls = SkyShapes.planeClass(p); } catch (e) { }
+  if (p.g) { var rl0 = PREALM[cls] || 38, re0 = rl0 / Math.max(0.05, mpp), rr0 = Math.sqrt(rl0 / 38); return Math.max(9 * rr0, re0, Math.min(re0 * 2, 14 * rr0)); }   /* ZOOMALL-20261220 空港の地上の機は本当の大きさ（実物の2倍まで・9px以上）。寄るほど本当の大きさで大きくなり、滑走路との比が合う */
+  return Math.max(A, (PREALM[cls] || 38) / Math.max(0.05, mpp));
+}
+//   地域表示（拡大8〜11.5）で周りが空いていれば、塗装が見える大きさ（前の1.43倍＝PLANE_K前の大きさ）まで。重なる所は0.5倍まで小さく（実物より小さくはしない）
+function planeLenK(p, PB, mpp, x, y, keep) {
+  var cls = "narrow"; try { cls = SkyShapes.planeClass(p); } catch (e) { }
+  var rl = PREALM[cls] || 38, real = rl / Math.max(0.05, mpp), rel = Math.sqrt(rl / 38), aK = (!p.g && typeof airK === "function") ? airK() : 1, air = Math.max(PB * aK, real);
+  var og = PB * (view.z < 12 ? 0.72 : 0.72 * Math.pow(0.9, view.z - 12)), gnd = Math.min(air, Math.max(9 * rel, real, Math.min(real * 2, 14 * rel)));   /* ZOOMALL-20261220 地上は本当の大きさ（実物の2倍まで・9px以上。寄るほど大きくなっても滑走路との比は保つ） */   // 地上＝前の地上の0.65倍（14px以上、前より大きくしない）
+  var h = p.g ? 0 : altM(p), f = h == null ? 1 : Math.max(0, Math.min(1, (h - 30) / 3000));   /* ZOOMALL-20261220 離陸・着陸の低い所（高さ3,000mまで）は本当の大きさに近いまま少しずつ */ f = f * f * (3 - 2 * f);
+  var base = gnd + (air - gnd) * f, z = view.z;
+  var bz = z < 7.5 ? 1 : z < 8.5 ? 1 + 0.43 * (z - 7.5) : z <= 11.5 ? 1.43 : z < 12.5 ? 1.43 - 0.43 * (z - 11.5) : 1;
+  if (bz > 1 && h != null && h > 6000) bz = 1 + (bz - 1) * Math.max(0.45, 1 - (h - 6000) / 9000);   // 高いところは控えめ
+  bz = Math.max(1, bz / aK); bz = 1 + (bz - 1) * f;   // 上空1.5倍と重ねすぎない
+  var kk = SkyCrowd.k("p" + p.h, x, y, base * 0.5, { min: p.g ? 0.75 : 0.5, max: bz, keep: keep, w: 0.85 });
+  return Math.max(real, Math.min(base, 7), base * kk);
+}
+function planeEst(p) { return !!p.w || nowS() - p.pt > (p.g ? 120 : 45); }   // CROWD-20261215 飛行中45秒・地上120秒以上受信が途切れた機と、15分ごとの世界の位置から進めた機は「推定」（地上は受信がまばらなので輪を出しすぎない）
+function planeSpd(p) { var t = p.gs != null ? Math.round(p.gs * 1.852) + " km/h" : "速さ 受信なし"; if (planeEst(p)) t += "・最終受信 " + hhmmss(p.pt); return t; }
+function planeSz(p, PB, mpp) { return planeLen(p, PB, mpp) / 4.608; }   // SkyShapes.plane の大きさの単位へ（長さ＝size×5.76×0.8）
+function shipBase() { var z = view.z; if (z <= 9 || !window.SkyGrow) return Math.max(16, Math.min(34, 16 + (z - 6) * 2.6)); return vehGrow(16 + 3 * 2.6, z, 0.35); }      /* ZOOMALL-20261220 町の地図（拡大13）より寄ったら1段ごとに1.2倍、最大2倍（68px）。さらに寄ると本当の長さ */   // ふつうの船1隻の長さ（px）。大きな船は 1.45 倍まで
+
+function planeHd(p) {
+  var ll = pos(p), t = Date.now() / 1000, s = p._hs;
+  if (!s) s = p._hs = [ll[0], ll[1], t];
+  var dy = (ll[0] - s[0]) * 111320, dx = (ll[1] - s[1]) * 111320 * Math.cos(ll[0] * Math.PI / 180), d = Math.sqrt(dx * dx + dy * dy), lim = Math.max(3, mppNow() * 3);
+  if (d > lim || t - s[2] > 6) { if (d > 15 || d > lim) { var b = Math.atan2(dx, dy) * 180 / Math.PI; if (b < 0) b += 360; p._ht = (p.tr == null || Math.abs(((b - p.tr) % 360 + 540) % 360 - 180) <= 120) ? b : null; } else p._ht = null; p._hs = [ll[0], ll[1], t]; }
+  var tg = p._ht != null ? p._ht : p.tr; if (tg == null) return null;
+  var h = p._hd; if (h == null || t - (p._hdt || 0) > 2) h = tg; else { var df = ((tg - h) % 360 + 540) % 360 - 180; h = (h + df * Math.min(1, (t - p._hdt) * 6) + 360) % 360; }
+  p._hd = h; p._hdt = t; return h;
+}
+window.SkyPlaneHd = planeHd;
+function drawPlane(x, y, p, size, on) {
+  var hd = planeHd(p); if (hd != null && hd !== p.tr) { var q = Object.create(p); q.tr = hd; p = q; }
+
+  if (on) { g.beginPath(); g.arc(x, y, size * 2.6 + 8, 0, 6.2832); g.strokeStyle = "#ffffff"; g.lineWidth = 2; g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]); }
+  SkyShapes.plane(g, x, y, p, size, color(p), nowS(), look);
+}
+function drawPlaneOld(x, y, p, size, on) {
+  var col = color(p);
+  g.save(); g.translate(x, y);
+  if (on) { g.beginPath(); g.arc(0, 0, size + 7, 0, 6.2832); g.strokeStyle = "#ffffff"; g.lineWidth = 2; g.stroke(); }
+  if (p.tr == null) { g.beginPath(); g.arc(0, 0, size * 0.45, 0, 6.2832); g.fillStyle = col; g.fill(); g.strokeStyle = "rgba(0,0,0,.8)"; g.lineWidth = 1; g.stroke(); g.restore(); return; }
+  g.rotate(p.tr * Math.PI / 180); g.scale(size / 10, size / 10);
+  g.beginPath();
+  g.moveTo(0, -10); g.lineTo(1.7, -4); g.lineTo(9.5, 2.2); g.lineTo(9.5, 4.2); g.lineTo(1.7, 2.2); g.lineTo(1.3, 7);
+  g.lineTo(4.2, 9.2); g.lineTo(4.2, 10.6); g.lineTo(0, 9.4); g.lineTo(-4.2, 10.6); g.lineTo(-4.2, 9.2); g.lineTo(-1.3, 7);
+  g.lineTo(-1.7, 2.2); g.lineTo(-9.5, 4.2); g.lineTo(-9.5, 2.2); g.lineTo(-1.7, -4); g.closePath();
+  g.lineJoin = "round"; g.lineWidth = 2.4; g.strokeStyle = "rgba(0,0,0,.85)"; g.stroke(); g.fillStyle = col; g.fill();
+  g.restore();
+}
+function line(pts, style, width, dash) {
+  if (pts.length < 2) return;
+  g.beginPath();
+  for (var i = 0; i < pts.length; i++) { var s = toScr(pts[i][0], pts[i][1]); if (i) g.lineTo(s[0], s[1]); else g.moveTo(s[0], s[1]); }
+  g.setLineDash(dash || []); g.lineWidth = width; g.strokeStyle = style; g.lineJoin = "round"; g.lineCap = "round"; g.stroke(); g.setLineDash([]);
+}
+function gcLine(a, b, n) {   // 2 つの空港を結ぶ、地球の上でいちばん短い道すじ
+  var f = Math.PI / 180, la1 = a[0] * f, lo1 = a[1] * f, la2 = b[0] * f, lo2 = b[1] * f;
+  var d = 2 * Math.asin(Math.sqrt(Math.pow(Math.sin((la1 - la2) / 2), 2) + Math.cos(la1) * Math.cos(la2) * Math.pow(Math.sin((lo1 - lo2) / 2), 2)));
+  if (d < 1e-6) return [a, b];
+  var out = [];
+  for (var i = 0; i <= n; i++) {
+    var t = i / n, A = Math.sin((1 - t) * d) / Math.sin(d), B = Math.sin(t * d) / Math.sin(d);
+    var x = A * Math.cos(la1) * Math.cos(lo1) + B * Math.cos(la2) * Math.cos(lo2), y = A * Math.cos(la1) * Math.sin(lo1) + B * Math.cos(la2) * Math.sin(lo2), z = A * Math.sin(la1) + B * Math.sin(la2);
+    out.push([Math.atan2(z, Math.sqrt(x * x + y * y)) / f, Math.atan2(y, x) / f]);
+  }
+  return out;
+}
+function unwrap(pts, nearLon) {   // 日付変更線をまたぐ線が地図の端で切れないように、経度をつなげる
+  var out = [], prev = null, best = 0, bd = 1e9;
+  for (var i = 0; i < pts.length; i++) {
+    var lo = pts[i][1];
+    if (prev != null) { while (lo - prev > 180) lo -= 360; while (lo - prev < -180) lo += 360; }
+    prev = lo; out.push([pts[i][0], lo]);
+    var dd = Math.abs((((lo - nearLon) % 360) + 540) % 360 - 180); if (dd < bd) { bd = dd; best = i; }
+  }
+  var shift = Math.round((nearLon - out[best][1]) / 360) * 360;
+  if (shift) for (var k = 0; k < out.length; k++) out[k][1] += shift;
+  return out;
+}
+function label(x, y, text, size, bold) {
+  g.font = (bold ? "700 " : "600 ") + size + "px 'Yu Gothic UI','Hiragino Sans',sans-serif"; g.textBaseline = "middle";
+  g.lineWidth = 3.5; g.strokeStyle = "rgba(0,0,0,.85)"; g.lineJoin = "round"; g.strokeText(text, x, y); g.fillStyle = "#ffffff"; g.fillText(text, x, y);
+}
+// ---------- 地名（2026-11-22）：国・大きな都市・都道府県を日本語で。拡大に合わせて細かくする ----------
+var PLACES = null, showPlaces = true;
+try { showPlaces = localStorage.getItem("skyseaPlaces") !== "0"; } catch (e) { }
+fetch("places.json?v=1").then(function (r) { return r.json(); }).then(function (j) { PLACES = j; dirty = true; if (selShip) fillInfo(); }).catch(function () { });
+// ---------- 天気（2026-11-22）：空港の天気（METAR）と横風・雪や霧の注意、雨雲レーダー ----------
+var wxSt = [], showWx = true, radar = null, rTiles = new Map();
+try { showWx = localStorage.getItem("skyseaWx") !== "0"; } catch (e) { }
+var WXCOL = { VFR: "#4ade80", MVFR: "#60a5fa", IFR: "#f87171", LIFR: "#e879f9" };
+function loadWx() {
+  if (!showWx || view.z < 3.5) return;
+  var a = scrToLL(-60, -60), b = scrToLL(W + 60, H + 60);
+  var bx = Math.max(-90, b[0]).toFixed(2) + "," + Math.max(-180, a[1]).toFixed(2) + "," + Math.min(90, a[0]).toFixed(2) + "," + Math.min(180, b[1]).toFixed(2);
+  getJ("/api/sky/wx?b=" + bx).then(function (j) { wxSt = j.st || []; dirty = true; }).catch(function () { });
+}
+function loadRadar() {
+  return;
+  fetch("data:application/json,{}").then(function (r) { return r.json(); }).then(function (j) {
+    var p = j && j.radar && j.radar.past; if (!p || !p.length) return;
+    var np = j.host + p[p.length - 1].path; if (!radar || radar.p !== np) { radar = { p: np, t: p[p.length - 1].time }; rTiles = new Map(); dirty = true; }
+  }).catch(function () { });
+}
+function drawRadar() {
+  if (!showWx || !radar) return;
+  var tz = Math.max(2, Math.min(7, Math.round(view.z))), n = Math.pow(2, tz), ts = S() / n, x0 = view.cx * n - W / 2 / ts, y0 = view.cy * n - H / 2 / ts;
+  g.save(); g.globalAlpha = 0.6;
+  for (var ty = Math.floor(y0); ty <= Math.floor(y0 + H / ts); ty++) {
+    if (ty < 0 || ty >= n) continue;
+    for (var tx = Math.floor(x0); tx <= Math.floor(x0 + W / ts); tx++) {
+      var wx2 = ((tx % n) + n) % n, k = tz + "/" + wx2 + "/" + ty, im = rTiles.get(k);
+      if (!im) { im = new Image(); im.crossOrigin = "anonymous"; im.onload = function () { dirty = true; }; im.src = radar.p + "/256/" + tz + "/" + wx2 + "/" + ty + "/2/1_1.png"; rTiles.set(k, im); }
+      if (im.complete && im.naturalWidth) g.drawImage(im, Math.floor((tx - x0) * ts), Math.floor((ty - y0) * ts), Math.ceil(ts) + 1, Math.ceil(ts) + 1);
+    }
+  }
+  g.restore();
+  g.save(); g.font = "11px system-ui, sans-serif"; g.fillStyle = "rgba(200,215,240,.7)"; g.textAlign = "right"; g.fillText("雨雲：RainViewer　空港の天気：aviationweather.gov", W - 8, H - 8); g.restore();
+}
+function wxNote(r) {   // 注意すること（日本語）
+  var o = [], wx = r[9] || "", vis = r[8], gs = r[7], cx = r[11];
+  if (/SN/.test(wx)) o.push("雪"); if (/TS/.test(wx)) o.push("雷"); if (/FG/.test(wx)) o.push("霧"); else if (/BR|HZ/.test(wx)) o.push("もや");
+  if (/FZ/.test(wx)) o.push("着氷"); if (/\+RA|\+SHRA/.test(wx)) o.push("強い雨"); else if (/RA/.test(wx)) o.push("雨");
+  if (vis != null && vis < 3) o.push("視界" + Math.round(vis * 1609) + "m");
+  if (cx != null && cx >= 15) o.push("横風" + cx + "kt");
+  if (gs != null && gs >= 25) o.push("突風" + Math.round(gs) + "kt");
+  var ty = typhNear(r[1], r[2]); if (ty) o.push(ty);
+  return o;
+}
+function drawWx() {
+  if (!showWx || view.z < 3.5) return;
+  var big = view.z >= 7.5;
+  for (var i = 0; i < wxSt.length; i++) {
+    var r = wxSt[i], s = toScr(r[1], r[2]);
+    if (s[0] < -20 || s[1] < -20 || s[0] > W + 20 || s[1] > H + 20) continue;
+    var col = WXCOL[r[4]] || "#cbd5e1", notes = wxNote(r), warn = notes.length > 0 && (r[4] === "IFR" || r[4] === "LIFR" || (r[11] || 0) >= 20 || /SN|TS|FZ/.test(r[9] || "") || !!typhNear(r[1], r[2]));
+    if (view.z < 5.5 && !warn && r[4] !== "IFR" && r[4] !== "LIFR") continue;   // 広い地図では悪い所だけ
+    if (typeof r[5] === "number" && r[6]) {   // 風の矢印（風が吹いていく向き）
+      var a = (r[5] + 180) * Math.PI / 180, L = 7 + Math.min(30, r[6] * 0.9);
+      g.beginPath(); g.moveTo(s[0], s[1]); g.lineTo(s[0] + Math.sin(a) * L, s[1] - Math.cos(a) * L); g.lineWidth = 2; g.strokeStyle = "rgba(220,235,255,.8)"; g.stroke();
+    }
+    if (warn) { var pu = 0.5 + 0.5 * Math.sin(Date.now() / 300); g.beginPath(); g.arc(s[0], s[1], 9 + pu * 4, 0, 6.2832); g.lineWidth = 2; g.strokeStyle = "rgba(255,170,60," + (0.5 + 0.4 * pu) + ")"; g.stroke(); }
+    g.beginPath(); g.arc(s[0], s[1], big ? 5.5 : 4.5, 0, 6.2832); g.fillStyle = col; g.fill(); g.lineWidth = 1.5; g.strokeStyle = "rgba(5,8,14,.9)"; g.stroke();
+    if (big || warn) {
+      var tx = r[0] + (notes.length ? "　" + notes.join("・") : (big ? "　" + (r[6] != null ? Math.round(r[6]) + "kt" : "") : ""));
+      g.save(); g.font = "600 11px system-ui, sans-serif"; g.lineWidth = 3; g.strokeStyle = "rgba(6,10,18,.9)"; g.strokeText(tx, s[0] + 9, s[1] + 14); g.fillStyle = warn ? "#ffcf8a" : "rgba(220,232,250,.85)"; g.fillText(tx, s[0] + 9, s[1] + 14); g.restore();
+    }
+  }
+}
+// ---------- 港（2026-11-22）：主な港に今いる船の数（種類別）。タンカーは名前と長さから中身を推定 ----------
+var portsD = null;
+function loadPorts() { getJ("/api/sky/ports").then(function (j) { portsD = j; dirty = true; }).catch(function () { }); }
+function tankerKind(name, len) {
+  var n = String(name || "").toUpperCase();
+  if (/LNG/.test(n)) return "LNG船"; if (/LPG/.test(n) || /\bGAS\b/.test(n)) return "LPG・ガス船"; if (/CHEM/.test(n)) return "ケミカル船";
+  return len && len >= 220 ? "原油タンカー" : "石油製品タンカー";
+}
+function drawPorts() {
+  if (!portsD || !portsD.list || view.z < 6.5 || view.z > 13.5 || mode === "air") return;
+  g.save(); g.font = "600 11px system-ui, sans-serif";
+  portsD.list.forEach(function (p) {
+    var s = toScr(p[1], p[2]); if (s[0] < -80 || s[1] < -30 || s[0] > W + 80 || s[1] > H + 30) return;
+    var c = portsD.now && portsD.now[p[0]], rpx = p[3] * 1000 / (40075016 * Math.cos(p[1] * Math.PI / 180) / S());
+    g.beginPath(); g.arc(s[0], s[1], rpx, 0, 6.2832); g.setLineDash([3, 6]); g.lineWidth = 1; g.strokeStyle = "rgba(140,200,255,.35)"; g.stroke(); g.setLineDash([]);
+    var tx = p[0] + "港　在港 " + (c ? c["在港"] : "…") + "隻", sub = "";
+    if (c && c["種類"]) sub = Object.keys(c["種類"]).sort(function (a, b) { return c["種類"][b] - c["種類"][a]; }).slice(0, 4).map(function (k) { return k + c["種類"][k]; }).join("・");
+    var y = s[1] - rpx - 18;
+    g.lineWidth = 3; g.strokeStyle = "rgba(6,10,18,.9)"; g.textAlign = "center";
+    g.strokeText(tx, s[0], y); g.fillStyle = "#9fd4ff"; g.fillText(tx, s[0], y);
+    if (sub) { g.strokeText(sub, s[0], y + 14); g.fillStyle = "rgba(200,225,250,.85)"; g.fillText(sub, s[0], y + 14); }
+  });
+  g.restore();
+}
+// ---------- 台風（2026-11-22）：地表シミュレーターと同じ気象庁のデータ。暴風域＝赤、強風域＝黄、予報円＝白 ----------
+var TYPH = null;
+function loadTyph() {
+  Promise.reject().then(function (r) { return r.text(); }).then(function (s) {
+    var i = s.indexOf("="); TYPH = JSON.parse(s.slice(i + 1).replace(/;\s*$/, "")); dirty = true;
+  }).catch(function () { });
+}
+function inRings(rings, la, lo) {
+  var hit = false;
+  (rings || []).forEach(function (r) { for (var i = 0, j = r.length - 1; i < r.length; j = i++) { var xi = r[i][0], yi = r[i][1], xj = r[j][0], yj = r[j][1]; if (((yi > la) !== (yj > la)) && (lo < (xj - xi) * (la - yi) / (yj - yi) + xi)) hit = !hit; } });
+  return hit;
+}
+function typhNear(la, lo) {   // 強風域・暴風域に入っていれば文字を返す
+  if (!TYPH || !TYPH.active) return null;
+  for (var i = 0; i < TYPH.storms.length; i++) { var s = TYPH.storms[i]; if (inRings(s.storm, la, lo)) return s.name + "の暴風域"; if (inRings(s.strong, la, lo)) return s.name + "の強風域"; }
+  return null;
+}
+function drawTyph() {
+  if (!TYPH || !TYPH.active || !showWx) return;
+  function ring(rs, fill, line, dash) {
+    (rs || []).forEach(function (r) {
+      g.beginPath(); r.forEach(function (c, i) { var s = toScr(c[1], c[0]); if (i) g.lineTo(s[0], s[1]); else g.moveTo(s[0], s[1]); });
+      if (fill) { g.closePath(); g.fillStyle = fill; g.fill(); }
+      if (line) { g.setLineDash(dash || []); g.lineWidth = 1.6; g.strokeStyle = line; g.stroke(); g.setLineDash([]); }
+    });
+  }
+  TYPH.storms.forEach(function (s) {
+    ring(s.strong, "rgba(255,214,61,.16)", "rgba(255,214,61,.7)"); ring(s.storm, "rgba(255,60,60,.22)", "rgba(255,80,80,.85)");
+    ring(s.circle, null, "rgba(255,255,255,.55)", [5, 5]); ring(s.past, null, "rgba(255,255,255,.8)"); ring(s.fline, null, "rgba(255,255,255,.6)", [3, 5]);
+    var c = toScr(s.now.lat, s.now.lon), a = Date.now() / 400;
+    g.save(); g.translate(c[0], c[1]); g.rotate(-a); g.lineWidth = 3; g.strokeStyle = "#ff5a5a";
+    for (var k = 0; k < 2; k++) { g.beginPath(); g.arc(0, 0, 11, k * Math.PI, k * Math.PI + 1.9); g.stroke(); }
+    g.restore();
+    label(c[0] + 16, c[1], s.name + "　" + (s.now.mslp || "?") + "hPa・最大" + (s.now.msw || "?") + "m/s", 13, true);
+  });
+}
+var SEAS = [["太平洋",12,172,1,5.5,16,3],["太平洋",-28,-125,1,5.5,16,3],["大西洋",27,-42,1,5.5,16,3],["大西洋",-25,-14,1,5.5,16,3],["インド洋",-22,78,1,5.5,16,3],["北極海",79,160,1,5.5,14,3],["南極海",-62,90,1,5.5,14,3],["日本海",40,135,3.2,8.2,13,3],["東シナ海",29,125.5,3.2,8.2,13,3],["南シナ海",13,114,3.2,8.2,13,3],["フィリピン海",18,133,3.2,8.2,13,3],["オホーツク海",53,149,3.2,8.2,13,3],["ベーリング海",58,178,3.2,8.2,13,3],["黄海",36,123.5,3.2,8.2,13,3],["珊瑚海",-17,155,3.2,8.2,13,3],["タスマン海",-39,160,3.2,8.2,13,3],["アラビア海",15,64,3.2,8.2,13,3],["ベンガル湾",14,89,3.2,8.2,13,3],["地中海",34.5,18,3.2,8.2,13,3],["黒海",43.3,34,3.2,8.2,13,3],["カスピ海",41.5,50.5,3.2,8.2,13,3],["紅海",20,38.5,3.2,8.2,13,3],["ペルシャ湾",26.8,51.5,3.2,8.2,13,3],["北海",56,3,3.2,8.2,13,3],["バルト海",58,20,3.2,8.2,13,3],["ノルウェー海",68,2,3.2,8.2,13,3],["カリブ海",15,-75,3.2,8.2,13,3],["メキシコ湾",25,-90,3.2,8.2,13,3],["ハドソン湾",60,-85,3.2,8.2,13,3],["アラスカ湾",56,-146,3.2,8.2,13,3],["バレンツ海",74,40,3.2,8.2,13,3],["アンダマン海",10.5,96,3.2,8.2,13,3],["ジャワ海",-5,111,3.2,8.2,13,3],["バンダ海",-6,127,3.2,8.2,13,3],["セレベス海",3.5,122,3.2,8.2,13,3],["スールー海",8.5,120,3.2,8.2,13,3],["ギニア湾",1,3,3.2,8.2,13,3],["モザンビーク海峡",-19,41,3.2,8.2,13,3],["ラブラドル海",58,-54,3.2,8.2,13,3],["グリーンランド海",76,-6,3.2,8.2,13,3],["瀬戸内海",34.2,133.3,6,13,12,3],["東京湾",35.45,139.85,8,13,12,3],["相模湾",35.1,139.4,8,13,12,3],["駿河湾",34.8,138.6,8,13,12,3],["伊勢湾",34.75,136.75,8,13,12,3],["三河湾",34.72,137.1,9,13,12,3],["大阪湾",34.5,135.2,8,13,12,3],["熊野灘",33.9,136.6,7.5,13,12,3],["遠州灘",34.4,137.8,7.5,13,12,3],["紀伊水道",33.8,134.9,7.5,13,12,3],["土佐湾",33.2,133.6,7.5,13,12,3],["豊後水道",33.0,132.2,7.5,13,12,3],["有明海",32.9,130.4,8,13,12,3],["若狭湾",35.75,135.7,7.5,13,12,3],["富山湾",36.95,137.2,7.5,13,12,3],["陸奥湾",41.0,140.9,7.5,13,12,3],["内浦湾",42.3,140.7,7.5,13,12,3],["津軽海峡",41.5,140.6,7,13,12,3],["宗谷海峡",45.7,142,6.5,13,12,3],["対馬海峡",34.2,129.5,6.5,13,12,3],["鹿児島湾",31.4,130.65,8,13,12,3],["仙台湾",38.2,141.2,8,13,12,3],["日向灘",32.0,131.9,7.5,13,12,3],["玄界灘",33.9,130.1,8,13,12,3],["播磨灘",34.55,134.5,8.5,13,12,3],["鹿島灘",36.2,140.8,7.5,13,12,3],["日本海溝",38.5,144,4.6,10.5,12,4],["千島・カムチャツカ海溝",46,153.5,4.6,10.5,12,4],["伊豆・小笠原海溝",30,142.3,4.6,10.5,12,4],["マリアナ海溝",14,147.5,3.6,10.5,12,4],["チャレンジャー海淵（世界でいちばん深い所）",11.35,142.2,6,10.5,12,4],["南海トラフ",32.6,135.5,5.4,10.5,12,4],["相模トラフ",34.7,140.3,7.2,10.5,12,4],["駿河トラフ",34.3,138.55,8,10.5,12,4],["琉球（南西諸島）海溝",25.5,129.5,4.8,10.5,12,4],["沖縄トラフ",27.5,126.5,5.6,10.5,12,4],["フィリピン海溝",9,127,4.2,10.5,12,4],["アリューシャン海溝",50.3,178,4,10.5,12,4],["トンガ海溝",-20,-173.5,3.8,10.5,12,4],["ケルマデック海溝",-31,-177,4.2,10.5,12,4],["ジャワ（スンダ）海溝",-10.5,110,3.8,10.5,12,4],["ペルー・チリ海溝",-23,-71.5,3.6,10.5,12,4],["中央アメリカ海溝",13,-92,4.2,10.5,12,4],["プエルトリコ海溝",19.9,-66,4.4,10.5,12,4],["南サンドウィッチ海溝",-57,-25,4.2,10.5,12,4]];
+function drawPlaces() {
+  if (!PLACES || !showPlaces) return;
+  var z = view.z, list = [], i, c;
+  if (z < 7.5) for (i = 0; i < PLACES.countries.length; i++) { c = PLACES.countries[i]; list.push([c[0], c[1], c[2], 0, c[3]]); }
+  if (z >= 3.3) {
+    var minPop = z < 4.5 ? 5e6 : z < 5.5 ? 2e6 : z < 6.5 ? 8e5 : z < 7.5 ? 4e5 : 3e5;
+    for (i = 0; i < PLACES.cities.length; i++) { c = PLACES.cities[i]; if (c[3] < minPop) break; if (c[4] === "JP" && z >= 9) continue; list.push([c[0], c[1], c[2], 1, c[3]]); }
+  }
+  if (z >= 4.6 && z < 9.5) for (i = 0; i < PLACES.jp_pref.length; i++) { c = PLACES.jp_pref[i]; list.push([c[0], c[1], c[2], 2, 0]); }
+  var seaL = []; for (i = 0; i < SEAS.length; i++) { c = SEAS[i]; if (z >= c[3] && z < c[4]) seaL.push([c[0], c[1], c[2], c[6], c[5]]); } list = seaL.concat(list);   // 海の名前は先に場所を取る
+  var boxes = window.__plB = [];
+  g.save(); g.textAlign = "center"; g.textBaseline = "middle";
+  for (i = 0; i < list.length; i++) {
+    var e = list[i], s = toScr(e[1], e[2]);
+    if (s[0] < -60 || s[1] < -20 || s[0] > W + 60 || s[1] > H + 20) continue;
+    var fs = e[3] >= 3 ? e[4] : e[3] === 0 ? (z < 3 ? 12 : 14) : e[3] === 1 ? 12 : 12, tw = e[0].length * fs * 0.95 + 8, th = fs + 6;
+    var bx = [s[0] - tw / 2, s[1] - th / 2, s[0] + tw / 2, s[1] + th / 2], hit = false;
+    for (var k = 0; k < boxes.length; k++) { var b = boxes[k]; if (bx[0] < b[2] && bx[2] > b[0] && bx[1] < b[3] && bx[3] > b[1]) { hit = true; break; } }
+    if (hit) continue;
+    boxes.push(bx);
+    g.font = (e[3] >= 3 ? "italic 600 " : e[3] === 0 ? "700 " : e[3] === 1 ? "600 " : "500 ") + fs + "px system-ui, sans-serif";
+    g.lineWidth = 3; g.strokeStyle = "rgba(6,10,18,.85)";
+    var col = e[3] === 3 ? "rgba(214,240,255,.96)" : e[3] === 4 ? "rgba(255,222,170,.97)" : e[3] === 0 ? "rgba(236,240,255,.82)" : e[3] === 1 ? "rgba(255,236,190,.9)" : "rgba(190,214,255,.75)";
+    if (e[3] === 1) { g.beginPath(); g.arc(s[0], s[1] + fs * 0.9, 2.2, 0, 6.2832); g.fillStyle = col; g.fill(); }
+    g.strokeText(e[0], s[0], s[1]); g.fillStyle = col; g.fillText(e[0], s[0], s[1]);
+  }
+  g.restore();
+}
+// 船の行き先（例 "JP KWS" "JPNGO" "SG SIN>JP TYO"）を日本語に。分からない時は null
+function destJa(d) {
+  if (!PLACES || !d) return null;
+  var parts = String(d).toUpperCase().split(/>|=>|->|\/|,/), out = [];
+  for (var i = 0; i < parts.length; i++) {
+    var x = parts[i].replace(/[^A-Z0-9]/g, "");
+    if (x.length === 5 && PLACES.locode[x]) { var r = PLACES.locode[x]; out.push(r[0] + (r[1] ? "（" + r[1] + "）" : "")); }
+    else if (x.length === 2 && PLACES.cc[x]) out.push(PLACES.cc[x]);
+  }
+  return out.length ? out.join(" → ") : null;
+}
+function draw() {
+  frame++; if (window.SkyCrowd) { try { SkyCrowd.begin(W, H); } catch (e) { } }   /* CROWD-20261215 */
+  var coDim = false; try { coDim = !!(window.SkyKurashi && SkyKurashi.coOn && SkyKurashi.coOn()); } catch (e) { } var coCo = coDim; try { if (!coDim && window.SkyRoads && SkyRoads.dim) coDim = !!SkyRoads.dim(); } catch (e) { }   /* ROADS-20261210 道路網を見ている間も乗り物を薄く */   // COMPANYDIM-20261202 会社の点を見ている間は乗り物を薄く
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  drawTiles();
+  drawRadar();
+  drawTyph();
+  if (window.SkyDaichi) { try { SkyDaichi.draw(); } catch (e) { } } if (window.SkyJaxa) { try { SkyJaxa.draw(); } catch (e) { } }   /* 2026-11-29 大地・衛星の目（別画面から統合） */ if (window.SkyHazard) { try { SkyHazard.draw(); } catch (e) { } } if (window.SkyPort) { try { wrapDraw(function () { SkyPort.draw(); }); } catch (e) { } }   // 2026-11-29 災害リスク（地図のすぐ上に重ねる）
+  var seaOnly = mode === "sea";   // SEAONLY-20261213 船だけの時は船と海のものだけ
+  if (window.SkyRoads && !seaOnly) { try { SkyRoads.draw(); } catch (e) { } }   /* ROADS-20261210 道路網（地理院・OSM・JARTICの車） */
+  window.__plB = []; drawPlaces(); if (window.ENMAP && showPlaces) { try { ENMAP.labels(g, window.__plB || []); } catch (e) { } }
+  if (!seaOnly) drawWx();
+  drawPorts();
+  shown = [];
+  if (showZones && !seaOnly) drawZones();
+  if (window.SkyFish) { try { SkyFish.draw(); } catch (e) { } }
+  if (window.SkyEez) { try { wrapDraw(function () { SkyEez.draw(); }); } catch (e) { } }   /* 2026-11-29 領海・接続水域・EEZ */   /* 2026-11-29 漁業（GFW） */
+  if (window.SkySeaLanes) { try { SkySeaLanes.draw(); } catch (e) { } }   /* 2026-11-28 世界の航路図（船の下に描く） */  if (window.SkyMsil) { try { SkyMsil.draw(); } catch (e) { } }  if (window.SkyTaifu) { try { SkyTaifu.draw(); } catch (e) { } }   if (window.SkyWave) { try { SkyWave.draw(); } catch (e) { } }   if (window.SkyJma) { try { SkyJma.draw(); } catch (e) { } }   if (window.SkyInat) { try { SkyInat.draw(); } catch (e) { } }   if (window.SkyAisOwn) { try { SkyAisOwn.draw(); } catch (e) { } }   /* AISOWN-20261222 自分の受信機の船 */   /* INAT-20261221 生き物の観察 */   /* JMA-20261221 雨雲・雲 */   /* WAVE-20261221 海の波の絵 */   /* TAIFU-20261214 昔の台風の通り道（過去の記録） */   /* MSIL-20261209 海しる（灯台・航路・海上保安部署） */
+  if (coDim) g.globalAlpha = 0.2;
+  if (mode !== "air") { drawShips(); drawStuck(); } else shownS = [];
+  if (!seaOnly) drawAprs();
+  drawGps();   // 2026-11-24 足あと（携帯のGPS）
+  /* LANDMARK-20261212 名所の絵は RESTORE-20261213 で飛行機の名札の後（乗り物の上）へ移した */
+  if (window.SkyLandmark && SkyLandmark.front && !seaOnly) { g.globalAlpha = 1; try { wrapDraw(function () { SkyLandmark.draw(); }); } catch (e) { } if (coDim) g.globalAlpha = 0.2; }
+  if (window.SkyRail && !seaOnly) { try { wrapDraw(function () { SkyRail.draw(); }); } catch (e) { } }   // 2026-11-22 電車
+  if (window.SkyCityBus && !seaOnly) { try { wrapDraw(function () { SkyCityBus.draw(); }); } catch (e) { } }   // 2026-11-25 市バスの路線と停留所（バスの下に描く）
+  if (window.SkyBus && !seaOnly) { try { wrapDraw(function () { SkyBus.draw(); }); } catch (e) { } }   // 2026-11-24 バス
+  if (window.SkyBusJP && !seaOnly) { try { wrapDraw(function () { SkyBusJP.draw(); }); } catch (e) { } }   // 2026-11-25 全国のバス
+  if (window.SkyTrain && !seaOnly) { try { wrapDraw(function () { SkyTrain.draw(); }); } catch (e) { } }
+  if (window.SkyFukugen && !seaOnly) { try { wrapDraw(function () { SkyFukugen.draw(); }); } catch (e) { } }   // FUKUGEN-20261211 復元列車（今の電車とは別の層・初期表示はオフ）
+  if (window.SkySample && !seaOnly) { try { wrapDraw(function () { SkySample.draw(); }); } catch (e) { } }   // SAMPLE-20261212 見本の列車（位置の届かない20形式・初期表示はオフ）
+  if (window.SkyTrain && SkyTrain.drawGps) { try { SkyTrain.drawGps(); } catch (e) { } }   // GPS-20261208 現在地の点と精度の円   // 2026-11-27 走っている電車
+  if (window.SkyWRoutes && !coDim && !seaOnly) { try { SkyWRoutes.draw(); } catch (e) { } }   /* 2026-11-28 世界の路線図（国際線の下に描く）。会社を見ている間は出さない COMPANYDIM */ if (window.SkyIntl && !coCo && !seaOnly) { var ga0 = g.globalAlpha; g.globalAlpha = 1; try { SkyIntl.draw(); } catch (e) { } g.globalAlpha = ga0; } if (window.SkyMed) { try { wrapDraw(function () { SkyMed.draw(); }); } catch (e) { } }   /* 2026-11-29 病院をさがす */   // 2026-11-28 国際線（日本発着）
+  var coTop = function () { if (coDim) { g.globalAlpha = 1; try { SkyKurashi.drawCo(); } catch (e) { } } };
+  if (mode === "sea") { coTop(); if (window.SkyHL) { try { SkyHL.draw([]); } catch (e) { } } inView = 0; updateStat(); return; }
+  var sp = sel ? byHex[sel] : null, spos = sp ? pos(sp) : null;
+  if (sp && selRoute && selRoute.ok && selRoute.from && selRoute.to && selRoute.from.lat != null && selRoute.to.lat != null && !routeOdd(sp, selRoute)) {
+    var a = [selRoute.from.lat, selRoute.from.lon], b = [selRoute.to.lat, selRoute.to.lon];
+    var pts = unwrap(gcLine(a, b, 72), spos[1]);
+    line(pts, "rgba(255,255,255,.75)", 2, [7, 7]);
+    [[pts[0], selRoute.from, "出発 "], [pts[pts.length - 1], selRoute.to, "到着 "]].forEach(function (e) {
+      var s = toScr(e[0][0], e[0][1]);
+      g.beginPath(); g.arc(s[0], s[1], 6, 0, 6.2832); g.fillStyle = "#ffffff"; g.fill(); g.lineWidth = 2; g.strokeStyle = "#0a0d13"; g.stroke();
+      label(s[0] + 10, s[1] - 12, e[2] + apName(e[1], true), 14, true);
+    });
+  }
+  if (sp && selTrack.length) {
+    var tp = selTrack.map(function (q) { return [q[1], q[2]]; }); tp.push(spos);
+    line(tp, "rgba(0,0,0,.7)", 5); line(tp, "#ff5fa8", 2.6);
+  }
+  if (!coCo) g.globalAlpha = 1;   
+  var PB = planeBase(), mppP = mppNow(), size = PB / 4.608, thin = view.z < 10.5, cell = (view.z < 8 ? Math.max(34, PB * 1.45) : Math.max(22, PB)) * airK(), used = {}, usedG = {}, n = 0, dots = view.z < 5, dropP = [];   // FITSCALE-20261215
+  for (var i = 0; i < planes.length; i++) {
+    var p = planes[i], ll = pos(p), s = toScrW(ll[0], ll[1]);
+    if (s[0] < -30 || s[1] < -30 || s[0] > W + 30 || s[1] > H + 30) continue;
+    n++;
+    var CRP = !dots && window.SkyCrowd && SkyCrowd.on() && view.z >= (W < 600 ? 7.5 : 7);   // CROWD-20261215 点に置き換えず、重なる所だけ小さく（全国を見る広さでは前と同じに間引き、地図を埋めない）
+    if (!dots && p.h !== sel && !CRP) {   // FITSCALE-20261215 重なる絵は1つだけ描き、残りは高さの色の小さな点で残す（空港で止まっている機も同じ）
+      if (p.g) { var cg = Math.max(14, planeLen(p, PB, mppP) * 0.85), kg = Math.floor(s[0] / cg) + "_" + Math.floor(s[1] / cg); if (usedG[kg]) { dropP.push([s[0], s[1], p]); continue; } usedG[kg] = 1; }
+      else if (thin) { var k = Math.floor(s[0] / cell) + "_" + Math.floor(s[1] / cell); if (used[k]) { dropP.push([s[0], s[1], p]); continue; } used[k] = 1; }
+    }
+    shown.push([s[0], s[1], p, CRP && p.h !== sel ? planeLenK(p, PB, mppP, s[0], s[1], false) : planeLen(p, PB, mppP)]);
+  }
+  if (!dots) planeGuides(size);
+  if (dots) { for (var jd = 0; jd < shown.length; jd++) { var ed = shown[jd]; if (ed[2].h === sel) continue; g.fillStyle = color(ed[2]); g.fillRect(ed[0] - 1.7, ed[1] - 1.7, 3.4, 3.4); } }
+  else {
+    for (var jp = 0; jp < dropP.length; jp++) { var ep = dropP[jp]; g.beginPath(); g.arc(ep[0], ep[1], 2.6, 0, 6.2832); g.fillStyle = color(ep[2]); g.fill(); g.lineWidth = 1; g.strokeStyle = "rgba(0,0,0,.75)"; g.stroke(); }
+    for (var j = 0; j < shown.length; j++) { var e = shown[j]; if (e[2].h !== sel) { drawPlane(e[0], e[1], e[2], e[3] / 4.608, false);  } }
+  }
+  if (view.z >= 8.2 && !coCo) for (var m = 0; m < shown.length; m++) { var q = shown[m]; if (q[2].h !== sel && (q[2].f || q[2].r)) label(q[0] + q[3] * 0.5 + 5, q[1], q[2].f || q[2].r, 12, false); }
+  if (freqMark && !sel && !selShip) { var fm = toScr(freqMark[0], freqMark[1]); g.beginPath(); g.arc(fm[0], fm[1], 7, 0, 6.2832); g.lineWidth = 2.5; g.strokeStyle = "#ffffff"; g.stroke(); g.beginPath(); g.arc(fm[0], fm[1], 150 * 1000 / 40075016 * S() / Math.cos(freqMark[0] * Math.PI / 180), 0, 6.2832); g.setLineDash([3, 6]); g.lineWidth = 1; g.strokeStyle = "rgba(255,255,255,.5)"; g.stroke(); g.setLineDash([]); }
+  if (window.SkyLandmark && !SkyLandmark.front) { g.globalAlpha = 1; try { wrapDraw(function () { SkyLandmark.draw(); }); } catch (e) { } if (coDim) g.globalAlpha = 0.2; }   
+  if (sp && spos) { var ss = toScrW(spos[0], spos[1]), CRS = window.SkyCrowd && SkyCrowd.on() && !dots, ssz = (CRS ? planeLenK(sp, PB, mppP, ss[0], ss[1], true) / 4.608 : planeSz(sp, PB, mppP)) * 1.12;
+    if (CRS && planeEst(sp)) { var ls = toScrW(sp.la, sp.lo); g.save(); g.setLineDash([4, 4]); g.lineWidth = 1.6; g.strokeStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.moveTo(ls[0], ls[1]); g.lineTo(ss[0], ss[1]); g.stroke(); g.setLineDash([]); g.beginPath(); g.arc(ls[0], ls[1], 4, 0, 6.2832); g.lineWidth = 2; g.strokeStyle = "#ffffff"; g.stroke(); g.restore(); }   // CROWD-20261215 最後に受信した位置（白い輪）から、いま描いている推定の位置まで点線
+    drawPlane(ss[0], ss[1], sp, ssz, true); label(ss[0] + ssz * 2.6 + 14, ss[1], sp.f || sp.r || sp.h, 15, true); if (CRS) label(ss[0] + ssz * 2.6 + 14, ss[1] + 18, planeSpd(sp), 13, true); }   // FITSCALE-20261215
+  coTop();
+  if (window.SkyHL) { try { SkyHL.draw(shown); } catch (e) { } }   // HL-20261201 会社の飛行機を点滅・本社の印
+  if (window.SkyCrowd) { try { SkyCrowd.end(); } catch (e) { } }   /* CROWD-20261215 */
+  inView = n; updateStat();
+}
+var inView = 0, statText = "";
+function hhmmss(t) { var d = new Date(t * 1000); function z(v) { return (v < 10 ? "0" : "") + v; } return z(d.getHours()) + ":" + z(d.getMinutes()) + ":" + z(d.getSeconds()); }
+function updateStat() {
+  var t;
+  if (mode === "sea") t = "<span class='warn'>✈ 飛行機は隠しています（船だけ）</span> <button type='button' id='airBackB' style='font:700 12px inherit;padding:2px 10px;border-radius:12px;border:1px solid #e0a030;background:#3a2a10;color:#ffd27a;cursor:pointer'>飛行機も出す</button>" + (shipInfo.msg ? "<br>" + shipInfo.msg : "");   // AIRBACK-20261215
+  else if (!lastGot) t = "読み込んでいます…";
+  else {
+    t = "日本付近の飛行機 " + stat.n + " 機（この画面の飛行機 " + inView + " 機";
+    if (shown.length < inView) t += "・うち " + shown.length + " 機を表示";
+    t += "）<br>更新 " + (stat.t_ok ? hhmmss(stat.t_ok) : "―");
+    if (shown.length < inView) t += "　拡大すると全部出ます";
+    var age = nowS() - (stat.t_ok || 0);
+    if (stat.err || (stat.t_ok && age > 120) || Date.now() - lastGot > 60000) t += "<br><span class='warn'>データが止まっています。少し待つと戻ることがあります</span>";
+  }
+  var ex = [];
+  if (worldStat && worldStat.t && mode !== "sea") ex.push("世界の飛行機 " + num(worldStat.n) + " 機（" + hhmmss(worldStat.t).slice(0, 5) + " 時点・15分ごと）");
+  if (shipInfo.ready && shipInfo.n && mode !== "air") ex.push("世界の船 " + num(shipInfo.n) + " 隻（この画面に " + num(shownS.length) + " 隻）" + (stuck.length ? "<br>止まっている船が多い所 " + stuck.length + " か所" : ""));
+  if (showAprs && mode !== "sea" && aprsInfo && aprsInfo.n) ex.push("APRS（アマチュア無線）世界 " + num(aprsInfo.n) + " 局（この画面に " + num(aprsInfo.n_in || 0) + " 局" + ((aprsInfo.n_in || 0) > 8000 ? "・新しい 8,000 局を表示" : "") + "）");
+  if (ex.length) t += (t ? "<br>" : "") + ex.join("<br>");
+  if (t !== statText) { statText = t; document.getElementById("stat").innerHTML = t; var abB = document.getElementById("airBackB"); if (abB) abB.onclick = function (ev) { ev.stopPropagation(); setMode("both"); }; }
+}
+
+// ---------- 受け取り ----------
+function getJ(url) { return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+function load() {
+  getJ("/api/sky/aircraft").then(function (j) {
+    offset = j.now - Date.now() / 1000; stat = j; lastGot = Date.now();
+    localPlanes = j.ac || []; mergePlanes();
+    if (sel) { if (byHex[sel]) { loadTrack(); fillInfo(); } else { fillInfo(); } }
+    dirty = true;
+  }).catch(function () { stat.err = "x"; dirty = true; });
+}
+function loadTrack() { var h = sel; getJ("/api/sky/track?hex=" + encodeURIComponent(h)).then(function (j) { if (sel === h) { selTrack = j.pts || []; dirty = true; } }).catch(function () { }); }
+function loadRoute(p) {
+  var h = p.h; selRoute = null;
+  if (!p.f) { selRoute = { ok: false, msg: "便名を出していない飛行機です" }; fillInfo(); return; }
+  Promise.resolve({ ok: false, msg: "行き先のデータは、この公開用の地図には入れていません" }).then(function (j) { if (sel === h) { selRoute = j; fillInfo(); dirty = true; } })
+    .catch(function () { if (sel === h) { selRoute = { ok: false, msg: "いま調べられませんでした" }; fillInfo(); } });
+}
+var shipMap = {}, shipClk = 0;   // shipClk = サーバーの時刻 − この端末の時刻（秒）
+function shipBox() {
+  var a = scrToLL(-W * 0.3, -H * 0.3), b = scrToLL(W * 1.3, H * 1.3);
+  if (a[1] > b[1]) return [Math.max(-90, Math.min(a[0], b[0])).toFixed(3), "-180.000", Math.min(90, Math.max(a[0], b[0])).toFixed(3), "180.000"].join(",");   // WORLDSHIP2-20261212 経度180度をまたぐ時は経度を全部
+  return [Math.max(-90, Math.min(a[0], b[0])).toFixed(3), Math.max(-180, Math.min(a[1], b[1])).toFixed(3), Math.min(90, Math.max(a[0], b[0])).toFixed(3), Math.min(180, Math.max(a[1], b[1])).toFixed(3)].join(",");
+}
+function loadShipsNear() {
+  if (view.z < 6) return;
+  getJ("/api/sky/ships?b=" + shipBox()).then(function (j) {
+    if (j.now) shipClk = j.now - Date.now() / 1000;
+    (j.ships || []).forEach(function (s) { shipMap[s[0]] = s; });
+    ships = Object.keys(shipMap).map(function (k) { return shipMap[k]; });
+    if (selShip && shipMap[selShip[0]]) { selShip = shipMap[selShip[0]]; fillInfo(); }
+    dirty = true;
+  }).catch(function () { });
+}
+function loadShips() {
+  getJ("/api/sky/ships").then(function (j) {
+    ships = j.ships || []; shipMap = {}; ships.forEach(function (s) { shipMap[s[0]] = s; }); if (j.now) shipClk = j.now - Date.now() / 1000;
+    shipInfo = { ready: j.ready, msg: j.msg, n: j.n, t_ok: j.t_ok }; calcStuck();
+    if (selShip) { for (var i = 0; i < ships.length; i++) if (ships[i][0] === selShip[0]) { selShip = ships[i]; break; } fillInfo(); }
+    paintNote(); dirty = true;
+  }).catch(function () { });
+}
+// ---------- 世界の飛行機（OpenSky。15分ごと）2026-11-21 ----------
+function mergePlanes() {
+  var oldBy = byHex, nowB = Date.now() / 1000;
+  var all = localPlanes.slice(), seen = {};
+  localPlanes.forEach(function (p) { seen[p.h] = 1; });
+  for (var i = 0; i < worldPlanes.length; i++) if (!seen[worldPlanes[i].h]) all.push(worldPlanes[i]);
+  planes = all.sort(function (a, b) { return a.h < b.h ? -1 : 1; });
+  byHex = {}; planes.forEach(function (p) { byHex[p.h] = p; });
+  planes.forEach(function (p) {   // KNOTMOVE-20261215 新しい受信で跳ばないよう、前に描いた位置から滑らかに移す
+    var o = oldBy[p.h]; if (!o || o === p) return;
+    try { var a = pos(o), b = pos0(p), dla = a[0] - b[0], dlo = a[1] - b[1]; if (Math.abs(dla) < 1 && Math.abs(dlo) < 1 && (dla || dlo)) p._off = [dla, dlo, nowB]; } catch (e) { }
+  });
+  if (sel) fillInfo();
+  dirty = true;
+}
+function loadWorld() {
+  getJ("/api/sky/world").then(function (j) {
+    worldStat = { n: j.n, t: j.t, err: j.err };
+    worldPlanes = (j.ac || []).map(function (a) {
+      return { h: String(a[0] || "").toLowerCase(), f: a[1] || "", la: a[2], lo: a[3], al: a[4] == null ? null : a[4] / 0.3048,
+               tr: a[5], gs: a[6] == null ? null : a[6] / 1.852, g: a[7], ctry: a[8], pt: a[9] || j.t, t: "", r: "", sq: "", vr: null, w: 1 };
+    });
+    mergePlanes();
+  }).catch(function () { });
+}
+// ---------- 紛争などの注意空域（EASA の公開情報をもとにした、おおよその形）----------
+var ZONES = {
+  ukraine: ["ウクライナ", [[52.3,23.6],[52.4,33.8],[50.4,40.2],[47.8,40.2],[46.5,38.0],[45.2,36.6],[44.4,33.5],[45.3,29.6],[45.4,28.2],[48.3,26.6],[48.0,22.6],[49.6,22.6],[51.5,23.6]]],
+  russia: ["ロシア（東経60度より西）", [[69.5,30.0],[69.5,60.0],[51.0,60.0],[50.5,55.0],[46.0,49.0],[44.5,48.0],[43.2,40.0],[45.2,36.6],[46.5,38.0],[47.8,40.2],[50.4,40.2],[52.4,33.8],[53.6,32.0],[56.2,28.0],[59.5,28.0],[60.5,30.0]]],
+  belarus: ["ベラルーシ", [[56.2,26.6],[56.0,31.0],[53.6,32.0],[52.4,31.4],[51.3,30.6],[51.5,23.6],[53.9,23.5],[55.7,26.6]]],
+  iran: ["イラン", [[39.7,44.0],[38.3,48.9],[37.0,54.0],[37.4,60.4],[34.6,60.6],[31.5,61.7],[29.8,60.9],[25.3,61.6],[25.6,57.3],[26.9,54.7],[27.9,51.2],[30.0,48.6],[31.0,47.7],[33.0,46.1],[35.1,45.4],[37.3,44.6]]],
+  iraq: ["イラク", [[37.3,42.4],[37.1,44.8],[35.1,45.4],[33.0,46.1],[31.0,47.7],[29.9,48.5],[29.1,46.5],[30.0,44.7],[32.2,39.2],[33.4,38.8],[34.6,41.0],[36.3,41.3]]],
+  syria: ["シリア", [[37.3,36.6],[37.1,42.3],[36.3,41.3],[34.6,41.0],[33.4,38.8],[32.3,36.0],[33.3,35.6],[34.6,35.9],[35.9,35.9]]],
+  lebanon: ["レバノン", [[34.7,36.0],[34.6,36.6],[33.3,35.9],[33.1,35.1],[34.0,35.5]]],
+  israel: ["イスラエル", [[33.3,35.6],[33.1,35.1],[31.3,34.2],[29.5,34.9],[31.0,35.4],[32.7,35.6]]],
+  jordan: ["ヨルダン", [[33.4,38.8],[32.2,39.2],[31.5,37.0],[29.4,34.9],[29.2,36.1],[31.0,35.4],[32.7,35.6],[32.3,36.0]]],
+  saudi: ["サウジアラビア", [[32.1,39.0],[29.1,46.5],[28.5,48.4],[26.0,50.2],[24.3,51.6],[22.6,55.2],[19.0,52.0],[17.4,43.0],[16.4,42.7],[20.5,39.8],[24.0,38.0],[28.0,34.6],[29.4,34.9],[31.5,37.0]]],
+  gulf: ["ペルシャ湾・オマーン湾", [[30.0,48.6],[27.9,51.2],[26.9,54.7],[25.6,57.3],[25.3,61.6],[22.5,60.0],[22.6,59.5],[24.0,57.5],[26.4,56.4],[24.3,54.4],[24.3,51.6],[26.0,50.2],[28.5,48.4]]],
+  yemen: ["イエメン", [[17.4,43.0],[19.0,52.0],[16.6,53.1],[15.0,51.0],[13.5,48.7],[12.6,45.0],[12.7,43.4],[15.0,42.7],[16.6,42.8]]],
+  sudan: ["スーダン", [[22.0,24.0],[22.0,37.0],[18.0,38.5],[15.6,36.4],[12.6,36.1],[10.0,34.3],[9.5,33.9],[10.0,32.0],[9.0,27.0],[10.0,23.5],[15.7,23.0],[20.0,24.0]]],
+  ssudan: ["南スーダン", [[10.0,24.2],[9.5,33.9],[10.0,34.3],[8.6,34.0],[6.6,35.0],[4.6,35.9],[3.5,33.5],[4.2,29.0],[5.4,27.2],[8.9,24.2]]],
+  afghanistan: ["アフガニスタン", [[38.4,70.0],[37.0,74.9],[35.0,71.5],[33.9,70.0],[31.4,69.3],[29.4,66.3],[29.9,61.0],[31.5,61.7],[34.6,60.6],[35.6,61.2],[36.6,64.6],[37.3,66.5],[37.6,68.5]]],
+  pakistan: ["パキスタン西部", [[36.8,71.5],[35.0,71.5],[33.9,70.0],[31.4,69.3],[29.4,66.3],[29.9,61.0],[25.2,61.6],[25.3,66.6],[28.0,68.5],[30.5,70.0],[33.0,71.5],[35.0,73.0],[36.9,73.0]]],
+  mali: ["マリ", [[25.0,-4.8],[19.1,4.2],[15.4,4.0],[14.6,0.2],[15.0,-1.2],[14.0,-4.0],[11.0,-5.5],[10.2,-6.2],[11.4,-8.6],[12.4,-11.4],[14.8,-12.2],[15.5,-11.5],[15.0,-9.0],[25.0,-6.5]]],
+  libya: ["リビア", [[33.2,11.5],[32.8,15.3],[30.3,19.0],[31.0,20.0],[32.9,22.2],[31.6,25.1],[29.0,25.0],[20.0,25.0],[19.5,24.0],[22.5,14.0],[23.5,11.5],[25.0,10.0],[30.2,9.5],[32.1,10.0]]],
+  somalia: ["ソマリア", [[11.9,51.2],[10.4,51.1],[2.0,46.0],[-1.7,41.6],[2.8,41.0],[4.0,41.9],[5.0,44.9],[8.0,47.9],[9.0,44.6],[10.6,43.3],[11.4,43.5],[11.0,47.0]]]
+};
+var zoneActive = null, zoneData = null;
+function loadZones() {
+  getJ("/api/sky/zones").then(function (j) {
+    zoneData = j; zoneActive = {};
+    (j.items || []).forEach(function (it) { if (it.key) zoneActive[it.key] = it; });
+    paintZoneNote(); dirty = true;
+  }).catch(function () { });
+}
+function paintZoneNote() {
+  var el = document.getElementById("zoneNote"); if (!el || !zoneData) return;
+  var items = zoneData.items || [], d = new Date((zoneData.t || 0) * 1000);
+  var order = { A: 0, B: 1, C: 2 }, its = items.slice().sort(function (a, b) { return (order[a.level] || 1) - (order[b.level] || 1); });
+  var names = its.map(function (it) { return (it.level || "?") + " " + (it.key && ZONES[it.key] ? ZONES[it.key][0].replace(/（.*/, "") : it.subject.replace(/^Airspace of (the )?/, "") + "（形なし）"); });
+  el.textContent = items.length ? ("いま有効 " + items.length + " 件（EASA を " + (d.getMonth() + 1) + "/" + d.getDate() + " " + hhmmss(zoneData.t).slice(0, 5) + " に確認・6時間ごとに自動で読み直し）：" + names.join("、")) : "EASA の一覧を読み込んでいます…";
+}
+// レベル A＝全部の高さで飛ばないよう勧告（いちばん危険）／B＝一部の場所・低い高さで飛ばないよう勧告／C＝注意して飛ぶ
+var LV = { A: ["rgba(255,60,60,.42)", 8, "rgba(255,80,80,.6)", "#ff6b6b"], B: ["rgba(255,150,40,.38)", 11, "rgba(255,160,60,.55)", "#ffa94d"],
+           C: ["rgba(255,220,60,.32)", 15, "rgba(255,225,90,.5)", "#ffe066"] };
+var zonePats = {};
+function zonePat(lv) {
+  if (zonePats[lv]) return zonePats[lv];
+  var L = LV[lv] || LV.B, n = L[1], c = document.createElement("canvas"); c.width = c.height = n;
+  var x = c.getContext("2d"); x.strokeStyle = L[0]; x.lineWidth = 1;
+  x.beginPath(); x.moveTo(0, n); x.lineTo(n, 0); x.moveTo(0, 0); x.lineTo(n, n); x.stroke();
+  return (zonePats[lv] = g.createPattern(c, "repeat"));
+}
+function drawZones() {
+  if (!zoneActive) return;
+  for (var key in zoneActive) {
+    if (!ZONES[key]) continue;
+    var z = ZONES[key][1], cx = 0, cy = 0;
+    g.beginPath();
+    for (var k = 0; k < z.length; k++) { var s = toScr(z[k][0], z[k][1]); cx += s[0]; cy += s[1]; if (k) g.lineTo(s[0], s[1]); else g.moveTo(s[0], s[1]); }
+    var lv = zoneActive[key].level || "B";
+    g.closePath(); g.fillStyle = zonePat(lv); g.fill();
+    g.setLineDash([4, 4]); g.lineWidth = 1; g.strokeStyle = (LV[lv] || LV.B)[2]; g.stroke(); g.setLineDash([]);
+    if (view.z >= 2.6 && view.z <= 7.5) { g.globalAlpha = 0.85; label(cx / z.length - 20, cy / z.length, "レベル" + lv + " " + ZONES[key][0], 12, false); g.globalAlpha = 1; }
+  }
+}
+
+// ---------- APRS（アマチュア無線の位置情報）2026-11-21 ----------
+var aprsSt = [], aprsInfo = null, shownA = [], selAprs = null, showAprs = true;
+try { showAprs = localStorage.getItem("skyseaAprs") !== "0"; } catch (e) { }
+// APRS の記号（記号表＋記号の文字）→ 何の局か。APRS の記号表（主表 / と副表 \）より
+var APSYM = {
+  "/!": "警察", "/#": "中継局（デジピーター）", "/$": "電話", "/%": "DX クラスター", "/&": "ゲートウェイ（HF）", "/'": "小型機", "/(": "移動衛星局", "/)": "車いす", "/*": "スノーモービル",
+  "/+": "赤十字", "/,": "ボーイスカウト", "/-": "家（固定局）", "/.": "×印", "//": "赤い点", "/0": "円", "/1": "目印1", "/2": "目印2", "/3": "目印3", "/4": "目印4", "/5": "目印5",
+  "/6": "目印6", "/7": "目印7", "/8": "目印8", "/9": "目印9", "/:": "消防", "/;": "キャンプ", "/<": "バイク", "/=": "列車", "/>": "車", "/?": "サーバー", "/@": "ハリケーン予報",
+  "/A": "救護所", "/B": "BBS", "/C": "カヌー", "/E": "目（イベント）", "/F": "農作業車", "/G": "グリッド", "/H": "ホテル", "/I": "TCP/IP", "/K": "学校", "/L": "パソコン",
+  "/M": "Mac", "/N": "NTS 局", "/O": "気球", "/P": "警察", "/R": "キャンピングカー", "/S": "スペースシャトル", "/T": "SSTV", "/U": "バス", "/V": "ATV", "/W": "気象台",
+  "/X": "ヘリコプター", "/Y": "ヨット", "/Z": "Windows", "/[": "人（歩き）", "/\\": "三角", "/]": "郵便", "/^": "飛行機", "/_": "気象観測", "/`": "パラボラ", "/a": "救急車",
+  "/b": "自転車", "/c": "指令所", "/d": "消防署", "/e": "馬", "/f": "消防車", "/g": "グライダー", "/h": "病院", "/i": "IOTA（島）", "/j": "ジープ", "/k": "トラック",
+  "/l": "ノートPC", "/m": "Mic-E 中継", "/n": "ノード", "/o": "緊急対策本部", "/p": "ローバー", "/q": "グリッド", "/r": "中継局（レピーター）", "/s": "船（モーターボート）",
+  "/t": "トラックストップ", "/u": "トラック（大型）", "/v": "バン", "/w": "給水所", "/x": "X", "/y": "家（アンテナ）", "/z": "シェルター",
+  "\\#": "中継局（デジピーター）", "\\&": "ゲートウェイ（iGate）", "\\-": "家（電源あり）", "\\>": "車", "\\^": "飛行機", "\\_": "気象観測", "\\a": "ARES", "\\k": "SUV", "\\s": "船",
+  "\\u": "トラック", "\\v": "バン", "\\j": "作業車", "\\O": "ロケット", "\\=": "列車", "\\n": "三角（注意）", "\\r": "中継局", "\\y": "竜巻", "\\'": "飛行機事故", "\\!": "緊急",
+  "\\U": "太陽光", "\\W": "気象台", "\\L": "灯台", "\\N": "航路標識", "\\H": "もや", "\\D": "放送局"
+};
+function apKind(s) {
+  var k = APSYM[s[3] + s[4]];
+  if (k) return k;
+  if (s[3] !== "/" && s[3] !== "\\") { var o = APSYM["\\" + s[4]]; if (o) return o; }   // 重ね文字つきの副表
+  return "その他の局";
+}
+// 分類（地図の色・チェックの単位）
+var APCAT = [
+  ["car", "🚗 車（乗用車・SUV・ジープ・バン・キャンピングカー）", "#4ade80", /^(車|SUV|ジープ|バン|キャンピングカー|作業車|農作業車|ローバー)$/],
+  ["truck", "🚚 トラック・バス", "#22c55e", /トラック|バス/],
+  ["bike", "🏍 バイク・自転車・人", "#a3e635", /バイク|自転車|人|馬|車いす|スノーモービル/],
+  ["emerg", "🚑 救急・消防・警察", "#f87171", /救急|消防|警察|赤十字|救護|病院|指令|緊急|ARES|シェルター/],
+  ["ship", "⛵ 船・ヨット", "#38bdf8", /船|ヨット|カヌー|灯台|航路/],
+  ["air", "✈ 飛行機・ヘリ・気球", "#f472b6", /飛行機|小型機|ヘリ|気球|グライダー|ロケット|シャトル/],
+  ["train", "🚆 列車", "#fb923c", /列車/],
+  ["wx", "🌤 気象観測", "#facc15", /気象|竜巻|もや|ハリケーン|太陽光/],
+  ["digi", "📡 中継局・ゲートウェイ", "#c4b5fd", /中継|ゲートウェイ|ノード|Mic-E|サーバー|TCP|DX|BBS|NTS/],
+  ["home", "🏠 家・固定局", "#a78bfa", /家|学校|ホテル|パソコン|ノート|Mac|Windows|放送/],
+  ["other", "◆ その他", "#cbd5e1", /./]
+];
+var apOn = {};
+try { apOn = JSON.parse(localStorage.getItem("skyseaApCat") || "{}"); } catch (e) { }
+function apCat(s) {
+  if (s.cat) return s.cat;
+  var k = apKind(s);
+  for (var i = 0; i < APCAT.length; i++) if (APCAT[i][3].test(k)) { s.cat = APCAT[i][0]; return s.cat; }
+  return (s.cat = "other");
+}
+function apColBy(c) { for (var i = 0; i < APCAT.length; i++) if (APCAT[i][0] === c) return APCAT[i][2]; return "#cbd5e1"; }
+function apCol(s) { return apColBy(apCat(s)); }
+function paintApCats() {
+  var box = document.getElementById("apCats"); if (!box) return;
+  var cnt = {}; aprsSt.forEach(function (s) { var c = apCat(s); cnt[c] = (cnt[c] || 0) + 1; });
+  box.innerHTML = APCAT.map(function (c) {
+    var on = apOn[c[0]] !== false;
+    return "<label style='display:flex;align-items:center;gap:6px;cursor:pointer'><input type='checkbox' data-ap='" + c[0] + "'" + (on ? " checked" : "") + "><i style='display:inline-block;width:11px;height:11px;transform:rotate(45deg);background:" + c[2] + "'></i><span>" + c[1] + "　<b>" + (cnt[c[0]] || 0) + "</b></span></label>";
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("input[data-ap]"), function (el) {
+    el.onchange = function () { apOn[el.getAttribute("data-ap")] = el.checked; try { localStorage.setItem("skyseaApCat", JSON.stringify(apOn)); } catch (e) { } dirty = true; };
+  });
+}
+function loadAprs() {
+  if (!showAprs) return;
+  var a = scrToLL(-80, -80), b = scrToLL(W + 80, H + 80), wl = a[1], el = b[1];
+  if (S() <= W + 160 || el <= wl) { wl = -180; el = 180; }
+  var bx = Math.max(-90, b[0]).toFixed(3) + "," + wl.toFixed(3) + "," + Math.min(90, a[0]).toFixed(3) + "," + el.toFixed(3);
+  getJ("/api/sky/aprs?b=" + bx).then(function (j) {
+    aprsSt = j.st || []; apTrack(aprsSt); aprsInfo = { n: j.n, n_in: j.n_in, msg: j.msg, t_ok: j.t_ok }; paintApCats();
+    if (selAprs) { for (var i = 0; i < aprsSt.length; i++) if (aprsSt[i][0] === selAprs[0]) { selAprs = aprsSt[i]; break; } fillInfo(); }
+    dirty = true;
+  }).catch(function () { });
+}
+// 2026-11-22 車など動く局：通ってきた道（この画面で見ていた間の分・2 時間まで）と、これから進む見込み
+var apTr = {}; try { apTr = JSON.parse(localStorage.getItem("skyseaApTr") || "{}") || {}; } catch (e) { apTr = {}; }
+function apTrack(st) {
+  var now = Date.now() / 1000, ch = false, i, k;
+  for (i = 0; i < st.length; i++) {
+    var s = st[i]; if (s[6] == null || s[6] < 3 || s[1] == null || s[2] == null) continue;
+    var a = apTr[s[0]] || (apTr[s[0]] = []), l = a[a.length - 1];
+    if (!l || Math.abs(l[0] - s[1]) > 0.00005 || Math.abs(l[1] - s[2]) > 0.00005) { a.push([Math.round(s[1] * 1e5) / 1e5, Math.round(s[2] * 1e5) / 1e5, Math.round(s[8] || now)]); if (a.length > 80) a.shift(); ch = true; }
+  }
+  for (k in apTr) { var b = apTr[k]; while (b.length && now - b[0][2] > 7200) { b.shift(); ch = true; } if (!b.length) delete apTr[k]; }
+  if (ch) try { localStorage.setItem("skyseaApTr", JSON.stringify(apTr)); } catch (e) { }
+}
+function apGuides(list, mpp, selId) {
+  if (!showGuide || view.z < 8) return;
+  for (var i = 0; i < list.length; i++) {
+    var e = list[i], s = e[2]; if (!e[3]) continue;
+    var on = s[0] === selId, ll = apNow(s), tr = apTr[s[0]], past = tr && tr.length ? tr.map(function (q) { return [q[0], q[1]]; }) : null, fut = null, spd = s[6] / 3.6, sec = 0;
+    if (s[5] != null && spd > 0) { sec = Math.max(60, Math.min(1800, (on ? 200 : 90) * mpp / spd)); if (on) sec = Math.max(120, Math.round(sec / 60) * 60); fut = fwdPts(ll[0], ll[1], s[5], spd, sec, 0); }
+    guide(past, ll, fut, "rgba(255,214,90,1)", on ? "rgba(255,240,170,.95)" : "rgba(255,225,130,.7)", on ? 2 : 1.3);
+    if (on && fut) guideTicks(ll, s[5], spd, sec, 0, sec > 600 ? 300 : 60);
+  }
+}
+var DIR8 = ["北", "北東", "東", "南東", "南", "南西", "西", "北西"];
+function apNow(s) {   // 2026-11-22 動いている局：最後の位置から速さと向きで今の位置を計算（最大 5 分）
+  if (s[6] == null || s[6] < 3 || s[5] == null || !s[8]) return [s[1], s[2]];
+  var dt = Math.max(0, Math.min(300, Date.now() / 1000 + (typeof shipClk === "number" ? shipClk : 0) - s[8])), d = s[6] / 3.6 * dt, r = s[5] * Math.PI / 180;
+  return [s[1] + d * Math.cos(r) / 111320, s[2] + d * Math.sin(r) / (111320 * Math.max(0.05, Math.cos(s[1] * Math.PI / 180)))];
+}
+function drawAprs() {
+  shownA = [];
+  if (!showAprs) return;
+  var selId = selAprs ? selAprs[0] : null, list = [];
+  var mpp = 40075016 * Math.cos(view.cy ? (Math.atan(Math.sinh(Math.PI * (1 - 2 * view.cy)))) : 0) / S();
+  var minPx = view.z < 7 ? 10 : view.z < 10 ? 15 : view.z < 13 ? 21 : 28, simple = view.z < 5 || typeof ApShapes === "undefined";
+  for (var i = 0; i < aprsSt.length; i++) {
+    var s = aprsSt[i];
+    if (apOn[apCat(s)] === false && s[0] !== selId) continue;
+    var mv = s[6] != null && s[6] >= 3, pl = mv ? apNow(s) : [s[1], s[2]], sc = toScr(pl[0], pl[1]);
+    if (sc[0] < -30 || sc[1] < -30 || sc[0] > W + 30 || sc[1] > H + 30) continue;
+    list.push([sc[0], sc[1], s, mv]);
+  }
+  list.sort(function (a, b) { return (a[3] ? 1 : 0) - (b[3] ? 1 : 0); }); apGuides(list, mpp, selId);   // 動いている局を上に
+  if (list.length > 800) simple = true;   // LIGHT4 2026-11-24 局がとても多い時は簡単な印で（軽くする）
+  for (var k = 0; k < list.length; k++) {
+    var e = list[k], s2 = e[2], x = e[0], y = e[1], hh = 8;
+    shownA.push([x, y, s2]);
+    if (simple) {
+      var r = Math.max(3, Math.min(7, view.z - 2));
+      g.save(); g.translate(x, y); g.rotate(Math.PI / 4); g.fillStyle = "rgba(0,0,0,.75)"; g.fillRect(-r - 1.5, -r - 1.5, 2 * r + 3, 2 * r + 3); g.fillStyle = apCol(s2); g.fillRect(-r, -r, 2 * r, 2 * r); g.restore();
+    } else {
+      hh = ApShapes.draw(g, x, y, { id: s2[0], kind: apKind(s2), cat: apCat(s2), crs: s2[5], mv: e[3] }, mpp, e[3] ? minPx * 1.15 : minPx, apCol(s2));
+    }
+    if (s2[0] === selId) { g.beginPath(); g.arc(x, y, hh * 0.7 + 10, 0, 6.2832); g.strokeStyle = "#ffffff"; g.lineWidth = 2; g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]); }
+    if (view.z >= 9 || s2[0] === selId) {
+      label(x + hh * 0.55 + 6, y - (e[3] ? 6 : 0), s2[0], 12, s2[0] === selId);
+      if (e[3]) { g.save(); g.font = "600 11px system-ui, sans-serif"; var tx = (s2[5] != null ? DIR8[Math.round(s2[5] / 45) % 8] + "へ " : "") + "時速 " + Math.round(s2[6]) + "km"; g.lineWidth = 3; g.strokeStyle = "rgba(10,14,20,.9)"; g.strokeText(tx, x + hh * 0.55 + 6, y + 9); g.fillStyle = "#b9f7c8"; g.fillText(tx, x + hh * 0.55 + 6, y + 9); g.restore(); }
+    }
+  }
+}
+function selectAprs(s) { sel = null; selShip = null; selRoute = null; selTrack = []; selPhoto = null; selAprs = s; fillInfo(); dirty = true; }
+function aprsInfoBox(box, body) {
+  var s = selAprs, h = "";
+  h += "<h2>" + esc(s[0]) + "</h2><div class='sub'>APRS（アマチュア無線の位置情報）　" + esc(apKind(s)) + "（記号 " + esc(s[3] + s[4]) + "）</div>";
+  if (s[7]) h += "<div id='rt'>" + esc(s[7]) + "<small>局が出しているコメント</small></div>";
+  h += "<table>";
+  if (s[6] != null) h += "<tr><td>速さ</td><td>" + (s[6] < 2 ? "止まっています" : "時速 " + num(s[6]) + " km") + "</td></tr>";
+  if (s[5] != null && s[6] >= 2) h += "<tr><td>向き</td><td>" + DIRS[Math.round(s[5] / 22.5) % 16] + "（" + s[5] + "°）</td></tr>";
+  if (s[11] != null) h += "<tr><td>高さ</td><td>" + num(s[11]) + " m</td></tr>";
+  h += "<tr><td>位置</td><td>北緯 " + s[1].toFixed(4) + "° 東経 " + s[2].toFixed(4) + "°</td></tr>";
+  if (s[8]) h += "<tr><td>最後の受信</td><td>" + hhmmss(s[8]) + "</td></tr>";
+  if (s[9]) h += "<tr><td>受けた所</td><td>" + esc(s[9]) + "</td></tr>";
+  h += "</table><details class='fq'><summary><span>📻 APRS の周波数</span><small></small></summary><div class='in'><table><tr><td style='width:55%'>日本の APRS（1200bps）</td><td><b>144.640 MHz</b></td></tr><tr><td>日本の APRS（9600bps）</td><td><b>144.660 MHz</b></td></tr><tr><td>国際宇宙ステーションなど</td><td><b>145.825 MHz</b></td></tr></table><div class='foot'>受信機は FM。音は「ピーギャー」というデータの音です。</div></div></details>";
+  h += "<div class='foot'>データ：APRS-IS（世界のアマチュア無線局が受けた APRS の電波をインターネットで集めたもの。受信だけでつないでいます）。<a href='https://aprs.fi/#!call=" + encodeURIComponent(s[0]) + "' target='_blank' rel='noopener'>aprs.fi でこの局を見る</a></div>";
+  body.innerHTML = h; box.style.display = "block";
+}
+
+// ---------- 船 ----------
+var SHIPCOL = { cargo: "#4ade80", tanker: "#fb923c", passenger: "#60a5fa", fishing: "#facc15", tug: "#c084fc", fast: "#f472b6", sail: "#e5e7eb", other: "#94a3b8" };
+function shipCol(s) { return SHIPCOL[SkyShapes.shipClass({ type: s[8] })] || "#94a3b8"; }
+var TYPLEN = { cargo: 220, tanker: 230, passenger: 170, fishing: 30, tug: 32, fast: 45, sail: 12, other: 60 };
+// LANDSTOP-20261130 fs26：海か陸かの絵（サーバーが OpenStreetMap の水の色から作る。白＝水）を読んで、船を陸の手前で止める
+var WM = {}, WMN = 0, WMV = 0, WMZ = 13;
+function wmTile(tx, ty, zz) {   // QUAYSNAP-20261215 岸に横付けする計算は細かい絵（拡大15）も使う
+  zz = zz || WMZ; var k = zz + "/" + tx + "/" + ty, e = WM[k];
+  if (e) return e.d;
+  if (WMN > 400) { WM = {}; WMN = 0; }
+  e = WM[k] = { d: null }; WMN++;
+  var im = new Image();
+  im.onload = function () { try { var c = document.createElement("canvas"); c.width = c.height = 256; var x = c.getContext("2d"); x.drawImage(im, 0, 0, 256, 256); var a = x.getImageData(0, 0, 256, 256).data, d = new Uint8Array(65536); for (var i = 0; i < 65536; i++) d[i] = a[i * 4] > 127 ? 1 : 0; e.d = d; WMV++; dirty = true; } catch (er) { } };
+  im.onerror = function () { setTimeout(function () { if (WM[k] === e) { delete WM[k]; WMN--; WMV++; } }, 30000); };
+  im.src = "/api/maptile/" + (100 + zz) + "/" + tx + "/" + ty + ".png";
+  return null;
+}
+function isWater(lat, lon, zz) {   // 1＝海・川／0＝陸／-1＝まだ分からない（読み込み中）
+  if (lat > 84 || lat < -84) return -1;
+  zz = zz || WMZ; var n = 1 << zz, fx = (lon + 180) / 360 * n, r = lat * Math.PI / 180, fy = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n;
+  var tx = Math.floor(fx), ty = Math.floor(fy), d = wmTile(((tx % n) + n) % n, ty, zz);
+  if (!d) return -1;
+  return d[Math.min(255, Math.floor((fy - ty) * 256)) * 256 + Math.min(255, Math.floor((fx - tx) * 256))];
+}
+function shipFree(s, kx, ky, dfull) {   // 受信した場所から進む向きへ、陸に当たらずに進める長さ（m）。船ごとに覚えておく
+  var c = s._ls; if (c && c.t === s[9] && c.v === WMV) return c.f;
+  var f = 0;
+  if (isWater(s[1], s[2]) === 1) { f = dfull; for (var dd = 25; dd <= dfull; dd += 25) { if (isWater(s[1] + dd * ky, s[2] + dd * kx) !== 1) { f = dd - 25; break; } } }
+  s._ls = { t: s[9], v: WMV, f: f };
+  return f;
+}
+
+function moorFit(q, hd, Lm, cls) {
+  var B = Lm * ((cls === "tug" || cls === "fishing" || cls === "sail") ? 0.3 : 0.16), r = hd * Math.PI / 180, ax = Math.sin(r), ay = Math.cos(r);
+  var kx = 111320 * Math.max(0.05, Math.cos(q[0] * Math.PI / 180)), ky = 110574;
+  function land(dx, dy) {
+    var n = 0, i, j;
+    for (i = -4; i <= 4; i++) for (j = -1; j <= 1; j++) {
+      var t = i / 8 * Lm, u = j * 0.5 * B, w = isWater(q[0] + (dy + ay * t - ax * u) / ky, q[1] + (dx + ax * t + ay * u) / kx);
+      if (w < 0) return -1;
+      if (w === 0) n++;
+    }
+    return n;
+  }
+  var n0 = land(0, 0); if (n0 <= 0) return q;
+  var best = null, al, sa, pp, sp;
+  for (al = 0; al <= 60; al += 10) for (sa = -1; sa <= 1; sa += 2) {
+    if (al === 0 && sa === 1) continue;
+    for (pp = 0; pp <= 80; pp += 5) for (sp = -1; sp <= 1; sp += 2) {
+      if (pp === 0 && sp === 1) continue;
+      var dx = ax * al * sa + ay * pp * sp, dy = ay * al * sa - ax * pp * sp, n = land(dx, dy);
+      if (n < 0) continue;
+      var cost = n * 1000 + Math.sqrt(al * al + pp * pp);
+      if (!best || cost < best.c) best = { c: cost, dx: dx, dy: dy, n: n };
+    }
+  }
+  if (!best || best.n >= n0) return q;
+  return [q[0] + best.dy / ky, q[1] + best.dx / kx];
+}
+
+var QSOCC = {};   // 横付けした船の場所（あとの船が重ならないように）
+function quaySnap(s, q, hd, Lm, cls) {
+  var nav = s[11], R = nav === 1 ? Math.max(100, 0.6 * Lm) : Math.max(200, 1.2 * Lm);
+  var B = Lm * ((cls === "tug" || cls === "fishing" || cls === "sail") ? 0.34 : 0.2), GAP = 3, D2R = Math.PI / 180, ST = 3;
+  var kx = 111320 * Math.max(0.05, Math.cos(q[0] * D2R)), ky = 110574;
+  function W(x, y) { return isWater(q[0] + y / ky, q[1] + x / kx, 15); }   // x＝東、y＝北（m）。拡大15の海か陸かの絵（約4m）
+  var ox = 0, oy = 0, w0 = W(0, 0), a, d, k, i;
+  if (w0 < 0) return null;
+  if (w0 === 0) {   // 受信した位置が陸の上 → いちばん近い水の所から考える
+    var bw = null;
+    for (a = 0; a < 360; a += 10) {
+      for (d = ST; d <= R; d += ST) { k = W(Math.sin(a * D2R) * d, Math.cos(a * D2R) * d); if (k < 0) return null; if (k === 1) { if (!bw || d < bw.d) bw = { d: d, a: a }; break; } }
+    }
+    if (!bw) return null;
+    ox = Math.sin(bw.a * D2R) * (bw.d + 6); oy = Math.cos(bw.a * D2R) * (bw.d + 6);
+  }
+  var px = [], py = [], best = null;   // 72方向に岸までの距離を測り、岸の点を集める
+  for (a = 0; a < 360; a += 5) {
+    for (d = ST; d <= R + Lm; d += ST) {
+      k = W(ox + Math.sin(a * D2R) * d, oy + Math.cos(a * D2R) * d); if (k < 0) return null;
+      if (k === 0) { px.push(ox + Math.sin(a * D2R) * d); py.push(oy + Math.cos(a * D2R) * d); if (d <= R && (!best || d < best.d)) best = { d: d, a: a, x: px[px.length - 1], y: py[py.length - 1] }; break; }
+    }
+  }
+  if (!best) return null;   // 近くに岸がない（沖の錨泊）
+  // 岸の線＝いちばん近い岸の点を通り、岸の点がいちばん多く乗る向き（角では、点の多い方の岸壁）
+  var bt = null, ph;
+  for (ph = 0; ph < 180; ph += 3) {
+    var ux = Math.sin(ph * D2R), uy = Math.cos(ph * D2R), cnt = 0;
+    for (i = 0; i < px.length; i++) { var rx = px[i] - best.x, ry = py[i] - best.y, al0 = rx * ux + ry * uy; if (Math.abs(al0) <= Lm * 1.2 && Math.abs(rx * uy - ry * ux) <= 6) cnt++; }
+    if (hd != null) { var dh = Math.abs(((hd - ph) % 180 + 270) % 180 - 90); if (dh < 25) cnt += 1.5; }
+    if (!bt || cnt > bt.c) bt = { c: cnt, ph: ph };
+  }
+  var tx = Math.sin(bt.ph * D2R), ty = Math.cos(bt.ph * D2R);   // 岸に沿う向き
+  var nx = -ty, ny = tx; if (nx * (best.x - ox) + ny * (best.y - oy) < 0) { nx = -nx; ny = -ny; }   // 陸へ向かう向き
+  var dist = (best.x - ox) * nx + (best.y - oy) * ny; if (!(dist > 0)) dist = best.d;
+  var h1 = bt.ph, h2 = (h1 + 180) % 360, hh = h1;
+  if (hd != null) { var e1 = Math.abs(((hd - h1) % 360 + 540) % 360 - 180), e2 = Math.abs(((hd - h2) % 360 + 540) % 360 - 180); hh = e2 < e1 ? h2 : h1; }
+  var ax = Math.sin(hh * D2R), ay = Math.cos(hh * D2R), OC = [], ko;
+  for (ko in QSOCC) { var oc = QSOCC[ko]; if (ko == String(s[0])) continue; var ex = (oc.lo - q[1]) * kx, ey = (oc.la - q[0]) * ky; if (Math.sqrt(ex * ex + ey * ey) < Lm + oc.L + 2 * R) OC.push([ex, ey, Math.sin(oc.h * D2R), Math.cos(oc.h * D2R), oc.L / 2 + 4, oc.B / 2 + 3]); }
+  function occ(x, y) { for (var m = 0; m < OC.length; m++) { var o = OC[m], rx = x - o[0], ry = y - o[1]; if (Math.abs(rx * o[2] + ry * o[3]) <= o[4] && Math.abs(rx * o[3] - ry * o[2]) <= o[5]) return true; } return false; }
+  function land(cx, cy) {
+    var c = 0, ii, jj;
+    for (ii = -4; ii <= 4; ii++) for (jj = -1; jj <= 1; jj++) {
+      var tt = ii / 8 * Lm, uu = jj * 0.5 * B, X = cx + ax * tt + ay * uu, Y = cy + ay * tt - ax * uu, w = W(X, Y);
+      if (w < 0) return -1; if (w === 0 || occ(X, Y)) c++;
+    }
+    return c;
+  }
+  var base = dist - (B / 2 + GAP), bx0 = ox + nx * base, by0 = oy + ny * base, bb = null, al, sa, pp;
+  for (pp = 0; pp <= 40; pp += 4) for (al = 0; al <= Lm; al += 8) for (sa = -1; sa <= 1; sa += 2) {
+    if (al === 0 && sa === 1) continue;
+    var cx = bx0 - nx * pp + tx * al * sa, cy = by0 - ny * pp + ty * al * sa, c = land(cx, cy);
+    if (c < 0) continue;
+    var cost = c * 1000 + al + pp * 3;
+    if (!bb || cost < bb.c) bb = { c: cost, n: c, x: cx, y: cy };
+  }
+  s._qd = { d: best.d, a: best.a, ph: bt.ph, sup: bt.c, n: bb && bb.n, Lm: Lm, B: B };
+  if (!bb || bb.n > 4) { delete QSOCC[s[0]]; return null; }   // 横付けできる所がない → 今までの直し方へ
+  var la2 = q[0] + bb.y / ky, lo2 = q[1] + bb.x / kx;
+  QSOCC[s[0]] = { la: la2, lo: lo2, h: hh, L: Lm, B: B };
+  return [la2, lo2, hh];
+}
+function mooredShift(s, q) {
+  var sog = s[3], nav = s[11];
+  if (view.z < 11 || !(sog == null || sog < 0.5 || nav === 1 || nav === 5)) { s._mh = null; return q; }
+  var c = s._ms, zs = view.z >= 13.5;
+  if (c && c.v === WMV && c.la === q[0] && c.lo === q[1] && c.zs === zs) { s._mh = c.h; return c.r; }
+  var hd = s[5] != null && s[5] < 360 ? s[5] : (s[4] != null && s[4] < 360 ? s[4] : null), res = q, mh = null;
+  try {
+    var cls = SkyShapes.shipClass({ type: s[8] }), Lm = s[12] || TYPLEN[cls] || 80;
+    if (zs && Lm >= 8 && (sog == null || sog < 0.5)) { var qs = quaySnap(s, q, hd, Lm, cls); if (qs) { res = [qs[0], qs[1]]; mh = qs[2]; } }   // QUAYSNAP-20261215
+    if (mh == null && hd != null && Lm >= 8) res = moorFit(q, hd, Lm, cls);
+  } catch (e) { res = q; mh = null; }
+  s._ms = { v: WMV, la: q[0], lo: q[1], zs: zs, r: res, h: mh }; s._mh = mh;
+  return res;
+}
+window.SkyMoorDbg = function () { var o = []; for (var i = 0; i < ships.length; i++) { var s = ships[i]; if (s._ms) o.push([s[0], s[6], s[11], s[3], s[1], s[2], s._ms.r[0], s._ms.r[1], s._mh, s[5], s[4], s._qd]); } return o; };
+var SHIPSM = {}, SHIP_BLEND = 90000;   // SHIPSMOOTH-20261201 船ごとの「見えている位置」と、新しい位置へ寄せる途中のずれ
+function shipNow(s) {
+  var p = shipNow0(s), k = s[0], st = SHIPSM[k], now = Date.now();
+  if (!st) { SHIPSM[k] = { t9: s[9], la: s[1], lo: s[2], last: p, off: null }; return mooredShift(s, p); }
+  if (st.t9 !== s[9] || st.la !== s[1] || st.lo !== s[2]) {   // 新しい位置が届いた → いま見えている所との差を、90秒かけて0にする
+    var dla = st.last ? st.last[0] - p[0] : 0, dlo = st.last ? st.last[1] - p[1] : 0;
+    st.off = (Math.abs(dla) < 0.3 && Math.abs(dlo) < 0.3 && (dla || dlo)) ? [dla, dlo, now] : null;   // 30km以上の差は、別の情報なのでそのまま新しい位置へ
+    st.t9 = s[9]; st.la = s[1]; st.lo = s[2];
+  }
+  var q = p;
+  if (st.off) {
+    var f = 1 - (now - st.off[2]) / SHIP_BLEND;
+    if (f <= 0) st.off = null; else { f = f * f * (3 - 2 * f); q = [p[0] + st.off[0] * f, p[1] + st.off[1] * f]; dirty = true; }
+  }
+  st.last = q; return mooredShift(s, q);
+}
+function shipNow0(s) {
+  var sog = s[3], cog = s[4];
+  if (sog == null || sog < 1 || cog == null || cog >= 360 || !s[9]) return [s[1], s[2]];
+  var age0 = Date.now() / 1000 + shipClk - s[9]; if (age0 > 1800) return [s[1], s[2]];   // 受信が30分より古い船は、最後に受信した場所のまま
+  var mask = view.z >= 10, dt = Math.max(0, Math.min(1800, age0)), d = sog * 0.5144 * dt, r = cog * Math.PI / 180;   // SHIPSMOOTH-20261201 引いた地図でも30分ぶん先へ進める
+  var kx = Math.sin(r) / (111320 * Math.max(0.05, Math.cos(s[1] * Math.PI / 180))), ky = Math.cos(r) / 111320;
+  if (mask) d = Math.min(d, shipFree(s, kx, ky, sog * 0.5144 * 1800));   // 拡大しているときは陸の手前で止める（引いた地図は最大5分ぶんだけ進める）
+  return [s[1] + d * ky, s[2] + d * kx];
+}
+function shipTag(x, y, q, L, mpp) {   // 2026-11-22 速さと進む先（3 分後の位置）を見せる
+  var sog = q[3], cog = q[4] != null ? q[4] : q[5], mv = sog != null && sog >= 0.5, txt, col;
+  g.save();
+  if (mv && cog != null) {
+    var r = cog * Math.PI / 180, dx = Math.sin(r), dy = -Math.cos(r), d0 = L * 0.55, d1 = d0 + Math.max(14, Math.min(260, sog * 0.5144 * 180 / mpp));
+    if (!showGuide) { g.beginPath(); g.moveTo(x + dx * d0, y + dy * d0); g.lineTo(x + dx * d1, y + dy * d1); g.setLineDash([4, 4]); g.lineWidth = 1.4; g.strokeStyle = "rgba(120,220,255,.85)"; g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.arc(x + dx * d1, y + dy * d1, 2.6, 0, 6.2832); g.fillStyle = "rgba(120,220,255,.95)"; g.fill(); }
+    txt = sog.toFixed(1) + "ノット " + Math.round(sog * 1.852) + "km/h"; col = "#bfefff";
+    var age = q[9] ? Date.now() / 1000 + shipClk - q[9] : 0; if (age >= 120) { txt += age > 1800 ? "（" + Math.round(age / 60) + "分前に受信した場所・今の位置は不明）" : "（" + Math.round(age / 60) + "分前の受信から推定）"; if (age > 1800) col = "#8fa3ad"; }
+  } else {
+    txt = q[11] === 1 ? "錨泊" : q[11] === 5 ? "係留" : "停止"; col = "#c8ccd2";
+  }
+  var ox = x + Math.max(10, L * 0.35) + 4, oy = y + 4;
+  g.font = "600 11px system-ui, sans-serif"; g.lineWidth = 3; g.strokeStyle = "rgba(10,14,20,.9)"; g.strokeText(txt, ox, oy); g.fillStyle = col; g.fillText(txt, ox, oy);
+  g.restore();
+}
+// ---------- 進路線（2026-11-22）：通った跡（実線）と、これから進む見込み（点線）。曲がっている途中なら曲がりも見込む ----------
+var trails = { ac: {}, sh: {} }, showGuide = true;
+try { showGuide = localStorage.getItem("skyseaGuide") !== "0"; } catch (e) { }
+function loadTrails() {
+  if (!showGuide || view.z < 6.5) return;
+  getJ("/api/sky/trails?b=" + shipBox()).then(function (j) { trails = { ac: j.ac || {}, sh: j.sh || {} }; dirty = true; }).catch(function () { });
+}
+function mppNow() { return 40075016 * Math.cos(view.cy ? (Math.atan(Math.sinh(Math.PI * (1 - 2 * view.cy)))) : 0) / S(); }
+function brg(a, b) { var f = Math.PI / 180, y = Math.sin((b[1] - a[1]) * f) * Math.cos(b[0] * f), x = Math.cos(a[0] * f) * Math.sin(b[0] * f) - Math.sin(a[0] * f) * Math.cos(b[0] * f) * Math.cos((b[1] - a[1]) * f); return (Math.atan2(y, x) / f + 360) % 360; }
+function dstM(a, b) { var dx = (b[1] - a[1]) * 111320 * Math.cos(a[0] * Math.PI / 180), dy = (b[0] - a[0]) * 111320; return Math.sqrt(dx * dx + dy * dy); }
+function turnOf(tp, spd, maxT) {   // 跡の最後の曲がり方から、1 秒に何度曲がっているか（まっすぐなら 0）
+  if (!tp || tp.length < 3 || !spd) return 0;
+  var A = tp[tp.length - 3], B = tp[tp.length - 2], C = tp[tp.length - 1], d1 = dstM(A, B), d2 = dstM(B, C);
+  if (d1 < 200 || d2 < 200) return 0;
+  var dd = ((brg(B, C) - brg(A, B) + 540) % 360) - 180; if (Math.abs(dd) < 5) return 0;
+  return Math.max(-maxT, Math.min(maxT, dd / ((d1 + d2) / 2 / spd)));
+}
+function fwdPts(la, lo, crs, spd, sec, turn) {
+  var out = [[la, lo]], n = 16, dt = sec / n, c = crs, tot = 0;
+  for (var i = 0; i < n; i++) {
+    if (turn && Math.abs(tot) < 120) { c += turn * dt; tot += turn * dt; }
+    var d = spd * dt, r = c * Math.PI / 180;
+    la += d * Math.cos(r) / 111320; lo += d * Math.sin(r) / (111320 * Math.max(0.05, Math.cos(la * Math.PI / 180)));
+    out.push([la, lo]);
+  }
+  return out;
+}
+function guide(past, now, fut, col, futCol, w) {
+  if (past && past.length) { g.save(); g.globalAlpha = 0.55; line(past.concat([now]), col, w); g.restore(); }
+  if (fut) {
+    line(fut, "rgba(0,0,0,.35)", w + 1.6, [5, 5]); line(fut, futCol, w, [5, 5]);
+    var s = toScr(fut[fut.length - 1][0], fut[fut.length - 1][1]); g.beginPath(); g.arc(s[0], s[1], 2.4, 0, 6.2832); g.fillStyle = futCol; g.fill();
+  }
+}
+function guideTicks(ll, crs, spd, sec, turn, step) {   // 選んだものには 1 分（船は 5〜10 分）ごとの点と「約○分後」
+  var last = null;
+  for (var k = step; k <= sec + 1; k += step) {
+    var pm = fwdPts(ll[0], ll[1], crs, spd, k, turn), e = pm[pm.length - 1], s = toScr(e[0], e[1]);
+    g.beginPath(); g.arc(s[0], s[1], 3.2, 0, 6.2832); g.fillStyle = "#ffffff"; g.fill(); g.lineWidth = 1; g.strokeStyle = "rgba(0,0,0,.7)"; g.stroke();
+    last = [s, k];
+  }
+  if (last) label(last[0][0] + 8, last[0][1] - 10, "約" + Math.round(last[1] / 60) + "分後", 12, false);
+}
+function planeGuides(size) {
+  if (!showGuide) return;
+  var mpp = mppNow();
+  for (var i = 0; i < shown.length; i++) {
+    var p = shown[i][2], ll = pos(p), on = p.h === sel, past = trails.ac[p.h], fut = null;
+    if (!p.g && p.gs > 40 && p.tr != null) {
+      var spd = p.gs * 0.514444, sec = Math.max(60, Math.min(900, (on ? 230 : 110) * mpp / spd)), tn = turnOf(past ? past.concat([ll]) : null, spd, 3);
+      if (on) sec = Math.max(60, Math.round(sec / 60) * 60);
+      fut = fwdPts(ll[0], ll[1], p.tr, spd, sec, tn);
+      guide(on ? null : past, ll, fut, color(p), on ? "rgba(255,255,255,.95)" : "rgba(255,255,255,.55)", on ? 2.2 : 1.4);
+      if (on) guideTicks(ll, p.tr, spd, sec, tn, 60);
+    } else if (!on) guide(past, ll, null, color(p), "", 1.4);
+  }
+}
+function shipGuides(mpp, selId) {
+  if (!showGuide || view.z < 8) return;
+  for (var i = 0; i < shownS.length; i++) {
+    var q = shownS[i][2], on = q[0] === selId, ll = shipNow(q), past = trails.sh[String(q[0])];
+    var sog = q[3], cog = q[4] != null ? q[4] : q[5], fut = null, spd = 0, sec = 0, tn = 0;
+    if (sog != null && sog >= 0.5 && cog != null && cog < 360 && !(q[9] && (Date.now() / 1000 + shipClk - q[9]) > 1800)) {   // HEADLAND-20261130 古い受信には「この先」の線を出さない
+      spd = sog * 0.514444; sec = Math.max(300, Math.min(3600, (on ? 220 : 100) * mpp / spd));
+      if (on) sec = Math.max(600, Math.round(sec / 600) * 600);
+      tn = turnOf(past ? past.concat([ll]) : null, spd, 0.4);
+      fut = fwdPts(ll[0], ll[1], cog, spd, sec, tn);
+    }
+    guide(past, ll, fut, "rgba(140,205,255,1)", on ? "rgba(170,240,255,.95)" : "rgba(120,220,255,.7)", on ? 2 : 1.3);
+    if (on && fut) guideTicks(ll, cog, spd, sec, tn, sec > 1800 ? 600 : 300);
+  }
+}
+//   種類の色の小さな船の形（船首が進む向き）で出す。大きな船（貨物・タンカー・旅客）は長く、タグ・漁船・ヨットは短く太く。
+//   止まっていて向きが分からない船は丸。拡大すると今までどおり絵の船になる。
+function wsPlane() { return shipBase(); }   // FITSCALE-20261215 （前は飛行機の絵と同じ式）   // SHIPBAL-20261213 飛行機の絵と同じ式
+function wsLen(cls, q) { var Lm = (q && q[12]) || TYPLEN[cls] || 80; return wsPlane() * (Lm < 60 ? 0.7 : Lm < 150 ? 0.95 : Lm < 250 ? 1.2 : 1.45); }   // SHIPBAL-20261213 拡大した時の船と同じ段（小型船0.7倍〜大型船1.45倍）
+function worldShipMark(q, x, y) {
+  var cls = SkyShapes.shipClass({ type: q[8] }), L = wsLen(cls, q), w = L * (cls === "tug" || cls === "fishing" || cls === "sail" ? 0.46 : 0.32);
+  var deg = q[5] != null && q[5] < 360 ? q[5] : (q[4] != null && q[4] < 360 ? q[4] : null), mv = q[3] != null && q[3] >= 0.5;
+  
+  if (deg != null && L >= 9 && window.SkyShapes && SkyShapes.ship) {
+    var okA = false; g.save();
+    try {
+      if (!(window.SkyShipArt && SkyShipArt.draw(g, x, y, q, L))) { var kA = (SkyShapes.SHIP[cls] && SkyShapes.SHIP[cls].k) || 1; SkyShapes.ship(g, x, y, { type: q[8], cog: q[4], hdg: q[5], sog: q[3], id: q[0], nav: q[11] }, L / (2 * kA), nowS()); }
+      okA = true;
+    } catch (eA) { }
+    g.restore(); if (okA) return;
+  }
+  g.save(); g.translate(x, y); if (!mv) g.globalAlpha = 0.72;
+  g.beginPath();
+  if (deg == null) g.arc(0, 0, Math.max(2, w * 0.6), 0, 6.2832);
+  else { g.rotate(deg * Math.PI / 180); g.moveTo(0, -L / 2); g.lineTo(w / 2, -L / 2 + w * 0.95); g.lineTo(w / 2, L / 2); g.lineTo(-w / 2, L / 2); g.lineTo(-w / 2, -L / 2 + w * 0.95); g.closePath(); }
+  g.fillStyle = shipCol(q); g.fill(); g.lineWidth = 0.9; g.strokeStyle = "rgba(0,0,0,.8)"; g.stroke(); g.restore();
+}
+function drawShips() {
+  shownS = [];
+  var mpp = 40075016 * Math.cos(view.cy ? (Math.atan(Math.sinh(Math.PI * (1 - 2 * view.cy)))) : 0) / S();   // 1 ピクセルが何メートルか
+  var dots = view.z < 6.5, size = Math.max(10, Math.min(72, 10 + (view.z - 6.5) * 4.6)), used = {}, cell = Math.max(16, shipBase() * 0.8), selId = selShip ? selShip[0] : null;   // FITSCALE-20261215
+  var dotCell = Math.max(5, wsPlane() * 0.95 * 0.7);   // SHIPBAL-20261213   // WORLDSHIP-20261212
+  var shipVB = (function () { var a = scrToLL(-80, -80), b = scrToLL(W + 80, H + 80), la0 = Math.min(a[0], b[0]) - 0.5, la1 = Math.max(a[0], b[0]) + 0.5, lo0 = Math.min(a[1], b[1]) - 0.5, lo1 = Math.max(a[1], b[1]) + 0.5;
+    return (lo0 < -180 || lo1 > 180 || lo1 - lo0 > 300 || a[1] > b[1]) ? null : [la0, la1, lo0, lo1]; })();   // WORLDSHIP2-20261212 経度180度をまたぐ画面は絞らない（前は船が全部消えていた）   // 2026-11-24 画面の外の船は計算しない
+  for (var i = 0; i < ships.length; i++) {
+    if (shipVB) { var s0 = ships[i]; if (s0[1] < shipVB[0] || s0[1] > shipVB[1] || s0[2] < shipVB[2] || s0[2] > shipVB[3]) continue; }
+    var s = ships[i], pl = shipNow(s), sc = toScrW(pl[0], pl[1]);
+    if (sc[0] < -20 || sc[1] < -20 || sc[0] > W + 20 || sc[1] > H + 20) continue;
+    if ((dots || view.z < 9.5) && s[0] !== selId) { var cl0 = dots ? dotCell : cell, kk = Math.floor(sc[0] / cl0) + "_" + Math.floor(sc[1] / cl0); if (used[kk]) continue; used[kk] = 1; }   // WORLDSHIP-20261212 引いた地図は重なる船を間引く
+    shownS.push([sc[0], sc[1], s]);
+  }
+  if (!dots) shipGuides(mpp, selId);
+  for (var j = 0; j < shownS.length; j++) {
+    var e = shownS[j], q = e[2];
+    if (dots) { worldShipMark(q, e[0], e[1]); }   // WORLDSHIP-20261212
+    else {   // 本当の長さ（AIS の値。無ければ種類ごとのふつうの長さ）を地図の縮尺に合わせる。小さすぎる時は見える大きさに
+      var cls2 = SkyShapes.shipClass({ type: q[8] }), kk2 = SkyShapes.SHIP[cls2].k, Lm = q[12] || TYPLEN[cls2] || 80;
+      var planeP = shipBase();   /* FITSCALE-20261215 船は船の大きさの式で（前は飛行機と同じで町では約75px） */
+      var minLen = planeP * (Lm < 60 ? 0.7 : Lm < 150 ? 0.95 : Lm < 250 ? 1.2 : 1.45);   // 実物が長い船ほど長く（小型船 0.8倍〜大型船 2倍）
+      if (view.z >= 12 && (q[3] == null || q[3] < 0.5 || q[11] === 1 || q[11] === 5)) minLen = (q[11] === 5 || q._mh != null) ? Math.min(minLen, Math.max(14, Lm / mpp)) : Math.min(minLen, Math.max(14, Lm / mpp, minLen * 0.6));   /* ZOOMGROW2-20261220 岸に着いている船（係留・岸の向きに合わせた船）だけ本当の大きさ。沖で止まっている船は動いている船の0.6倍で、拡大に合わせて大きく */   // LANDSTOP-20261130 止まっている船は実物の大きさ（岸にかからないように）
+      var sz = Math.max(minLen / (2 * kk2), Math.min(400, Lm / mpp / (2 * kk2)));   // 2026-11-22 小さすぎると形が見えないので最低の長さ（拡大時 30px）
+      var oldS = q[9] && q[3] >= 0.5 && (Date.now() / 1000 + shipClk - q[9]) > 1800; if (oldS) { g.save(); g.globalAlpha = 0.5; }   // HEADLAND-20261130 30分より古い受信の動いていた船は、うすく
+      var sv4 = q[4], sv5 = q[5]; if (q._mh != null) { q[4] = q._mh; q[5] = q._mh; }   // QUAYSNAP-20261215 横付けした船は岸の向きで描く
+      try {
+      if (!(window.SkyShipArt && SkyShipArt.draw(g, e[0], e[1], q, 2 * sz * kk2)))   // SHIPART-20261215 合格した船の絵があれば絵で、無ければ今までの形
+      SkyShapes.ship(g, e[0], e[1], { type: q[8], cog: q[4], hdg: q[5], sog: q[3], id: q[0], nav: q[11] }, sz, nowS());
+      } finally { q[4] = sv4; q[5] = sv5; }
+      if (oldS) g.restore();
+      if ((view.z >= 11.5 && shownS.length <= 150) || q[0] === selId) shipTag(e[0], e[1], q, 2 * sz * kk2, mpp);
+    }
+    if (q[0] === selId) {
+      g.beginPath(); g.arc(e[0], e[1], size + 8, 0, 6.2832); g.strokeStyle = "#ffffff"; g.lineWidth = 2; g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]);
+      label(e[0] + size + 12, e[1], (function () { var jn = window.SkyCompany && SkyCompany.jaName ? SkyCompany.jaName(q[0], q[6], q[10]) : null; return jn && jn.exact ? jn.ja : (q[6] || String(q[0])); })(), 15, true);
+    }
+  }
+}
+var stuck = [];
+function calcStuck() {   // 速さ 0.7 ノット未満で、岸につないでいない（係留以外）タンカー・貨物船を 0.5 度ごとに数える
+  var cells = {};
+  for (var i = 0; i < ships.length; i++) {
+    var s = ships[i], cls = SkyShapes.shipClass({ type: s[8] });
+    if (s[3] == null || s[3] >= 0.7 || s[11] === 5 || (cls !== "tanker" && cls !== "cargo")) continue;
+    var k = Math.floor(s[1] * 2) + "_" + Math.floor(s[2] * 2), c = cells[k];
+    if (!c) c = cells[k] = { n: 0, tk: 0, la: 0, lo: 0 };
+    c.n++; if (cls === "tanker") c.tk++; c.la += s[1]; c.lo += s[2];
+  }
+  stuck = [];
+  for (var key in cells) { var c2 = cells[key]; if (c2.n >= 8) stuck.push([c2.la / c2.n, c2.lo / c2.n, c2.n, c2.tk]); }
+  stuck.sort(function (a, b) { return b[2] - a[2]; });
+}
+function drawStuck() {
+  var drawn = [];
+  for (var i = 0; i < stuck.length; i++) {
+    var c = stuck[i], s = toScr(c[0], c[1]);
+    if (s[0] < -60 || s[1] < -60 || s[0] > W + 60 || s[1] > H + 60) continue;
+    var r = 7 + Math.sqrt(c[2]) * 2.2 * Math.max(0.7, Math.min(2.2, view.z / 4));
+    g.beginPath(); g.arc(s[0], s[1], r, 0, 6.2832); g.setLineDash([5, 4]); g.lineWidth = 2; g.strokeStyle = "rgba(255,160,60,.9)"; g.stroke(); g.setLineDash([]);
+    var clash = drawn.some(function (q) { return Math.abs(q[0] - s[0]) < 230 && Math.abs(q[1] - s[1]) < 18; });
+    if (!clash) drawn.push(s);
+    if (!clash && view.z >= 3.2 && (i < 12 || view.z >= 6)) label(s[0] + r + 4, s[1], "止まっている船 " + c[2] + "隻" + (c[3] ? "（タンカー " + c[3] + "）" : ""), 12, false);
+  }
+}
+function selectShip(s) { selAprs = null; sel = null; selRoute = null; selTrack = []; selPhoto = null; selShip = s; fillInfo(); dirty = true; }
+function shipInfoBox(box, body) {
+  var s = selShip, cls = SkyShapes.shipClass({ type: s[8] }), d = SkyShapes.SHIP[cls], h = "";
+  var jn0 = window.SkyCompany && SkyCompany.jaName ? SkyCompany.jaName(s[0], s[6], s[10]) : null;   /* SHIPJA-20261201 日本語の名前 */
+  h += "<h2>" + (jn0 && jn0.exact ? esc(jn0.ja) + " <small style='font-size:.62em;opacity:.75'>" + esc(s[6] || "") + "</small>" : esc(s[6] || "名前を出していない船") + (jn0 ? " <small style='font-size:.62em;opacity:.75'>（" + esc(jn0.ja) + "）</small>" : "")) + "</h2><div class='sub'>" + esc(d ? d.name : "船") + "</div>";
+  if (s[8] >= 80 && s[8] <= 89) h += "<div class='sub'>タンカーの種類（名前と長さからの推定）：<b>" + tankerKind(s[6], s[12]) + "</b></div>"; var dj = destJa(s[7]); h += "<div id='rt'>行き先：" + (dj ? "<b>" + esc(dj) + "</b>　" : "") + esc(s[7] || "（船が出していません）") + "<small>行き先は船の乗組員が入れた文字のままです（港の略号のこともあります）。出発地は船の電波（AIS）には入っていません。</small></div>";
+  h += "<table>";
+  h += "<tr><td>速さ</td><td>" + (s[3] == null ? "不明" : (s[3] < 0.5 ? "止まっています" : s[3] + " ノット（時速 " + num(s[3] * 1.852) + " km）")) + "</td></tr>";
+  if (s[4] != null) h += "<tr><td>進む向き</td><td>" + DIRS[Math.round(s[4] / 22.5) % 16] + "（" + s[4] + "°）</td></tr>";
+  h += "<tr><td>船の番号</td><td>MMSI " + esc(s[0]) + (s[10] ? "<br>呼出符号 " + esc(s[10]) : "") + "</td></tr>";
+  if (s[8]) h += "<tr><td>種類の番号</td><td>" + esc(s[8]) + "</td></tr>";
+  var NS = { 0: "航行中", 1: "いかりを下ろして停泊中", 2: "操縦できない状態", 3: "動きが制限されている", 4: "喫水の制限で動きにくい", 5: "岸につないでいる（係留）", 6: "座礁", 7: "漁をしている", 8: "帆走中" };
+  if (s[11] != null && NS[s[11]]) h += "<tr><td>船の状態</td><td>" + NS[s[11]] + "</td></tr>";
+  if (s[12]) h += "<tr><td>長さ</td><td>" + s[12] + " m</td></tr>";
+  if (s[9]) h += "<tr><td>最後の受信</td><td>" + hhmmss(s[9]) + "</td></tr>";
+  h += "</table><div class='foot'>船のデータ：aisstream.io（船が出している電波 AIS を、世界の有志の受信機が集めたもの）。陸から遠い海の上は届かないことがあります。</div>";
+  body.innerHTML = h; box.style.display = "block";
+}
+
+// ---------- 名前の言い換え ----------
+var AP = {HND:"羽田",NRT:"成田",KIX:"関西",ITM:"伊丹",NGO:"中部（セントレア）",NKM:"名古屋（小牧）",CTS:"新千歳",FUK:"福岡",OKA:"那覇",KOJ:"鹿児島",KMJ:"熊本",NGS:"長崎",OIT:"大分",KMI:"宮崎",HIJ:"広島",OKJ:"岡山",TAK:"高松",MYJ:"松山",KCZ:"高知",TKS:"徳島",UKB:"神戸",KMQ:"小松",TOY:"富山",KIJ:"新潟",SDJ:"仙台",AOJ:"青森",AXT:"秋田",HNA:"花巻",GAJ:"山形",FKS:"福島",HKD:"函館",AKJ:"旭川",KUH:"釧路",OBO:"帯広",MMB:"女満別",WKJ:"稚内",ISG:"石垣",MMY:"宮古",ASJ:"奄美",FSZ:"静岡",IBR:"茨城",MMJ:"松本",IZO:"出雲",YGJ:"米子",TTJ:"鳥取",UBJ:"山口宇部",IWK:"岩国",KKJ:"北九州",HSG:"佐賀",SHM:"南紀白浜",TSJ:"対馬",FUJ:"五島福江",KUM:"屋久島",TNE:"種子島",UEO:"久米島",OKD:"札幌丘珠",HAC:"八丈島",MSJ:"三沢",ONJ:"大館能代",SYO:"庄内",NTQ:"能登",TJH:"但馬",OKI:"隠岐",IWJ:"萩・石見",AXJ:"天草",KKX:"喜界",TKN:"徳之島",OKE:"沖永良部",RNJ:"与論",SHI:"下地島",TRA:"多良間",OGN:"与那国",MBE:"紋別",SHB:"中標津",RIS:"利尻",OIR:"奥尻",
+ICN:"ソウル（仁川）",GMP:"ソウル（金浦）",PUS:"釜山",CJU:"済州",TAE:"大邱",CJJ:"清州",PEK:"北京（首都）",PKX:"北京（大興）",PVG:"上海（浦東）",SHA:"上海（虹橋）",CAN:"広州",SZX:"深圳",HKG:"香港",MFM:"マカオ",TPE:"台北（桃園）",TSA:"台北（松山）",KHH:"高雄",RMQ:"台中",TAO:"青島",DLC:"大連",SHE:"瀋陽",HRB:"ハルビン",CGQ:"長春",TSN:"天津",XMN:"厦門",FOC:"福州",HGH:"杭州",NKG:"南京",NGB:"寧波",WUX:"無錫",YNT:"煙台",CTU:"成都",TFU:"成都（天府）",CKG:"重慶",XIY:"西安",WUH:"武漢",CSX:"長沙",CGO:"鄭州",KMG:"昆明",ULN:"ウランバートル",VVO:"ウラジオストク",
+MNL:"マニラ",CEB:"セブ",CRK:"クラーク",BKK:"バンコク（スワンナプーム）",DMK:"バンコク（ドンムアン）",SIN:"シンガポール",KUL:"クアラルンプール",CGK:"ジャカルタ",DPS:"バリ島",HAN:"ハノイ",SGN:"ホーチミン",DAD:"ダナン",PNH:"プノンペン",RGN:"ヤンゴン",DEL:"デリー",BOM:"ムンバイ",BLR:"ベンガルール",CMB:"コロンボ",KTM:"カトマンズ",DAC:"ダッカ",DXB:"ドバイ",DOH:"ドーハ",AUH:"アブダビ",IST:"イスタンブール",TLV:"テルアビブ",
+LHR:"ロンドン",CDG:"パリ",FRA:"フランクフルト",MUC:"ミュンヘン",AMS:"アムステルダム",HEL:"ヘルシンキ",FCO:"ローマ",MXP:"ミラノ",ZRH:"チューリッヒ",VIE:"ウィーン",CPH:"コペンハーゲン",BRU:"ブリュッセル",MAD:"マドリード",WAW:"ワルシャワ",LUX:"ルクセンブルク",LEJ:"ライプツィヒ",CGN:"ケルン",LGG:"リエージュ",
+LAX:"ロサンゼルス",SFO:"サンフランシスコ",SJC:"サンノゼ",OAK:"オークランド（米国）",SAN:"サンディエゴ",SEA:"シアトル",PDX:"ポートランド",YVR:"バンクーバー",ANC:"アンカレッジ",ORD:"シカゴ",JFK:"ニューヨーク（JFK）",EWR:"ニューアーク",DFW:"ダラス",IAH:"ヒューストン",ATL:"アトランタ",DTW:"デトロイト",MSP:"ミネアポリス",IAD:"ワシントン",BOS:"ボストン",DEN:"デンバー",LAS:"ラスベガス",CVG:"シンシナティ",MEM:"メンフィス",SDF:"ルイビル",ONT:"オンタリオ（米国）",YYZ:"トロント",MEX:"メキシコシティ",
+HNL:"ホノルル",KOA:"コナ",GUM:"グアム",SPN:"サイパン",ROR:"パラオ",SYD:"シドニー",MEL:"メルボルン",BNE:"ブリスベン",CNS:"ケアンズ",PER:"パース",AKL:"オークランド（NZ）",NAN:"ナンディ",PPT:"タヒチ"};
+var TY = {B738:"ボーイング737-800",B737:"ボーイング737-700",B739:"ボーイング737-900",B38M:"ボーイング737 MAX 8",B39M:"ボーイング737 MAX 9",B772:"ボーイング777-200",B773:"ボーイング777-300",B77W:"ボーイング777-300ER",B77L:"ボーイング777（貨物・長距離型）",B788:"ボーイング787-8",B789:"ボーイング787-9",B78X:"ボーイング787-10",B762:"ボーイング767-200",B763:"ボーイング767-300",B744:"ボーイング747-400",B748:"ボーイング747-8",B752:"ボーイング757-200",B753:"ボーイング757-300",MD11:"MD-11（貨物機）",
+A319:"エアバスA319",A320:"エアバスA320",A20N:"エアバスA320neo",A321:"エアバスA321",A21N:"エアバスA321neo",A332:"エアバスA330-200",A333:"エアバスA330-300",A339:"エアバスA330-900",A359:"エアバスA350-900",A35K:"エアバスA350-1000",A388:"エアバスA380",BCS1:"エアバスA220-100",BCS3:"エアバスA220-300",A306:"エアバスA300-600",
+DH8D:"デ・ハビランド Q400（プロペラ機）",DH8C:"デ・ハビランド Q300（プロペラ機）",AT76:"ATR72-600（プロペラ機）",AT75:"ATR72-500（プロペラ機）",AT46:"ATR42-600（プロペラ機）",AT45:"ATR42-500（プロペラ機）",SF34:"サーブ340（プロペラ機）",E170:"エンブラエル170",E190:"エンブラエル190",E75L:"エンブラエル175",E75S:"エンブラエル175",CRJ7:"ボンバルディアCRJ700",CRJ2:"ボンバルディアCRJ200",
+B350:"ビーチクラフト キングエア350",BE20:"ビーチクラフト キングエア200",C172:"セスナ172（小型機）",C208:"セスナ208 キャラバン",C25A:"セスナ サイテーション（小型ジェット）",C680:"セスナ サイテーション（ビジネスジェット）",GLF5:"ガルフストリームV（ビジネスジェット）",GLF6:"ガルフストリームG650（ビジネスジェット）",GL7T:"グローバル7500（ビジネスジェット）",
+EC35:"ヘリコプター（EC135）",EC45:"ヘリコプター（H145）",BK17:"ヘリコプター（BK117）",B412:"ヘリコプター（ベル412）",B429:"ヘリコプター（ベル429）",AS65:"ヘリコプター（ドーファン）",AS50:"ヘリコプター（AS350）",S76:"ヘリコプター（S-76）",S92:"ヘリコプター（S-92）",A109:"ヘリコプター（AW109）",A139:"ヘリコプター（AW139）",H60:"ヘリコプター（UH-60）",C130:"C-130 輸送機",C2:"C-2 輸送機",P1:"P-1 哨戒機",P3:"P-3C 哨戒機",KC76:"KC-767 空中給油機",K35R:"KC-135 空中給油機",C17:"C-17 輸送機"};
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function apName(a, short) {
+  if (!a) return "不明";
+  var j = AP[a.iata];
+  if (j) return j + (short ? "" : "（" + a.iata + "）");
+  var nm = a.city || a.name || a.iata || a.icao || "不明";
+  return short ? nm : nm + (a.iata ? "（" + a.iata + "）" : "") + (a.country && a.country !== "Japan" ? " " + a.country : "");
+}
+var DIRS = ["北", "北北東", "北東", "東北東", "東", "東南東", "南東", "南南東", "南", "南南西", "南西", "西南西", "西", "西北西", "北西", "北北西"];
+var AL = {ANA:"全日空（ANA）",AKX:"ANAウイングス",JAL:"日本航空（JAL）",JTA:"日本トランスオーシャン航空",JAC:"日本エアコミューター",RAC:"琉球エアーコミューター",HAC:"北海道エアシステム",APJ:"ピーチ",JJP:"ジェットスター・ジャパン",SKY:"スカイマーク",SFJ:"スターフライヤー",ADO:"エア・ドゥ",SNJ:"ソラシドエア",FDA:"フジドリームエアラインズ",IBX:"アイベックス",ORC:"オリエンタルエアブリッジ",AMX:"天草エアライン",TZP:"ZIPAIR",SJO:"スプリング・ジャパン",NCA:"日本貨物航空",TOK:"トキエア",
+KAL:"大韓航空",AAR:"アシアナ航空",JNA:"ジンエアー",TWB:"ティーウェイ航空",JJA:"チェジュ航空",ABL:"エアプサン",ASV:"エアソウル",ESR:"イースター航空",APZ:"エアプレミア",CCA:"中国国際航空",CES:"中国東方航空",CSN:"中国南方航空",CHH:"海南航空",CSZ:"深圳航空",CXA:"厦門航空",CQH:"春秋航空",DKH:"吉祥航空",CPA:"キャセイパシフィック",HKE:"香港エクスプレス",CRK:"香港航空",EVA:"エバー航空",CAL:"チャイナエアライン",SJX:"スターラックス航空",TTW:"タイガーエア台湾",
+SIA:"シンガポール航空",TGW:"スクート",THA:"タイ国際航空",PAL:"フィリピン航空",CEB:"セブパシフィック航空",HVN:"ベトナム航空",VJC:"ベトジェットエア",MAS:"マレーシア航空",XAX:"エアアジアX",GIA:"ガルーダ・インドネシア航空",AIC:"エア・インディア",UAE:"エミレーツ航空",QTR:"カタール航空",ETD:"エティハド航空",THY:"ターキッシュエアラインズ",
+UAL:"ユナイテッド航空",DAL:"デルタ航空",AAL:"アメリカン航空",HAL:"ハワイアン航空",ACA:"エア・カナダ",BAW:"ブリティッシュ・エアウェイズ",DLH:"ルフトハンザ",AFR:"エールフランス",KLM:"KLMオランダ航空",FIN:"フィンエアー",SWR:"スイス インターナショナル",AUA:"オーストリア航空",LOT:"LOTポーランド航空",QFA:"カンタス航空",JST:"ジェットスター",ANZ:"ニュージーランド航空",
+FDX:"フェデックス（貨物）",UPS:"UPS（貨物）",PAC:"ポーラーエアカーゴ（貨物）",GTI:"アトラス航空（貨物）",CLX:"カーゴルックス（貨物）",CKK:"中国貨運航空（貨物）",CAO:"中国国際貨運航空（貨物）",AHK:"エアホンコン（貨物）",KZ:"日本貨物航空"};
+function km(a, b, c, d) { var f = Math.PI / 180, x = Math.sin((c - a) * f / 2), y = Math.sin((d - b) * f / 2); return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a * f) * Math.cos(c * f) * y * y)); }
+function routeOdd(p, r) {   // 便名から引いた路線が、今いる場所と合っているか（合わなければ古い情報の疑い）
+  if (!p || !r || !r.ok || !r.from || !r.to || r.from.lat == null || r.to.lat == null) return false;
+  var D = km(r.from.lat, r.from.lon, r.to.lat, r.to.lon);
+  return km(p.la, p.lo, r.from.lat, r.from.lon) + km(p.la, p.lo, r.to.lat, r.to.lon) > D * 1.5 + 500;
+}
+function num(v) { return Math.round(v).toLocaleString("ja-JP"); }
+// COMPANY-20261130 説明のあとに「運営会社・使いみち」を足す（skysea_company.js）
+function fillInfo() { fillInfo0(); try { if (window.SkyCompany) SkyCompany.after(document.getElementById("infoBody"), companyCtx()); } catch (e) { } }
+function companyCtx() {
+  if ((window.SkyRail && SkyRail.sel()) || (window.SkyTrain && SkyTrain.sel())) return { kind: "rail" };
+  if ((window.SkyBus && SkyBus.sel()) || (window.SkyBusJP && SkyBusJP.sel())) return { kind: "bus" };
+  if (selAprs) return null;
+  if (selShip) return { kind: "ship", ship: selShip };
+  var p = sel && byHex[sel]; if (!p) return null;
+  var r = selRoute, ic = r && r.ok && r.airline_icao ? r.airline_icao : (p.f && /^[A-Z]{3}\d/.test(p.f) ? p.f.slice(0, 3) : null);
+  return { kind: "plane", plane: p, icao: ic, owner: selPhoto && selPhoto.ok ? selPhoto.owner : "", label: (ic && AL[ic]) || (r && r.airline) || "" };
+}
+//   選んで追っていた飛行機の電波が届かなくなったとき、地図の真ん中をふさがず、下に小さく
+//   「何が・最後にいつ・どこで」を出して8秒で消す。選ぶのもやめる（大きな箱は閉じる）。
+var selLast = null;
+function nearPlace(la, lo) {
+  if (!PLACES || !PLACES.cities) return "";
+  var best = null, bd = 1e9;
+  for (var i = 0; i < PLACES.cities.length; i++) {
+    var c = PLACES.cities[i], dy = (c[1] - la) * 111.3, dx = (c[2] - lo) * 111.3 * Math.cos(la * Math.PI / 180), d = Math.sqrt(dx * dx + dy * dy);
+    if (d < bd) { bd = d; best = [c[0], dx, dy]; }
+  }
+  if (!best || bd > 400) return "";
+  if (bd < 8) return best[0] + "のあたり";
+  var a = Math.atan2(-best[1], -best[2]) * 180 / Math.PI; if (a < 0) a += 360;
+  var dir = ["北", "北東", "東", "南東", "南", "南西", "西", "北西"][Math.round(a / 45) % 8];
+  return best[0] + "の" + dir + " 約" + Math.round(bd) + "km";
+}
+function lostToast(L) {
+  var el = document.getElementById("lostToast");
+  if (!el) {
+    el = document.createElement("div"); el.id = "lostToast";
+    el.style.cssText = "position:fixed;left:10px;right:10px;margin:0 auto;bottom:64px;z-index:60;max-width:520px;box-sizing:border-box;background:rgba(16,22,32,.92);color:#e8eef6;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer";
+    el.title = "押すと消えます"; el.onclick = function () { el.style.display = "none"; };
+    document.body.appendChild(el);
+  }
+  var nm = L && L.n ? L.n : "選んでいた飛行機", h = "<b>✈ " + esc(nm) + "</b> が地図から消えました。";
+  if (L && L.t) {
+    var d = new Date(L.t), hm = d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2);
+    var wh = L.la != null ? nearPlace(L.la, L.lo) : "", hi = L.g ? "地上" : (L.al != null ? "高さ約" + (Math.round(L.al * 0.3048 / 100) * 100).toLocaleString() + "m" : "");
+    var why = (L.g || (L.al != null && L.al < 2000)) ? "着陸したようです。" : "受信できる範囲の外へ出たようです。";
+    h += "<br>最後に見えたのは " + hm + (wh ? "、" + esc(wh) : "") + (hi ? "（" + hi + "）" : "") + "。" + why;
+  }
+  el.innerHTML = h; el.style.display = "block";
+  clearTimeout(el._t); el._t = setTimeout(function () { el.style.display = "none"; }, 8000);
+}
+window.lostToast = lostToast;
+function fillInfo0() {
+  var box = document.getElementById("info"), body = document.getElementById("infoBody");
+  if (window.SkyRail && SkyRail.sel()) { SkyRail.info(box, body); return; }
+  if (window.SkyBus && SkyBus.sel()) { SkyBus.info(box, body); return; }   // 2026-11-24 バス
+  if (window.SkyBusJP && SkyBusJP.sel()) { SkyBusJP.info(box, body); return; }   // 2026-11-25 全国のバス
+  if (window.SkyTrain && SkyTrain.sel()) { SkyTrain.info(box, body); return; }   // 2026-11-27 走っている電車
+  if (selAprs) { aprsInfoBox(box, body); return; }
+  if (selShip) { shipInfoBox(box, body); return; }
+  if (!sel) { box.style.display = "none"; return; }
+  var p = byHex[sel];
+  if (!p) { lostToast(selLast && selLast.h === sel ? selLast : { n: String(sel).toUpperCase() }); sel = null; selRoute = null; selTrack = []; selPhoto = null; selLast = null; box.style.display = "none"; dirty = true; return; }   // LOSTTOAST-20261215
+  selLast = { h: sel, n: p.f || p.r || String(p.h).toUpperCase(), la: p.la, lo: p.lo, al: p.al, g: p.g, t: Date.now() };
+  var r = selRoute, h = "";
+  if (selPhoto && selPhoto.ok && selPhoto.url) h += "<a href='" + esc(/^https:/.test(selPhoto.link || "") ? selPhoto.link : selPhoto.url) + "' target='_blank' rel='noopener'><img id='ph' alt='この機体の写真' src='" + esc(selPhoto.url) + "'></a><div class='cred'>この機体そのものの写真　" + esc(selPhoto.credit || "airport-data.com") + "</div>";
+  h += "<h2>" + esc(p.f || p.r || p.h.toUpperCase()) + "</h2>";
+  h += "<div class='sub'>" + esc(r && r.ok && r.airline ? (AL[r.airline_icao] || r.airline) + (r.iata ? "　" + r.iata + " 便" : "") : (p.mil ? "軍・自衛隊の機体" : (p.f ? (AL[p.f.slice(0, 3)] || "") : "便名なし"))) + "</div>";
+  if (!r) h += "<div id='rt'>出発地と行き先を調べています…</div>";
+  else if (r.ok && routeOdd(p, r)) h += "<div id='rt'>出発地・行き先：はっきりしません<small>便名から引いた路線（" + esc(apName(r.from, true) + " → " + apName(r.to, true)) + "）が今いる場所と合わないため、古い情報とみて線は描いていません。</small></div>";
+  else if (r.ok) h += "<div id='rt'>" + esc(apName(r.from)) + "<br>→ " + (r.via ? esc(apName(r.via)) + " 経由<br>→ " : "") + esc(apName(r.to)) + "<small>" + esc((r.from && r.from.name || "") + " → " + (r.to && r.to.name || "")) + "</small></div>";
+  else h += "<div id='rt'>出発地・行き先：" + esc(r.msg || "情報がありません") + "</div>";
+  h += "<table>";
+  h += "<tr><td>機種</td><td>" + esc(TY[p.t] ? TY[p.t] + "（" + p.t + "）" : (p.t || "不明")) + "</td></tr>";
+  if (p.r) h += "<tr><td>機体の番号</td><td>" + esc(p.r) + "</td></tr>";
+  if (p.ctry) h += "<tr><td>登録の国</td><td>" + esc(p.ctry) + "</td></tr>";
+  if (p.w) h += "<tr><td>位置</td><td>" + hhmmss(p.pt) + " 時点（世界全体の位置は15分ごと）</td></tr>";
+  if (selPhoto && selPhoto.ok && selPhoto.owner) h += "<tr><td>持ち主</td><td>" + esc(selPhoto.owner) + "</td></tr>";
+  var m = altM(p);
+  h += "<tr><td>高さ</td><td>" + (p.g ? "地上" : m == null ? "不明" : num(m) + " m（" + num(p.al) + " フィート）") + "</td></tr>";
+  if (p.gs != null) h += "<tr><td>速さ</td><td>時速 " + num(p.gs * 1.852) + " km（" + num(p.gs) + " ノット）</td></tr>";
+  if (p.tr != null) h += "<tr><td>向き</td><td>" + DIRS[Math.round(p.tr / 22.5) % 16] + "（" + Math.round(p.tr) + "°）</td></tr>";
+  if (p.vr != null && !p.g) { var v = p.vr * 0.3048; h += "<tr><td>上り下り</td><td>" + (Math.abs(v) < 30 ? "水平に飛んでいます" : (v > 0 ? "上昇中 " : "降下中 ") + "毎分 " + num(Math.abs(v)) + " m") + "</td></tr>"; }
+  if (p.sq) h += "<tr><td>識別番号</td><td>" + esc(p.sq) + (p.sq === "7700" ? "（緊急事態の合図）" : p.sq === "7600" ? "（無線が使えない合図）" : "") + "</td></tr>";
+  h += "</table>" + planeFreqHtml(p, r) + "<div class='foot'>ピンクの線＝この画面を開いてから通ってきた跡。</div>";
+  body.innerHTML = h; box.style.display = "block";
+}
+function pick(x, y) {
+  if (window.SkyRail) { try { if (SkyRail.pick(x, y)) return; SkyRail.unsel(); } catch (e) { } }   // 2026-11-22 電車の印・危ない所
+  if (window.SkyTrain) { try { if (SkyTrain.pick(x, y)) return; SkyTrain.unsel(); } catch (e) { } }   // 2026-11-27 走っている電車
+  if (window.SkyBusJP) { try { if (SkyBusJP.pick(x, y)) return; SkyBusJP.unsel(); } catch (e) { } }   // 2026-11-25 全国のバス
+  if (window.SkyBus) { try { if (SkyBus.pick(x, y)) return; SkyBus.unsel(); } catch (e) { } }   // 2026-11-24 バス
+  var best = null, bd = 22 * 22;
+  for (var i = 0; i < shown.length; i++) { var dx = shown[i][0] - x, dy = shown[i][1] - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = shown[i][2]; } }
+  var bs = null;
+  for (var k = 0; k < shownS.length; k++) { var ex = shownS[k][0] - x, ey = shownS[k][1] - y, dd = ex * ex + ey * ey; if (dd < bd) { bd = dd; bs = shownS[k][2]; best = null; } }
+  var ba = null;
+  for (var q2 = 0; q2 < shownA.length; q2++) { var ax = shownA[q2][0] - x, ay = shownA[q2][1] - y, ad = ax * ax + ay * ay; if (ad < bd) { bd = ad; ba = shownA[q2][2]; bs = null; best = null; } }
+  if (window.SkyFish) { try { SkyFish.unsel(); } catch (e) { } }   // 2026-11-29 漁業のます目（飛行機・船が無い所を押したときだけ）
+  if (window.SkyMsil) { try { SkyMsil.unsel(); } catch (e) { } }   // MSIL-20261209
+  if (window.SkyRoads) { try { SkyRoads.unsel(); } catch (e) { } }   // ROADS-20261210
+  if (ba) selectAprs(ba); else if (bs) selectShip(bs); else if (best) selectPlane(best); else { var msilHit = false; if (window.SkyRoads) { try { msilHit = SkyRoads.pick(x, y); } catch (e) { } } if (!msilHit && window.SkyMsil) { try { msilHit = SkyMsil.pick(x, y); } catch (e) { } } if (!msilHit && window.SkyFish) { try { SkyFish.pick(x, y); } catch (e) { } } }
+}
+function selectPlane(p) { selAprs = null; loadFreq(function () { if (sel) fillInfo(); }); selShip = null; sel = p.h; selTrack = []; selRoute = null; selPhoto = null; fillInfo(); loadTrack(); loadRoute(p); loadPhoto(p); dirty = true; }
+function loadPhoto(p) {   // その機体そのものの実物写真（あれば）
+  var h = p.h; if (h.charAt(0) === "~") return;
+  getJ("/api/sky/photo?hex=" + encodeURIComponent(h)).then(function (j) {
+    if (sel !== h) return;
+    selPhoto = j || {}; fillInfo();
+    if (selPhoto.url) return;
+    // 写真が無いときは planespotters.net から（撮影者の名前とリンクを必ず出す決まり）
+    fetch("data:application/json,{}#" + encodeURIComponent(h)).then(function (r) { return r.json(); }).then(function (k) {
+      var ph = k && k.photos && k.photos[0]; if (!ph || sel !== h) return;
+      var src = (ph.thumbnail_large || ph.thumbnail || {}).src || "";
+      if (!/^https:\/\//.test(src)) return;
+      selPhoto = { ok: true, url: src, link: ph.link || "", credit: "© " + (ph.photographer || "") + " / planespotters.net", owner: selPhoto.owner || "" };
+      fillInfo();
+    }).catch(function () { });
+  }).catch(function () { });
+}
+function setLook(v) {
+  look = v === "alt" ? "alt" : "real"; try { localStorage.setItem("skyseaLook2", look); } catch (e) { }
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button[data-l]"), function (b) { var on = b.getAttribute("data-l") === look; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+  document.getElementById("legT").textContent = look === "real" ? "高さの色（機体のまわりの光）" : "飛行機の色＝高さ";
+  dirty = true;
+}
+// 確認用：アドレスの最後に ?pick=ANA のように付けると、その便名で始まる飛行機を 1 機えらんだ状態で開く
+(function () {
+  var want = (new URLSearchParams(location.search).get("pick") || "").toUpperCase(), tries = 0;
+  if (!want) return;
+  var iv = setInterval(function () {
+    if (++tries > 40) clearInterval(iv);
+    for (var i = 0; i < planes.length; i++) if (planes[i].f.indexOf(want) === 0 && !planes[i].g) { clearInterval(iv); selectPlane(planes[i]); return; }
+  }, 500);
+})();
+function unselect() { if (window.SkyRail) SkyRail.unsel(); if (window.SkyBus) SkyBus.unsel(); if (window.SkyBusJP) SkyBusJP.unsel(); if (window.SkyTrain) SkyTrain.unsel(); selAprs = null; freqMark = null; selShip = null; sel = null; selRoute = null; selTrack = []; selPhoto = null; fillInfo(); dirty = true; }
+
+// ---------- 操作（動かす・拡大・縮小） ----------
+var ptrs = new Map(), drag = null, moved = 0, pinch = null;
+cv.addEventListener("pointerdown", function (e) {
+  try { cv.setPointerCapture(e.pointerId); } catch (x) { }
+  ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 1) { if (navOn) navMark(null); drag = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy }; moved = 0; cv.classList.add("drag"); }
+  else if (ptrs.size === 2) { var a = Array.from(ptrs.values()); pinch = { d: Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1, z: view.z }; drag = null; moved = 99; }
+});
+cv.addEventListener("pointermove", function (e) {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch && ptrs.size >= 2) {
+    var a = Array.from(ptrs.values()), d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1;
+    zoomAt((a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2, pinch.z + Math.log(d / pinch.d) / Math.LN2);
+  } else if (drag) {
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
+    var s = S(); view.cx = drag.cx - dx / s; view.cy = drag.cy - dy / s; clampView(); dirty = true; saveView(); lastMoveT = performance.now(); fly = null;
+  }
+});
+function up(e) {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinch = null;
+  if (ptrs.size === 0) { cv.classList.remove("drag"); if (drag && moved < 6 && e.type === "pointerup") pick(e.clientX, e.clientY); drag = null; }
+}
+cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+cv.addEventListener("wheel", function (e) {
+  e.preventDefault();
+  var dz = -e.deltaY * (e.deltaMode === 1 ? 0.13 : 0.004); dz = Math.max(-1, Math.min(1, dz));
+  zoomSmooth(e.clientX, e.clientY, dz);
+}, { passive: false });
+cv.addEventListener("dblclick", function (e) { zoomSmooth(e.clientX, e.clientY, 1); });
+
+
+// ---------- 調べて確かめた周波数（OurAirports より優先）2026-11-21 ----------
+// 出典：航空路誌 AIP Japan の RJGG 進入チャート（タワー 118.85/126.2/289.9・ATIS 127.075・アプローチ 121.05/119.175/228.4/245.3）と、
+//       受信者向けの公開資料（中部・小牧の各周波数、東京コントロールの区分）を照らし合わせた値。
+var FREQ_FIX = {
+  RJGG: [["ATIS","空港の自動放送",127.075],["CLD","セントレア デリバリー",121.85],["GND","セントレア グランド",121.8],["TWR","セントレア タワー",118.85],["TWR","セントレア タワー（予備）",126.2],
+         ["DEP","セントレア ディパーチャー",120.0],["APP","セントレア アプローチ（南側）",121.05],["APP","セントレア アプローチ（北側）",119.175],["RDR","セントレア レーダー",125.55],
+         ["TCA","セントレア TCA",119.25],["TCA","セントレア TCA",121.175],
+         ["TWR","セントレア タワー（UHF）",289.9],["APP","セントレア アプローチ（UHF）",228.4],["APP","セントレア アプローチ（UHF）",245.3],["APP","セントレア アプローチ（UHF）",284.6],
+         ["RDR","セントレア レーダー（UHF）",256.1],["DEP","セントレア ディパーチャー（UHF）",225.2],["TCA","セントレア TCA（UHF）",318.0],["TCA","セントレア TCA（UHF）",321.2],
+         ["NAV","ILS 滑走路18（ローカライザー）",109.7],["NAV","ILS 滑走路36（ローカライザー）",111.9],["NAV","VOR/DME 中部（CBE）",117.8]],
+  RJNA: [["ATIS","空港の自動放送",126.4],["CLD","名古屋 デリバリー",121.75],["GND","名古屋 グランド",121.7],["TWR","名古屋 タワー",118.7],["TWR","名古屋 タワー（予備）",122.7],
+         ["TWR","名古屋 タワー（予備）",126.2],["DEP","セントレア ディパーチャー（小牧発）",121.225],["APP","セントレア アプローチ",119.175],["APP","セントレア アプローチ",121.05],
+         ["TCA","セントレア TCA",119.25],["GCA","名古屋 GCA（自衛隊）",119.9],
+         ["CLD","名古屋 デリバリー（UHF）",258.9],["GND","名古屋 グランド（UHF）",275.8],["TWR","名古屋 タワー（UHF）",236.8],["TWR","名古屋 タワー（UHF）",305.7],
+         ["DEP","セントレア ディパーチャー（UHF）",227.2],["GCA","名古屋 GCA（UHF）",239.3],["GCA","名古屋 GCA（UHF）",335.6]]
+};
+// 航空路管制（東京コントロール）と飛行援助（FSC）。上空の飛行機はこの周波数で話す（受信者向けの公開資料）
+var ACC = [
+  ["東京コントロール 東海", 134.4], ["東京コントロール 中部", 123.9], ["東京コントロール 紀伊", 133.5, 119.35], ["東京コントロール 近畿東", 125.7, 125.6],
+  ["東京コントロール 近畿西", 133.8, 124.95], ["東京コントロール 関東西", 120.5, 134.15], ["東京コントロール 北陸", 132.45, 125.6], ["東京コントロール 山陽", 133.55]
+];
+var FSC = [["中部FSC 河和", 126.6], ["中部FSC 三河", 135.5], ["中部FSC 小松", 135.05]];
+var COMMON_AIR = [["緊急（遭難）", "121.500 MHz（軍用 243.000）"], ["航空機どうし", "122.600・128.950 MHz"], ["航空会社の連絡（カンパニー）", "122.300・123.200 MHz"]];
+function applyFreqFix() {
+  if (!FREQ) return;
+  FREQ.forEach(function (a) { if (FREQ_FIX[a[0]]) { a[6] = FREQ_FIX[a[0]].map(function (f) { return f.slice(); }); a.fixed = 1; } });
+}
+function accHtml() {
+  var h = "<details class='fq'><summary><span>上空の管制（東京コントロール）・緊急</span><small>✔確認済</small></summary><div class='in'><div class='sub'>名古屋・伊勢湾の上空を飛んでいる便は、高さと場所によってこれらのどれかで話しています。</div><table>";
+  ACC.forEach(function (c) { h += "<tr><td style='width:55%'>" + esc(c[0]) + "</td><td><b>" + c[1].toFixed(3) + " MHz</b>" + (c[2] ? "<br>予備 " + c[2].toFixed(3) : "") + "</td></tr>"; });
+  FSC.forEach(function (c) { h += "<tr><td>" + esc(c[0]) + "</td><td><b>" + c[1].toFixed(3) + " MHz</b></td></tr>"; });
+  COMMON_AIR.forEach(function (c) { h += "<tr><td>" + esc(c[0]) + "</td><td><b>" + esc(c[1]) + "</b></td></tr>"; });
+  return h + "</table></div></details>";
+}
+function nearTokai(la, lo) { return la > 32.5 && la < 37.8 && lo > 134.0 && lo < 139.5; }
+
+// ---------- 飛行機を押したときの「受信の目安」の周波数 ----------
+var FREQBY = null;
+function freqIndex() { if (FREQBY || !FREQ) return FREQBY; FREQBY = {}; FREQ.forEach(function (a) { FREQBY[a[0]] = a; if (a[1]) FREQBY["I:" + a[1]] = a; }); return FREQBY; }
+var FORDER = { ATIS: 0, CLD: 1, CLR: 1, DEL: 1, GND: 2, TWR: 3, DEP: 4, APP: 5, TCA: 6, RDR: 7 };
+function apFreq(a, title, open) {
+  var h = "<details class='fq'" + (open ? " open" : "") + "><summary><span>" + esc(title) + "</span><small>" + (a.fixed ? "✔確認済" : "公開データ") + "</small></summary><div class='in'><div class='sub'>" + esc(a[2]) + "（" + esc(a[0]) + "）</div><table>";
+  a[6].filter(function (f) { return f[2] >= 118 && f[2] < 137; }).sort(function (p, q) { var x = FORDER[(p[0] || "").split(" ")[0]], y = FORDER[(q[0] || "").split(" ")[0]]; return (x == null ? 9 : x) - (y == null ? 9 : y) || p[2] - q[2]; }).forEach(function (f) {
+    var t = (f[0] || "").split(" ")[0].toUpperCase();
+    h += "<tr><td style='width:55%'>" + esc((FTYPE[t] || f[0] || "") + ((f[0] || "").indexOf(" ") > 0 ? " " + f[0].split(" ").slice(1).join(" ") : "")) + "</td><td><b>" + f[2].toFixed(3) + " MHz</b></td></tr>";
+  });
+  return h + "</table></div></details>";
+}
+function planeFreqHtml(p, r) {
+  var ix = freqIndex(); if (!ix) return "<div class='sub'>周波数を読み込んでいます…</div>";
+  var h = "<div class='legT2' style='margin-top:10px;font-size:15px'>📻 受信の目安（この便が使う管制の周波数）</div>", seen = {}, any = false;
+  function add(a, t) { if (!a || seen[a[0]]) return; seen[a[0]] = 1; h += apFreq(a, t, !any); any = true; }
+  var ll = pos(p), m = altM(p), near = null, nd = 1e9;
+  for (var i = 0; i < FREQ.length; i++) { var d = km(ll[0], ll[1], FREQ[i][3], FREQ[i][4]); if (d < nd) { nd = d; near = FREQ[i]; } }
+  if (near && nd < 45 && (p.g || (m != null && m < 3500))) add(near, (p.g ? "いる空港 " : "近くの空港 ") + apName({ iata: near[1], city: near[2] }, true) + "（約 " + Math.round(nd) + " km）");
+  if (r && r.ok && !routeOdd(p, r)) {
+    if (r.from) add(ix[r.from.icao] || ix["I:" + r.from.iata], "出発 " + apName(r.from, true) + "（デリバリー→グランド→タワー→ディパーチャー）");
+    if (r.to) add(ix[r.to.icao] || ix["I:" + r.to.iata], "到着 " + apName(r.to, true) + "（ATIS→アプローチ→タワー→グランド）");
+  }
+  if (!any) h += "<div class='sub'>この便の空港の周波数が見つかりません。地図を右クリック（長押し）すると、その場所のまわりの空港の周波数が出ます。</div>";
+  if (!p.g && nearTokai(ll[0], ll[1])) h += accHtml();
+  h += "<details class='fq'><summary><span>周波数についての注意</span><small>出典</small></summary><div class='in foot'>管制官が「コンタクト ○○ ○○.○（○○.○ に移ってください）」と言うと、その周波数に移ります。✔確認済＝航空路誌 AIP のチャートや受信者向けの公開資料で照らし合わせた値。公開データ＝OurAirports（有志のデータ）。周波数は変わることがあります（正しいのは航空路誌 AIP）。</div></details>";
+  return h;
+}
+
+
+// ---------- 船の無線（国際 VHF）チャンネル → 周波数（ITU 無線通信規則 付録18）----------
+// [チャンネル, 船が送る MHz, 海岸局が送る MHz（同じなら単信）, 主な使い方]
+var VHF = [   // [CH, 船が送る MHz, 海岸局が送る MHz（null＝海岸局なし・船どうしだけ）, 主な使い方（日本の使い方は総務省の案内より）]
+  ["60",156.025,160.625,"港務・公衆通信"],["01",156.050,160.650,"港務・公衆通信"],["61",156.075,160.675,"港務・公衆通信"],["02",156.100,160.700,"港務・公衆通信"],
+  ["62",156.125,160.725,"港務・公衆通信"],["03",156.150,160.750,"港務・公衆通信"],["63",156.175,160.775,"港務・公衆通信"],["04",156.200,160.800,"港務・公衆通信"],
+  ["64",156.225,160.825,"港務・公衆通信"],["05",156.250,160.850,"港務・公衆通信"],["65",156.275,160.875,"港務・公衆通信"],
+  ["06",156.300,null,"すべての船（主に航行用）・捜索救助の現場"],["66",156.325,160.925,"港務・公衆通信"],["07",156.350,160.950,"港務・公衆通信"],
+  ["67",156.375,156.375,"船どうし・港務"],["08",156.400,null,"すべての船（主に航行用）"],["68",156.425,156.425,"港務（水先人など）"],
+  ["09",156.450,156.450,"海上保安庁の海岸局・船"],["69",156.475,156.475,"小型船どうし"],["10",156.500,156.500,"すべての船（主に航行用）"],
+  ["70",156.525,156.525,"DSC（デジタル選択呼出。音声なし）"],["11",156.550,156.550,"海上保安庁・ポートラジオなど"],["71",156.575,156.575,"マリーナなどレジャー船用の海岸局"],
+  ["12",156.600,156.600,"海上保安庁・ポートラジオなど"],["72",156.625,null,"小型船どうし"],["13",156.650,156.650,"すべての船の航行安全通信（海上保安庁の海岸局も）"],
+  ["73",156.675,156.675,"小型船どうし"],["14",156.700,156.700,"海上保安庁・ポートラジオ・ハーバーレーダーなど"],["74",156.725,156.725,"マリーナなどレジャー船用の海岸局"],
+  ["15",156.750,156.750,"船内の連絡・港務（小さい出力）"],["75",156.775,156.775,"港務（1W以下の小さい出力）"],["16",156.800,156.800,"遭難・緊急・安全・呼び出し（常に聞いている）"],
+  ["76",156.825,156.825,"港務（1W以下の小さい出力）"],["17",156.850,156.850,"船内の連絡（小さい出力）"],["77",156.875,null,"小型船どうし・所属海岸局との呼び出し"],
+  ["18",156.900,161.500,"港務・公衆通信"],["78",156.925,161.525,"港務・公衆通信"],["19",156.950,161.550,"港務・公衆通信"],["79",156.975,161.575,"港務・マリーナなどレジャー船用の海岸局"],
+  ["20",157.000,161.600,"港務・公衆通信"],["80",157.025,161.625,"港務・公衆通信"],["21",157.050,161.650,"港務・公衆通信"],["81",157.075,161.675,"港務・公衆通信"],
+  ["22",157.100,161.700,"港務・公衆通信（ハーバーレーダーなどの通信）"],["82",157.125,161.725,"港務・公衆通信"],["23",157.150,161.750,"港務・公衆通信"],
+  ["83",157.175,161.775,"港務・公衆通信"],["24",157.200,161.800,"港務・公衆通信（一部はデータ通信）"],["84",157.225,161.825,"港務・公衆通信（一部はデータ通信）"],
+  ["25",157.250,161.850,"港務・公衆通信（一部はデータ通信）"],["85",157.275,161.875,"港務・公衆通信（一部はデータ通信）"],["26",157.300,161.900,"港務・公衆通信（一部はデータ通信）"],
+  ["86",157.325,161.925,"港務・公衆通信（一部はデータ通信）"],["27",157.350,161.950,"公衆通信（2019年以降の国際の決まりでは 船側だけの単信 1027 と、海岸側 ASM1 データに移行）"],
+  ["87",157.375,157.375,"港務"],["28",157.400,162.000,"公衆通信（2019年以降の国際の決まりでは 船側だけの単信 1028 と、海岸側 ASM2 データに移行）"],
+  ["88",157.425,157.425,"港務・船どうし"],["AIS1",161.975,161.975,"AIS（船の位置の電波。音声なし）"],["AIS2",162.025,162.025,"AIS（船の位置の電波。音声なし）"]
+];
+function vhfOf(ch) { for (var i = 0; i < VHF.length; i++) if (VHF[i][0] === ch) return VHF[i]; return null; }
+function vhfText(ch) {
+  var v = vhfOf(ch); if (!v) return "CH" + ch;
+  return "CH" + ch + "（" + (v[2] == null || v[1] === v[2] ? v[1].toFixed(3) + "MHz" : "船 " + v[1].toFixed(3) + "／海岸局 " + v[2].toFixed(3) + "MHz") + "）";
+}
+function vhfTable() {
+  var h = "<details class='fq'><summary><span>📻 船の無線 チャンネル→周波数（全部）</span><small>✔確認済</small></summary><div class='in'>";
+  h += "<div class='foot'>「○チャンネルに移ってください」と言われたら、下の周波数に合わせると聞けます。周波数が2つあるチャンネルは、船と海岸局（ハーバーレーダーなど）が別々の周波数で話すので、両方を聞くと会話がそろいます。</div>";
+  h += "<table style='font-size:13.5px'><tr><td style='width:46px'><b>CH</b></td><td><b>船が送る</b></td><td><b>海岸局が送る</b></td><td><b>主な使い方</b></td></tr>";
+  VHF.forEach(function (v) {
+    var hot = v[0] === "16" || v[0] === "14" || v[0] === "22" || v[0] === "13" || v[0] === "12" || v[0] === "11";
+    h += "<tr" + (hot ? " style='background:#1d2a3f'" : "") + "><td><b>" + v[0] + "</b></td><td>" + v[1].toFixed(3) + "</td><td>" + (v[2] == null ? "―（船どうし）" : v[1] === v[2] ? "同じ" : v[2].toFixed(3)) + "</td><td>" + esc(v[3]) + "</td></tr>";
+  });
+  return h + "</table><div class='foot'>周波数：国際電気通信連合（ITU）無線通信規則 付録18（WRC-15・WRC-19 改正）、総務省「周波数割当計画」別表3-3。使い方：総務省の国際VHF の案内（日本の使い方）。2026-11-21 に確認。</div></div></details>";
+}
+
+// ---------- 無線の周波数（右クリック・長押し）2026-11-21 ----------
+var FREQ = null, freqLoading = false;
+var FTYPE = { NAV: "航法", GCA: "着陸誘導（GCA）", TWR: "管制塔（タワー）", GND: "地上管制（グランド）", APP: "進入管制（アプローチ）", DEP: "出発管制（ディパーチャー）", ATIS: "空港の自動放送（ATIS）",
+  CLD: "管制承認（デリバリー）", CLR: "管制承認（デリバリー）", DEL: "管制承認（デリバリー）", TCA: "ターミナル管制", RDR: "レーダー", CTAF: "共通周波数", UNIC: "ユニコム",
+  "A/G": "対空通信", AFIS: "飛行場情報", INFO: "情報", RMP: "駐機場", APRON: "駐機場", FSS: "飛行情報", CNTR: "航空路管制", OPS: "運航", MULTICOM: "共通周波数" };
+// 伊勢湾・名古屋港の船の無線（海上保安庁「航行安全指導集録」など公開資料より。CH16 は呼び出し・遭難用）
+var MARINE = [
+  { box: [34.2, 136.3, 35.25, 137.35], name: "伊勢湾・名古屋港の船の無線", rows: [
+    ["なごやハーバーレーダー（名古屋港海上交通センター）呼び出し", "CH16（156.800MHz）／CH13（156.650MHz）"],
+    ["なごやハーバーレーダー 通信（「〜に移ってください」と言われる先）", "CH14（156.700MHz）／CH22（船 157.100・ハーバーレーダー側 161.700MHz）"],
+    ["なごやハーバーレーダー の放送（日本語）", "1,665kHz（毎時00分・30分から15分間）"],
+    ["なごやハーバーレーダー の放送（英語）", "2,019kHz（毎時15分・45分から15分間）"],
+    ["なごやほあん（第四管区海上保安本部）", "CH16（156.800MHz）・CH12（156.600MHz）"],
+    ["いせわんマーチス（伊勢湾海上交通センター）呼び出し", "CH16（156.800MHz）"],
+    ["伊良湖水道航路の通報", "CH11（156.550MHz）→ CH12（156.600MHz）"],
+    ["なごやポートラジオ・よっかいちポートラジオ", "CH16（156.800MHz）"],
+    ["いらごパイロット（水先人）", "CH16 ／ 通話 CH68"]
+  ] }
+];
+function loadFreq(cb) {
+  if (FREQ) return cb();
+  if (freqLoading) return;
+  freqLoading = true;
+  fetch("freq_airports.json", { cache: "force-cache" }).then(function (r) { return r.json(); }).then(function (j) { FREQ = j.a || []; applyFreqFix(); freqLoading = false; cb(); })
+    .catch(function () { freqLoading = false; FREQ = []; cb(); });
+}
+function scrToLL(x, y) {
+  var s = S(), wx = view.cx + (x - W / 2) / s, wy = view.cy + (y - H / 2) / s;
+  var lon = wx * 360 - 180, n = Math.PI - 2 * Math.PI * wy, lat = 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+  lon = ((lon + 540) % 360) - 180;
+  return [lat, lon];
+}
+// 航空無線の周波数帯（チャンネルの決まり）。国際民間航空機関の決まりと総務省の資料より
+var AIRBAND = [
+  ["108.000〜117.975", "航法（VOR・ILS のローカライザー）。50kHz 間隔。管制の声は無い（VOR に気象の放送がある所も）"],
+  ["118.000〜136.975", "管制・運航の声（AM）。25kHz 間隔で 1 チャンネル（日本は 25kHz。ヨーロッパは 8.33kHz）。全部で 760 チャンネル"],
+  ["118〜121.4 あたり", "タワー・アプローチ・ディパーチャーなど空港の管制"],
+  ["121.500", "遭難・緊急（ガード）。どの飛行機も聞いている"],
+  ["121.6〜121.975 あたり", "グランド（地上）・デリバリー（管制承認）"],
+  ["122.600・128.950", "航空機どうし（日本）"],
+  ["123.100", "捜索・救難の現場"],
+  ["122.300・123.200", "航空会社と飛行機の連絡（カンパニー）"],
+  ["124〜135 あたり", "航空路管制（東京コントロールなど）・運航管理・データ通信（ACARS）"],
+  ["225〜400（UHF）", "自衛隊・米軍の管制（AM）"],
+  ["243.000（UHF）", "軍用の遭難・緊急"],
+  ["328.6〜335.4（UHF）", "ILS のグライドパス（航法。声は無い）"],
+  ["2.8〜22（HF・短波）", "洋上の管制（太平洋の上など。SSB）"]
+];
+function airbandTable() {
+  var h = "<details class='fq'><summary><span>📻 航空無線 周波数帯とチャンネル（全体）</span><small>✔確認済</small></summary><div class='in'>";
+  h += "<div class='foot'>声の管制は 118.000〜136.975MHz を 0.025MHz（25kHz）ずつ区切ったチャンネルで話します（例：118.850 → 118.875 → 118.900 …）。管制官が「コンタクト ○○ 120.0」と言ったら、その周波数に移ります。受信機は AM にします。</div><table style='font-size:13.5px'>";
+  AIRBAND.forEach(function (r) { h += "<tr><td style='width:42%'><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) + "</td></tr>"; });
+  return h + "</table><div class='foot'>出典：国際民間航空機関（ICAO）の決まり（108〜117.975＝航法、118〜136.975＝声・25kHz 間隔）、総務省の電波の使い方の資料、受信者向けの公開資料。</div></div></details>";
+}
+var FTAB = "air";
+try { FTAB = localStorage.getItem("skyseaFreqTab") || "air"; } catch (e) { }
+if (new URLSearchParams(location.search).get("ftab")) FTAB = new URLSearchParams(location.search).get("ftab");
+function freqTab(t) {
+  FTAB = t; try { localStorage.setItem("skyseaFreqTab", t); } catch (e) { }
+  ["air", "sea"].forEach(function (k) {
+    var p = document.getElementById("fq_" + k), b = document.getElementById("fqb_" + k);
+    if (p) p.style.display = k === t ? "block" : "none";
+    if (b) { b.classList.toggle("on", k === t); b.setAttribute("aria-pressed", k === t ? "true" : "false"); }
+  });
+}
+window.__freqTab = freqTab;
+function showFreq(x, y) {
+  var ll = scrToLL(x, y);
+  loadFreq(function () {
+    var near = [];
+    for (var i = 0; i < FREQ.length; i++) { var a = FREQ[i], d = km(ll[0], ll[1], a[3], a[4]); if (d < 150) near.push([d, a]); }
+    near.sort(function (p, q) { return p[0] - q[0]; });
+    near = near.slice(0, 6);
+    // ---- ✈ 飛行機 ----
+    var ha = "";
+    if (!near.length) ha += "<div class='sub'>150km 以内に、周波数の分かる空港がありません。</div>";
+    near.forEach(function (e) {
+      var a = e[1], nm = (a[1] && AP[a[1]]) ? AP[a[1]] + "（" + a[1] + "）" : a[2] + (a[1] ? "（" + a[1] + "）" : "");
+      ha += "<details class='fq'" + (e === near[0] ? " open" : "") + "><summary><span>✈ " + esc(nm) + "</span><small>約 " + Math.round(e[0]) + " km　" + (a.fixed ? "✔確認済" : "公開データ") + "</small></summary><div class='in'><table>";
+      var grp = {};
+      a[6].forEach(function (f) { var g = f[3] || (f[2] >= 225 ? "UHF（自衛隊・米軍）" : f[2] < 118 ? "航法（声は無い）" : "管制の声（VHF・AM）"); (grp[g] = grp[g] || []).push(f); });
+      ["管制の声（VHF・AM）", "UHF（自衛隊・米軍）", "航法（声は無い）"].forEach(function (g) {
+        if (!grp[g]) return;
+        if (g !== "管制の声（VHF・AM）") ha += "<tr><td colspan='2' style='padding-top:7px;opacity:.85'>▸ " + g + "</td></tr>";
+        grp[g].sort(function (p, q) { var x = FORDER[(p[0] || "").split(" ")[0]], y = FORDER[(q[0] || "").split(" ")[0]]; return (x == null ? 9 : x) - (y == null ? 9 : y) || p[2] - q[2]; }).forEach(function (f) {
+          var t = (f[0] || "").replace(/\s.*$/, "").toUpperCase();
+          ha += "<tr><td style='width:55%'>" + esc((FTYPE[t] || f[0] || "") + (f[1] && f[1] !== f[0] ? "　" + f[1] : "")) + "</td><td><b>" + f[2].toFixed(3) + " MHz</b></td></tr>";
+        });
+      });
+      ha += "</table></div></details>";
+    });
+    if (nearTokai(ll[0], ll[1])) ha += accHtml();
+    ha += airbandTable();
+    ha += "<details class='fq'><summary><span>出典と注意（飛行機）</span><small></small></summary><div class='in foot'>✔確認済＝航空路誌 AIP Japan のチャートと受信者向けの公開資料で照らし合わせた値。公開データ＝OurAirports（有志のデータ）。周波数は変わることがあります（正しいのは航空路誌 AIP）。聞くだけなら受信機で受けられます（聞いた内容をほかの人にもらすことは電波法で禁じられています）。</div></details>";
+    // ---- ⚓ 船 ----
+    var hs = "", hit = false;
+    MARINE.forEach(function (m) {
+      var b = m.box; if (ll[0] < b[0] - 0.5 || ll[0] > b[2] + 0.5 || ll[1] < b[1] - 0.5 || ll[1] > b[3] + 0.5) return;
+      hit = true;
+      hs += "<details class='fq' open><summary><span>⚓ " + esc(m.name) + "</span><small>✔確認済</small></summary><div class='in'><table>";
+      m.rows.forEach(function (r) { hs += "<tr><td style='width:55%'>" + esc(r[0]) + "</td><td><b>" + esc(r[1]) + "</b></td></tr>"; });
+      hs += "</table></div></details>";
+    });
+    if (!hit) hs += "<div class='sub'>この近くの港の無線は、まだ登録していません（いまは伊勢湾・名古屋港）。下の国際VHFの表はどこでも同じです。</div>";
+    hs += vhfTable();
+    hs += "<details class='fq'><summary><span>出典と注意（船）</span><small></small></summary><div class='in foot'>船の無線：海上保安庁の公開資料（航行安全指導集録など）。チャンネルと周波数：ITU 無線通信規則 付録18・総務省の周波数割当計画。受信機は FM にします。聞いた内容をほかの人にもらすことは電波法で禁じられています。</div></details>";
+    var h = "<h2>📻 無線の周波数</h2><div class='sub'>押した場所のまわり（北緯 " + ll[0].toFixed(2) + "° 東経 " + ll[1].toFixed(2) + "°）　緊急：航空 121.500 ／ 船 CH16 156.800</div>";
+    h += "<div class='seg' role='group' aria-label='飛行機と船の切り替え'><button type='button' id='fqb_air' onclick='__freqTab(\"air\")'>✈ 飛行機</button><button type='button' id='fqb_sea' onclick='__freqTab(\"sea\")'>⚓ 船</button></div>";
+    h += "<div id='fq_air'>" + ha + "</div><div id='fq_sea'>" + hs + "</div>";
+    selShip = null; sel = null; selRoute = null; selTrack = [];
+    document.getElementById("infoBody").innerHTML = h; document.getElementById("info").style.display = "block";
+    freqTab(FTAB);
+    freqMark = ll; dirty = true;
+  });
+}
+
+var freqMark = null, lpT = 0;
+cv.addEventListener("contextmenu", function (e) { e.preventDefault(); showFreq(e.clientX, e.clientY); });
+cv.addEventListener("pointerdown", function (e) {
+  if (e.pointerType !== "touch") return;
+  var x = e.clientX, y = e.clientY; clearTimeout(lpT);
+  lpT = setTimeout(function () { if (moved < 6 && ptrs.size === 1) { drag = null; showFreq(x, y); } }, 650);
+});
+cv.addEventListener("pointerup", function () { clearTimeout(lpT); });
+cv.addEventListener("pointercancel", function () { clearTimeout(lpT); });
+
+document.getElementById("zi").onclick = function () { zoomSmooth(W / 2, H / 2, 0.7); };
+document.getElementById("zo").onclick = function () { zoomSmooth(W / 2, H / 2, -0.7); };
+document.getElementById("goJ").onclick = function () { navMark("goJ"); flyTo(HOME_J[0], HOME_J[1], HOME_J[2]); };
+document.getElementById("goT").onclick = function () { navMark("goT"); flyTo(HOME_T[0], HOME_T[1], HOME_T[2]); };
+document.getElementById("goW").onclick = function () { navMark("goW"); flyTo(28, 60, Math.max(1, Math.min(3.4, Math.log(W / 256) / Math.LN2))); };
+function zbSet(b, on) { if (!b) return; b.classList.toggle("on", !!on); b.classList.toggle("off", !on); b.style.opacity = ""; b.style.background = ""; b.setAttribute("aria-pressed", on ? "true" : "false"); }
+var navOn = null; function navMark(id) { navOn = id; ["goJ", "goT", "goW"].forEach(function (k) { zbSet(document.getElementById(k), k === id); }); }
+function paintZoneB() { var b = document.getElementById("zoneB"); zbSet(b, showZones); }
+document.getElementById("zoneB").onclick = function () { showZones = !showZones; try { localStorage.setItem("skyseaZones", showZones ? "1" : "0"); } catch (e) { } paintZoneB(); dirty = true; };
+try { showZones = localStorage.getItem("skyseaZones") !== "0"; } catch (e) { }
+paintZoneB();
+function paintAprsB() { var b = document.getElementById("aprsB"); zbSet(b, showAprs); paintDigiB(); }
+document.getElementById("aprsB").onclick = function () { showAprs = !showAprs; try { localStorage.setItem("skyseaAprs", showAprs ? "1" : "0"); } catch (e) { } paintAprsB(); if (showAprs) loadAprs(); else selAprs = null; dirty = true; };
+paintAprsB();
+document.getElementById("close").onclick = unselect;
+//   → 情報の箱をボタンの列の左に置く（窓が狭いときは箱の幅を縮める）。Esc キーでも閉じられる
+(function () {
+  var box = document.getElementById("info"), zb = document.querySelector(".zb"), last = "";
+  function place() {
+    if (!box || !zb) return;
+    var zw = Math.ceil(zb.getBoundingClientRect().width), iw = window.innerWidth, k = zw + "|" + iw;
+    if (k === last) return; last = k;
+    box.style.right = (zw + 18) + "px";
+    box.style.width = iw > 760 ? Math.max(200, Math.min(380, iw - zw - 28)) + "px" : "";
+  }
+  window.addEventListener("resize", place); setInterval(place, 1000); setTimeout(place, 0);
+})();
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") unselect(); });
+
+// ---------- 切り替え・凡例 ----------
+function paintNote() {
+  document.getElementById("note").textContent = shipInfo.ready ? (shipInfo.msg || "") : (shipInfo.msg || "");
+}
+function setMode(m) {
+  mode = m; try { localStorage.setItem("skyseaMode", m); } catch (e) { }
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button[data-m]"), function (b) { b.classList.toggle("on", b.getAttribute("data-m") === m); b.setAttribute("aria-pressed", b.getAttribute("data-m") === m ? "true" : "false"); });
+  if (m === "sea" && sel) unselect();
+  if (m === "air" && selShip) unselect();
+  statText = ""; dirty = true;
+}
+Array.prototype.forEach.call(document.querySelectorAll(".seg button[data-m]"), function (b) { b.onclick = function () { setMode(b.getAttribute("data-m")); }; });
+Array.prototype.forEach.call(document.querySelectorAll(".seg button[data-l]"), function (b) { b.onclick = function () { setLook(b.getAttribute("data-l")); }; });
+var l0 = "real"; try { l0 = localStorage.getItem("skyseaLook2") || "real"; } catch (e) { }
+setLook(l0);
+document.getElementById("legZ").innerHTML = [["A", "全部の高さで飛ばないよう勧告（いちばん危険）"], ["B", "一部の場所・低い高さで飛ばないよう勧告"], ["C", "注意して飛ぶよう勧告"]].map(function (e) {
+  return "<span style='display:flex;gap:6px;align-items:center'><i style='display:inline-block;width:14px;height:14px;border-radius:3px;border:1px dashed " + LV[e[0]][2] + ";background:repeating-linear-gradient(45deg," + LV[e[0]][0] + " 0 1px,transparent 1px " + (LV[e[0]][1] / 2) + "px)'></i><b style='color:" + LV[e[0]][3] + "'>レベル" + e[0] + "</b> " + e[1] + "</span>";
+}).join("");
+document.getElementById("legend").innerHTML = BANDS.map(function (b) { return "<span><i style='background:" + b[1] + "'></i>" + b[2] + "</span>"; }).join("");
+
+function samples(id, list, isShip) {
+  var box = document.getElementById(id);
+  list.forEach(function (e) {
+    var d = document.createElement("div"), c = document.createElement("canvas"), r = Math.min(2, window.devicePixelRatio || 1);
+    c.width = c.height = 46 * r; var x = c.getContext("2d"); x.setTransform(r, 0, 0, r, 0, 0);
+    if (isShip) SkyShapes.ship(x, 23, 23, { type: e[1], cog: 30, sog: 0 }, 17);
+    else SkyShapes.plane(x, 22, 23, { t: e[1], tr: 30, al: 3000 }, 15, "#5aa9ff", 0.4);
+    var t = document.createElement("span"); t.textContent = isShip ? SkyShapes.SHIP[e[0]].name.replace(/（.*/, "") : SkyShapes.PLANE_NAMES[e[0]];
+    d.appendChild(c); d.appendChild(t); box.appendChild(d);
+  });
+}
+samples("shapesA", SkyShapes.samplePlanes, false); samples("shapesS", SkyShapes.sampleShips, true);
+// ---------- はじめ ----------
+window.addEventListener("resize", resize);
+resize();
+var v0 = null; try { v0 = JSON.parse(localStorage.getItem("skyseaView") || "null"); } catch (e) { }
+if (v0 && isFinite(v0.cx) && isFinite(v0.cy) && isFinite(v0.z)) { view = { cx: v0.cx, cy: v0.cy, z: v0.z }; clampView(); } else setView(HOME_J[0], HOME_J[1], HOME_J[2]);
+var qv = new URLSearchParams(location.search);   // 例： ?lat=35.5&lon=139.8&z=9 でその場所を開く
+if (qv.get("lat") && qv.get("lon")) setView(+qv.get("lat"), +qv.get("lon"), +(qv.get("z") || 8));
+if (qv.get("train")) (function () {   // LIVE-20261201 ?train=会社|列車 でその電車をえらんだ状態で開く（運営会社の台帳から）
+  var want = String(qv.get("train")), n = 0;
+  try { if (localStorage.getItem("skyseaRail") === "0") localStorage.setItem("skyseaRail", "1"); } catch (e) { }
+  var iv = setInterval(function () { if (++n > 80) { clearInterval(iv); return; } if (window.SkyTrain && SkyTrain.selKey && SkyTrain.selKey(want)) clearInterval(iv); }, 500);
+})();
+if (qv.get("ship")) (function () {   // TANKERS-20261201 ?ship=MMSI でその船をえらんだ状態で開く（運営会社→危険物の見張りから）
+  var want = String(qv.get("ship")), n = 0;
+  var iv = setInterval(function () {
+    if (++n > 80) { clearInterval(iv); return; }
+    var s = (typeof shipMap !== "undefined" && shipMap) ? shipMap[want] : null;
+    if (!s) for (var i = 0; i < ships.length; i++) if (String(ships[i][0]) === want) { s = ships[i]; break; }
+    if (s) { clearInterval(iv); try { if (localStorage.getItem("skyseaMode") === "air") setMode("both"); } catch (e) { } selectShip(s); }
+  }, 500);
+})();
+var m0 = "both";
+setMode(m0 === "air" || m0 === "sea" ? m0 : "both");
+if (qv.get("mode")) { setMode(qv.get("mode")); try { localStorage.setItem("skyseaMode", m0 === "air" || m0 === "sea" ? m0 : "both"); } catch (e) { } }   // 確認用：?mode=sea  SHIPBTN-20261212 「船の位置」ボタンで開いても、ふだんの選び方は変えない
+paintNote();
+load(); loadShipsNear(); setTimeout(loadShips, 1500); setTimeout(loadWorld, 2500); loadZones(); loadAprs();   /* 2026-11-24 近くを先に、世界は少し後 */
+setInterval(function () { if (!document.hidden) loadAprs(); }, 10000);
+setInterval(function () { if (!document.hidden) loadZones(); }, 600000);
+if (qv.get("freq")) setTimeout(function () { showFreq(W / 2, H / 2); }, 2500);   // 確認用：?freq=1 で真ん中の周波数を開く
+setInterval(function () { if (!document.hidden) loadWorld(); }, 300000);   /* 2026-11-24 元が15分ごとなので5分ごとで十分 */
+setInterval(function () { if (!document.hidden) load(); }, 10000);
+setInterval(function () { if (!document.hidden) loadShips(); }, 300000);   /* 2026-11-24 世界の船の全部（3.5MB）は5分ごと。近くの船は5秒ごとのまま */
+setInterval(function () { if (!document.hidden) loadShipsNear(); }, 5000);
+document.addEventListener("visibilitychange", function () { if (!document.hidden) { load(); dirty = true; } });
+var snapCv = document.createElement("canvas"), snapG = snapCv.getContext("2d"), snapV = null, snapGen = -1, realGen = 0, realV = null, drawCost = 0, lastReal = 0, pendReal = false;
+function fastFrame() {
+  if (snapGen !== realGen) { if (snapCv.width !== cv.width || snapCv.height !== cv.height) { snapCv.width = cv.width; snapCv.height = cv.height; } snapG.drawImage(cv, 0, 0); snapV = realV; snapGen = realGen; }
+  var k = Math.pow(2, view.z - snapV.z), s = S(), X = (snapV.cx - view.cx) * s + W / 2, Y = (snapV.cy - view.cy) * s + H / 2;
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.fillStyle = dayMode === "light" ? "#8fb3bd" : "#1f6fa8"; g.fillRect(0, 0, W, H);
+  g.drawImage(snapCv, X - W * k / 2, Y - H * k / 2, W * k, H * k);
+}
+function loop(t) {
+  stepZoom(t);
+  //   ①動かしている間は、前の絵を伸び縮みさせる軽い描き方を主にし、本当の描き直しは間をあける（重い画面ほど長く、最大 0.9 秒）
+  //   ②止まっているときの定期的な描き直しも、重い画面では間をあける（操作への反応を優先）
+  var idleMs = Math.max(LIGHT_IDLE_MS, Math.min(1500, drawCost * 10)), moving = t - lastMoveT < 160;
+  if (dirty || pendReal || t - lastDraw > idleMs) {
+    if (moving && realV && drawCost > 8 && t - lastReal < Math.max(260, Math.min(900, drawCost * 8))) { dirty = false; pendReal = true; fastFrame(); }
+    else { dirty = false; pendReal = false; lastDraw = t; var t0 = performance.now(); draw(); var c = performance.now() - t0; drawCost = drawCost ? drawCost * 0.6 + c * 0.4 : c; lastReal = performance.now(); realGen++; realV = { cx: view.cx, cy: view.cy, z: view.z }; }
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+loadPorts(); setInterval(function () { if (!document.hidden) loadPorts(); }, 300000);
+loadTyph(); setInterval(function () { if (!document.hidden) loadTyph(); }, 600000);
+loadWx(); loadRadar(); setInterval(function () { if (!document.hidden) loadWx(); }, 300000); setInterval(function () { if (!document.hidden) loadRadar(); }, 600000);
+(function () { var b = document.getElementById("wxB"); if (!b) return; function pb() { zbSet(b, showWx); } pb(); b.onclick = function () { showWx = !showWx; try { localStorage.setItem("skyseaWx", showWx ? "1" : "0"); } catch (e) { } pb(); if (showWx) { loadWx(); loadRadar(); } dirty = true; }; })();
+(function () { var b = document.getElementById("placeB"); if (!b) return; function pb() { zbSet(b, showPlaces); } pb(); b.onclick = function () { showPlaces = !showPlaces; try { localStorage.setItem("skyseaPlaces", showPlaces ? "1" : "0"); } catch (e) { } pb(); dirty = true; }; })();
+(function () { var b = document.getElementById("guideB"); if (!b) return; function pb() { zbSet(b, showGuide); } pb(); b.onclick = function () { showGuide = !showGuide; try { localStorage.setItem("skyseaGuide", showGuide ? "1" : "0"); } catch (e) { } pb(); if (showGuide) loadTrails(); dirty = true; }; })();
+(function () { var b = document.getElementById("dayB"); if (!b) return; var O = ["auto", "day", "light", "night"], N = { auto: "昼夜：自動", day: "昼夜：昼", light: "昼夜：明るい地図", night: "昼夜：夜" };
+  function pb() { b.textContent = N[dayMode] || N.auto; zbSet(b, dayMode !== "auto"); } pb();
+  b.onclick = function () { dayMode = O[(O.indexOf(dayMode) + 1) % O.length]; try { localStorage.setItem("skyseaDay", dayMode); } catch (e) { } pb(); dirty = true; }; })();
+function paintDigiB() { var b = document.getElementById("digiB"); if (!b) return; zbSet(b, showAprs && apOn.digi !== false); b.disabled = !showAprs; }
+(function () { var b = document.getElementById("digiB"); if (!b) return; paintDigiB(); navMark(null);
+  b.onclick = function () { if (!showAprs) return; apOn.digi = apOn.digi === false; try { localStorage.setItem("skyseaApCat", JSON.stringify(apOn)); } catch (e) { } if (typeof paintApCats === "function") paintApCats(); paintDigiB(); dirty = true; };
+  setInterval(paintDigiB, 1000); })();   // 左の分類のチェックで切り替えた時も合わせる
+loadTrails(); setInterval(function () { if (!document.hidden) loadTrails(); }, 15000);
+// 2026-11-22 電車の層（skysea_rail.js）が地図の道具を使えるように
+window.SkyCore = { hasPlane: function (hx) { return !!(hx && byHex[hx]); } /* INTLPLANE-20261202 */, g: function () { return g; }, toScr: toScr, fromScr: scrToLL, line: line, label: label, esc: esc, view: view, setView: setView, flyTo: flyTo,
+  dims: function () { return [W, H]; }, redraw: function () { dirty = true; }, zbSet: zbSet, unselect: unselect, refreshInfo: function () { fillInfo(); },
+  selectExternal: function () { sel = null; selShip = null; selRoute = null; selTrack = []; selPhoto = null; selAprs = null; freqMark = null; fillInfo(); dirty = true; } };
+var gpsMode = 2, gpsD = null, GPS_N = ["切", "今日", "7日", "30日", "全部"], GPS_Q = [null, "1", "7", "30", "all"];
+try { var gm0 = localStorage.getItem("skyseaGps"); if (gm0 !== null) gpsMode = Math.max(0, Math.min(4, +gm0 || 0)); } catch (e) { }
+function loadGps() { if (!gpsMode) { gpsD = null; dirty = true; return; } fetch("/api/gps/points?days=" + GPS_Q[gpsMode], { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { gpsD = j; dirty = true; paintGpsB(); }).catch(function () { }); }
+function paintGpsB() { var b = document.getElementById("gpsB"); if (!b) return; b.textContent = "足あと：" + GPS_N[gpsMode]; zbSet(b, gpsMode > 0); b.title = "携帯のGPSでたどった、自分の移動のあと（押すたびに 今日→7日→30日→全部→切）" + (gpsD && gpsD.n ? "　いま " + gpsD.n + " 点・約 " + gpsD.km + " km" : gpsMode ? "　まだ記録がありません（携帯のアプリの設定が要ります）" : ""); }
+function drawGps() {
+  if (!gpsMode || !gpsD || !gpsD.segs) return;
+  for (var i = 0; i < gpsD.segs.length; i++) { var s = gpsD.segs[i]; line(s, "rgba(0,0,0,.75)", 6.5); line(s, "#c6ff3d", 3.4); }
+  if (gpsD.last) {
+    var p = toScr(gpsD.last[0], gpsD.last[1]), d = new Date(gpsD.last[2] * 1000);
+    g.beginPath(); g.arc(p[0], p[1], 7, 0, 6.2832); g.fillStyle = "#c6ff3d"; g.fill(); g.lineWidth = 2.5; g.strokeStyle = "#101010"; g.stroke();
+    label(p[0] + 12, p[1], "自分（最後の記録 " + (d.getMonth() + 1) + "/" + d.getDate() + " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + "）", 13, true);
+  }
+}
+(function () { var b = document.getElementById("gpsB"); if (!b) return; b.onclick = function () { gpsMode = (gpsMode + 1) % 5; try { localStorage.setItem("skyseaGps", String(gpsMode)); } catch (e) { } paintGpsB(); loadGps(); }; paintGpsB(); loadGps(); setInterval(function () { if (!document.hidden) loadGps(); }, 60000); })();
+window.__skysea = { cost: function () { return { draw: drawCost, showZ: showZ, wantZ: wantZ, tiles: tiles.size, relief: !!window.HDRelief }; }, view: view, pick: pick, state: function () { return { n: planes.length, shown: shown.length, sel: sel, route: selRoute, z: view.z }; }, selectFirst: function (pred) { for (var i = 0; i < shown.length; i++) if (!pred || pred(shown[i][2])) { pick(shown[i][0], shown[i][1]); return shown[i][2].f; } return null; } };
+})();
+</script>
+<script src="vehicles/skysea_vehicles.js?v=20261220grow"></script>
+<script src="sat_art/skysea_art910.js?v=20261130a"></script>
+<script src="sat_art/skysea_airline910.js?v=20261130b"></script>
+
+<script src="skysea_bus.js?v=20261222route"></script>
+<script src="skysea_jpbus.js?v=20261220grow4"></script>
+<script src="pub_rail.js?v=202612262149"></script><script src="skysea_train.js?v=20261222tracks"></script>
+
+
+
+<script src="skysea_hazard.js?v=20261226b"></script>
+<script src="skysea_med.js?v=20261129a"></script>
+
+<script src="skysea_eez.js?v=20261129a"></script>
+<script src="skysea_daichi.js?v=20261129d"></script>
+
+
+<script src="skysea_citybus.js?v=20261125a"></script>
+<script src="skysea_panel.js?v=20261124a"></script>
+<script src="skysea_world.js?v=20261123b"></script>
+<script src="explain_data.js?v=20261122e"></script><script src="explain_kit.js?v=20261122e"></script>
+<script src="skysea_fold.js?v=20261130b"></script>
+<script src="skysea_bousai.js?v=20261226b"></script>
+
+
+<script src="skysea_zbgroup.js?v=20261215fit3"></script>
+
+
+<script src="skysea_landmark.js?v=20261220zoomall"></script><script src="skysea_jma.js?v=20261221a"></script><script src="skysea_inat.js?v=20261221a"></script>         
+<script>(function () {   // 2026-11-24 色の見本（色の表 relief_palette.json からその場で描く）
+  function go() {
+    var R = window.HDRelief, c = document.getElementById("reliefLg"); if (!c) return;
+    if (!R || !R.palette) { setTimeout(go, 800); return; }
+    var p = R.palette.earth, st = p.sea.concat(p.land), n = st.length, w = c.width / n, g = c.getContext("2d"), i;
+    g.clearRect(0, 0, c.width, c.height);
+    for (i = 0; i < n; i++) { g.fillStyle = st[i][1]; g.fillRect(Math.floor(i * w), 0, Math.ceil(w), 24); }
+    g.fillStyle = getComputedStyle(c).color || "#e6e9ee"; g.font = "11px sans-serif"; g.textBaseline = "top";
+    var lab = { "-8000": "深さ8000m", "-2000": "2000", "-200": "200", "400": "高さ400m", "2000": "2000", "5000": "5000" };
+    for (i = 0; i < n; i++) { var k = String(st[i][0]); if (i === p.sea.length - 1) k = "sea0"; var tx = k === "sea0" ? "海面" : lab[k]; if (!tx) continue; g.textAlign = i < 2 ? "left" : i > n - 3 ? "right" : "center"; g.fillRect(Math.floor((i + 0.5) * w), 24, 1, 4); g.fillText(tx, (i + 0.5) * w, 30); }
+  }
+  go();
+})();</script>
+<script src="skysea_dock.js?v=20261201b"></script>
+<script src="skysea_hl.js?v=20261201a"></script>
+
+</body>
+<!--/g:skysea--></html>
+
+<!-- build 202612262112 -->

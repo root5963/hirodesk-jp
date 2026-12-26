@@ -91,6 +91,7 @@
   if (window.__hdMobileFit) return; window.__hdMobileFit = true;
   var path = location.pathname;
   var RULES = [
+    { re: /\/skysea\//, drawer: ["#head", ".box.zb", "#attr"], row: [".box.zb"] },
     { re: /\/stars\//, viewport: "width=device-width,initial-scale=1", drawer: ["#bar", "#foot"], wrap: ["#bar"] },
     { re: /\/earth\//, drawer: ["#info", "#fresh", "#lay", "#bar", "#sky"] },
     { re: /\/elements\//, viewport: "width=device-width,initial-scale=1" },
