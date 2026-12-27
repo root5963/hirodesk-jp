@@ -63,6 +63,48 @@
   });
   function pname(v) { return EN ? (T.pref[v] || v) : v; }
 
+  /* GPS-20261227 押したときだけ場所を聞き、都道府県を決める。場所そのものは残さない */
+  function moved(v) { setPref(v); ["koyomi", "stars"].forEach(function (t) { if (frames[t]) { frames[t].remove(); delete frames[t]; } }); if (cur === "koyomi" || cur === "stars") go(cur); if ($("sp")) $("sp").value = v; }
+  function locate(box, btn) {
+    if (btn) btn.disabled = true; box.className = "gm"; box.textContent = T.finding;
+    function end() { if (btn) btn.disabled = false; }
+    window.HDGeo.here("geo/muni.bin", false).then(function (r) {
+      end(); var N = window.HD_MUNI, me = N[r.me], ps = []; moved(me[2]);
+      r.near.forEach(function (c) { var p = N[c] && N[c][2]; if (p && p !== me[2] && ps.indexOf(p) < 0) ps.push(p); });
+      box.className = "gm ok"; box.innerHTML = "<b>" + esc(T.got(EN ? (me[1] ? me[1] + ", " : "") + pname(me[2]) : me[2] + me[0], pname(me[2]))) + "</b>" + (ps.length ? "<span>" + esc(T.maybe) + "</span>" + ps.map(function (p) { return '<button type="button" data-p="' + p + '">' + esc(pname(p)) + "</button>"; }).join("") : "");
+      box.onclick = function (e) { var b = e.target.closest("[data-p]"); if (b) { moved(b.dataset.p); box.innerHTML = "<b>" + esc(T.place + (EN ? ": " : "：") + pname(b.dataset.p)) + "</b>"; } };
+    }).catch(function (x) { end(); box.className = "gm ng"; box.textContent = x.e === "denied" ? T.nogps : x.e === "out" ? T.nojp : T.noloc; });
+  }
+  window.hdHere = function () { sheet(T.here, '<div id="hm"></div><p class="sm">' + esc(T.hereN) + "</p>"); locate($("hm")); };
+  window.hdHereText = T.hereS;
+
+  /* SND-20261227 音：操作の音と、くつろぎの曲（鳴らす係は snd.js） */
+  var SND = window.HDSnd;
+  window.hdFx_ = function (n) { SND.fx(n); }; window.hdDuck = function (s) { SND.duck(s); };
+  function sndShow() {
+    var s = SND.get(), n = $("note"); if (n) { n.setAttribute("aria-pressed", s.on); n.setAttribute("aria-label", s.on ? T.stop : T.play); n.title = s.on ? T.stop : T.play; }
+    if ($("trs")) Array.prototype.forEach.call($("trs").children, function (b) { b.setAttribute("aria-pressed", s.on ? b.dataset.t === s.bgm : b.dataset.t === ""); });
+  }
+  SND.watch(sndShow);
+  function rng(id, v, label) { return '<label class="set"><span>' + esc(label) + '</span><input type="range" id="' + id + '" min="0" max="100" step="5" value="' + v + '"></label>'; }
+  function sndSec() {
+    var s = SND.get();
+    return '<h3>' + esc(T.snd) + "</h3>" + sw("fxo", s.fx, T.sfx, T.sfxN) + rng("fxv", s.fv, T.sfxV) + '<p class="bl">' + esc(T.bgm) + '</p><div class="trs" id="trs"><button type="button" data-t="">' + esc(T.off) + "</button>" +
+      SND.list.map(function (k) { return '<button type="button" data-t="' + k + '">' + esc(T.tr[k]) + "</button>"; }).join("") + "</div>" + rng("bgv", s.bv, T.bgmV) + '<p class="sm">' + esc(T.sndN) + " " + esc(APP ? T.sndA : T.sndI) + "</p>";
+  }
+  function sndBind() {
+    $("fxo").onchange = function () { SND.setFx(this.checked); if (this.checked) SND.fx("tap"); };
+    $("fxv").oninput = function () { SND.fxVol(this.value); }; $("fxv").onchange = function () { SND.fx("ok"); }; $("bgv").oninput = function () { SND.bgmVol(this.value); };
+    $("trs").onclick = function (e) { var b = e.target.closest("[data-t]"); if (!b) return; if (b.dataset.t) SND.play(b.dataset.t); else SND.stop(); }; sndShow();
+  }
+  // 押したものに合わせて、小さな音を出す（しくみは変えず、押されたことだけを見る）
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button,input[type=checkbox],a"); if (!b || b.id === "note" || b.id === "fxo" || b.closest("#trs")) return;
+    if (b.dataset.tab || b.dataset.go) SND.fx("tab"); else if (b.id === "qhb") SND.fx("hint"); else if (b.id === "qa" || b.id === "start") SND.fx("open");
+    else if (b.closest(".two")) { var ok = b.classList.contains("ok"); setTimeout(function () { SND.fx(document.querySelector("#body .res") ? "fin" : ok ? "ok" : "again"); }, 0); }
+    else SND.fx("tap");
+  }, true);
+
   // ---- 日付と空 ----
   function day(d) { d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function plus(s, n) { var a = s.split("-").map(Number); return day(new Date(a[0], a[1] - 1, a[2] + n)); }
@@ -149,11 +191,11 @@
   // ---- ホーム ----
   function home() {
     var d = new Date(), q = Q(), n = q.now && q.now.d === day() ? Object.keys(q.now.res).length : 0, st = streak(q), full = n >= 3;
-    $("home").innerHTML = '<header><h1>' + esc(T.app) + '</h1><button type="button" id="gear" aria-label="' + esc(T.settings) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></g></svg>' + esc(T.settings) + "</button></header>" +
+    $("home").innerHTML = '<header><h1>' + esc(T.app) + '</h1><div class="hr"><button type="button" id="note">♪</button><button type="button" id="gear" aria-label="' + esc(T.settings) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></g></svg>' + esc(T.settings) + "</button></div></header>" +
       '<button type="button" class="card today" data-go="koyomi"><span class="date">' + esc(T.date(d)) + '</span><span class="pl">' + esc(pname(pref())) + '</span><span id="sky" class="sky"></span></button>' +
       '<section class="card q3"><h2>' + esc(T.quiz) + "</h2><p>" + esc(full ? T.fin : T.lead) + '</p><div class="dots">' + [0, 1, 2].map(function (i) { return '<i class="' + (i < n ? "on" : "") + '"></i>'; }).join("") + "<span>" + esc(st ? T.streak(st) : T.first) + '</span></div><button type="button" class="b1" id="start">' + esc(full ? T.see : n ? T.cont : T.start) + "</button></section>" +
       '<div id="rec"></div><h2 class="sh">' + esc(T.walk) + '</h2><div class="tiles">' + TABS.slice(1).map(function (t) { return '<button type="button" class="tile" data-go="' + t + '"><img src="img/' + t + '.webp" alt=""><b>' + esc(T.tab[t]) + "</b><small>" + esc(T.about[t]) + "</small></button>"; }).join("") + "</div>";
-    sky(); recent();
+    sky(); recent(); sndShow();
     if (!ready) waits.push(function () { if (cur === "home") recent(); });
   }
   function recent() {
@@ -165,6 +207,7 @@
     if (g) go(g.dataset.go); else if (u) { close(); go("manabi", "#u=" + encodeURIComponent(u.dataset.u)); }
     else if (x) { e.preventDefault(); window.hdOpen(x.href); }
     else if (e.target.closest("#gear")) settings();
+    else if (e.target.closest("#note")) SND.toggle();
     else if (e.target.closest("#start")) { if (ready) quiz(); else waits.push(function () { quiz(); }); }
     else if (e.target.closest("#x")) close();
   });
@@ -179,9 +222,10 @@
     var q = Q(), N = APP ? JSON.parse(APP.notifyState()) : null, C = window.MANABI;
     sheet(T.settings,
       '<label class="set"><span>' + esc(T.lang) + '</span><select id="sl"><option value="ja"' + (EN ? "" : " selected") + '>日本語</option><option value="en"' + (EN ? " selected" : "") + ">English</option></select></label>" +
-      '<label class="set"><span>' + esc(T.place) + "<small>" + esc(T.placeN) + '</small></span><select id="sp">' + window.HD_PREFS.map(function (p) { return '<option value="' + p[0] + '"' + (p[0] === pref() ? " selected" : "") + ">" + esc(pname(p[0])) + "</option>"; }).join("") + "</select></label>" +
+      '<label class="set"><span>' + esc(T.place) + "<small>" + esc(T.placeN) + '</small></span><select id="sp">' + window.HD_PREFS.map(function (p) { return '<option value="' + p[0] + '"' + (p[0] === pref() ? " selected" : "") + ">" + esc(pname(p[0])) + "</option>"; }).join("") + "</select></label>" + '<button type="button" class="b2 hb" id="bh">📍 ' + esc(T.here) + '</button><div id="hm"></div><p class="sm hn">' + esc(T.hereN) + "</p>" +
       sw("sb", get("hd_big", false), T.big, "") +
       (N ? sw("sn", N.on, T.notify, T.notifyN) + '<label class="set" id="ntr"' + (N.on ? "" : " hidden") + "><span>" + esc(T.time) + '</span><input type="time" id="nt" value="' + String(N.h).padStart(2, "0") + ":" + String(N.m).padStart(2, "0") + '"></label>' : "") +
+      sndSec() +
       '<h3>' + esc(T.quiz) + "</h3>" + sw("se", q.level === "easy", T.easy, T.easyN) +
       '<div class="subs">' + C.subjects.map(function (s) { return '<label><input type="checkbox" data-s="' + s.id + '"' + (q.off[s.id] ? "" : " checked") + "> " + s.icon + " " + esc(s.name) + "</label>"; }).join("") + "</div>" +
       '<h3>' + esc(T.aboutApp) + '</h3><div class="list"><button type="button" class="row" id="bc"><span>' + esc(T.credits) + '</span><i>›</i></button><button type="button" class="row" id="bp"><span>' + esc(T.privacy) + '</span><i>›</i></button><button type="button" class="row" id="bm"><span>' + esc(T.message) + '</span><i>↗</i></button>' +
@@ -189,6 +233,7 @@
       '<button type="button" class="row warn" id="bd"><span>' + esc(T.erase) + '</span></button></div><p class="sm">' + esc(T.app) + "　" + esc(window.HD_VER) + "</p>");
     $("sl").onchange = function () { try { localStorage.setItem("hd_lang", this.value); } catch (e) { } location.reload(); };
     $("sp").onchange = function () { setPref(this.value); ["koyomi", "stars"].forEach(function (t) { if (frames[t]) { frames[t].remove(); delete frames[t]; } }); };
+    $("bh").onclick = function () { locate($("hm"), this); }; sndBind();
     $("sb").onchange = function () { put("hd_big", this.checked); zoom(); for (var k in frames) if (k !== cur) { frames[k].remove(); delete frames[k]; } };
     function qset(f) { var q = Q(); f(q); if (q.now && !Object.keys(q.now.res).length) delete q.now; put("hd_quiz", q); }
     $("se").onchange = function () { var v = this.checked; qset(function (q) { q.level = v ? "easy" : "all"; }); };

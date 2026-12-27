@@ -58,6 +58,12 @@ h1{margin:0;font-size:25px;line-height:1.3;color:var(--head)}
 #body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 28px;zoom:var(--z)}
 #body>*{max-width:760px;margin-left:auto;margin-right:auto}
 #body h3{font-size:17px;margin:22px auto 8px;color:var(--head)}
+/* SND-20261227 */.hr{display:flex;gap:8px;flex:none}#note{display:flex;align-items:center;justify-content:center;width:46px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:19px;font-weight:700;line-height:1}#note[aria-pressed=true]{background:#17402f;border-color:#3f9e6d;color:#a9f0c6}
+.trs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:6px auto 4px}.trs button{min-height:48px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card2);font-size:15.5px;font-weight:700;text-align:center}.trs button[aria-pressed=true]{background:#17402f;border-color:#3f9e6d;color:#a9f0c6}
+.set input[type=range]{width:46%;max-width:300px;height:44px;margin:0;accent-color:#52c08a;background:none}.bl{font-size:16.5px;font-weight:700;margin:14px auto 2px}
+/* GPS-20261227 */.hb{margin:10px auto 4px;background:#16314a;border-color:#3f7fb3;color:#cfe8ff}.hb:disabled{opacity:.6}.hn{margin:4px auto 12px}
+.gm{border:1px solid #3f7fb3;border-radius:12px;background:#10202f;padding:10px 14px;margin:8px auto;font-size:16px;line-height:1.7}.gm b,.gm span{display:block}.gm span{font-size:14.5px;color:var(--sub);margin-top:4px}.gm.ok{border-color:#3f9e6d;background:#12271d}.gm.ng{border-color:#a5764a;background:#2a2016}
+.gm button{min-height:44px;padding:6px 16px;margin:6px 8px 0 0;border:1px solid #4b5d79;border-radius:999px;background:var(--card2);font-weight:700}
 .sm{font-size:13.5px;color:var(--sub);text-align:center}
 .set{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:16.5px;font-weight:700}
 .set small{display:block;font-size:13.5px;font-weight:400;color:var(--sub);line-height:1.45}
@@ -94,3 +100,4 @@ pre,.doc{white-space:pre-wrap;word-break:break-word;font:13.5px/1.6 ui-monospace
  #views{padding-bottom:env(safe-area-inset-bottom)}
 }
 @media (orientation:landscape) and (max-height:480px){#tabs{gap:0;width:80px}#tabs button{flex:1 1 0;padding:2px 0}#tabs svg{width:21px;height:21px}}
+@media (max-width:430px){html[lang=en] h1{font-size:20px;line-height:1.2}}
