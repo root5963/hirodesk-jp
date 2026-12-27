@@ -58,20 +58,21 @@ let IND={},REG=[],SRC={},DASH="",CREDIT="",MADE="",byCode={},cur=null,items=[],g
 const GRP_ORDER=["人口・世帯","国土・気象","労働・賃金","企業・家計・経済","商業・サービス業","農林水産業","鉱工業","住宅・土地・建設","エネルギー・水","運輸・観光","情報通信・科学技術","教育・文化・スポーツ・生活","社会保障・衛生","司法・安全・環境","行財政","国際","その他"];
 function fmt(v){if(v==null||v==="")return"―";const a=Math.abs(v);const d=a>=1000?0:a>=100?1:2;return Number(v).toLocaleString("ja-JP",{maximumFractionDigits:d})}
 function yr(t){if(!t)return"";const m=/^(\d{4})(CY|FY|MM|M|Q)?(\d+)?/.exec(t);if(!m)return t;let y=m[1]+"年";if(m[2]==="FY")y+="度";if((m[2]==="M"||m[2]==="MM")&&m[3]&&+m[3]>0)y+=parseInt(m[3],10)+"月";if(m[2]==="Q"&&m[3]&&+m[3]>0)y+="第"+parseInt(m[3],10)+"四半期";return y}
+function dn(r){return r[5]?r[5]+" "+r[1]:r[1]}
 function lvName(l){return l===2?"全国":l===3?"都道府県":l===5?"区":"市町村"}
 function srcOf(stat){return SRC[stat]||{pub:true}}
 async function j(u){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error(r.status);return r.json()}
 function prefs(){return REG.filter(r=>r[4]===3)}
-function kids(pc){return REG.filter(r=>r[4]>=4&&r[3]===pc)}
+function kids(pc){return REG.filter(r=>r[4]>=4&&r[4]<6&&r[3]===pc)/*CHIIKIFIX-20261227*/}
 function fillPref(){const sp=$("#sp");sp.innerHTML='<option value="">都道府県</option>'+prefs().map(r=>`<option value="${r[0]}">${r[1]}</option>`).join("")}
-function fillCity(pc,sel){const sc=$("#sc");const k=pc?kids(pc):[];sc.innerHTML='<option value="">'+(pc?"県の全体":"市町村")+'</option>'+k.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join("");sc.value=sel||""}
+function fillCity(pc,sel){const sc=$("#sc");const k=pc?kids(pc):[];sc.innerHTML='<option value="">'+(pc?"県の全体":"市町村")+'</option>'+k.map(r=>`<option value="${r[0]}">${dn(r)}</option>`).join("");sc.value=sel||""}
 function norm(s){return(s||"").replace(/[\s　]/g,"").replace(/ヶ/g,"ケ").toLowerCase()}
-function search(q){q=norm(q);if(!q)return[];const out=[];for(const r of REG){const p=byCode[r[3]];const full=norm((r[4]>=4&&p?p[1]:"")+r[1]);const nm=norm(r[1]),kn=norm(r[2]);let sc=-1;
+function search(q){q=norm(q);if(!q)return[];const out=[];for(const r of REG){if(r[4]===6)continue;const p=byCode[r[3]];const full=norm((r[4]>=4&&p?p[1]:"")+(r[5]||"")+r[1]);const nm=norm(r[1]),kn=norm(r[2]);let sc=-1;
  if(full===q||nm===q)sc=0;else if(full.startsWith(q)||nm.startsWith(q)||kn.startsWith(q))sc=1;else if(full.includes(q)||kn.includes(q))sc=2;
  if(sc>=0)out.push([sc,r[4],r])}out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return out.slice(0,12).map(x=>x[2])}
 let sugOn=-1,sugList=[];
 function showSug(){const q=$("#q"),s=$("#sug");sugList=search(q.value);if(!sugList.length){s.style.display="none";return}const b=q.getBoundingClientRect();s.style.left=b.left+"px";s.style.top=(b.bottom+3)+"px";s.style.width=Math.max(240,b.width)+"px";
- s.innerHTML=sugList.map((r,i)=>{const p=byCode[r[3]];return`<div data-i="${i}" class="${i===sugOn?"on":""}">${(r[4]>=4&&p?p[1]:"")+r[1]}<small>${lvName(r[4])}</small></div>`}).join("");s.style.display="block"}
+ s.innerHTML=sugList.map((r,i)=>{const p=byCode[r[3]];return`<div data-i="${i}" class="${i===sugOn?"on":""}">${(r[4]>=4&&p?p[1]:"")+(r[5]||"")+r[1]}<small>${lvName(r[4])}</small></div>`}).join("");s.style.display="block"}
 $("#q").addEventListener("input",()=>{sugOn=-1;showSug()});
 $("#q").addEventListener("keydown",e=>{if(e.key==="ArrowDown"){sugOn=Math.min(sugOn+1,sugList.length-1);showSug();e.preventDefault()}else if(e.key==="ArrowUp"){sugOn=Math.max(sugOn-1,0);showSug();e.preventDefault()}else if(e.key==="Enter"){const r=sugList[sugOn>=0?sugOn:0];if(r)go(r[0])}else if(e.key==="Escape"){$("#sug").style.display="none"}});
 $("#sug").addEventListener("click",e=>{const d=e.target.closest("div[data-i]");if(d)go(sugList[+d.dataset.i][0])});
@@ -81,7 +82,7 @@ $("#sc").addEventListener("change",e=>{go(e.target.value||$("#sp").value)});
 function go(code){$("#sug").style.display="none";$("#q").value="";$("#q").blur();if(location.hash.slice(1)===code)open(code);else location.hash=code}
 window.addEventListener("hashchange",()=>open(location.hash.slice(1)));
 async function open(code){const r=byCode[code];if(!r)return;cur=r;const pc=r[4]===3?r[0]:r[3];$("#sp").value=r[4]>=3?pc:"";fillCity(r[4]>=3?pc:"",r[4]>=4?r[0]:"");
- const p=byCode[r[3]];$("#place").innerHTML=`<b>${r[1]}</b><span>${lvName(r[4])}${r[4]>=4&&p?"・"+p[1]:""}</span>`+(r[4]>=4&&p?` <a data-c="${p[0]}">${p[1]}全体を見る</a>`:"");
+ const p=byCode[r[3]];$("#place").innerHTML=`<b>${dn(r)}</b><span>${lvName(r[4])}${r[4]>=4&&p?"・"+p[1]:""}</span>`+(r[4]>=4&&p?` <a data-c="${p[0]}">${p[1]}全体を見る</a>`:"");
  const a=$("#place a");if(a)a.onclick=()=>go(a.dataset.c);
  items=[];try{const d=await j("r/"+code+".json");items=d.items||[]}catch(e){items=null}
  grp="";page=0;draw()}
@@ -108,7 +109,7 @@ $("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)
 $("#bi").onclick=()=>{const hold=Object.entries(SRC).filter(([k,v])=>!v.pub);
  $("#infot").innerHTML=`<p>数字は ${DASH} のAPIから取り、HiroDesk が地域ごとに並べなおしたものです。各カードの「出典」は、もとになった国の統計の名前です。</p><p>${CREDIT}</p><p>年はその数字を調べた年（年度）です。いちばん新しい値を出しています。くわしい定義は統計ダッシュボード（dashboard.e-stat.go.jp）で調べられます。</p>`+(hold.length?`<p style="color:var(--hd)">許可を確かめている統計（公開版には出しません）：<br>${hold.map(([k,v])=>k+"（"+v.owner+"）").join("<br>")}</p>`:"")+`<p>作成：${MADE}</p>`;info.style.display="flex"};
 (async()=>{try{const [a,b]=await Promise.all([j("ind.json"),j("chiiki_src.json").catch(()=>({src:{}}))]);IND=a.ind;REG=a.regions;SRC=b.src||{};DASH=b.dash||"総務省統計局「統計ダッシュボード」";CREDIT=b.credit||"";MADE=a.made||"";
- for(const r of REG)byCode[r[0]]=r;
+ let ct="";for(const r of REG){byCode[r[0]]=r;if(r[4]===4)ct=r[1];else if(r[4]===5&&r[3]!=="13000")r[5]=ct}
  $("#cr").textContent="出典："+DASH+"（国の統計）をもとにHiroDeskが整理";
  fillPref();fillCity("");const h=location.hash.slice(1);if(h&&byCode[h])open(h);else draw()}catch(e){$("#grid").innerHTML='<div id="msg">データを読めませんでした（'+e.message+'）</div>'}})();
 </script><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>

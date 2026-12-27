@@ -8,9 +8,10 @@
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   var done = lsGet(KEY + "_done", {}), kid = lsGet(KEY + "_kid", false);
-  window.STUDY_DATA = function (cid, units) { DATA[cid] = units; units.forEach(function (u) { u.course = cid; }); };
+  function fx(o){if(typeof o==="string")return o.replace(/\$\$?[^$]+\$\$?/g,function(m){return m.replace(/<(?=[a-zA-Z\/!?])/g,"&lt;");});if(o&&typeof o==="object")for(var k in o)o[k]=fx(o[k]);return o;} /* MATHLT-20261227 式の中の < を画面の印とまちがえない */
+  window.STUDY_DATA = function (cid, units) { units = fx(units); DATA[cid] = units; units.forEach(function (u) { u.course = cid; }); };
   var HINTS = {};
-  window.STUDY_HINTS = function (m) { for (var k in m) HINTS[k] = m[k]; };
+  window.STUDY_HINTS = function (m) { m = fx(m); for (var k in m) HINTS[k] = m[k]; };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function units() { var a = []; COURSES.forEach(function (c) { (DATA[c.id] || []).forEach(function (u) { a.push(u); }); }); return a; }
   function findUnit(uid) { var l = DATA, c, i; for (c in l) for (i = 0; i < l[c].length; i++) if (l[c][i].id === uid) return { c: c, i: i, u: l[c][i] }; return null; }

@@ -1,0 +1,9 @@
+/* 中のページを、アプリの中の画面に合わせる */
+#hdLang,#hdPub a.home,#hdBackBtn,#bPrint,#bPrintMW,#bPrintDir,#bRec,#bFull{display:none!important}
+#hdPub.row{display:none!important}
+#app{padding-top:14px!important}
+.wrap{padding-top:16px!important}
+@media (max-width:760px){#wrap{padding-top:14px!important}}
+html{-webkit-tap-highlight-color:transparent}
+#modes{display:flex;flex-wrap:wrap;gap:7px}
+@media (max-width:760px){#modes button,#bQuiz{margin:0!important;min-height:40px}}

@@ -1,0 +1,33 @@
+{
+ "id": "./",
+ "name": "まなびの森 - HiroDesk",
+ "short_name": "まなびの森",
+ "description": "高校の全教科・星と惑星・元素・こよみを、電波がなくても学べます。",
+ "lang": "ja",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0d1117",
+ "theme_color": "#0d1117",
+ "categories": [
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "img/icon192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "img/mask512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
