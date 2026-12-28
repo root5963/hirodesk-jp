@@ -648,7 +648,7 @@ function destJa(d) {
 }
 function draw() {
   frame++; if (window.SkyCrowd) { try { SkyCrowd.begin(W, H); } catch (e) { } }   /* CROWD-20261215 */
-  var coDim = false; try { coDim = !!(window.SkyKurashi && SkyKurashi.coOn && SkyKurashi.coOn()); } catch (e) { } var coCo = coDim; try { if (!coDim && window.SkyRoads && SkyRoads.dim) coDim = !!SkyRoads.dim(); } catch (e) { }   /* ROADS-20261210 道路網を見ている間も乗り物を薄く */   // COMPANYDIM-20261202 会社の点を見ている間は乗り物を薄く
+  var coDim = false; try { coDim = !!(window.SkyKurashi && SkyKurashi.coOn && SkyKurashi.coOn()); } catch (e) { } var coCo = coDim; try { if (!coDim && window.SkyRoads && SkyRoads.dim) coDim = !!SkyRoads.dim(); if (!coDim && window.SkyUsten && SkyUsten.dim) coDim = !!SkyUsten.dim(); } catch (e) { }   /* ROADS-20261210 道路網を見ている間も乗り物を薄く */   // COMPANYDIM-20261202 会社の点を見ている間は乗り物を薄く
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   drawTiles();
   drawRadar();
@@ -657,7 +657,7 @@ function draw() {
   var seaOnly = mode === "sea";   // SEAONLY-20261213 船だけの時は船と海のものだけ
   if (window.SkyRoads && !seaOnly) { try { SkyRoads.draw(); } catch (e) { } }   /* ROADS-20261210 道路網（地理院・OSM・JARTICの車） */
   window.__plB = []; drawPlaces(); if (window.ENMAP && showPlaces) { try { ENMAP.labels(g, window.__plB || []); } catch (e) { } }
-  if (!seaOnly) drawWx();
+  if (!seaOnly && !(window.SkyUsten && SkyUsten.dim && SkyUsten.dim())) drawWx();
   drawPorts();
   shown = [];
   if (showZones && !seaOnly) drawZones();
@@ -1986,7 +1986,7 @@ window.__skysea = { cost: function () { return { draw: drawCost, showZ: showZ, w
 <script src="skysea_zbgroup.js?v=20261215fit3"></script>
 
 
-<script src="skysea_eki.js?v=20261228eki"></script><script src="skysea_landmark.js?v=20261220zoomall"></script><script src="skysea_jma.js?v=20261221a"></script><script src="skysea_wave.js?v=202612282030"></script><script src="skysea_tenki.js?v=202612282030"></script><script src="skysea_inat.js?v=20261221a"></script>         
+<script src="skysea_eki.js?v=20261228eki"></script><script src="skysea_landmark.js?v=20261220zoomall"></script><script src="skysea_jma.js?v=20261221a"></script><script src="skysea_wave.js?v=202612282030"></script><script src="skysea_tenki.js?v=202612282030"></script><script src="skysea_usten.js?v=202612282130"></script><script src="skysea_inat.js?v=20261221a"></script>         
 <script>(function () {   // 2026-11-24 色の見本（色の表 relief_palette.json からその場で描く）
   function go() {
     var R = window.HDRelief, c = document.getElementById("reliefLg"); if (!c) return;
