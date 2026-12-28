@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ガソリン・ディーゼル・ハイブリッド・電気。後始末まで入れて比べる | HiroDesk</title>
+<meta name="description" content="買う、走る、捨てる。そのあとの電池、ソーラーパネル、原発、CO2の後始末まで。4つの車を、同じ大きさ、同じ距離、日本の値段で比べる。">
+<meta name="hd-root" content="../../">
+<link rel="canonical" href="https://hirodesk.jp/tokushu/four-cars/"><!--OGP--><meta property="og:type" content="article"><meta property="og:site_name" content="HiroDesk"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="ガソリン・ディーゼル・ハイブリッド・電気。後始末まで入れて比べる"><meta property="og:description" content="買う、走る、捨てる。そのあとの電池、ソーラーパネル、原発、CO2の後始末まで。4つの車を、同じ大きさ、同じ距離、日本の値段で比べる。"><meta property="og:url" content="https://hirodesk.jp/tokushu/four-cars/"><meta property="og:image" content="https://hirodesk.jp/img/head_light.jpg"><meta name="twitter:card" content="summary_large_image"><!--/OGP-->
+<style>
+
+:root{color-scheme:light;--ink:#132339;--muted:#3f4f66;--paper:#fbf6e9;--navy:#142640;--brick:#9c3f24;--line:#c9bda8;--link:#1d4f7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.85 -apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Meiryo",BlinkMacSystemFont,"Yu Gothic",system-ui,sans-serif;overflow-wrap:anywhere;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--link);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.back{background:#f1ebdd;border-bottom:1px solid var(--line);padding:.5rem 1rem}
+.back a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+header{color:#fff;background:linear-gradient(130deg,#102037,#203657);padding:1rem max(1rem,calc((100% - 48rem)/2)) 2.4rem}
+header .brand{font-weight:800;letter-spacing:.08em;padding-bottom:.7rem;border-bottom:1px solid #a7b7cb}
+header .brand a{color:#fff;text-decoration:none}
+header .eyebrow .nw{white-space:nowrap}
+header .eyebrow{color:#f0c9a8;font-size:.95rem;font-weight:800;margin:1.3rem 0 .4rem}
+h1{font-size:clamp(1.45rem,7.2vw,3.2rem);line-height:1.3;margin:.3rem 0 .8rem;letter-spacing:.01em}
+header .lead{font-size:1.08rem;font-weight:600;margin:0 0 .8rem}
+header .dated{font-size:.86rem;color:#e6eaf1;margin:0}
+main{width:min(48rem,calc(100% - 2rem));margin:0 auto 3rem}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem .6rem;margin:1.1rem 0 0;font-size:.92rem}
+.meta .pub{font-weight:800;white-space:nowrap}
+.meta .tag{border:1px solid #a99f8b;border-radius:.5rem;padding:0 .5rem;color:var(--muted)}
+article p.hd-asof{margin:.8rem 0 1.4rem;padding:.6rem .8rem;border-left:4px solid var(--navy);background:#efe8d8;border-radius:6px;line-height:1.75;font-size:.95rem}
+.jump{display:flex;flex-wrap:wrap;gap:.4rem .6rem;margin:1rem 0 1.5rem}
+.jump a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);padding:.3rem .7rem;border:1px solid #8499b0;border-radius:6px;background:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+h2{font-size:clamp(1.25rem,4.6vw,1.65rem);line-height:1.5;margin:2.3rem 0 .7rem;padding-bottom:.4rem;border-bottom:2px solid var(--brick);scroll-margin-top:1rem;text-wrap:balance}
+p{margin:.9rem 0}
+.src{font-size:.95rem;white-space:normal}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem;margin:1rem 0}
+.big3 div{background:#fffdf8;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:.6rem;padding:.7rem .9rem}
+.big3 .k{display:block;font-size:.92rem;font-weight:700;color:var(--muted)}
+.big3 .v{display:block;font-size:1.9rem;font-weight:800;line-height:1.3;white-space:nowrap}
+.big3 .s{display:block;font-size:.92rem}
+.box{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.6rem 1rem 1rem;margin:1rem 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .7rem;align-items:baseline;padding:.45rem 0;border-bottom:1px dashed #d8cdb8}
+.row .k{font-weight:600}
+.row .v{font-weight:800;white-space:nowrap}
+.bar{grid-column:1/-1;height:12px;background:#e6ddc9;border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--navy)}
+.bar i.b2{background:var(--brick)}
+.bar i.b3{background:#c9a227}
+.key{font-size:.9rem;margin:.3rem 0}
+.key i{display:inline-block;width:1.2em;height:.7em;border-radius:3px;vertical-align:middle;margin:0 .3em 0 .6em}
+.note{font-size:.9rem;color:var(--muted);margin:.5rem 0}
+.srclist{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.srclist li{background:#fffdf8;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;scroll-margin-top:1rem}
+.srclist dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:.15rem .6rem;margin:.3rem 0 0;font-size:.93rem;line-height:1.65}
+.srclist dt{font-weight:700;color:var(--muted)}
+.srclist dd{margin:0}
+.row small{font-weight:400;font-size:.85rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+h3{font-size:1.1rem;margin:1.4rem 0 .4rem;color:var(--navy)}
+.nw1{display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.9rem;margin:.3rem 0}
+.legend i{display:inline-block;width:1em;height:1em;border-radius:3px;vertical-align:-.15em;margin-right:.3em}
+details.more{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.3rem 1rem;margin:1rem 0}
+details.more summary{font-weight:800;color:var(--navy);min-height:44px;display:flex;align-items:center;cursor:pointer}
+.matome{background:#fffdf8;border:2px solid var(--brick);border-radius:.8rem;padding:.4rem 1rem 1rem;margin:1rem 0}
+.matome p,.matome li{font-size:1.12rem;font-weight:600;line-height:1.9;color:#0b1a2e}
+.matome .mlead{font-size:1.15rem}
+.matome h3{font-size:1.2rem;font-weight:800;margin:1.2rem 0 .3rem;color:var(--brick)}
+.matome u{text-decoration:underline;text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:.22em}
+.mlist{margin:.4rem 0;padding-left:1.6em}
+.mlist li{margin:.7rem 0}
+.mlist li b{display:block;font-size:1.18rem;font-weight:800;color:var(--navy)}
+.matome .src{font-size:.95rem;font-weight:400}
+@media(max-width:420px){.matome p,.matome li{font-size:1.06rem}.mlist li b{font-size:1.12rem}.matome{padding:.3rem .8rem .8rem}}
+footer{background:var(--navy);color:#fff;padding:1rem;text-align:center;font-size:.9rem}
+@media(max-width:420px){body{font-size:16px}.srclist dl{grid-template-columns:minmax(0,1fr)}.srclist dt{margin-top:.3rem}.row{grid-template-columns:minmax(0,1fr)}}
+.legend i.d1,.legend i.d3,.legend i.d5{border:1px solid #8c8270}
+.row small.cl{grid-column:1/-1;font-size:.88rem;color:var(--muted)}
+.bar i.b2{background:#4d74a8}
+.legend i.m1,.legend i.m2{border:1px solid #8c8270}
+.fig{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.7rem .7rem .8rem;margin:1rem 0}
+.fig h3{margin:.1rem 0 .3rem}
+.fig svg{display:block;width:100%;height:auto;max-width:40rem;margin:0 auto}
+.fig p{margin:.4rem 0 0;font-size:.92rem;line-height:1.7}
+.care{border:2px solid #c9a227;background:#fff8e2;border-radius:.8rem;padding:.6rem 1rem;margin:1rem 0;font-size:.97rem}
+.care b{color:#6b4e00}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo .fig{margin:0}
+.row small.cl{display:block}
+.bar i.o{background:#a9b9d3}
+.bar i.r{background:var(--brick)}
+.dtable{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.dtable th,.dtable td{padding:.35rem .4rem;border-bottom:1px solid #d8cdb8;text-align:right}
+.dtable th:first-child,.dtable td:first-child{text-align:left}
+.dtable thead th{background:#efe8d8;font-size:.88rem;line-height:1.4}
+@media(max-width:560px){
+ .cards thead{display:none}.cards,.cards tbody{display:block}
+ .cards tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.1rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.5rem .8rem;margin:.5rem 0}
+ .cards td{border:0;padding:.1rem 0;text-align:left!important}
+ .cards td:first-child{grid-column:1/-1;font-weight:800;color:var(--navy)}
+ .cards td::before{content:attr(data-l);display:block;font-size:.85rem;color:var(--muted);line-height:1.4}
+ .cards td:first-child::before{display:none}
+}
+.src a{white-space:nowrap}
+body,.row small,.matome .src{font-weight:500}
+.bar i.g{background:#9c3f24}.bar i.h{background:#33508a}.bar i.x{background:#c9a227}
+.key i.g{background:#9c3f24}.key i.h{background:#33508a}.key i.x{background:#c9a227}.bar i.s,.key i.s{background:#5f7391}
+.pair{padding:.5rem 0;border-bottom:1px dashed #d8cdb8}
+.pair>b{display:block;margin-bottom:.15rem}
+.pl{display:grid;grid-template-columns:7.4em minmax(0,1fr) 6em;gap:.5rem;align-items:center;font-size:.95rem;line-height:1.5;margin:.15rem 0}
+.pl .bar{grid-column:auto}
+.pl .v{font-weight:800;text-align:right;white-space:nowrap}
+.pair small{color:var(--muted);font-size:.88rem;display:block}
+@media(max-width:480px){.calc .in{grid-template-columns:minmax(0,1fr)}.pl{grid-template-columns:6.5em minmax(0,1fr) 5.2em;gap:.35rem;font-size:.9rem}}
+.pl>span:first-child{white-space:nowrap}h2{text-wrap:wrap}@media(max-width:599px){.big3{grid-template-columns:minmax(0,1fr)}}@media(min-width:600px){.big3 .v{font-size:1.4rem;line-height:1.6}}
+ul.plain{padding-left:1.2em}ul.plain li{margin:.4rem 0}
+/* 借金とドルの記事で足した見た目 */
+.bar.tall{height:26px;border-radius:7px;margin:.5rem 0}
+.fig .row:last-child{border-bottom:0}
+.fig .row .bar{height:14px}
+.scene{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.3rem 1rem .6rem;margin:1rem 0}
+.why{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.7rem}
+.why li{background:#fffdf8;border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:.7rem;padding:.6rem .9rem .7rem}
+.why li>b{display:block;color:var(--navy);font-size:1.05rem}
+.step{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.6rem}
+.step li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:.1rem .8rem;background:#fffdf8;border:1px solid var(--line);border-radius:.6rem;padding:.6rem .9rem}
+.step b{color:var(--brick)}
+@media(max-width:480px){.step li{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:561px){.dtable th:first-child,.dtable td:first-child{min-width:7.5em;font-weight:800;color:var(--navy)}}
+.last-word{font-size:1.15rem;font-weight:700;line-height:1.9}.last-word u{text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:.22em}
+@media(max-width:420px){.fig .row{grid-template-columns:minmax(0,1fr) auto}}
+.key.two span{display:inline-block;margin-right:.6em}.key.two i{margin-left:0}
+
+@media(min-width:561px){.dtable thead th{white-space:nowrap;vertical-align:bottom}}
+@media(min-width:561px){.words th:last-child,.words td:last-child{text-align:left;padding-left:1.4rem}}
+body{font-weight:500}
+:lang(en){font-family:-apple-system,"Segoe UI",Roboto,system-ui,sans-serif}
+/* ディーゼルと電気の記事で足した見た目 */
+header{position:relative;background:linear-gradient(100deg,#4a2a1e 0%,#2b2f3d 48%,#173f7a 100%);padding-bottom:3.6rem}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#f3e3a6 0 34px,transparent 34px 68px) 0 11px/68px 4px repeat-x,#1b2028}
+header .eyebrow{color:#ffd9b8}
+.sqk{list-style:none;margin:.6rem 0 0;padding:0}.sqk li{display:grid;grid-template-columns:1.3em minmax(0,1fr) auto;gap:.1rem .4rem;padding:.3rem 0;border-bottom:1px dashed #d8cdb8;line-height:1.6;align-items:baseline}.sqk li:last-child{border-bottom:0}
+.sqk i{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.1em}.sqk b{white-space:nowrap}
+.two2{padding:.4rem 0}.two2+.two2{border-top:1px dashed #d8cdb8}
+.bar.tall{gap:2px;background:transparent}.bar i{border-radius:0 4px 4px 0}.bar.tall i{border-radius:2px}
+.fig .row small{display:block;line-height:1.55;font-size:.88rem;margin-top:.05rem}
+.fig .row .v{align-self:start}
+.pair{padding:.55rem 0}.pair:last-child{border-bottom:0}.pl{grid-template-columns:6.6em minmax(0,1fr) 3.4em}
+.care{line-height:1.8}
+.ruler small{font-weight:500;font-size:.85rem}
+@media(min-width:561px){.ruler td{vertical-align:top;line-height:1.55}.ruler th:first-child,.ruler td:first-child{width:12.5em}}
+@media(max-width:560px){.ruler tr{grid-template-columns:repeat(3,minmax(0,1fr))}.ruler td{line-height:1.45}}
+@media(max-width:480px){.pl{grid-template-columns:5.4em minmax(0,1fr) 3.2em}}
+/* COMPACT 出典が多いので、1つを短く見せる */
+.srclist{gap:.45rem}.srclist li{padding:.5rem .8rem;line-height:1.6;font-size:.95rem}.srclist dl{display:block;margin:.1rem 0 0;font-size:.88rem;line-height:1.6}.srclist dt{display:inline;margin:0}.srclist dt::after{content:"："}.srclist dd{display:inline}.srclist dd:not(:last-child)::after{content:"／"}
+:lang(en) .srclist dt::after{content:": "}:lang(en) .srclist dd:not(:last-child)::after{content:" / "}
+/* ROWFULL 小さい説明を、数字の下まで広く使う */
+.fig .row .k{display:contents}.fig .row .v{grid-row:1;grid-column:2}.fig .row small{grid-column:1/-1}
+/* FOUR 2本目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+/* FOUR 2本目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+
+.fig h4{font-size:1rem;margin:1rem 0 .1rem;color:var(--navy);border-top:2px solid #d8cdb8;padding-top:.5rem;line-height:1.5}.fig h3+h4{border-top:0;padding-top:0;margin-top:.3rem}
+.big3.four .v{font-size:clamp(1.15rem,5.4vw,1.5rem);line-height:1.5}.big3.four div{padding:.6rem .7rem}
+/* FOUR 2本目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+.why li>b:not(:first-child){display:inline;font-size:inherit;color:inherit}
+/* FOUR 2本目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+</style><meta name="hd-published" content="2026-12-28T21:27+09:00"><style>/* DATEORDER-20261216 */.meta .pub{color:var(--t1);font-weight:700;margin-right:8px;white-space:nowrap}.meta .upd{color:var(--t2);font-weight:400;margin-right:8px;white-space:nowrap}</style><style>/* DATAASOF-20261216 */.hd-asof{margin:10px 0 18px;padding:9px 12px;border-left:4px solid #4aa3df;background:rgba(127,127,127,.12);border-radius:6px;color:var(--t1);line-height:1.75}.hd-asof b{font-weight:700}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/tokushu/four-cars/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/tokushu/four-cars/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/tokushu/four-cars/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head>
+<body><!--HDLANG--><a id="hdLang" href="/en/tokushu/four-cars/" hreflang="en" lang="en" title="Read this page in English"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>English</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+
+<div class="back"><a href="../">← 特集の一覧へ戻る</a></div>
+<header>
+<div class="brand"><a href="../../">HiroDesk</a></div>
+<p class="eyebrow">特集 ｜ 車とお金と後始末</p>
+<h1><span class="nw1">4つの車を、</span><span class="nw1">後始末まで入れて</span><span class="nw1">比べる</span></h1>
+<p class="lead">ガソリン車、ディーゼル車、ハイブリッド車、電気自動車。買う値段だけを見ても、答えは出ません。燃料、税金、使い終わった電池、電気を作った発電所の片づけ、そして空気に残るCO2。後始末まで入れて、同じ条件で並べました。</p>
+</header>
+<main><article><div class="meta"><span class="pub">掲載日 2026年12月28日(月)</span><span class="tag">車</span><span class="tag">お金</span><span class="tag">電池</span><span class="tag">原発とソーラー</span></div>
+<p class="hd-asof" data-asof="2026-12"><b>2026年12月現在のデータです。</b>車の値段は2026年12月、燃料は12月21日の全国平均、税金は12月25日に国が決めた2027年度の案まで入れました。「計算」は、この記事で計算した数字です。同じくらいの大きさの車を選びましたが、装備までは同じではありません。</p>
+<div class="big3 four">
+<div><span class="k">電気自動車</span><span class="v"><!--g:TB-->548万円<!--/g:TB--></span><span class="s">10年で10万km走るとき、自分がはらうお金（計算）。家で充電</span></div>
+<div><span class="k">ガソリン車</span><span class="v"><!--g:TP-->570万円<!--/g:TP--></span><span class="s">同じ条件（計算）</span></div>
+<div><span class="k">ハイブリッド車</span><span class="v"><!--g:TH-->571万円<!--/g:TH--></span><span class="s">同じ条件（計算）</span></div>
+<div><span class="k">ディーゼル車</span><span class="v"><!--g:TD-->583万円<!--/g:TD--></span><span class="s">同じ条件（計算）</span></div>
+</div>
+<nav class="jump" aria-label="目次"><a href="#s1">先に答え</a><a href="#s2">比べる条件</a><a href="#s3">自分がはらうお金</a><a href="#s4">距離で変わる</a><a href="#s5">CO2で比べる</a><a href="#s6">後始末を足す</a><a href="#s7">電池</a><a href="#s8">発電所の後始末</a><a href="#s9">外国では</a><a href="#s10">まとめ</a><a href="#sources">出典</a></nav>
+
+<h2 id="s1"><span class="nw1">1｜先に答え。</span><span class="nw1">計算して分かった、6つのこと</span></h2>
+<ul class="why">
+<li><b>① 10年で10万kmなら、電気自動車がいちばん安い</b>ただし家で充電したときです。いちばん高いディーゼル車との差は<!--g:GAP-->約34万円<!--/g:GAP-->。買う値段の差より、ずっと小さくなりました（計算）。</li>
+<li><b>② 走る距離で、順番が入れかわる</b>10年で5万kmしか走らないなら、いちばん安いのはガソリン車です。電気自動車が安くなるのは、<!--g:XBP-->約7.6万km<!--/g:XBP-->をこえてから（計算）。</li>
+<li><b>③ 外の急速充電だけだと、電気自動車がいちばん高い</b>10万kmで<!--g:TQ-->624万円<!--/g:TQ-->になります（計算）。<span class="src">［<a href="#src12">出典12</a>］</span></li>
+<li><b>④ CO2も、10万kmなら電気自動車がいちばん少ない</b>いまの日本の電気で計算しても、同じ順番です。ただし、作るときはいちばん多く出します。</li>
+<li><b>⑤ お金で数えられる後始末は、CO2がいちばん大きい</b>1台で30万〜76万円。電池は数千円から9万円、発電所の片づけは約1,500円でした（計算）。</li>
+<li><b>⑥ でも、後始末は「年数」が長い</b>原発を片づけるのに30〜40年。強いごみをうめて守るのは、数万年以上。<span class="src">［<a href="#src31">出典31</a>・<a href="#src34">出典34</a>］</span>お金の計算に入りきらない重さがあります。</li>
+</ul>
+
+<h2 id="s2"><span class="nw1">2｜比べる条件。</span><span class="nw1">同じくらいの大きさの4台</span></h2>
+<p>4つとも、長さ約4.7メートルのSUV、前か後ろの2輪で走る車です。ガソリン車とディーゼル車は、<b>同じ車種のエンジンちがい</b>にそろえました。</p>
+<table class="dtable cards c4"><thead><tr><th>車</th><th>値段</th><th>燃費</th><th>燃料の値段</th><th>1年の自動車税</th></tr></thead><tbody>
+<tr><td data-l="車">ガソリン：マツダ CX-60（2.5L）</td><td data-l="値段">382万8,000円</td><td data-l="燃費">14.1km/L</td><td data-l="燃料の値段">175.0円/L</td><td data-l="1年の自動車税">4万3,500円</td></tr>
+<tr><td data-l="車">ディーゼル：マツダ CX-60（3.3L）</td><td data-l="値段">430万3,200円</td><td data-l="燃費">19.7km/L</td><td data-l="燃料の値段">164.6円/L</td><td data-l="1年の自動車税">5万7,000円</td></tr>
+<tr><td data-l="車">ハイブリッド：トヨタ ハリアー（2.5L）</td><td data-l="値段">439万6,700円</td><td data-l="燃費">22.7km/L</td><td data-l="燃料の値段">175.0円/L</td><td data-l="1年の自動車税">4万3,500円</td></tr>
+<tr><td data-l="車">電気：トヨタ bZ4X（電池57.7kWh）</td><td data-l="値段">480万円</td><td data-l="燃費">1kmに0.111kWh</td><td data-l="燃料の値段">31円/kWh</td><td data-l="1年の自動車税">2万5,000円</td></tr>
+</tbody></table>
+<p class="note"><span class="src">［<a href="#src1">出典1</a>・<a href="#src2">出典2</a>・<a href="#src3">出典3</a>・<a href="#src4">出典4</a>・<a href="#src5">出典5</a>・<a href="#src7">出典7</a>・<a href="#src8">出典8</a>・<a href="#src9">出典9</a>・<a href="#src10">出典10</a>・<a href="#src11">出典11</a>・<a href="#src13">出典13</a>］</span></p>
+<ul class="plain">
+<li><b>使う年数と距離</b>　基本は10年で10万km。4章で、距離を変えて計算します。</li>
+<li><b>燃費</b>　カタログの数字（WLTC）でそろえました。本当の道では、どの車もこれより悪くなります。</li>
+<li><b>家の電気</b>　電気製品の業界が決めた目安の31円。<span class="src">［<a href="#src11">出典11</a>］</span></li>
+<li><b>補助金</b>　入れていません。電気自動車のbZ4Xには国から130万円の補助がありましたが、今年度の受付は終わりました。<span class="src">［<a href="#src19">出典19</a>］</span></li>
+<li><b>入れていないもの</b>　保険、修理、タイヤ、車検の手数料、家の充電器の工事、売るときの値段。燃料の種類ごとの修理代は、公式の数字が見つかりませんでした。</li>
+</ul>
+
+<h2 id="s3"><span class="nw1">3｜自分がはらうお金。</span><span class="nw1">買う、走る、税金</span></h2>
+<div class="fig"><h3>10年で10万km走ったときのお金（安い順）</h3>
+<!--g:F_OWN--><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>電気</b><b>548万円</b></span><small>買う480万円、走る34万円、税など34万円</small></div><div class="bar tall"><i style="background:#2f62b0;width:80.0%"></i><i style="background:#d97a1f;width:5.7%"></i><i style="background:#7a4aa8;width:5.7%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>ガソリン</b><b>570万円</b></span><small>買う383万円、走る124万円、税など63万円</small></div><div class="bar tall"><i style="background:#2f62b0;width:63.8%"></i><i style="background:#d97a1f;width:20.7%"></i><i style="background:#7a4aa8;width:10.5%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>ハイブリッド</b><b>571万円</b></span><small>買う440万円、走る77万円、税など54万円</small></div><div class="bar tall"><i style="background:#2f62b0;width:73.3%"></i><i style="background:#d97a1f;width:12.8%"></i><i style="background:#7a4aa8;width:9.0%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>ディーゼル</b><b>583万円</b></span><small>買う430万円、走る84万円、税など69万円</small></div><div class="bar tall"><i style="background:#2f62b0;width:71.7%"></i><i style="background:#d97a1f;width:13.9%"></i><i style="background:#7a4aa8;width:11.5%"></i></div></div><p class="key two"><span><i style="background:#2f62b0"></i>買う</span> <span><i style="background:#d97a1f"></i>走る（燃料・電気）</span> <span><i style="background:#7a4aa8"></i>税とリサイクル料金</span></p><!--/g:F_OWN-->
+<p>税は、自動車税と重量税。リサイクル料金は、買うときに先にはらうお金です。計算。<span class="src">［<a href="#src1">出典1</a>・<a href="#src3">出典3</a>・<a href="#src4">出典4</a>・<a href="#src6">出典6</a>・<a href="#src7">出典7</a>・<a href="#src9">出典9</a>・<a href="#src10">出典10</a>・<a href="#src11">出典11</a>・<a href="#src13">出典13</a>・<a href="#src14">出典14</a>・<a href="#src15">出典15</a>・<a href="#src16">出典16</a>・<a href="#src17">出典17</a>・<a href="#src18">出典18</a>］</span></p></div>
+<p>電気自動車は、買う値段がいちばん高い。でも、走るお金はガソリン車の約4分の1です。税金も安いので、10万km走ると追いこします。</p>
+<p>ディーゼル車は、軽油が安く、燃費も良いのに、いちばん高くなりました。理由は、車の値段がガソリン車より約48万円高く、エンジンが大きくて自動車税も高いからです。</p>
+<h3>税金は、これから変わる</h3>
+<p>重いのに税が安い電気自動車には、見直しが決まりました。国が2026年12月25日に決めた案では、2028年5月から、電気自動車の重量税に<b>1年で5,200円</b>（1.5トンをこえ2トンまでの車）を足します。<span class="src">［<a href="#src16">出典16</a>］</span>この計算にも、はらうことになる分を入れました。</p>
+<p>さらに、2028年10月から新しく登録する電気自動車とハイブリッド車は、自動車税が<b>重さで決まる</b>ようになります。1.75トンをこえ2トンまでなら、1年に3万9,800円です。<span class="src">［<a href="#src16">出典16</a>］</span>いま買う車には当てはまりませんが、そのころに買うと、電気自動車の税は1年に約1万5,000円ふえます。法律は、これから国会で決まります。</p>
+<h3>補助金は、「安くなる」のではなく「みんながはらう」</h3>
+<p>130万円の補助を使うと、買う人のはらうお金は<!--g:TB-->548万円<!--/g:TB-->から約418万円に下がります。<span class="src">［<a href="#src19">出典19</a>］</span>でも、そのお金は税金です。自分の負担が減った分を、みんなで持っていることになります。</p>
+
+<h2 id="s4"><span class="nw1">4｜走る距離で、</span><span class="nw1">順番は入れかわる</span></h2>
+<div class="fig"><h3>10年にかかるお金と、走る距離</h3>
+<!--g:F_LINE--><svg viewBox="0 0 360 290" role="img" aria-label="10年間に自分がはらうお金と、走る距離。5万kmではガソリン車、8万km以上では電気自動車がいちばん安い"><text x="2.0" y="13.0" font-size="13" text-anchor="start" fill="#26374d">万円</text><line x1="40.0" y1="260.0" x2="260.0" y2="260.0" stroke="#26374d" stroke-width="1.2"/><text x="35.0" y="265.0" font-size="13" text-anchor="end" fill="#26374d">400</text><line x1="40.0" y1="185.6" x2="260.0" y2="185.6" stroke="#d3c8b3" stroke-width="0.7"/><text x="35.0" y="190.6" font-size="13" text-anchor="end" fill="#26374d">500</text><line x1="40.0" y1="111.2" x2="260.0" y2="111.2" stroke="#d3c8b3" stroke-width="0.7"/><text x="35.0" y="116.2" font-size="13" text-anchor="end" fill="#26374d">600</text><line x1="40.0" y1="36.9" x2="260.0" y2="36.9" stroke="#d3c8b3" stroke-width="0.7"/><text x="35.0" y="41.9" font-size="13" text-anchor="end" fill="#26374d">700</text><text x="40.0" y="281.0" font-size="13" text-anchor="middle" fill="#26374d">0</text><text x="95.0" y="281.0" font-size="13" text-anchor="middle" fill="#26374d">5万</text><text x="150.0" y="281.0" font-size="13" text-anchor="middle" fill="#26374d">10万</text><text x="205.0" y="281.0" font-size="13" text-anchor="middle" fill="#26374d">15万</text><text x="260.0" y="281.0" font-size="13" text-anchor="middle" fill="#26374d">20万km</text><path d="M40.0 225.8L260.0 41.2" fill="none" stroke="#8f8878" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.0 186.3L260.0 62.0" fill="none" stroke="#a8401f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.0 190.1L260.0 75.4" fill="none" stroke="#c9a227" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.0 175.3L260.0 124.1" fill="none" stroke="#2f66b5" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="266.0" y="35.2" width="10" height="10" rx="2" fill="#8f8878"/><text x="279.0" y="45.2" font-size="13" text-anchor="start" fill="#26374d" font-weight="800">ガソリン</text><rect x="266.0" y="56.0" width="10" height="10" rx="2" fill="#a8401f"/><text x="279.0" y="66.0" font-size="13" text-anchor="start" fill="#26374d" font-weight="800">ディーゼル</text><rect x="266.0" y="74.0" width="10" height="10" rx="2" fill="#c9a227"/><text x="279.0" y="84.0" font-size="13" text-anchor="start" fill="#26374d" font-weight="800">ハイブリッド</text><rect x="266.0" y="118.1" width="10" height="10" rx="2" fill="#2f66b5"/><text x="279.0" y="128.1" font-size="13" text-anchor="start" fill="#26374d" font-weight="800">電気</text></svg><!--/g:F_LINE-->
+<p>線の左のはしが、車の値段と税金など。かたむきが、走るお金です。計算。</p></div>
+<!--g:F_DIST--><table class="dtable cards c5"><thead><tr><th>10年で走る距離</th><th>ガソリン</th><th>ディーゼル</th><th>ハイブリッド</th><th>電気</th></tr></thead><tbody><tr><td data-l="">5万km</td><td data-l="ガソリン" class="best">508万円</td><td data-l="ディーゼル">541万円</td><td data-l="ハイブリッド">533万円</td><td data-l="電気">531万円</td></tr><tr><td data-l="">6.7万km<small> 日本の平均くらい</small></td><td data-l="ガソリン" class="best">529万円</td><td data-l="ディーゼル">555万円</td><td data-l="ハイブリッド">546万円</td><td data-l="電気">537万円</td></tr><tr><td data-l="">10万km</td><td data-l="ガソリン">570万円</td><td data-l="ディーゼル">583万円</td><td data-l="ハイブリッド">571万円</td><td data-l="電気" class="best">548万円</td></tr><tr><td data-l="">15万km</td><td data-l="ガソリン">632万円</td><td data-l="ディーゼル">624万円</td><td data-l="ハイブリッド">610万円</td><td data-l="電気" class="best">566万円</td></tr><tr><td data-l="">20万km</td><td data-l="ガソリン">694万円</td><td data-l="ディーゼル">666万円</td><td data-l="ハイブリッド">648万円</td><td data-l="電気" class="best">583万円</td></tr></tbody></table><!--/g:F_DIST-->
+<p class="note">色のついた所が、その距離でいちばん安い車。「平均くらい」は、<a href="https://www.sonysonpo.co.jp/auto/">ソニー損害保険株式会社</a>の2026年の調べ（1年に6,714km）の10年分。<span class="src">［<a href="#src20">出典20</a>］</span></p>
+<ul class="plain">
+<li><b>電気自動車が、ガソリン車より安くなる距離</b>　<!--g:XBP-->約7.6万km<!--/g:XBP--></li>
+<li><b>電気自動車が、ハイブリッド車より安くなる距離</b>　<!--g:XBH-->約4.7万km<!--/g:XBH--></li>
+<li><b>ハイブリッド車が、ガソリン車より安くなる距離</b>　<!--g:XHP-->約10.2万km<!--/g:XHP--></li>
+<li><b>ディーゼル車が、ガソリン車より安くなる距離</b>　<!--g:XDP-->約13.1万km<!--/g:XDP--></li>
+</ul>
+<p>日本で平均くらいに走る人なら、10年で約6万7,000km。この距離では、<b>ガソリン車がいちばん安い</b>という結果です（計算）。</p>
+<h3>どこで充電するかで、答えが変わる</h3>
+<p>エネオスの急速充電は、会員で1kWhあたり99円、会員でない人は154円です。<span class="src">［<a href="#src12">出典12</a>］</span>家の31円の3倍から5倍。10万kmぜんぶを会員の急速充電で走ると、電気自動車は<!--g:TQ-->624万円<!--/g:TQ-->で、4つの中でいちばん高くなります（計算）。<b>家で充電できる人と、できない人で、答えは反対になります。</b></p>
+<div class="care"><b>グレードでも変わります。</b>bZ4Xの上のグレードは550万円。70万円高くなるので、10万kmでは、4つの中でいちばん高くなります。<span class="src">［<a href="#src7">出典7</a>］</span>この4台の差は、選ぶグレードの差より小さいのです。</div>
+<p>前の記事<a href="/tokushu/hybrid-car/">「ハイブリッド車は本当に得？」</a>では、ヤリスなどの同じ車で、ガソリン車とハイブリッド車をくわしく比べました。あちらは、実際の道で走った人の燃費と、小さな車の値段で計算しています。この記事とは、車の大きさも、燃費の数え方もちがいます。</p>
+
+<h2 id="s5"><span class="nw1">5｜CO2で、</span><span class="nw1">同じ4台を比べる</span></h2>
+<div class="fig"><h3>1台が出すCO2（10年で10万km、日本の電気）</h3>
+<!--g:F_CO2--><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>電気</b><b>17.4トン</b></span><small>作る 12.5、走る 5.0</small></div><div class="bar tall"><i style="background:#2f62b0;width:47.9%"></i><i style="background:#d97a1f;width:19.2%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>ハイブリッド</b><b>19.4トン</b></span><small>作る 9.3、走る 10.1</small></div><div class="bar tall"><i style="background:#2f62b0;width:35.8%"></i><i style="background:#d97a1f;width:38.8%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>ディーゼル</b><b>21.6トン</b></span><small>作る 8.3、走る 13.3</small></div><div class="bar tall"><i style="background:#2f62b0;width:31.9%"></i><i style="background:#d97a1f;width:51.2%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>ガソリン</b><b>24.5トン</b></span><small>作る 8.3、走る 16.2</small></div><div class="bar tall"><i style="background:#2f62b0;width:31.9%"></i><i style="background:#d97a1f;width:62.5%"></i></div></div><p class="key two"><span><i style="background:#2f62b0"></i>車と電池を作る</span> <span><i style="background:#d97a1f"></i>走る（燃料をもやす、電気を作る）</span></p><!--/g:F_CO2-->
+<p>作る分は、電力中央研究所の数字をもとに計算。<span class="src">［<a href="#src22">出典22</a>・<a href="#src23">出典23</a>］</span>走る分は、カタログの燃費と、環境省の燃料ごとの数字、2024年度の日本の電気（1kWhあたり0.45kg）で計算。<span class="src">［<a href="#src24">出典24</a>・<a href="#src25">出典25</a>］</span>燃料をほって運ぶ分、修理、捨てる分は入っていません。</p></div>
+<p>電気自動車は、<b>作るときに、ガソリン車より約4トン多く</b>CO2を出します。電池を作るためです。走り始めてから、その分を少しずつ取りもどします。追いつくのは、ガソリン車には<!--g:CBP-->約3.7万km<!--/g:CBP-->、ディーゼル車には<!--g:CBD-->約5.0万km<!--/g:CBD-->、ハイブリッド車には<!--g:CBH-->約6.2万km<!--/g:CBH-->走ったころです（計算）。それより早く手放すと、作った分がむだになります。</p>
+<h3>電気がきれいになると、差は広がる</h3>
+<!--g:F_GRID--><table class="dtable cards c5"><thead><tr><th>電気の作り方</th><th>ガソリン</th><th>ディーゼル</th><th>ハイブリッド</th><th>電気</th></tr></thead><tbody><tr><td data-l="">日本の2024年度のまま</td><td data-l="ガソリン">24.5トン</td><td data-l="ディーゼル">21.6トン</td><td data-l="ハイブリッド">19.4トン</td><td data-l="電気" class="best">17.4トン</td></tr><tr><td data-l="">CO2が半分になったら</td><td data-l="ガソリン">24.5トン</td><td data-l="ディーゼル">21.6トン</td><td data-l="ハイブリッド">19.4トン</td><td data-l="電気" class="best">14.9トン</td></tr><tr><td data-l="">CO2がゼロになったら</td><td data-l="ガソリン">24.5トン</td><td data-l="ディーゼル">21.6トン</td><td data-l="ハイブリッド">19.4トン</td><td data-l="電気" class="best">12.5トン</td></tr></tbody></table><!--/g:F_GRID-->
+<p class="note">10万km走ったときの合計。計算。</p>
+<p>電力中央研究所も、同じ10万kmで計算しています。電気の66%が火力のときに合わせると、ガソリン車が約34トン、ハイブリッド車が約27トン、電気自動車が約19トンです（間の数字は、この記事で計算）。燃料を作って運ぶ分も入れ、燃費をもっと悪く見ているので、数字は大きくなります。それでも、<b>順番は同じ</b>でした。<span class="src">［<a href="#src22">出典22</a>・<a href="#src26">出典26</a>］</span>この研究に、ディーゼル車の数字はありません。</p>
+
+<h2 id="s6"><span class="nw1">6｜後始末を足す。</span><span class="nw1">今のお金と、後のお金</span></h2>
+<p>ここからが、いちばん見えにくい所です。車を使ったあとに残るものには、<b>自分ではらわないお金</b>があります。</p>
+<div class="fig"><h3>今、自分がはらうお金と、後で、みんなにかかるお金（10万km）</h3>
+<!--g:F_NOW--><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>ガソリン</b></span></div><p class="key two" style="margin:.1rem 0 0">今、自分がはらう：<b>570万円</b></p><div class="bar tall" style="margin:.1rem 0"><i style="background:#2f62b0;width:95.0%"></i></div><p class="key two" style="margin:.2rem 0 0">後で、みんなにかかる：<b>42万〜76万円</b></p><div class="bar tall" style="margin:.1rem 0"><i style="background:#d97a1f;width:7.1%"></i><i style="background:#d97a1f;opacity:.4;width:5.7%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>ディーゼル</b></span></div><p class="key two" style="margin:.1rem 0 0">今、自分がはらう：<b>583万円</b></p><div class="bar tall" style="margin:.1rem 0"><i style="background:#2f62b0;width:97.1%"></i></div><p class="key two" style="margin:.2rem 0 0">後で、みんなにかかる：<b>37万〜67万円</b></p><div class="bar tall" style="margin:.1rem 0"><i style="background:#d97a1f;width:6.2%"></i><i style="background:#d97a1f;opacity:.4;width:5.0%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>ハイブリッド</b></span></div><p class="key two" style="margin:.1rem 0 0">今、自分がはらう：<b>571万円</b></p><div class="bar tall" style="margin:.1rem 0"><i style="background:#2f62b0;width:95.2%"></i></div><p class="key two" style="margin:.2rem 0 0">後で、みんなにかかる：<b>34万〜62万円</b></p><div class="bar tall" style="margin:.1rem 0"><i style="background:#d97a1f;width:5.7%"></i><i style="background:#d97a1f;opacity:.4;width:4.6%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>電気</b></span></div><p class="key two" style="margin:.1rem 0 0">今、自分がはらう：<b>548万円</b></p><div class="bar tall" style="margin:.1rem 0"><i style="background:#2f62b0;width:91.4%"></i></div><p class="key two" style="margin:.2rem 0 0">後で、みんなにかかる：<b>33万〜63万円</b></p><div class="bar tall" style="margin:.1rem 0"><i style="background:#d97a1f;width:5.6%"></i><i style="background:#d97a1f;opacity:.4;width:5.0%"></i></div></div><!--/g:F_NOW-->
+<p>「後で」は、CO2の害をさける費用、電池の処理、発電所の片づけを足した、いちばん少ない見方と多い見方。うすい色が、見方の幅です。計算。</p></div>
+<p>「後で」を足しても、いちばん合計が小さいのは電気自動車でした。けれど、電気自動車とハイブリッド車の「後で」の大きさは、<b>ほとんど変わりません</b>。電気自動車はCO2が少ない分を、電池の処理で使ってしまうからです。</p>
+<h3>中身を見てみる</h3>
+<div class="fig"><h3>後でかかるお金の中身（1台あたり）</h3>
+<!--g:F_LATER--><h4>CO2の害をさける費用（1台、10万km）</h4><div class="rng"><span class="top"><b>ガソリン</b><b>42万〜76万円</b></span><div class="bar"><i style="margin-left:53.1%;width:42.5%;background:#8f8878"></i></div></div><div class="rng"><span class="top"><b>ディーゼル</b><b>37万〜67万円</b></span><div class="bar"><i style="margin-left:46.7%;width:37.4%;background:#a8401f"></i></div></div><div class="rng"><span class="top"><b>ハイブリッド</b><b>34万〜60万円</b></span><div class="bar"><i style="margin-left:42.0%;width:33.6%;background:#c9a227"></i></div></div><div class="rng"><span class="top"><b>電気</b><b>30万〜54万円</b></span><div class="bar"><i style="margin-left:37.8%;width:30.2%;background:#2f66b5"></i></div></div><h4>空気のよごれの害（1人が10万km乗る。EUの計算）</h4><div class="rng"><span class="top"><b>ガソリン</b><b>約1万〜2万円</b></span><div class="bar"><i style="margin-left:1.6%;width:0.9%;background:#8f8878"></i></div></div><div class="rng"><span class="top"><b>ディーゼル</b><b>約9万〜16万円</b></span><small>ユーロ5の、前のディーゼル車。新しい車はもっと少ない</small><div class="bar"><i style="margin-left:10.8%;width:9.6%;background:#a8401f"></i></div></div><p class="note">ハイブリッドと電気は、この資料に数字なし</p><h4>電池を処理する費用（1個）</h4><div class="rng"><span class="top"><b>ハイブリッド</b><b>4,000〜1万2,000円</b></span><div class="bar"><i style="margin-left:0.5%;width:1.0%;background:#c9a227"></i></div></div><div class="rng"><span class="top"><b>電気</b><b>3万〜8万8,000円</b></span><small>日産リーフの電池で計算した数字</small><div class="bar"><i style="margin-left:3.8%;width:7.2%;background:#2f66b5"></i></div></div><h4>走る電気を作った発電所の、片づけ（10万km分）</h4><div class="rng"><span class="top"><b>電気</b><b>約1,400〜1,500円</b></span><small>国の試算から、この記事で計算</small><div class="bar"><i style="margin-left:0.2%;width:0.8%;background:#2f66b5"></i></div></div><!--/g:F_LATER-->
+<p>空気の害は、1人あたりの数字なので、上の図には足していません。<span class="src">［<a href="#src27">出典27</a>・<a href="#src28">出典28</a>・<a href="#src29">出典29</a>・<a href="#src42">出典42</a>］</span></p></div>
+<h3>CO2の値段は、だれが決めたのか</h3>
+<p>CO2に、決まった値段はありません。ここでは、ヨーロッパの交通の手引きが使う<b>1トン100ユーロ</b>と、ドイツの環境庁が使う<b>180ユーロ</b>の、2つで計算しました。日本円では、1トン約1万7,000円から3万1,000円です。<span class="src">［<a href="#src42">出典42</a>・<a href="#src56">出典56</a>］</span></p>
+<p>値段をつけても、だれかに請求書がとどくわけではありません。CO2は、300年から1,000年ほども空気に残ります。<span class="src">［<a href="#src43">出典43</a>］</span>はらうのは、いまの私たちではなく、<b>あとの時代の人</b>になるかもしれません。</p>
+<h3>だれが、いつはらうのか</h3>
+<table class="dtable cards one"><thead><tr><th>後始末</th><th>だれが、いつ</th><th>いくら</th></tr></thead><tbody>
+<tr><td data-l="">車のリサイクル</td><td data-l="だれが、いつ">買った人が、買うとき</td><td data-l="いくら">約1万〜1万7,000円 <span class="src">［<a href="#src8">出典8</a>・<a href="#src17">出典17</a>・<a href="#src18">出典18</a>］</span></td></tr>
+<tr><td data-l="">車の電池</td><td data-l="だれが、いつ">いまは自動車会社が、自主的に。リサイクル料金には入っていない</td><td data-l="いくら">1個で数千円〜約9万円 <span class="src">［<a href="#src27">出典27</a>・<a href="#src28">出典28</a>］</span></td></tr>
+<tr><td data-l="">ソーラーパネル</td><td data-l="だれが、いつ">電気を売る会社が、売る期間の最後の10年に積み立てる</td><td data-l="いくら">1kWhあたり0.6〜1.62円 <span class="src">［<a href="#src40">出典40</a>］</span></td></tr>
+<tr><td data-l="">原発の片づけと、使った燃料</td><td data-l="だれが、いつ">電気を使う人が、電気代の中で</td><td data-l="いくら">1kWhあたり約0.8円（国の試算から計算） <span class="src">［<a href="#src29">出典29</a>］</span></td></tr>
+<tr><td data-l="">CO2</td><td data-l="だれが、いつ">決まった請求書はない。みんなと、あとの時代の人</td><td data-l="いくら">1台で約30万〜76万円（計算） <span class="src">［<a href="#src42">出典42</a>］</span></td></tr>
+</tbody></table>
+
+<h2 id="s7"><span class="nw1">7｜電池は、</span><span class="nw1">最後にどうなるのか</span></h2>
+<p>車を買うときにはらうリサイクル料金で片づけるのは、<b>エアコンのガス、エアバッグ、細かくくだいた残りの3つだけ</b>。電気自動車やハイブリッド車の大きな電池は、入っていません。いまは自動車会社が、自分たちのお金で、ただで引き取っています。<span class="src">［<a href="#src27">出典27</a>］</span></p>
+<div class="fig"><h3>使い終わって集まる、車の電池の数（日本）</h3>
+<div class="row"><span class="k">2024年度<small>本当に集まった数</small></span><span class="v">約1万3,000個</span><span class="bar"><i style="background:#2f66b5;width:3.3%"></i></span></div>
+<div class="row"><span class="k">2030年度<small>見通し</small></span><span class="v">約13万個</span><span class="bar"><i style="background:#2f66b5;width:32.5%"></i></span></div>
+<div class="row"><span class="k">2040年度<small>見通し</small></span><span class="v">約40万個</span><span class="bar"><i style="background:#2f66b5;width:100%"></i></span></div>
+<p>環境省と経済産業省の会議の報告、2026年8月。<span class="src">［<a href="#src27">出典27</a>］</span></p></div>
+<p>数は、15年あまりで約30倍になる見通しです（計算）。国の会議は、ただで引き取るしくみをこのまま続けられるのか、話し合いを始めています。<span class="src">［<a href="#src27">出典27</a>］</span></p>
+<p>処理のお金は、1kgあたり100〜300円。日産リーフの電池1個で3万〜8万8,000円、ハイブリッドのフィットの電池で4,000〜1万2,000円という報告があります。<span class="src">［<a href="#src28">出典28</a>］</span>bZ4Xの電池はリーフより大きいものもあるので、もっとかかるかもしれません。bZ4Xの数字は見つかりませんでした。</p>
+<h3>電池は、何年もつのか</h3>
+<ul class="plain">
+<li>トヨタのbZ4Xは、<b>10年または20万km</b>まで、はじめの70%の力を保証しています。<span class="src">［<a href="#src21">出典21</a>］</span></li>
+<li>電気自動車の電池を新品に替える値段は、公式の数字が見つかりませんでした。</li>
+</ul>
+<p>ヨーロッパでは2025年8月から、電池を売った会社が、集めて片づける責任を持つ決まりになりました。<span class="src">［<a href="#src57">出典57</a>］</span></p>
+
+<h2 id="s8"><span class="nw1">8｜電気を作る側の</span><span class="nw1">後始末</span></h2>
+<p>電気自動車は、走る場所では何も出しません。でも、電気を作った所には、後始末が残ります。国は、発電所を新しく作るときの費用を、片づけまで入れて計算しています。</p>
+<div class="fig"><h3>1kWhの電気に入っている、後始末のお金</h3>
+<!--g:F_KWH--><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>原子力</b><b>約1.0円</b></span><small>片づけ約0.8円、事故へのそなえ0.2円から</small></div><div class="bar tall"><i style="background:#7a4aa8;width:5.5%"></i><i style="background:#a8401f;width:1.4%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>ソーラー（事業用）</b><b>0.2円</b></span><small>片づけ0.2円</small></div><div class="bar tall"><i style="background:#7a4aa8;width:1.4%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>ソーラー（家の屋根）</b><b>0.3円</b></span><small>片づけ0.3円</small></div><div class="bar tall"><i style="background:#7a4aa8;width:2.1%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>陸の風力</b><b>0.2円</b></span><small>片づけ0.2円</small></div><div class="bar tall"><i style="background:#7a4aa8;width:1.4%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>天然ガス</b><b>約6.1円</b></span><small>片づけ0.03円、CO2対策6.1円</small></div><div class="bar tall"><i style="background:#7a4aa8;width:0.4%"></i><i style="background:#d97a1f;width:41.8%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>石炭</b><b>約14.0円</b></span><small>片づけ0.03円、CO2対策14.0円</small></div><div class="bar tall"><i style="background:#7a4aa8;width:0.4%"></i><i style="background:#d97a1f;width:95.9%"></i></div></div><div class="two2"><div class="rng" style="border:0;padding:0"><span class="top"><b>石油</b><b>約12.8円</b></span><small>片づけ0.07円、CO2対策12.7円</small></div><div class="bar tall"><i style="background:#7a4aa8;width:0.5%"></i><i style="background:#d97a1f;width:87.0%"></i></div></div><p class="key two"><span><i style="background:#7a4aa8"></i>片づけ・廃棄</span> <span><i style="background:#d97a1f"></i>CO2対策</span> <span><i style="background:#a8401f"></i>事故へのそなえ</span></p><!--/g:F_KWH-->
+<p>国の2025年の試算（2023年に新しく作る場合）から。原子力の0.8円は、使った燃料の0.7円に、発電所を片づける分の約0.1円を足した、この記事の計算です。<span class="src">［<a href="#src29">出典29</a>］</span></p></div>
+<p>原子力やソーラーの片づけより、<b>石炭や天然ガスのCO2対策のほうが、ずっと大きい</b>。これが、国の数字から見えることです。2025年度、日本の電気の66.4%は火力でした。<span class="src">［<a href="#src26">出典26</a>］</span></p>
+<p>電気自動車が10万km走るのに使う電気は、約1万1,100kWh。片づけの分は、合わせて約1,500円でした（計算）。1台分にすると、とても小さい。ただし、この計算には<b>3つの弱い所</b>があります。</p>
+<ol class="mlist">
+<li><b>見積もりは、あとから増えてきた</b>青森県六ヶ所村の再処理工場は、使い終わった燃料からもう一度使えるものを取り出す所です。事業全体の費用は、20年あまりで約11兆円から約15兆6,000億円になりました。<span class="src">［<a href="#src32">出典32</a>］</span>はじめは1997年に完成の予定でしたが、2026年12月14日に、28回目の延期が明らかになりました。<span class="src">［<a href="#src33">出典33</a>］</span></li>
+<li><b>長い先のお金は、小さく見える</b>何十年も先のお金は、いまの値段に直すと小さくなります。計算のしかたです。</li>
+<li><b>事故のお金は、別</b>くわしくは、この章の終わりに書きます。</li>
+</ol>
+<div class="fig"><h3>六ヶ所再処理工場の、事業全体の費用</h3>
+<!--g:F_ROKU--><div class="row"><span class="k">2004年</span><span class="v">約11兆円</span><span class="bar"><i style="background:#7a4aa8;width:64.7%"></i></span></div><div class="row"><span class="k">2017年度</span><span class="v">約13.9兆円</span><span class="bar"><i style="background:#7a4aa8;width:81.8%"></i></span></div><div class="row"><span class="k">2025年</span><span class="v">約15.6兆円</span><span class="bar"><i style="background:#7a4aa8;width:91.8%"></i></span></div><!--/g:F_ROKU-->
+<p>40年ほど動かす費用をふくみます。<span class="src">［<a href="#src32">出典32</a>］</span></p></div>
+<h3>後始末の、お金と年数</h3>
+<table class="dtable cards one"><thead><tr><th>片づけるもの</th><th>お金</th><th>年数</th></tr></thead><tbody>
+<tr><td data-l="">ソーラーパネル</td><td data-l="お金">取り外しから捨てるまで、1kWあたり1万600〜1万3,700円（2019年の調査） <span class="src">［<a href="#src39">出典39</a>］</span>。リサイクルは8,000〜1万2,000円、うめると約2,000円 <span class="src">［<a href="#src38">出典38</a>］</span></td><td data-l="年数">25〜30年使ったあと <span class="src">［<a href="#src41">出典41</a>］</span>。日本では2030年代の後半から、1年に最大50万トンほど出る見通し <span class="src">［<a href="#src38">出典38</a>］</span></td></tr>
+<tr><td data-l="">原子力発電所の片づけ</td><td data-l="お金">1基で約360億〜870億円 <span class="src">［<a href="#src30">出典30</a>］</span></td><td data-l="年数">30〜40年。福島第一をのぞき、18基が片づけ中 <span class="src">［<a href="#src31">出典31</a>］</span></td></tr>
+<tr><td data-l="">強い放射線を出すごみ</td><td data-l="お金">約4兆5,000億円（2024年度の国の計算。2種類のごみの平均を足した） <span class="src">［<a href="#src35">出典35</a>］</span></td><td data-l="年数">地下深くにうめて、数万年以上。場所は、まだ決まっていない <span class="src">［<a href="#src34">出典34</a>］</span></td></tr>
+<tr><td data-l="">石炭の灰</td><td data-l="お金">全国の合計は、数字なし</td><td data-l="年数">1年に約1,204万トン（2022年度）。97%は、セメントなどに使う <span class="src">［<a href="#src44">出典44</a>］</span></td></tr>
+<tr><td data-l="">油田とガス田（イギリスの北海）</td><td data-l="お金">残り434億ポンド。約9兆円（計算） <span class="src">［<a href="#src45">出典45</a>・<a href="#src56">出典56</a>］</span></td><td data-l="年数">2074年まで <span class="src">［<a href="#src45">出典45</a>］</span></td></tr>
+<tr><td data-l="">CO2</td><td data-l="お金">6章のとおり</td><td data-l="年数">300年〜1,000年ほど、空気に残る <span class="src">［<a href="#src43">出典43</a>］</span></td></tr>
+</tbody></table>
+<p>並べてみると、<b>後始末のいらないエネルギーは、1つも見つかりませんでした。</b>ちがうのは、お金の大きさと、年数と、だれがはらうかです。</p>
+<h3>ソーラーパネルは、これから大量に出る</h3>
+<p>2026年5月29日、使い終わったパネルをリサイクルするための法律ができました。ただし、パネルを作った会社に、お金をはらう義務はありません。リサイクルは、うめるより1kWあたり約6,000〜1万円高いので、このままでは、うめるほうがえらばれやすいのです。<span class="src">［<a href="#src38">出典38</a>］</span></p>
+<h3>事故のお金は、別に書く</h3>
+<div class="care"><b>福島第一原発の事故のお金は、23兆4,000億円</b>（2023年12月の国の見積もり）。うち、被害を受けた人への賠償が9兆2,000億円、よごれた土などを取りのぞく作業が4兆円、土をためておく施設が2兆2,000億円、廃炉が8兆円です。<span class="src">［<a href="#src36">出典36</a>］</span>ふつうの片づけとは、けたがちがいます。国の試算は「事故へのそなえ」を、1kWhあたり0.2円<b>以上</b>として、上の限りを決めていません。<span class="src">［<a href="#src29">出典29</a>］</span>関西の送電線の料金には、賠償と廃炉のための分が、1kWhあたり合わせて0.24円入っています。<span class="src">［<a href="#src37">出典37</a>］</span></div>
+
+<h2 id="s9"><span class="nw1">9｜ヨーロッパと、</span><span class="nw1">日本の隣では</span></h2>
+<p>同じものさしで、外国も見てみます。国によって、いつのお金か、何を入れるかがちがうので、<b>順位はつけられません</b>。</p>
+<table class="dtable cards one"><thead><tr><th>国</th><th>原発の後始末</th><th>だれがはらうか、いつまで</th></tr></thead><tbody>
+<tr><td data-l="">イギリス</td><td data-l="原発の後始末">古い核の施設セラフィールドだけで1,360億ポンド。約28兆円（計算） <span class="src">［<a href="#src46">出典46</a>・<a href="#src56">出典56</a>］</span></td><td data-l="だれが、いつまで">税金。2125年まで <span class="src">［<a href="#src46">出典46</a>］</span></td></tr>
+<tr><td data-l="">フランス</td><td data-l="原発の後始末">地下にうめる計画が334億ユーロ。約5兆8,000億円（計算） <span class="src">［<a href="#src47">出典47</a>・<a href="#src56">出典56</a>］</span></td><td data-l="だれが、いつまで">ごみを出した会社 <span class="src">［<a href="#src47">出典47</a>］</span></td></tr>
+<tr><td data-l="">ドイツ</td><td data-l="原発の後始末">全部で約1,700億ユーロ。約29兆円（計算） <span class="src">［<a href="#src48">出典48</a>・<a href="#src56">出典56</a>］</span></td><td data-l="だれが、いつまで">電力会社が241億ユーロを国の基金にはらった。2099年まで <span class="src">［<a href="#src48">出典48</a>］</span></td></tr>
+<tr><td data-l="">フィンランド</td><td data-l="原発の後始末">地下の処分場が約60億ユーロ。約1兆円（計算） <span class="src">［<a href="#src49">出典49</a>・<a href="#src56">出典56</a>］</span></td><td data-l="だれが、いつまで">電力会社の積み立て <span class="src">［<a href="#src49">出典49</a>］</span></td></tr>
+<tr><td data-l="">中国</td><td data-l="原発の後始末">動いている原発は59基（2025年末） <span class="src">［<a href="#src51">出典51</a>］</span>。全体の費用は、数字なし</td><td data-l="だれが、いつまで">電力会社。動かして5年たつと、1kWhあたり0.026元を基金へ <span class="src">［<a href="#src52">出典52</a>］</span></td></tr>
+<tr><td data-l="">韓国</td><td data-l="原発の後始末">26基 <span class="src">［<a href="#src54">出典54</a>］</span>。はじめての片づけ、コリ1号機は1兆713億ウォン <span class="src">［<a href="#src53">出典53</a>］</span></td><td data-l="だれが、いつまで">電力会社の積み立て。約12年 <span class="src">［<a href="#src53">出典53</a>］</span></td></tr>
+<tr><td data-l="">台湾</td><td data-l="原発の後始末">2025年5月から、動いている原発はない。後始末は4,729億台湾ドル <span class="src">［<a href="#src55">出典55</a>］</span></td><td data-l="だれが、いつまで">電力会社の基金 <span class="src">［<a href="#src55">出典55</a>］</span></td></tr>
+</tbody></table>
+<p>EU全体では、放射線を出すごみの片づけに、約3,000億ユーロかかると見積もられています。<span class="src">［<a href="#src50">出典50</a>］</span>原発を動かす国も、やめた国も、後始末は残ります。</p>
+
+<h2 id="s10">10｜まとめ</h2>
+<div class="matome">
+<p class="mlead"><u>後始末まで入れると、「いちばん安い車」は1つに決まりませんでした。走る距離、充電する場所、電気の作り方で、順番が入れかわります。</u></p>
+<p>10年で10万km、家で充電するなら、電気自動車。平均くらいの距離なら、ガソリン車。長く走るほど、燃費の良い車が有利になります。<u>4台の差は<!--g:GAP-->約34万円<!--/g:GAP-->で、選ぶグレードの差より小さいものでした。</u></p>
+<h3>この記事でわかったこと</h3>
+<ol class="mlist">
+<li><b>「今のお金」では、買う値段が大きい</b>10年で10万km走っても、はらうお金の約7〜9割は、車の値段でした（計算）。<u>燃費が良くても、高い車は、少ししか走らないと元が取れません。</u></li>
+<li><b>「後のお金」では、CO2が大きい</b>数えられる後始末の中では、電池や発電所の片づけより、CO2のほうがずっと大きい。<u>ただし、CO2の値段は、だれが決めるかで大きく変わります。</u><span class="src">［<a href="#src29">出典29</a>・<a href="#src42">出典42</a>］</span></li>
+<li><b>電池と原発は、「お金」より「しくみ」と「年数」</b>1台分のお金は小さく見えます。<u>でも、電池はだれがはらうかが決まりきっておらず、強い放射線を出すごみは、うめる場所も決まっていません。</u><span class="src">［<a href="#src27">出典27</a>・<a href="#src34">出典34</a>］</span></li>
+<li><b>後始末の見積もりは、増えることがある</b>六ヶ所の再処理工場は、約11兆円が約15兆6,000億円になりました。<u>いまの数字が最後の数字とは、かぎりません。</u><span class="src">［<a href="#src32">出典32</a>］</span></li>
+</ol>
+<h3>まだ分からないこと</h3>
+<ul class="mlist">
+<li>燃料の種類ごとの、10年間の修理代。公式の数字は見つかりませんでした。</li>
+<li>電気自動車の電池を、新品に替える値段。</li>
+<li>強い放射線を出すごみを、どこにうめるのか。最後にいくらかかるのか。</li>
+<li>CO2の害が、本当はいくらになるのか。</li>
+</ul>
+<h3>何が大事で、何が大切なのか</h3>
+<p>1つ目は、<u>「目の前の値段」と「後でかかるお金」を、分けて見ること。</u>買うときの札には、電池の処理も、CO2の害も書いてありません。2つを分けて並べると、見えなかったものが見えてきます。</p>
+<p>2つ目は、<u>「だれがはらうのか」を見ること。</u>自分の負担が軽くなったとき、それは消えたのではなく、税金や電気代、あとの時代の人へ移っただけかもしれません。</p>
+<p>3つ目は、<u>お金に直せない「年数」を忘れないこと。</u>1台分なら約1,500円の片づけでも、その中には、数万年以上見守るごみがふくまれています。小さい数字だから、軽い問題だとは言えません。</p>
+<p>そして、<u>長く、大事に使うこと。</u>作るときのCO2も、電池も、捨てる手間も、1台を長く使うほど、1kmあたりでは小さくなります。これは、4つのどの車にも当てはまりました。</p>
+</div>
+<p class="last-word">どの車が正しいかを、この記事は決めません。<u>あなたが1年に走る距離と、家で充電できるかどうか。</u>まずその2つを、4章の表に当てはめてみてください。ディーゼル車の害と、ヨーロッパの決まりの話は、1本目の<a href="/tokushu/diesel-ev/">「ディーゼル車は悪者？電気自動車は正義？」</a>にあります。</p>
+
+<details class="more"><summary>計算の式と、数字の注意（押すと開く）</summary>
+<ul class="plain">
+<li><b>走るお金</b> ＝ 距離 ÷ 燃費 × 燃料の値段。電気は、距離 × 0.111kWh × 31円。カタログの電気の量には、充電で失う分も入っている</li>
+<li><b>自動車税</b>　10年分。電気自動車の1年目は6,500円で計算（安くする決まり）</li>
+<li><b>重量税</b>　新車のときと、3・5・7・9年目の車検。ガソリン車 4万9,200円と3万2,800円×4回、ディーゼル車 2万2,500円と2万円×4回、ハイブリッド車 1万5,000円と2万円×4回。電気自動車は、新車と1回目の車検が0円、そのあと2万円＋上乗せの1万400円を3回。上乗せは2027年度の税の案による</li>
+<li><b>リサイクル料金</b>　CX-60 1万5,760円、ハリアーのハイブリッド車 1万2,980円（いちばん高い型）、bZ4X 1万6,690円</li>
+<li><b>作るときのCO2</b>　電力中央研究所の、火力90%と45%の場合の数字の間を取り、2025年度の火力66.4%に合わせた。電気自動車は、研究の電池40kWhとbZ4Xの57.7kWhの差を、ICCTの1kWhあたり73kgで足した。ディーゼル車はガソリン車と同じとした（ICCTの計算では同じ）</li>
+<li><b>走るときのCO2</b>　ガソリン1L 2.29kg、軽油1L 2.62kg、電気1kWh 0.45kg（2024年度の数字がずっと続くとした場合）</li>
+<li><b>後始末のお金の合計</b> ＝ CO2（100〜180ユーロ × トン数 × 173.21円）＋ 電池の処理 ＋ 発電所の片づけ。車を捨てる分は、買うときにはらったリサイクル料金に入っている</li>
+<li><b>発電所の片づけ</b>　2025年度の電気の割合（原子力9.8%、ソーラー10.4%、風力1.2%、石炭31.6%、天然ガス31.0%、石油3.9%）に、国の試算の1kWhあたりの額をかけて足した。1kWhあたり約0.12〜0.13円</li>
+<li><b>空気のよごれの害</b>　EUの28か国、2016年。ガソリン車とディーゼル車（どちらもユーロ5、1.4〜2.0L）に1人が1km乗るごとの額。いなかと大きな街の幅</li>
+<li><b>外国のお金</b>　1ユーロ173.21円、1ポンド206.90円（2026年12月24日）</li>
+</ul></details>
+
+<h2 id="sources">出典</h2>
+<ol class="srclist">
+<li id="src1"><b>1　<a href="https://www.mazda.co.jp/cars/passenger/cx-60/">マツダ CX-60（公式）</a></b><dl><dt>発行元</dt><dd>マツダ</dd><dt>公表・更新日</dt><dd>2026年9月1日現在の内容</dd><dt>参照箇所</dt><dd>ガソリン車とディーゼル車の値段</dd></dl></li>
+<li id="src2"><b>2　<a href="https://car-repo.jp/blog-entry-2026-mazda-new-cx-60-recommended-grade.html">2026年 新型CX-60のおすすめグレード</a></b><dl><dt>発行元</dt><dd>car-repo（車の情報サイト）</dd><dt>公表・更新日</dt><dd>2026年</dd><dt>参照箇所</dt><dd>グレードごとの燃費</dd></dl></li>
+<li id="src3"><b>3　<a href="https://www.jama.or.jp/operation/tax/eco_car/docs/list/jyouyou_mazda.pdf">エコカー減税の対象車（マツダの乗用車）</a></b><dl><dt>発行元</dt><dd>日本自動車工業会</dd><dt>公表・更新日</dt><dd>2026年の版</dd><dt>参照箇所</dt><dd>ディーゼルのCX-60の燃費と重量税</dd></dl></li>
+<li id="src4"><b>4　<a href="https://toyota.jp/harrier/grade/">ハリアー 価格・グレード（公式）</a></b><dl><dt>発行元</dt><dd>トヨタ自動車</dd><dt>公表・更新日</dt><dd>2026年12月27日に見た内容</dd><dt>参照箇所</dt><dd>G（2WD）の値段</dd></dl></li>
+<li id="src5"><b>5　<a href="https://toyota.jp/pages/contents/harrier/004_p_001/pdf/harrier_spec_202608.pdf">ハリアー 主要諸元表</a></b><dl><dt>発行元</dt><dd>トヨタ自動車</dd><dt>公表・更新日</dt><dd>2026年8月</dd><dt>参照箇所</dt><dd>燃費22.7km/L、重さ</dd></dl></li>
+<li id="src6"><b>6　<a href="https://www.jama.or.jp/operation/tax/eco_car/docs/list/jyouyou_toyota.pdf">エコカー減税の対象車（トヨタの乗用車）</a></b><dl><dt>発行元</dt><dd>日本自動車工業会</dd><dt>公表・更新日</dt><dd>2026年の版</dd><dt>参照箇所</dt><dd>ハリアーハイブリッドの重量税</dd></dl></li>
+<li id="src7"><b>7　<a href="https://toyota.jp/bz4x/grade/">bZ4X 価格・グレード（公式）</a></b><dl><dt>発行元</dt><dd>トヨタ自動車</dd><dt>公表・更新日</dt><dd>2026年12月27日に見た内容</dd><dt>参照箇所</dt><dd>G（FWD）480万円、Z（FWD）550万円</dd></dl></li>
+<li id="src8"><b>8　<a href="https://toyota.jp/pages/contents/bz4x/001_p_003/pdf/bz4x_spec_202610.pdf">bZ4X 主要諸元表</a></b><dl><dt>発行元</dt><dd>トヨタ自動車</dd><dt>公表・更新日</dt><dd>2026年10月</dd><dt>参照箇所</dt><dd>電池の大きさ、1kmに使う電気、リサイクル料金</dd></dl></li>
+<li id="src9"><b>9　<a href="https://nenryo-teigakuhikisage.go.jp/current_graph.pdf">ガソリン全国平均価格の推移</a></b><dl><dt>発行元</dt><dd>資源エネルギー庁</dd><dt>公表・更新日</dt><dd>2026年12月21日の調査</dd><dt>参照箇所</dt><dd>1L 175.0円</dd></dl></li>
+<li id="src10"><b>10　<a href="https://oilstock.nextlabs.jp/gasoline/diesel/">軽油の全国平均価格</a></b><dl><dt>発行元</dt><dd>資源エネルギー庁の調査をまとめたサイト</dd><dt>公表・更新日</dt><dd>2026年12月21日の調査</dd><dt>参照箇所</dt><dd>1L 164.6円</dd></dl></li>
+<li id="src11"><b>11　<a href="https://www.eftc.or.jp/qa/">よくある質問（電力料金の目安単価）</a></b><dl><dt>発行元</dt><dd>全国家庭電気製品公正取引協議会</dd><dt>公表・更新日</dt><dd>2022年7月22日に改定</dd><dt>参照箇所</dt><dd>1kWh 31円</dd></dl></li>
+<li id="src12"><b>12　<a href="https://www.eneos.co.jp/chargeplus/info/pdf/20260327_0_01_01.pdf">ENEOS Charge Plus 急速充電の料金</a></b><dl><dt>発行元</dt><dd>ENEOS</dd><dt>公表・更新日</dt><dd>2026年4月1日から</dd><dt>参照箇所</dt><dd>会員99円、会員でない人154円（1kWh）</dd></dl></li>
+<li id="src13"><b>13　<a href="https://www.tax.metro.tokyo.lg.jp/kazei/automobiles/shubetsu">自動車税種別割の税率</a></b><dl><dt>発行元</dt><dd>東京都主税局</dd><dt>公表・更新日</dt><dd>2026年12月27日に見た内容</dd><dt>参照箇所</dt><dd>2.5L、3.3L、電気自動車の税</dd></dl></li>
+<li id="src14"><b>14　<a href="https://kuruma-data.com/juryo-zei/">自動車重量税はいくら？車両重量別の早見表</a></b><dl><dt>発行元</dt><dd>クルマデータ（国土交通省の税額表をまとめたもの）</dd><dt>公表・更新日</dt><dd>2026年5月1日からの税額</dd><dt>参照箇所</dt><dd>車検2年分の税</dd></dl></li>
+<li id="src15"><b>15　<a href="https://www.nta.go.jp/publication/pamph/kansetsu/eco_car.pdf">自動車重量税のエコカー減税（パンフレット）</a></b><dl><dt>発行元</dt><dd>国税庁</dd><dt>公表・更新日</dt><dd>2026年4月に改定</dd><dt>参照箇所</dt><dd>電気自動車は新車と1回目の車検が免税</dd></dl></li>
+<li id="src16"><b>16　<a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2027/20261225taikou.pdf">令和9年度税制改正の大綱</a></b><dl><dt>発行元</dt><dd>財務省（閣議で決定）</dd><dt>公表・更新日</dt><dd>2026年12月25日</dd><dt>参照箇所</dt><dd>電気自動車の重量税の上乗せ、重さで決まる自動車税（78〜80ページ）</dd></dl></li>
+<li id="src17"><b>17　<a href="https://origin.wwwmazdacom.mazda.com/globalassets/ja/assets/sustainability/recycle/pdf/cx-60.pdf">CX-60 リサイクル料金</a></b><dl><dt>発行元</dt><dd>マツダ</dd><dt>公表・更新日</dt><dd>日付の記載なし</dd><dt>参照箇所</dt><dd>1万5,760円</dd></dl></li>
+<li id="src18"><b>18　<a href="https://global.toyota/jp/sustainability/esg/challenge2050/challenge5/recycle-fee-toyota/06.html">リサイクル料金の一覧</a></b><dl><dt>発行元</dt><dd>トヨタ自動車</dd><dt>公表・更新日</dt><dd>2026年に見た内容</dd><dt>参照箇所</dt><dd>ハリアーのハイブリッド車</dd></dl></li>
+<li id="src19"><b>19　<a href="https://ev-hojokin-navi.com/articles/cev-hojokin-shashu-ichiran/">CEV補助金の車種ごとの額</a></b><dl><dt>発行元</dt><dd>EV補助金ナビ（情報サイト）</dd><dt>公表・更新日</dt><dd>2026年11月</dd><dt>参照箇所</dt><dd>bZ4Xの130万円と、受付の終わり</dd></dl></li>
+<li id="src20"><b>20　<a href="https://prtimes.com/main/html/rd/p/000000470.000001545.html">2026年 全国カーライフ実態調査（第1弾）</a></b><dl><dt>発行元</dt><dd>ソニー損害保険株式会社</dd><dt>公表・更新日</dt><dd>2026年11月12日</dd><dt>参照箇所</dt><dd>1年に走る距離の平均6,714km</dd></dl></li>
+<li id="src21"><b>21　<a href="https://global.toyota/en/newsroom/toyota/37135919.html">Toyota to Launch All-New bZ4X BEV</a></b><dl><dt>発行元</dt><dd>トヨタ自動車</dd><dt>公表・更新日</dt><dd>2022年4月</dd><dt>参照箇所</dt><dd>電池の保証（10年または20万km、70%）</dd></dl></li>
+<li id="src22"><b>22　<a href="https://criepi.denken.or.jp/jp/serc/source/pdf/Y21503.pdf">乗用車の一生のCO2（Y21503）</a></b><dl><dt>発行元</dt><dd>電力中央研究所</dd><dt>公表・更新日</dt><dd>2021年</dd><dt>参照箇所</dt><dd>作る分と走る分のCO2、電気の作り方による差</dd></dl></li>
+<li id="src23"><b>23　<a href="https://theicct.org/publication/electric-cars-life-cycle-analysis-emissions-europe-jul25/">Life-cycle greenhouse gas emissions from passenger cars in the European Union</a></b><dl><dt>発行元</dt><dd>国際クリーン交通委員会（ICCT）</dd><dt>公表・更新日</dt><dd>2025年7月</dd><dt>参照箇所</dt><dd>電池1kWhあたりのCO2、ディーゼル車とガソリン車を作る分</dd></dl></li>
+<li id="src24"><b>24　<a href="https://www.env.go.jp/content/000212495.pdf">地球温暖化対策事業効果算定ガイドブック（参考資料）</a></b><dl><dt>発行元</dt><dd>環境省</dd><dt>公表・更新日</dt><dd>2024年4月</dd><dt>参照箇所</dt><dd>ガソリン2.29、軽油2.62（1Lあたりkg）</dd></dl></li>
+<li id="src25"><b>25　<a href="https://www.meti.go.jp/press/2026/04/20260414001/20260414001.html">令和6年度（2024年度）エネルギー需給実績（確報）</a></b><dl><dt>発行元</dt><dd>経済産業省 資源エネルギー庁</dd><dt>公表・更新日</dt><dd>2026年4月14日</dd><dt>参照箇所</dt><dd>電気1kWhあたり0.45kg</dd></dl></li>
+<li id="src26"><b>26　<a href="https://www.meti.go.jp/press/2026/12/20261218001.html">令和7年度（2025年度）エネルギー需給実績（速報）</a></b><dl><dt>発行元</dt><dd>経済産業省 資源エネルギー庁</dd><dt>公表・更新日</dt><dd>2026年12月18日</dd><dt>参照箇所</dt><dd>電気の作り方の割合</dd></dl></li>
+<li id="src27"><b>27　<a href="https://www.env.go.jp/council/content/03recycle03/000421219.pdf">自動車リサイクルの会議の報告（2026年8月）</a></b><dl><dt>発行元</dt><dd>環境省・経済産業省</dd><dt>公表・更新日</dt><dd>2026年8月</dd><dt>参照箇所</dt><dd>料金の中身、集まった電池の数と見通し</dd></dl></li>
+<li id="src28"><b>28　<a href="https://www.env.go.jp/content/000126682.pdf">車の電池のリサイクルの調査（令和4年度）</a></b><dl><dt>発行元</dt><dd>環境省（三菱マテリアルに委託）</dd><dt>公表・更新日</dt><dd>2023年3月</dd><dt>参照箇所</dt><dd>1kg 100〜300円、電池1個の処理費（131ページ）</dd></dl></li>
+<li id="src29"><b>29　<a href="https://www.enecho.meti.go.jp/committee/council/basic_policy_subcommittee/mitoshi/cost_wg/pdf/cost_wg_20250206_01.pdf">発電コストの検証について</a></b><dl><dt>発行元</dt><dd>資源エネルギー庁 発電コスト検証ワーキンググループ</dd><dt>公表・更新日</dt><dd>2025年2月6日</dd><dt>参照箇所</dt><dd>片づけ、CO2対策、事故へのそなえの1kWhあたりの額</dd></dl></li>
+<li id="src30"><b>30　<a href="https://dl.ndl.go.jp/view/download/digidepo_11057359_po_1001.pdf?contentNo=1">原子力発電所の廃止措置（調査と情報）</a></b><dl><dt>発行元</dt><dd>国立国会図書館</dd><dt>公表・更新日</dt><dd>2018年3月</dd><dt>参照箇所</dt><dd>1基あたりの費用</dd></dl></li>
+<li id="src31"><b>31　<a href="https://www.aec.go.jp/kaigi/teirei/2026/siryo16/1-1_haifu.pdf">廃止措置の状況（原子力委員会の資料）</a></b><dl><dt>発行元</dt><dd>原子力委員会</dd><dt>公表・更新日</dt><dd>2026年</dd><dt>参照箇所</dt><dd>片づけ中の数と年数</dd></dl></li>
+<li id="src32"><b>32　<a href="https://www.nuro.or.jp/pdf/20250623_07.pdf">再処理等の事業費</a></b><dl><dt>発行元</dt><dd>使用済燃料再処理・廃炉推進機構</dd><dt>公表・更新日</dt><dd>2025年6月23日</dd><dt>参照箇所</dt><dd>事業費のうつりかわり</dd></dl></li>
+<li id="src33"><b>33　<a href="https://www.nippon.com/en/articles/-/58883">Another Delay Expected for Nuclear Fuel Reprocessing Plant（再処理工場の延期）</a></b><dl><dt>発行元</dt><dd>nippon.com（報道）</dd><dt>公表・更新日</dt><dd>2026年12月14日</dd><dt>参照箇所</dt><dd>28回目の延期と、はじめの予定（1997年）</dd></dl></li>
+<li id="src34"><b>34　<a href="https://www.numo.or.jp/setsumeikai/data/setsumei_taiwa_2026_sep.pdf">地層処分の説明資料</a></b><dl><dt>発行元</dt><dd>原子力発電環境整備機構（NUMO）</dd><dt>公表・更新日</dt><dd>2026年9月</dd><dt>参照箇所</dt><dd>数万年以上、場所の調べの進み方</dd></dl></li>
+<li id="src35"><b>35　<a href="https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000284611">特定放射性廃棄物の最終処分費用及び拠出金単価の改定について</a></b><dl><dt>発行元</dt><dd>資源エネルギー庁</dd><dt>公表・更新日</dt><dd>2024年12月24日</dd><dt>参照箇所</dt><dd>ガラスで固めたごみ 平均3兆5,609億円と、そのほか 平均9,573億円</dd></dl></li>
+<li id="src36"><b>36　<a href="https://www.meti.go.jp/earthquake/nuclear/kinkyu/pdf/2023/r20231222baisyoutou.jissi.sankousiryou.pdf">福島第一原発事故の賠償と廃炉などの費用</a></b><dl><dt>発行元</dt><dd>経済産業省など</dd><dt>公表・更新日</dt><dd>2023年12月22日</dd><dt>参照箇所</dt><dd>23兆4,000億円とその中身</dd></dl></li>
+<li id="src37"><b>37　<a href="https://www.kansai-td.co.jp/consignment/agreement/charge/breakdown/pdf/20240401.pdf">託送料金の内訳（賠償負担金、廃炉円滑化負担金）</a></b><dl><dt>発行元</dt><dd>関西電力送配電</dd><dt>公表・更新日</dt><dd>2024年4月1日</dd><dt>参照箇所</dt><dd>1kWhあたり0.13円と0.11円</dd></dl></li>
+<li id="src38"><b>38　<a href="https://www.env.go.jp/council/content/03recycle03/000433712.pdf">太陽光パネルのリサイクルの制度（会議の資料）</a></b><dl><dt>発行元</dt><dd>環境省・経済産業省</dd><dt>公表・更新日</dt><dd>2026年</dd><dt>参照箇所</dt><dd>出る量、リサイクルとうめる費用、新しい法律</dd></dl></li>
+<li id="src39"><b>39　<a href="https://www.meti.go.jp/shingikai/sankoshin/sangyo_gijutsu/resource_circulation/solar_power_generation/pdf/010_01_00.pdf">太陽光発電設備の廃棄費用の調査</a></b><dl><dt>発行元</dt><dd>経済産業省</dd><dt>公表・更新日</dt><dd>2019年の調査</dd><dt>参照箇所</dt><dd>1kWあたり1万600〜1万3,700円</dd></dl></li>
+<li id="src40"><b>40　<a href="https://www.meti.go.jp/shingikai/santeii/pdf/20250203_1.pdf">調達価格等に関する意見（廃棄の費用の積み立て）</a></b><dl><dt>発行元</dt><dd>調達価格等算定委員会</dd><dt>公表・更新日</dt><dd>2025年2月3日</dd><dt>参照箇所</dt><dd>年ごとの積み立ての額</dd></dl></li>
+<li id="src41"><b>41　<a href="https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_POL_End-of-life_solar_PV_2026.pdf">End-of-life solar PV</a></b><dl><dt>発行元</dt><dd>国際再生可能エネルギー機関（IRENA）</dd><dt>公表・更新日</dt><dd>2026年7月</dd><dt>参照箇所</dt><dd>パネルを使える年数</dd></dl></li>
+<li id="src42"><b>42　<a href="https://d-nb.info/1202075312/34">Emissions and External Environmental Costs from the Perspective of Differing Travel Purposes</a></b><dl><dt>発行元</dt><dd>ハーゲドルンとジーク、Sustainability（ヨーロッパの交通の費用の手引きをもとにした論文）</dd><dt>公表・更新日</dt><dd>2019年</dd><dt>参照箇所</dt><dd>空気の害の額、CO2の1トン100ユーロと180ユーロ</dd></dl></li>
+<li id="src43"><b>43　<a href="https://science.nasa.gov/earth/climate-change/greenhouse-gases/the-atmosphere-getting-a-handle-on-carbon-dioxide">The Atmosphere: Getting a Handle on Carbon Dioxide</a></b><dl><dt>発行元</dt><dd>アメリカ航空宇宙局（NASA）</dd><dt>公表・更新日</dt><dd>2019年10月9日</dd><dt>参照箇所</dt><dd>CO2が空気に残る長さ</dd></dl></li>
+<li id="src44"><b>44　<a href="https://www.skr.mlit.go.jp/etc/kotuzai/pdf/flyash.pdf">石炭灰の発生量と有効利用</a></b><dl><dt>発行元</dt><dd>国土交通省 四国地方整備局の会議の資料</dd><dt>公表・更新日</dt><dd>2022年度の数字</dd><dt>参照箇所</dt><dd>1,203.7万トン、97%</dd></dl></li>
+<li id="src45"><b>45　<a href="https://www.nstauthority.co.uk/media/w1fa3xvv/ukcs-decommissioning-cost-and-performance-update-2026.pdf">UKCS decommissioning cost and performance update 2026</a></b><dl><dt>発行元</dt><dd>イギリスの北海移行庁（NSTA）</dd><dt>公表・更新日</dt><dd>2026年</dd><dt>参照箇所</dt><dd>残りの費用と年</dd></dl></li>
+<li id="src46"><b>46　<a href="https://publications.parliament.uk/pa/cm5901/cmselect/cmpubacc/363/report.html">Decommissioning Sellafield（イギリス議会の決算委員会の報告）</a></b><dl><dt>発行元</dt><dd>イギリス議会下院 決算委員会</dd><dt>公表・更新日</dt><dd>2025年6月4日</dd><dt>参照箇所</dt><dd>1,360億ポンド、2125年まで</dd></dl></li>
+<li id="src47"><b>47　<a href="https://www.andra.fr/cigeo-le-cout-du-projet-fixe-334-milliards-deuros">Cigéo: le coût du projet fixé à 33,4 milliards d’euros（フランス語）</a></b><dl><dt>発行元</dt><dd>フランスの放射性廃棄物管理機関（Andra）</dd><dt>公表・更新日</dt><dd>2026年に見た内容（2025年1月のお金の価値）</dd><dt>参照箇所</dt><dd>地下にうめる計画の費用</dd></dl></li>
+<li id="src48"><b>48　<a href="https://www.bundesumweltministerium.de/fileadmin/Daten_BMU/Download_PDF/Nukleare_Sicherheit/kostenbericht_nukleare_entsorgung_deutschland_2025_de.pdf">Kostenbericht nukleare Entsorgung 2025（ドイツ語）</a></b><dl><dt>発行元</dt><dd>ドイツ環境省</dd><dt>公表・更新日</dt><dd>2025年</dd><dt>参照箇所</dt><dd>約1,700億ユーロ、241億ユーロ、2099年</dd></dl></li>
+<li id="src49"><b>49　<a href="https://www.posiva.fi/en/index/responsibility/faq.html">Posiva FAQ: Responsibility</a></b><dl><dt>発行元</dt><dd>ポシヴァ社（フィンランド）</dd><dt>公表・更新日</dt><dd>2026年に見た内容</dd><dt>参照箇所</dt><dd>処分場の費用とはらう人</dd></dl></li>
+<li id="src50"><b>50　<a href="https://data.consilium.europa.eu/doc/document/ST-7174-2026-INIT/en/pdf">COM(2026) 120</a></b><dl><dt>発行元</dt><dd>欧州委員会</dd><dt>公表・更新日</dt><dd>2026年</dd><dt>参照箇所</dt><dd>EU全体で約3,000億ユーロ</dd></dl></li>
+<li id="src51"><b>51　<a href="https://nnsa.mee.gov.cn/ywdt/hyzx/202602/t20260206_1143783.html">全国の原子力施設の状況（中国語）</a></b><dl><dt>発行元</dt><dd>中国 国家核安全局</dd><dt>公表・更新日</dt><dd>2026年2月6日</dd><dt>参照箇所</dt><dd>2025年末に59基</dd></dl></li>
+<li id="src52"><b>52　<a href="http://zfxxgk.nea.gov.cn/2021-07/05/c_1310485967.htm">使い終わった燃料の基金の決まり（中国語）</a></b><dl><dt>発行元</dt><dd>中国 国家能源局</dd><dt>公表・更新日</dt><dd>2021年7月5日</dd><dt>参照箇所</dt><dd>1kWhあたり0.026元</dd></dl></li>
+<li id="src53"><b>53　<a href="https://www.nssc.go.kr/attach/namo/files/000003/20250626215020353_2RA6WSUV.pdf">コリ1号機の廃炉の承認（韓国語）</a></b><dl><dt>発行元</dt><dd>韓国 原子力安全委員会</dd><dt>公表・更新日</dt><dd>2025年6月26日</dd><dt>参照箇所</dt><dd>費用と、約12年</dd></dl></li>
+<li id="src54"><b>54　<a href="https://world-nuclear.org/information-library/country-profiles/countries-o-s/south-korea">Nuclear Power in South Korea</a></b><dl><dt>発行元</dt><dd>世界原子力協会</dd><dt>公表・更新日</dt><dd>2026年に見た内容</dd><dt>参照箇所</dt><dd>動いている26基</dd></dl></li>
+<li id="src55"><b>55　<a href="https://www.nbef.org.tw/page.php?level1_id=4&level2_id=25">核能発電の後始末の基金（中国語）</a></b><dl><dt>発行元</dt><dd>台湾 核能発電後端営運基金</dd><dt>公表・更新日</dt><dd>2026年に見た内容</dd><dt>参照箇所</dt><dd>4,729億台湾ドル</dd></dl></li>
+<li id="src56"><b>56　<a href="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml">Euro foreign exchange reference rates</a></b><dl><dt>発行元</dt><dd>欧州中央銀行（ECB）</dd><dt>公表・更新日</dt><dd>2026年12月24日</dd><dt>参照箇所</dt><dd>1ユーロ173.21円、0.83718ポンド</dd></dl></li>
+<li id="src57"><b>57　<a href="https://eur-lex.europa.eu/summary/EN/LEGISSUM:4704179">Batteries and waste batteries（要約）</a></b><dl><dt>発行元</dt><dd>EU</dd><dt>公表・更新日</dt><dd>2025年に始まる分をふくむ</dd><dt>参照箇所</dt><dd>電池を売る会社の責任</dd></dl></li>
+</ol>
+<p class="note">出典は、2026年12月27日(日)に確かめました。日本語への言いかえと、「計算」の数字は HiroDesk によるものです。車の会社や役所が、この記事をみとめたという意味ではありません。</p>
+<p class="note">データの利用条件。日本の役所の資料は、出典を書いて加工しました。ICCT は <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a>。欧州委員会の資料と、学者の論文（出典42）は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。イギリス議会の資料は、イギリス議会の公開ライセンス（Open Parliament Licence）の条件です。車の値段や燃費などは、公式のページにある事実だけを、自分の言葉で書きました。</p>
+</article></main>
+<div class="back" style="text-align:center;padding:1rem"><a href="../">← 特集の一覧へ戻る</a></div>
+<footer>HiroDesk ｜ 特集</footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
