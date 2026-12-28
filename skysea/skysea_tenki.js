@@ -1,0 +1,375 @@
+// 空と海　いまの雪・雨・大雨（動く絵）と、海の波の絵  TENKI-PUB-20261228
+// ・気象庁ホームページの公開データを、見ている人の画面が直接読む：アメダス（10分ごと）・天気分布予報・警報
+//     雪＝雪だるま／雨＝傘／雪か雨か決まらない所＝傘に雪、雨と雪をまぜて降らせる／大雨・土砂災害の警報以上（と、暴風警報の中の雨）＝斜めの強い雨
+// ・観測の時刻が40分より古い時は、いまの天気として出さない
+// ・波：海面を計算で描いた動く絵（tenki_art/nami_A〜D.webp）。高さの段階は skysea_wave.js の気象庁のデータ。向きは飾り
+// ・前の見た目：アドレスの最後に ?tenki=old
+// ・出典：気象庁ホームページ（加工して利用）
+(function () {
+  "use strict";
+  var C = window.SkyCore; if (!C) return;
+  var MODE = (/[?&]tenki=(old)/.exec(location.search) || [])[1] || "";
+  if (MODE === "old") return;
+  var EN = !!(window.HD_LANG && HD_LANG.en); function L2(ja, en) { return EN ? en : ja; }
+  var FONT = "'Yu Gothic UI','Hiragino Sans',sans-serif", TAU = Math.PI * 2;
+  var show = true; try { show = localStorage.getItem("skyseaTenki") !== "0"; } catch (e) { }
+  var dirty = true, still = false;
+  try { var mq = window.matchMedia("(prefers-reduced-motion: reduce)"); still = mq.matches; if (mq.addEventListener) mq.addEventListener("change", function () { still = mq.matches; dirty = true; }); } catch (e) { }
+  var small = Math.min(window.innerWidth, window.innerHeight) <= 600, FPS = small ? 20 : 25;
+  var D = null, busy = false, cv = null, g = null, dpr = 1, W = 0, H = 0, last = 0, btn = null, note = null, src = null, pop = null, marks = [], waves = [], cost = 0, layoutKey = "", landKey = "";
+
+  // ---------- データ ----------
+  var J = "https://www.jma.go.jp/bosai/", K = { area: null, obs: "", now: null, hk: "", hw: {}, wm: "", tiles: {}, warn: null, wt: 0 };
+  var RAINW = { "03": 3, "43": 4, "33": 5, "09": 3, "49": 4, "39": 5 }, WINDW = { "05": 3, "35": 5 }, SNOWW = { "06": 3, "36": 5, "02": 3, "32": 5 };   // 大雨・土砂災害／暴風／大雪・暴風雪
+  var NAME = EN ? { "03": "Heavy rain warning", "43": "Heavy rain warning (level 4)", "33": "Heavy rain emergency warning", "09": "Landslide warning", "49": "Landslide warning (level 4)", "39": "Landslide emergency warning" }
+    : { "03": "大雨警報", "43": "大雨危険警報", "33": "大雨特別警報", "09": "土砂災害警報", "49": "土砂災害危険警報", "39": "土砂災害特別警報" };
+  var OBS = { 5: "r", 6: "r", 7: "r", 8: "r", 11: "r", 9: "m", 10: "s", 12: "s" };   // アメダスの天気の番号（雨・みぞれ・雪など）
+  function get(u, txt) {
+    var c = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (c) c.abort(); }, 20000);
+    return fetch(u, c ? { signal: c.signal } : {}).then(function (r) { if (!r.ok) throw new Error(r.status); return txt ? r.text() : r.json(); }).then(function (v) { clearTimeout(tm); return v; }, function (e) { clearTimeout(tm); throw e; });
+  }
+  function ok(o, k) { var a = o[k]; return a && a[0] != null && (a.length < 2 || a[1] === 0) ? a[0] : null; }   // 値と品質の組。品質が 0（正常）の時だけ使う
+  function p2(n) { return ("0" + n).slice(-2); }
+  function tile(x, y) {   // 天気分布予報（5km四方）の絵を読む
+    var k = x + "/" + y, u = J + "jmatile/data/wdist/" + K.wm.split("|")[0] + "/none/" + K.wm.split("|")[1] + "/surf/wm/6/" + k + ".png";
+    return K.tiles[k] || (K.tiles[k] = new Promise(function (done) {
+      var im = new Image(); im.crossOrigin = "anonymous"; im.onerror = function () { done(null); };
+      im.onload = function () { try { var c = mk(256, 256), q = c.getContext("2d", { willReadFrequently: true }); q.drawImage(im, 0, 0); done(q.getImageData(0, 0, 256, 256).data); } catch (e) { done(null); } };
+      im.src = u; setTimeout(function () { done(null); }, 15000);
+    }));
+  }
+  async function wmKind(la, lo) {
+    if (!K.wm) return null; var n = 64, x = (lo + 180) / 360 * n, y = (1 - Math.asinh(Math.tan(la * Math.PI / 180)) / Math.PI) / 2 * n, tx = Math.floor(x), ty = Math.floor(y), d = await tile(tx, ty);
+    if (!d) return null; var i = (Math.min(255, Math.floor((y - ty) * 256)) * 256 + Math.min(255, Math.floor((x - tx) * 256))) * 4; if (d[i + 3] < 128) return null;
+    var W3 = [[0, 65, 255, "r"], [160, 210, 255, "m"], [242, 242, 255, "s"]];
+    for (var j = 0; j < 3; j++) if (Math.abs(d[i] - W3[j][0]) + Math.abs(d[i + 1] - W3[j][1]) + Math.abs(d[i + 2] - W3[j][2]) < 24) return W3[j][3];
+    return null;
+  }
+  async function warnings() {   // 市町村ごとの警報（注意報と、解除されたものは除く）
+    var all = await get(J + "warning/data/r8/map.json"), out = {};
+    all.forEach(function (o) { ((o.warning || {}).class20Items || []).forEach(function (it) { (it.kinds || []).forEach(function (k) {
+      var s = k.status || ""; if ((RAINW[k.code] || WINDW[k.code] || SNOWW[k.code]) && !/解除|なし|注意報/.test(s)) (out[it.areaCode] = out[it.areaCode] || {})[k.code] = 1;
+    }); }); });
+    return out;
+  }
+  function most(ws, T) { var m = 0; for (var c in ws) m = Math.max(m, T[c] || 0); return m; }
+  async function read() {
+    if (!K.area) K.area = await get("tenki_art/area.json?v=1");
+    var lt = (await get(J + "amedas/data/latest_time.txt", 1)).trim(), age = (Date.now() - Date.parse(lt)) / 1000, obs = lt.slice(0, 19).replace(/\D/g, "");
+    if (!(age < 2400)) return null;   // 40分より古い観測は「いま」として出さない
+    var ja = +lt.slice(5, 7) + "月" + +lt.slice(8, 10) + "日 " + +lt.slice(11, 13) + "時" + lt.slice(14, 16) + "分", en = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+lt.slice(5, 7) - 1] + " " + +lt.slice(8, 10) + ", " + lt.slice(11, 16) + " JST";
+    if (K.obs !== obs) { K.now = await get(J + "amedas/data/map/" + obs + ".json"); K.obs = obs; }
+    var hk = obs.slice(0, 10) + "0000", now = K.now, ST = K.area.st, MU = K.area.muni, k;
+    if (K.hk !== hk) { try { var h = hk === obs ? now : await get(J + "amedas/data/map/" + hk + ".json"); K.hw = {}; for (k in h) if (h[k].weather && h[k].weather[0] != null) K.hw[k] = h[k].weather[0]; K.hk = hk; } catch (e) { } }
+    try {   // いまを含む3時間の予報（終わりの時刻が、いまより後でいちばん近いもの）
+      var d = new Date(), u = d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate()) + p2(d.getUTCHours()) + p2(d.getUTCMinutes()) + p2(d.getUTCSeconds()), b = null;
+      (await get(J + "jmatile/data/wdist/targetTimes.json")).forEach(function (t) { if (t.elements.indexOf("wm") >= 0 && t.validtime >= u && (!b || t.validtime < b.validtime || (t.validtime === b.validtime && t.basetime > b.basetime))) b = t; });
+      var w = b ? b.basetime + "|" + b.validtime : ""; if (w !== K.wm) { K.wm = w; K.tiles = {}; }
+    } catch (e) { K.wm = ""; }
+    if (Date.now() - K.wt > 240000) { try { K.warn = await warnings(); K.wt = Date.now(); } catch (e) { if (Date.now() - K.wt > 900000) K.warn = null; } }
+    var TP = [], st = [], wa = [], o, s, n = { r: 0, m: 0, s: 0 }, nm = EN ? 4 : 2;
+    for (k in now) if (ST[k] && ok(now[k], "temp") != null) TP.push([ST[k][0], ST[k][1], ok(now[k], "temp")]);
+    for (k in now) {
+      s = ST[k]; o = now[k]; if (!s) continue;
+      var p10 = ok(o, "precipitation10m"), p1 = ok(o, "precipitation1h"), tp = ok(o, "temp"), kind = OBS[K.hw[k]] || null, how = "obs"; if (!(p10 > 0 || kind)) continue;
+      if (!kind) { kind = await wmKind(s[0], s[1]); how = "wm"; }
+      var t2 = tp;
+      if (!kind && t2 == null) { var q = 1e9, qt = null; TP.forEach(function (a) { var g2 = Math.pow(a[0] - s[0], 2) + Math.pow((a[1] - s[1]) * 0.8, 2); if (g2 < q) { q = g2; qt = a[2]; } }); if (q < 0.225 * 0.225 && (qt >= 7 || qt <= -3)) t2 = qt; }   // 気温を測っていない雨量計は、近くの気温がはっきりしている時だけ使う
+      if (!kind && t2 != null) { kind = t2 >= 4 ? "r" : t2 <= -1 ? "s" : "m"; how = "temp"; }
+      if (how === "wm" && tp != null && ((kind === "s" && tp >= 5) || (kind === "r" && tp <= -2))) { kind = "m"; how = "temp"; }   // 予報と気温が合わない所は決めつけない
+      if (!kind) { kind = "m"; how = "none"; }
+      var ws = (K.warn && K.warn[s[3]]) || {}, lr = most(ws, RAINW), lw = most(ws, WINDW), ls = most(ws, SNOWW), wd = ok(o, "windDirection"), wv = ok(o, "wind");
+      n[kind]++; st.push([s[0], s[1], s[nm], kind, p10 || 0, p1 || 0, tp, wd && wv != null ? -Math.sin(wd * 22.5 * Math.PI / 180) * wv : 0, wv, kind === "r" ? lr || lw : kind === "s" ? ls : Math.max(lr, ls), how]);
+    }
+    for (k in K.warn || {}) { var r = Object.keys(K.warn[k]).filter(function (c) { return RAINW[c]; }).sort(function (a, b) { return RAINW[b] - RAINW[a]; }), m = MU[k]; if (m && r.length) wa.push([m[0], m[1], m[EN ? 3 : 2], RAINW[r[0]], r.slice(0, 2).map(function (c) { return NAME[c]; }).join(L2("・", " / "))]); }
+    wa.sort(function (a, b) { return b[3] - a[3]; });
+    return { t: Date.parse(lt) / 1000, obs: L2(ja, en), st: st, warn: wa, warn_ok: !!K.warn, n: n };
+  }
+  function load() {
+    if (D && Date.now() / 1000 - D.t > 2400) { D = null; dirty = true; layoutKey = ""; paint(); }
+    if (!show || busy || document.hidden) return; busy = true;
+    read().then(function (j) { busy = false; D = j; layoutKey = ""; dirty = true; vKey = ""; paint(); }).catch(function (e) { busy = false; if (!D && tries++ < 3) setTimeout(load, 15000); if (window.SkyTenki) SkyTenki.err = String(e).slice(0, 200); });
+  }
+  var tries = 0;
+
+  // ---------- 画用紙 ----------
+  function sheet() {
+    var m = C.g().canvas; if (!m) return false;
+    if (!cv) {
+      cv = document.createElement("canvas"); cv.id = "tenkiCv"; cv.setAttribute("data-mobfold-skip", "1"); cv.setAttribute("aria-hidden", "true");
+      cv.style.cssText = "position:fixed;left:0;top:0;pointer-events:none"; var z = getComputedStyle(m).zIndex; if (z && z !== "auto") cv.style.zIndex = z;
+      m.insertAdjacentElement("afterend", cv); g = cv.getContext("2d");
+    }
+    var wh = C.dims(); dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    var w = Math.round(wh[0] * dpr), h = Math.round(wh[1] * dpr);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv.style.width = wh[0] + "px"; cv.style.height = wh[1] + "px"; landKey = layoutKey = ""; }
+    W = wh[0]; H = wh[1]; return true;
+  }
+  function mk(w, h) { var c = document.createElement("canvas"); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; }
+  function hash(n) { var x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
+  function box(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+
+  // ---------- 海岸線（波を陸に出さない）----------
+  var landP = null, landCv = null, landBusy = false;
+  function loadLand() {
+    if (landP || landBusy) return; landBusy = true;
+    fetch("tenki_art/land.json?v=1").then(function (r) { return r.json(); }).then(function (j) {
+      var p = new Path2D();   // 地球1周＝256 の座標
+      j.r.forEach(function (a) { var x = 0, y = 0; for (var i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; if (i) p.lineTo(x / 1e4, y / 1e4); else p.moveTo(x / 1e4, y / 1e4); } p.closePath(); });
+      landP = p; landKey = ""; dirty = true;
+    }).catch(function () { landBusy = false; });
+  }
+  function fit(c) { if (c.width !== cv.width || c.height !== cv.height) { c.width = cv.width; c.height = cv.height; } }
+  function landMask() {
+    var a = C.toScr(0, 0), b = C.toScr(0, 10), k = (b[0] - a[0]) / 10, key = [a[0].toFixed(2), a[1].toFixed(2), k.toFixed(3), W, H, dpr, landP ? 1 : 0].join("|");
+    if (key === landKey) return true;
+    if (landV && landV.w === W && landV.h === H && landV.d === dpr && landV.p === !!landP && performance.now() - movedT < 180 && k / landV.k < 1.8 && k / landV.k > 0.55) return false;   // 動かしている間は作り直さない
+    landKey = key; landV = { x: a[0], y: a[1], k: k, w: W, h: H, d: dpr, p: !!landP }; holeOld = true;
+    if (!landCv) landCv = mk(8, 8); fit(landCv);
+    var c = landCv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, landCv.width, landCv.height); if (!landP) return true;
+    var s = k * 360 / 256;
+    c.setTransform(s * dpr, 0, 0, s * dpr, (a[0] - 128 * s) * dpr, (a[1] - 128 * s) * dpr);
+    c.fillStyle = c.strokeStyle = "#000"; c.lineWidth = 1.4 / s; c.lineJoin = "round"; c.fill(landP, "nonzero"); c.stroke(landP);   // 線も引いて、市町村の境目のすき間をふさぐ
+    return true;
+  }
+  var landV = null, movedT = 0, holeOld = true, maskCv = null, hole = null, AIR = {};
+  function mask() {   // 海岸線の型に、船・飛行機の穴を足したもの。地図本体が描き直された時だけ作る
+    var fresh = landMask();
+    if (holeOld && fresh) {
+      holeOld = false; if (!maskCv) maskCv = mk(8, 8); fit(maskCv);
+      var c = maskCv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, maskCv.width, maskCv.height); c.drawImage(landCv, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!hole) { hole = mk(64, 64); var h = hole.getContext("2d"), q = h.createRadialGradient(32, 32, 14, 32, 32, 32); q.addColorStop(0, "#000"); q.addColorStop(1, "rgba(0,0,0,0)"); h.fillStyle = q; h.fillRect(0, 0, 64, 64); }
+      var sn = C.seen ? C.seen() : [], r = Math.max(9, Math.min(26, 5 + C.view.z * 1.6)), n = 0;
+      for (var i = sn.length - 1; i >= 0; i--) for (var j = 0; j < sn[i].length && n < 400; j++) {
+        var e = sn[i][j], rr = Math.max(r, Math.min(60, (+e[3] || 0) * 0.55)), hit = false;
+        for (var k = 0; k < waves.length; k++) { var v = waves[k]; if (v.x != null && Math.abs(v.x - e[0]) < v.w / 2 + rr && Math.abs(v.y - e[1]) < v.w * 0.3 + rr) { hit = true; break; } }
+        if (hit) { n++; c.drawImage(hole, e[0] - rr, e[1] - rr, rr * 2, rr * 2); }
+      }
+    }
+    return maskCv;
+  }
+
+  // ---------- 波 ----------
+  var ART = {}, FW = 200, FH = 118, COLS = 8, NF = 32, waveCv = null;
+  function art(k) { var a = ART[k]; if (!a) { a = ART[k] = { ok: false, im: new Image() }; a.im.onload = function () { a.ok = true; dirty = true; }; a.im.src = "tenki_art/nami_" + k + ".webp?v=1"; } return a; }
+  function nw(k) { return Math.max(46, Math.min(210, 50 * Math.pow(2, (C.view.z - 5.4) * 0.62))) * (k === "A" ? 0.92 : k === "B" ? 1 : k === "C" ? 1.12 : 1.25); }
+  function frame(c, k, x, y, w, ph, al) {
+    var a = art(k); if (!a.ok) return; var f = (((ph % 1) + 1) % 1) * NF, i = Math.floor(f) % NF, q = f - Math.floor(f), h = w * FH / FW;
+    c.globalAlpha = al; c.drawImage(a.im, (i % COLS) * FW, Math.floor(i / COLS) * FH, FW, FH, x - w / 2, y - h / 2, w, h);
+    if (q > 0.12) { i = (i + 1) % NF; c.globalAlpha = al * q; c.drawImage(a.im, (i % COLS) * FW, Math.floor(i / COLS) * FH, FW, FH, x - w / 2, y - h / 2, w, h); }
+    c.globalAlpha = 1;
+  }
+  function drawWaves(t) {
+    if (!waves.length) return;
+    if (!waveCv) waveCv = mk(8, 8); if (waveCv.width !== cv.width || waveCv.height !== cv.height) { waveCv.width = cv.width; waveCv.height = cv.height; }
+    var c = waveCv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, waveCv.width, waveCv.height); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var i, j, q, n = 0;
+    for (i = 0; i < waves.length; i++) {
+      var v = waves[i], w = nw(v.k); q = C.toScr(v.lat, v.lon); v.x = null; if (q[0] < -w || q[0] > W + w || q[1] < -w || q[1] > H + w) continue;
+      v.x = q[0]; v.y = q[1]; v.w = w; n++; frame(c, v.k, q[0], q[1], w, still ? 0.3 + v.o : t / v.T + v.o, 0.94);
+    }
+    if (!n) return;
+    c.globalCompositeOperation = "destination-out";
+    var m = mask();
+    if (m && landV) {   // 型を作った時の地図の位置から、いまの位置へ合わせて重ねる
+      var a0 = C.toScr(0, 0), kk = (C.toScr(0, 10)[0] - a0[0]) / 10 / landV.k;
+      c.setTransform(kk, 0, 0, kk, (a0[0] - landV.x * kk) * dpr, (a0[1] - landV.y * kk) * dpr); c.drawImage(m, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = window.SkyJma && SkyJma.rainOn && SkyJma.rainOn() ? 0.3 : 1; g.drawImage(waveCv, 0, 0); g.globalAlpha = 1;   /* RAINCOL-20261228 雨雲を出している時は波を薄く */ g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (C.view.z >= 6.5) {   // 高さの札
+      g.font = "700 12px " + FONT; g.textBaseline = "middle"; g.textAlign = "center";
+      waves.forEach(function (v) { if (v.x == null) return; var s = v.h.toFixed(1) + "m", tw = g.measureText(s).width + 10, y = v.y + nw(v.k) * 0.27 + 4; g.fillStyle = "rgba(10,16,30,.8)"; box(g, v.x - tw / 2, y - 8, tw, 17, 5); g.fill(); g.fillStyle = v.col; g.fillText(s, v.x, y + 0.5); });
+    }
+  }
+  window.SkyNami = {   // skysea_wave.js から呼ばれる（海域ごとの場所・段階・高さ・周期）
+    on: function () { return true; },
+    begin: function () { if (waves.length) dirty = true; waves = []; holeOld = true; },
+    put: function (a, L, r) { loadLand(); waves.push({ lat: a.lat, lon: a.lon, k: L.k, col: L.col, h: r[2], T: Math.max(2.4, Math.min(5.4, r[1] * 0.5)), o: hash(a.id) }); }
+  };
+
+  // ---------- 印（雪だるま・傘）----------
+  var ICON = {};
+  function icon(kind, s) {
+    var k = kind + "|" + Math.round(s * 2) + "|" + dpr; if (ICON[k]) return ICON[k];
+    if (Object.keys(ICON).length > 40) ICON = {};
+    var c = mk(s * 1.5 * dpr, s * 1.5 * dpr), x = c.getContext("2d"); x.scale(s / 100 * dpr, s / 100 * dpr); x.translate(75, 75); x.lineJoin = x.lineCap = "round";
+    if (kind === "s") snowman(x); else umbrella(x, kind);
+    return (ICON[k] = c);
+  }
+  function ball(x, cx, cy, r) {
+    var q = x.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r); q.addColorStop(0, "#ffffff"); q.addColorStop(0.62, "#eef5fc"); q.addColorStop(1, "#b4cbe2");
+    x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.fillStyle = q; x.fill(); x.lineWidth = 3; x.strokeStyle = "#3d5a78"; x.stroke();
+  }
+  function snowman(x) {
+    x.fillStyle = "rgba(10,25,45,.32)"; x.beginPath(); x.ellipse(0, 49, 38, 7, 0, 0, TAU); x.fill();
+    x.strokeStyle = "#5b3a1e"; x.lineWidth = 5; x.beginPath(); x.moveTo(-26, 12); x.lineTo(-50, -7); x.moveTo(-42, -1); x.lineTo(-51, 3); x.moveTo(26, 12); x.lineTo(50, -9); x.moveTo(42, -3); x.lineTo(43, -14); x.stroke();
+    ball(x, 0, 20, 30); ball(x, 0, -20, 22);
+    x.fillStyle = "#22303f"; [[-8, -24], [8, -24]].forEach(function (p) { x.beginPath(); x.arc(p[0], p[1], 3.4, 0, TAU); x.fill(); });
+    [[0, 16], [0, 28]].forEach(function (p) { x.beginPath(); x.arc(p[0], p[1], 3, 0, TAU); x.fill(); });
+    x.strokeStyle = "#22303f"; x.lineWidth = 2.6; x.beginPath(); x.arc(0, -17, 9, 0.35, Math.PI - 0.35); x.stroke();
+    x.fillStyle = "#ff8a1f"; x.beginPath(); x.moveTo(-1, -20); x.lineTo(16, -15.5); x.lineTo(-1, -14); x.closePath(); x.fill(); x.strokeStyle = "#b85a08"; x.lineWidth = 1.2; x.stroke();
+    x.fillStyle = "#e23b3b"; x.strokeStyle = "#8f1717"; x.lineWidth = 2; x.beginPath(); x.moveTo(-20, -6); x.quadraticCurveTo(0, 7, 20, -6); x.lineTo(21, 2); x.quadraticCurveTo(0, 15, -21, 2); x.closePath(); x.fill(); x.stroke();
+    x.beginPath(); x.moveTo(9, 6); x.lineTo(20, 4); x.lineTo(23, 24); x.lineTo(13, 26); x.closePath(); x.fill(); x.stroke();
+    var b = x.createLinearGradient(-16, 0, 16, 0); b.addColorStop(0, "#5aa7ef"); b.addColorStop(1, "#1d5fae"); x.fillStyle = b; x.strokeStyle = "#123c6e"; x.lineWidth = 2.6;
+    x.beginPath(); x.moveTo(-17, -36); x.lineTo(17, -36); x.lineTo(12, -57); x.lineTo(-12, -57); x.closePath(); x.fill(); x.stroke(); x.beginPath(); x.moveTo(-21, -36); x.lineTo(21, -36); x.lineWidth = 6; x.strokeStyle = "#123c6e"; x.stroke();
+  }
+  function umbrella(x, kind) {
+    var st = kind === "h", mix = kind === "m", c1 = st ? "#ff5a4d" : mix ? "#9dbcff" : "#5cc0ff", c2 = st ? "#b3141c" : mix ? "#3d59b8" : "#1266c4", ed = st ? "#4e0509" : mix ? "#1a2860" : "#082e5e";
+    x.save(); if (st) x.rotate(-0.22);
+    x.strokeStyle = "#3a2410"; x.lineWidth = 8; x.beginPath(); x.moveTo(0, -46); x.lineTo(0, 36); x.arc(9, 36, 9, Math.PI, 0, true); x.stroke();
+    x.strokeStyle = "#b9803f"; x.lineWidth = 4; x.stroke();
+    var q = x.createLinearGradient(-30, -45, 30, 5); q.addColorStop(0, c1); q.addColorStop(1, c2);
+    x.beginPath(); x.moveTo(-50, 2); x.bezierCurveTo(-48, -30, -24, -44, 0, -44); x.bezierCurveTo(24, -44, 48, -30, 50, 2);
+    x.quadraticCurveTo(41, -8, 33, 1); x.quadraticCurveTo(25, -9, 16.5, 1); x.quadraticCurveTo(8, -9, 0, 1); x.quadraticCurveTo(-8, -9, -16.5, 1); x.quadraticCurveTo(-25, -9, -33, 1); x.quadraticCurveTo(-41, -8, -50, 2); x.closePath();
+    x.fillStyle = q; x.fill(); x.lineWidth = 3.6; x.strokeStyle = ed; x.stroke();
+    x.lineWidth = 2; x.globalAlpha = 0.55; x.beginPath(); x.moveTo(0, -44); x.quadraticCurveTo(-15, -28, -16.5, 1); x.moveTo(0, -44); x.quadraticCurveTo(15, -28, 16.5, 1); x.moveTo(0, -44); x.quadraticCurveTo(-32, -34, -33, 1); x.moveTo(0, -44); x.quadraticCurveTo(32, -34, 33, 1); x.stroke(); x.globalAlpha = 1;
+    x.fillStyle = "rgba(255,255,255,.42)"; x.beginPath(); x.ellipse(-22, -27, 11, 4.5, -0.75, 0, TAU); x.fill();
+    if (mix) { x.fillStyle = "#fbfdff"; x.strokeStyle = "#7f9cbd"; x.lineWidth = 2; x.beginPath(); x.moveTo(-34, -28); x.bezierCurveTo(-24, -48, -10, -54, 1, -53); x.bezierCurveTo(14, -53, 28, -45, 35, -27); x.quadraticCurveTo(28, -34, 21, -28); x.quadraticCurveTo(13, -36, 5, -29); x.quadraticCurveTo(-4, -36, -12, -28); x.quadraticCurveTo(-22, -35, -34, -28); x.closePath(); x.fill(); x.stroke(); }
+    x.restore();
+  }
+
+  // ---------- 降るもの：幅 w・高さ h、(x,y) は上のまん中。sl＝横へ流れる割合（右が正）----------
+  function air(x, y, w, h, c, a) {   // 白い粒が明るい地図でも見えるように、うしろを少しだけ暗くする
+    var k = c + a, o = AIR[k];
+    if (!o) { o = AIR[k] = mk(128, 128); var z = o.getContext("2d"), q = z.createRadialGradient(64, 64, 1, 64, 64, 50); q.addColorStop(0, "rgba(" + c + "," + a + ")"); q.addColorStop(0.55, "rgba(" + c + "," + a * 0.75 + ")"); q.addColorStop(1, "rgba(" + c + ",0)"); z.fillStyle = q; z.fillRect(0, 0, 128, 128); }
+    g.drawImage(o, x - w, y + h * 0.45 - h, w * 2, h * 2);
+  }
+  function fade(u) { return u < 0.12 ? u / 0.12 : u > 0.82 ? (1 - u) / 0.18 : 1; }
+  function cry(x, y, r, a) { g.beginPath(); for (var k = 0; k < 3; k++) { var c = Math.cos(a + k * Math.PI / 3) * r, s = Math.sin(a + k * Math.PI / 3) * r; g.moveTo(x - c, y - s); g.lineTo(x + c, y + s); } g.stroke(); }
+  function snow(m, t, x, y, w, h, n, sl) {
+    for (var i = 0; i < n; i++) {
+      var r = hash(m.id * 31 + i), r2 = hash(m.id * 17 + i * 3.3), u = (t * (0.17 + r2 * 0.12) + r) % 1;
+      var fx = x + ((i + 0.5) / n - 0.5 + (r2 - 0.5) * 0.16) * w + Math.sin(t * (0.9 + r) + i * 2.1) * w * 0.07 + sl * u * h * 0.5, fy = y + u * h, z = m.s * (0.045 + r2 * 0.045);
+      g.globalAlpha = Math.max(0, fade(u));
+      if (i % 3 === 0 && m.s > 30) {   // 六角の結晶
+        g.strokeStyle = "rgba(40,70,110,.55)"; g.lineWidth = z * 0.95; cry(fx, fy, z * 1.75, t * 0.6 + i); g.strokeStyle = "#ffffff"; g.lineWidth = z * 0.5; cry(fx, fy, z * 1.75, t * 0.6 + i);
+      } else { g.beginPath(); g.arc(fx, fy, z + 0.9, 0, TAU); g.fillStyle = "rgba(50,85,130,.5)"; g.fill(); g.beginPath(); g.arc(fx, fy, z, 0, TAU); g.fillStyle = "#ffffff"; g.fill(); }
+    }
+    g.globalAlpha = 1;
+  }
+  function rain(m, t, x, y, w, h, n, sl) {   // ポツポツ：しずくの形と、下ではねる輪
+    for (var i = 0; i < n; i++) {
+      var r = hash(m.id * 13 + i * 1.7), r2 = hash(m.id * 7 + i * 5.1), u = (t * (0.62 + r2 * 0.25) + r) % 1, fall = Math.min(1, u / 0.8);
+      var fx = x + ((i + 0.5) / n - 0.5 + (r2 - 0.5) * 0.12) * w + sl * fall * h * 0.5, fy = y + fall * h, z = m.s * (0.05 + r2 * 0.02);
+      if (u < 0.8) {
+        g.save(); g.translate(fx, fy); g.rotate(-Math.atan(sl * 0.5)); g.globalAlpha = Math.min(1, u / 0.08);
+        g.beginPath(); g.moveTo(0, -z * 3); g.quadraticCurveTo(z * 1.15, -z * 0.6, z, z * 0.2); g.arc(0, z * 0.2, z, 0, Math.PI); g.quadraticCurveTo(-z * 1.15, -z * 0.6, 0, -z * 3); g.closePath();
+        g.lineWidth = 1.6; g.strokeStyle = "rgba(8,34,70,.75)"; g.stroke(); g.fillStyle = "#a9deff"; g.fill(); g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.arc(-z * 0.3, z * 0.05, z * 0.3, 0, TAU); g.fill(); g.restore();
+      } else { var q = (u - 0.8) / 0.2; g.globalAlpha = 1 - q; g.beginPath(); g.ellipse(fx, y + h + z, z * (0.8 + q * 2.6), z * (0.3 + q * 0.9), 0, 0, TAU); g.lineWidth = 2.6; g.strokeStyle = "rgba(8,34,70,.45)"; g.stroke(); g.lineWidth = 1.4; g.strokeStyle = "#d4f0ff"; g.stroke(); }
+    }
+    g.globalAlpha = 1;
+  }
+  function spear(m, t, x, y, w, h, n, dir) {   // 槍のような雨：長くとがった線が、斜めに速く
+    var an = 0.62 * dir, dx = Math.sin(an), dy = Math.cos(an), i, j;
+    for (i = 0; i < n; i++) {
+      var r = hash(m.id * 23 + i * 2.9), r2 = hash(m.id * 5 + i * 7.7), u = (t * (1.7 + r2 * 0.9) + r) % 1, len = m.s * (0.62 + r2 * 0.5), th = m.s * (0.028 + r2 * 0.022);
+      var cx = x + ((i + 0.5) / n - 0.5) * w * 1.15 + (u - 0.5) * h * dx / dy, cy = y + u * h, hx = cx + dx * len / 2, hy = cy + dy * len / 2, nx = hx - dx * len * 0.22, ny = hy - dy * len * 0.22;
+      g.globalAlpha = Math.min(1, Math.sin(Math.PI * u) * 1.5);
+      g.beginPath(); g.moveTo(cx - dx * len / 2, cy - dy * len / 2); g.lineTo(nx + dy * th * 1.5, ny - dx * th * 1.5); g.lineTo(hx, hy); g.lineTo(nx - dy * th * 1.5, ny + dx * th * 1.5); g.closePath();
+      g.lineWidth = 1.8; g.strokeStyle = "rgba(6,24,56,.7)"; g.stroke(); g.fillStyle = i % 4 ? "#bfe6ff" : "#ffffff"; g.fill();
+    }
+    for (j = 0; j < 5; j++) {   // 地面ではねるしぶき
+      var qq = t * 2.3 + hash(m.id + j * 9.1), q = qq % 1, sx = x + (hash(m.id * 3 + j + Math.floor(qq)) - 0.5) * w + dx * h * 0.35, z = m.s * 0.06;
+      g.globalAlpha = 1 - q; g.strokeStyle = "#e6f7ff"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(sx - z * q * 3, y + h - z * 3 * q); g.lineTo(sx - z, y + h); g.moveTo(sx + z * q * 3, y + h - z * 3 * q); g.lineTo(sx + z, y + h); g.stroke();
+    }
+    g.globalAlpha = 1;
+  }
+
+  // ---------- どこに印を出すか（重ならないように、強い所から順に置く）----------
+  function size() { return Math.max(small ? 21 : 23, Math.min(small ? 46 : 56, 24 + (C.view.z - 5.2) * 6.5)); }
+  function layout() {
+    var a = C.toScr(36, 138), b = C.toScr(35, 139), key = [a[0].toFixed(1), a[1].toFixed(1), b[0].toFixed(1), W, H, D.t].join("|"); if (key === layoutKey) return; layoutKey = key;
+    if (C.view.z < 4) { marks = []; return; }
+    var s = size(), L = [], out = [], gx = s * 1.75, gy = s * 2.25;
+    D.warn.forEach(function (w, i) { L.push({ id: 5000 + i, lat: w[0], lon: w[1], nm: w[2], k: "h", lv: w[3], txt: w[4], p: 1000 + w[3] * 10, ex: 0 }); });
+    D.st.forEach(function (q, i) {
+      var hv = q[3] === "r" && q[9] >= 3;
+      L.push({ id: i + 1, lat: q[0], lon: q[1], nm: q[2], k: hv ? "h" : q[3], lv: q[9], mm: q[4], m1: q[5], tp: q[6], ex: q[7], wv: q[8], how: q[10], p: (hv ? 900 : 0) + (q[10] === "obs" ? 6 : 0) + q[4] * 4 + q[5] });
+    });
+    L.sort(function (x, y) { return y.p - x.p; });
+    L.forEach(function (m) {
+      var q = C.toScr(m.lat, m.lon); if (q[0] < -s * 2 || q[0] > W + s * 2 || q[1] < -s || q[1] > H + s * 3) return;
+      m.big = m.k === "h" ? 1.25 : 1;
+      for (var i = 0; i < out.length; i++) { var o = out[i], f = (m.big + o.big) / 2; if (Math.abs(o.x - q[0]) < gx * f && Math.abs(o.y - q[1]) < gy * f) return; }
+      m.x = q[0]; m.y = q[1]; m.s = s * (m.k === "h" ? 1.12 : 1); out.push(m);
+    });
+    marks = out.slice(0, small ? 40 : 70).sort(function (x, y) { return x.y - y.y; });
+  }
+  function drawMarks(t) {
+    layout(); if (!marks.length) return;
+    var zoomed = C.view.z >= 7.2, k = marks.length > 45 ? 0.7 : 1;
+    marks.forEach(function (m) {
+      var s = m.s, h = s * 1.15, w = s * 1.15, top = m.y - h - s * 0.1, iy = top - s * 0.42, sl = Math.max(-1.1, Math.min(1.1, (m.ex || 0) / 9));   // 点の場所＝降っている先
+      if (m.k === "h") {
+        w = s * 1.75; h = s * 1.55; top = m.y - h; iy = top - s * 0.18;
+        air(m.x, top - s * 0.3, w, h * 1.25, "8,20,48", 0.62); spear(m, t, m.x, top - s * 0.35, w, h * 1.18, Math.round((m.lv >= 5 ? 22 : m.lv >= 4 ? 18 : 15) * k), (m.ex || 0) > 0.5 ? 1 : -1);
+      } else if (m.k === "s") { var hs = m.lv >= 3; air(m.x, top, w, h, "24,52,92", 0.42); snow(m, t, m.x, top, w * (hs ? 1.3 : 1), h, Math.round((hs ? 18 : 8 + Math.min(4, (m.mm || 0) * 2)) * k), sl); }
+      else if (m.k === "r") { air(m.x, top, w, h, "10,36,74", 0.42); rain(m, t, m.x, top, w * 0.95, h, Math.max(4, Math.round((5 + Math.min(6, (m.mm || 0) * 1.6)) * k)), sl); }
+      else { air(m.x, top, w, h, "18,44,84", 0.42); rain(m, t, m.x, top, w * 0.95, h, 3, sl); snow(m, t, m.x, top, w, h, 4, sl); }
+      g.drawImage(icon(m.k, s), m.x - s * 0.75, iy - s * 0.75, s * 1.5, s * 1.5);
+      var tx = m.k === "h" ? (m.txt || m.nm + L2(" 強い雨", ": strong rain")) : m.nm + (m.mm ? " " + m.mm + "mm" : "");
+      if (zoomed || (m.k === "h" && m.txt)) {
+        g.font = "700 " + (m.k === "h" ? 12 : 11.5) + "px " + FONT; g.textAlign = "center"; g.textBaseline = "middle"; var tw = g.measureText(tx).width + 10;
+        g.fillStyle = m.k === "h" ? (m.lv >= 5 ? "rgba(20,4,24,.95)" : m.lv >= 4 ? "rgba(120,30,160,.94)" : "rgba(190,24,30,.94)") : "rgba(10,18,34,.78)"; box(g, m.x - tw / 2, m.y + 4, tw, 17, 5); g.fill(); g.fillStyle = "#fff"; g.fillText(tx, m.x, m.y + 13);
+      }
+    });
+  }
+
+  // ---------- 動かす ----------
+  function clear() { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  var vKey = "", rafT = 0, slow = 16;
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (document.hidden) { rafT = 0; return; }
+    if (rafT) { var dt = Math.min(400, now - rafT); slow = slow * 0.94 + dt * 0.06; } rafT = now;
+    var need = (show && D) || waves.length;
+    if (!need) { if (dirty && g) clear(); dirty = false; return; }
+    var v = C.view, k = v.cx.toFixed(7) + v.cy.toFixed(7) + v.z.toFixed(4), moved = k !== vKey, gap = Math.max(1000 / FPS, cost * 3.2, slow > 45 ? Math.min(500, slow * 3) : 0); if (moved) movedT = now;   // 重い画面では間をあける
+    if (!moved && (still ? !dirty : now - last < gap)) return;
+    if (!sheet()) return;
+    var t0 = performance.now(), t = still ? 1234.5 : Date.now() / 1000 % 100000; vKey = k; dirty = false; last = now; clear();
+    try { drawWaves(t); if (show && D) drawMarks(t); } catch (e) { window.SkyTenki.err = String(e && e.stack || e).slice(0, 300); }
+    var c = performance.now() - t0; cost = cost ? cost * 0.85 + c * 0.15 : c;
+  }
+
+  // ---------- ボタン・出典・押したときの札 ----------
+  // 出典の行の置き場所：パソコンは下の出典の帯の上、携帯は上の「時点」の札のすぐ下
+  var PLACE = "@media(min-width:760px){#wvNote,#tkSrc{left:190px!important;bottom:calc(var(--at-h,40px) + 30px)!important;font-size:12px!important}#jmaNote{bottom:calc(var(--at-h,40px) + 56px)!important}#inNote{bottom:calc(var(--at-h,40px) + 82px)!important}}" +
+    "@media(max-width:759px){#wvNote,#tkSrc{left:8px!important;right:8px!important;top:calc(82px + env(safe-area-inset-top,0px))!important;bottom:auto!important;max-width:none!important;text-align:center;font-size:11px!important;box-sizing:border-box;z-index:4!important}#inNote{top:calc(122px + env(safe-area-inset-top,0px))!important}#pubSnap{font-size:11.5px!important}}";
+  function css() {
+    if (document.getElementById("tkCss")) return; var s = document.createElement("style"); s.id = "tkCss";
+    s.textContent = "#tkSrc{position:fixed;z-index:55;left:8px;bottom:4px;font:400 10.5px " + FONT + ";color:#cfe0f5;background:rgba(10,16,30,.7);padding:2px 7px;border-radius:6px;max-width:min(92vw,520px)}#tkNote{position:fixed;z-index:55;left:50%;top:64px;transform:translateX(-50%);font:700 13px " + FONT + ";color:#fff;background:#b3141c;padding:4px 10px;border-radius:8px;white-space:nowrap}" +
+      "#tkPop{position:fixed;z-index:61;font:400 13px " + FONT + ";color:#eaf4ff;background:rgba(10,16,30,.95);border:1px solid #4a6a8f;border-radius:10px;padding:8px 11px;line-height:1.55;max-width:min(92vw,290px)}" + PLACE + "#tkPop b{font-size:14.5px}#tkPop .s{font-size:11px;color:#b8c8dc}";
+    document.head.appendChild(s);
+  }
+  function paint() {
+    if (btn) { btn.textContent = L2("雪と雨", "Snow & rain"); btn.title = L2("いま雪・雨が降っている所と大雨の警報を、動く絵で出す・消す（気象庁）", "Show or hide where it is snowing or raining now, and heavy rain warnings (Japan Meteorological Agency)"); try { C.zbSet(btn, show); } catch (e) { } }
+    css();
+    // 出典と観測の時刻は1行に。波の出典の行があれば、そこにまとめる
+    var wn = document.getElementById("wvNote"), wv = wn && wn.style.display !== "none", tx = L2("出典 気象庁ホームページ（加工して利用）", "Source: Japan Meteorological Agency website (data processed)"), mine = show && D;
+    var now = mine ? L2("雪・雨・大雨の警報 ", "Snow, rain, heavy rain warnings: ") + D.obs + (D.warn_ok ? "" : L2("（警報はいま読めません）", " (warnings unavailable right now)")) : "";
+    if (wn) wn.textContent = mine ? now + L2("・波は予測　", ". Waves: forecast. ") + tx : L2("波は予測　", "Waves: forecast. ") + tx;
+    if (!wv && mine && !src) { src = document.createElement("div"); src.id = "tkSrc"; src.setAttribute("data-mobfold-skip", "1"); document.body.appendChild(src); }
+    if (src) { src.style.display = !wv && mine ? "block" : "none"; if (mine) src.textContent = now + "　" + tx; }
+  }
+  function set(v) { show = !!v; try { localStorage.setItem("skyseaTenki", show ? "1" : "0"); } catch (e) { } if (show) load(); else if (pop) pop.style.display = "none"; dirty = true; vKey = ""; paint(); }
+  function addUi() { var zb = document.querySelector(".zb"); if (zb && !btn) { btn = document.createElement("button"); btn.type = "button"; btn.id = "tenkiB"; btn.onclick = function () { set(!show); }; zb.appendChild(btn); } paint(); }
+  var HOW = EN ? { obs: "Observed weather (hourly) and AMeDAS", wm: "AMeDAS rainfall and the weather distribution forecast", temp: "AMeDAS rainfall and temperature", none: "AMeDAS rainfall (snow or rain unknown)" }
+    : { obs: "気象台の天気（1時間ごと）とアメダス", wm: "アメダスの雨量と、天気分布予報", temp: "アメダスの雨量と気温", none: "アメダスの雨量（雪か雨かは分かりません）" };
+  document.addEventListener("click", function (ev) {
+    if (pop) pop.style.display = "none"; if (!show || !D || !ev.target || ev.target.id !== "map") return;
+    for (var i = marks.length - 1; i >= 0; i--) {
+      var m = marks[i]; if (Math.abs(ev.clientX - m.x) > m.s * 0.75 || ev.clientY > m.y + 8 || ev.clientY < m.y - m.s * 2.1) continue;
+      css(); if (!pop) { pop = document.createElement("div"); pop.id = "tkPop"; pop.setAttribute("data-mobfold-skip", "1"); document.body.appendChild(pop); }
+      var kn = m.txt ? m.txt : m.k === "s" ? L2("雪", "snow") : m.k === "m" ? L2("雨か雪", "rain or snow") : m.k === "h" ? L2("警報の中の雨", "rain under a warning") : L2("雨", "rain");
+      pop.innerHTML = "<b>" + C.esc(m.nm) + "　" + C.esc(kn) + "</b>" + (m.txt ? "<div>" + L2("気象庁が発表中です。避難などは、気象庁と市町村の発表を見て決めてください。", "Issued by the Japan Meteorological Agency. For evacuation and safety, follow the agency and your local government.") + "</div>" : "<div>" + L2("10分間 ", "10 min ") + (m.mm || 0) + L2("mm・1時間 ", " mm, 1 hour ") + (m.m1 || 0) + L2("mm", " mm") + "<br>" + (m.tp != null ? L2("気温 ", "Temp ") + m.tp + "℃ " : "") + (m.wv != null ? L2("風 ", "Wind ") + m.wv + "m/s" : "") + "</div><div class='s'>" + C.esc(D.obs) + "　" + (HOW[m.how] || "") + "</div>");
+      pop.style.display = "block"; pop.style.left = Math.max(6, Math.min(window.innerWidth - pop.offsetWidth - 6, ev.clientX + 12)) + "px"; pop.style.top = Math.max(6, Math.min(window.innerHeight - pop.offsetHeight - 6, ev.clientY - 20)) + "px"; return;
+    }
+  }, true);
+  window.addEventListener("resize", function () { small = Math.min(window.innerWidth, window.innerHeight) <= 600; FPS = small ? 20 : 25; landKey = layoutKey = vKey = ""; });
+  window.SkyTenki = { set: set, reload: load, err: "", state: function () { return { show: show, mode: MODE, data: D && { obs: D.obs, n: D.n, st: D.st.length, warn: D.warn.length, ok: D.warn_ok }, marks: marks.map(function (m) { return m.k + ":" + m.nm; }), waves: waves.length, land: !!landP, cost: +cost.toFixed(1), raf: +slow.toFixed(0), still: still, err: window.SkyTenki.err }; } };
+  setTimeout(addUi, 0); setInterval(function () { if (!btn) addUi(); else paint(); }, 5000);
+  load(); setInterval(load, 300000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { load(); vKey = ""; } });
+  requestAnimationFrame(tick); C.redraw();
+})();

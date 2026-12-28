@@ -14,7 +14,7 @@ if(r==="EMPTY")return Promise.resolve(new Response("{}",{status:200,headers:{"Co
 return of(r||u,o)};
 var _op=window.open;window.open=function(u){var r=u?m(u):null;if(r==="EMPTY")return null;return _op.apply(window,arguments)};
 document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");
-d.textContent="飛行機・電車・地震・火山は 2026-12-26 21:12 時点です";
+d.textContent="Planes, trains, airport weather, quakes: 2026-12-26 21:12 JST";
 d.style.cssText="position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9999;background:rgba(20,24,32,.85);color:#ffd27a;font:12px sans-serif;padding:3px 10px;border-radius:10px;pointer-events:none";
 d.id="pubSnap";document.body.appendChild(d)});})();</script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A8606B'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E"><script>window.HD_PUB_USES_PLACE=1;window.HD_PUB_ROW=1;</script><script src="../pub/pub_nav.js?v=202612262112"></script>
 <title>Sky and Sea | A map of aircraft, trains, weather and terrain | HiroDesk</title>
@@ -1937,7 +1937,7 @@ function paintDigiB() { var b = document.getElementById("digiB"); if (!b) return
   setInterval(paintDigiB, 1000); })();   // 左の分類のチェックで切り替えた時も合わせる
 loadTrails(); setInterval(function () { if (!document.hidden) loadTrails(); }, 15000);
 // 2026-11-22 電車の層（skysea_rail.js）が地図の道具を使えるように
-window.SkyCore = { hasPlane: function (hx) { return !!(hx && byHex[hx]); } /* INTLPLANE-20261202 */, g: function () { return g; }, toScr: toScr, fromScr: scrToLL, line: line, label: label, esc: esc, view: view, setView: setView, flyTo: flyTo,
+window.SkyCore = { seen: function () { return [shown, shownS]; }, hasPlane: function (hx) { return !!(hx && byHex[hx]); } /* INTLPLANE-20261202 */, g: function () { return g; }, toScr: toScr, fromScr: scrToLL, line: line, label: label, esc: esc, view: view, setView: setView, flyTo: flyTo,
   dims: function () { return [W, H]; }, redraw: function () { dirty = true; }, zbSet: zbSet, unselect: unselect, refreshInfo: function () { fillInfo(); },
   selectExternal: function () { sel = null; selShip = null; selRoute = null; selTrack = []; selPhoto = null; selAprs = null; freqMark = null; fillInfo(); dirty = true; } };
 var gpsMode = 2, gpsD = null, GPS_N = ["切", "今日", "7日", "30日", "全部"], GPS_Q = [null, "1", "7", "30", "all"];
@@ -1985,7 +1985,7 @@ window.__skysea = { cost: function () { return { draw: drawCost, showZ: showZ, w
 <script src="skysea_zbgroup.js?v=20261215fit3"></script>
 
 
-<script src="skysea_landmark.js?v=20261220zoomall"></script><script src="skysea_jma.js?v=20261221a"></script><script src="skysea_inat.js?v=20261221a"></script>         
+<script src="skysea_landmark.js?v=20261220zoomall"></script><script src="skysea_jma.js?v=20261221a"></script><script src="skysea_wave.js?v=202612282030"></script><script src="skysea_tenki.js?v=202612282030"></script><script src="skysea_inat.js?v=20261221a"></script>         
 <script>(function () {   // 2026-11-24 色の見本（色の表 relief_palette.json からその場で描く）
   function go() {
     var R = window.HDRelief, c = document.getElementById("reliefLg"); if (!c) return;
