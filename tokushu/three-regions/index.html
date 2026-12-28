@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同じ車を、日本・ヨーロッパ・アメリカで走らせたら、いくらかかるか（シリーズ3回目） | HiroDesk</title>
+<meta name="description" content="2回目で比べた4つの車を、日本、EU、アメリカの燃料と電気の値段で走らせて計算する。アメリカではなぜ軽油がガソリンより高いのか。車の都デトロイトの今も、公開データで見る。">
+<meta name="hd-root" content="../../">
+<link rel="canonical" href="https://hirodesk.jp/tokushu/three-regions/"><!--OGP--><meta property="og:type" content="article"><meta property="og:site_name" content="HiroDesk"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="同じ車を、日本・ヨーロッパ・アメリカで走らせたら、いくらかかるか（シリーズ3回目）"><meta property="og:description" content="2回目で比べた4つの車を、日本、EU、アメリカの燃料と電気の値段で走らせて計算する。アメリカではなぜ軽油がガソリンより高いのか。車の都デトロイトの今も、公開データで見る。"><meta property="og:url" content="https://hirodesk.jp/tokushu/three-regions/"><meta property="og:image" content="https://hirodesk.jp/img/head_light.jpg"><meta name="twitter:card" content="summary_large_image"><!--/OGP-->
+<style>
+
+:root{color-scheme:light;--ink:#132339;--muted:#3f4f66;--paper:#fbf6e9;--navy:#142640;--brick:#9c3f24;--line:#c9bda8;--link:#1d4f7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.85 -apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Meiryo",BlinkMacSystemFont,"Yu Gothic",system-ui,sans-serif;overflow-wrap:anywhere;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--link);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.back{background:#f1ebdd;border-bottom:1px solid var(--line);padding:.5rem 1rem}
+.back a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+header{color:#fff;background:linear-gradient(130deg,#102037,#203657);padding:1rem max(1rem,calc((100% - 48rem)/2)) 2.4rem}
+header .brand{font-weight:800;letter-spacing:.08em;padding-bottom:.7rem;border-bottom:1px solid #a7b7cb}
+header .brand a{color:#fff;text-decoration:none}
+header .eyebrow .nw{white-space:nowrap}
+header .eyebrow{color:#f0c9a8;font-size:.95rem;font-weight:800;margin:1.3rem 0 .4rem}
+h1{font-size:clamp(1.45rem,7.2vw,3.2rem);line-height:1.3;margin:.3rem 0 .8rem;letter-spacing:.01em}
+header .lead{font-size:1.08rem;font-weight:600;margin:0 0 .8rem}
+header .dated{font-size:.86rem;color:#e6eaf1;margin:0}
+main{width:min(48rem,calc(100% - 2rem));margin:0 auto 3rem}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem .6rem;margin:1.1rem 0 0;font-size:.92rem}
+.meta .pub{font-weight:800;white-space:nowrap}
+.meta .tag{border:1px solid #a99f8b;border-radius:.5rem;padding:0 .5rem;color:var(--muted)}
+article p.hd-asof{margin:.8rem 0 1.4rem;padding:.6rem .8rem;border-left:4px solid var(--navy);background:#efe8d8;border-radius:6px;line-height:1.75;font-size:.95rem}
+.jump{display:flex;flex-wrap:wrap;gap:.4rem .6rem;margin:1rem 0 1.5rem}
+.jump a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);padding:.3rem .7rem;border:1px solid #8499b0;border-radius:6px;background:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+h2{font-size:clamp(1.25rem,4.6vw,1.65rem);line-height:1.5;margin:2.3rem 0 .7rem;padding-bottom:.4rem;border-bottom:2px solid var(--brick);scroll-margin-top:1rem;text-wrap:balance}
+p{margin:.9rem 0}
+.src{font-size:.95rem;white-space:normal}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem;margin:1rem 0}
+.big3 div{background:#fffdf8;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:.6rem;padding:.7rem .9rem}
+.big3 .k{display:block;font-size:.92rem;font-weight:700;color:var(--muted)}
+.big3 .v{display:block;font-size:1.9rem;font-weight:800;line-height:1.3;white-space:nowrap}
+.big3 .s{display:block;font-size:.92rem}
+.box{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.6rem 1rem 1rem;margin:1rem 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .7rem;align-items:baseline;padding:.45rem 0;border-bottom:1px dashed #d8cdb8}
+.row .k{font-weight:600}
+.row .v{font-weight:800;white-space:nowrap}
+.bar{grid-column:1/-1;height:12px;background:#e6ddc9;border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--navy)}
+.bar i.b2{background:var(--brick)}
+.bar i.b3{background:#c9a227}
+.key{font-size:.9rem;margin:.3rem 0}
+.key i{display:inline-block;width:1.2em;height:.7em;border-radius:3px;vertical-align:middle;margin:0 .3em 0 .6em}
+.note{font-size:.9rem;color:var(--muted);margin:.5rem 0}
+.srclist{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.srclist li{background:#fffdf8;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;scroll-margin-top:1rem}
+.srclist dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:.15rem .6rem;margin:.3rem 0 0;font-size:.93rem;line-height:1.65}
+.srclist dt{font-weight:700;color:var(--muted)}
+.srclist dd{margin:0}
+.row small{font-weight:400;font-size:.85rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+h3{font-size:1.1rem;margin:1.4rem 0 .4rem;color:var(--navy)}
+.nw1{display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.9rem;margin:.3rem 0}
+.legend i{display:inline-block;width:1em;height:1em;border-radius:3px;vertical-align:-.15em;margin-right:.3em}
+details.more{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.3rem 1rem;margin:1rem 0}
+details.more summary{font-weight:800;color:var(--navy);min-height:44px;display:flex;align-items:center;cursor:pointer}
+.matome{background:#fffdf8;border:2px solid var(--brick);border-radius:.8rem;padding:.4rem 1rem 1rem;margin:1rem 0}
+.matome p,.matome li{font-size:1.12rem;font-weight:600;line-height:1.9;color:#0b1a2e}
+.matome .mlead{font-size:1.15rem}
+.matome h3{font-size:1.2rem;font-weight:800;margin:1.2rem 0 .3rem;color:var(--brick)}
+.matome u{text-decoration:underline;text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:.22em}
+.mlist{margin:.4rem 0;padding-left:1.6em}
+.mlist li{margin:.7rem 0}
+.mlist li b{display:block;font-size:1.18rem;font-weight:800;color:var(--navy)}
+.matome .src{font-size:.95rem;font-weight:400}
+@media(max-width:420px){.matome p,.matome li{font-size:1.06rem}.mlist li b{font-size:1.12rem}.matome{padding:.3rem .8rem .8rem}}
+footer{background:var(--navy);color:#fff;padding:1rem;text-align:center;font-size:.9rem}
+@media(max-width:420px){body{font-size:16px}.srclist dl{grid-template-columns:minmax(0,1fr)}.srclist dt{margin-top:.3rem}.row{grid-template-columns:minmax(0,1fr)}}
+.legend i.d1,.legend i.d3,.legend i.d5{border:1px solid #8c8270}
+.row small.cl{grid-column:1/-1;font-size:.88rem;color:var(--muted)}
+.bar i.b2{background:#4d74a8}
+.legend i.m1,.legend i.m2{border:1px solid #8c8270}
+.fig{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.7rem .7rem .8rem;margin:1rem 0}
+.fig h3{margin:.1rem 0 .3rem}
+.fig svg{display:block;width:100%;height:auto;max-width:40rem;margin:0 auto}
+.fig p{margin:.4rem 0 0;font-size:.92rem;line-height:1.7}
+.care{border:2px solid #c9a227;background:#fff8e2;border-radius:.8rem;padding:.6rem 1rem;margin:1rem 0;font-size:.97rem}
+.care b{color:#6b4e00}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo .fig{margin:0}
+.row small.cl{display:block}
+.bar i.o{background:#a9b9d3}
+.bar i.r{background:var(--brick)}
+.dtable{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.dtable th,.dtable td{padding:.35rem .4rem;border-bottom:1px solid #d8cdb8;text-align:right}
+.dtable th:first-child,.dtable td:first-child{text-align:left}
+.dtable thead th{background:#efe8d8;font-size:.88rem;line-height:1.4}
+@media(max-width:560px){
+ .cards thead{display:none}.cards,.cards tbody{display:block}
+ .cards tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.1rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.5rem .8rem;margin:.5rem 0}
+ .cards td{border:0;padding:.1rem 0;text-align:left!important}
+ .cards td:first-child{grid-column:1/-1;font-weight:800;color:var(--navy)}
+ .cards td::before{content:attr(data-l);display:block;font-size:.85rem;color:var(--muted);line-height:1.4}
+ .cards td:first-child::before{display:none}
+}
+.src a{white-space:nowrap}
+body,.row small,.matome .src{font-weight:500}
+.bar i.g{background:#9c3f24}.bar i.h{background:#33508a}.bar i.x{background:#c9a227}
+.key i.g{background:#9c3f24}.key i.h{background:#33508a}.key i.x{background:#c9a227}.bar i.s,.key i.s{background:#5f7391}
+.pair{padding:.5rem 0;border-bottom:1px dashed #d8cdb8}
+.pair>b{display:block;margin-bottom:.15rem}
+.pl{display:grid;grid-template-columns:7.4em minmax(0,1fr) 6em;gap:.5rem;align-items:center;font-size:.95rem;line-height:1.5;margin:.15rem 0}
+.pl .bar{grid-column:auto}
+.pl .v{font-weight:800;text-align:right;white-space:nowrap}
+.pair small{color:var(--muted);font-size:.88rem;display:block}
+@media(max-width:480px){.calc .in{grid-template-columns:minmax(0,1fr)}.pl{grid-template-columns:6.5em minmax(0,1fr) 5.2em;gap:.35rem;font-size:.9rem}}
+.pl>span:first-child{white-space:nowrap}h2{text-wrap:wrap}@media(max-width:599px){.big3{grid-template-columns:minmax(0,1fr)}}@media(min-width:600px){.big3 .v{font-size:1.4rem;line-height:1.6}}
+ul.plain{padding-left:1.2em}ul.plain li{margin:.4rem 0}
+/* 借金とドルの記事で足した見た目 */
+.bar.tall{height:26px;border-radius:7px;margin:.5rem 0}
+.fig .row:last-child{border-bottom:0}
+.fig .row .bar{height:14px}
+.scene{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.3rem 1rem .6rem;margin:1rem 0}
+.why{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.7rem}
+.why li{background:#fffdf8;border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:.7rem;padding:.6rem .9rem .7rem}
+.why li>b{display:block;color:var(--navy);font-size:1.05rem}
+.step{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.6rem}
+.step li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:.1rem .8rem;background:#fffdf8;border:1px solid var(--line);border-radius:.6rem;padding:.6rem .9rem}
+.step b{color:var(--brick)}
+@media(max-width:480px){.step li{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:561px){.dtable th:first-child,.dtable td:first-child{min-width:7.5em;font-weight:800;color:var(--navy)}}
+.last-word{font-size:1.15rem;font-weight:700;line-height:1.9}.last-word u{text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:.22em}
+@media(max-width:420px){.fig .row{grid-template-columns:minmax(0,1fr) auto}}
+.key.two span{display:inline-block;margin-right:.6em}.key.two i{margin-left:0}
+
+@media(min-width:561px){.dtable thead th{white-space:nowrap;vertical-align:bottom}}
+@media(min-width:561px){.words th:last-child,.words td:last-child{text-align:left;padding-left:1.4rem}}
+body{font-weight:500}
+:lang(en){font-family:-apple-system,"Segoe UI",Roboto,system-ui,sans-serif}
+/* ディーゼルと電気の記事で足した見た目 */
+header{position:relative;background:linear-gradient(100deg,#4a2a1e 0%,#2b2f3d 48%,#173f7a 100%);padding-bottom:3.6rem}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#f3e3a6 0 34px,transparent 34px 68px) 0 11px/68px 4px repeat-x,#1b2028}
+header .eyebrow{color:#ffd9b8}
+.sqk{list-style:none;margin:.6rem 0 0;padding:0}.sqk li{display:grid;grid-template-columns:1.3em minmax(0,1fr) auto;gap:.1rem .4rem;padding:.3rem 0;border-bottom:1px dashed #d8cdb8;line-height:1.6;align-items:baseline}.sqk li:last-child{border-bottom:0}
+.sqk i{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.1em}.sqk b{white-space:nowrap}
+.two2{padding:.4rem 0}.two2+.two2{border-top:1px dashed #d8cdb8}
+.bar.tall{gap:2px;background:transparent}.bar i{border-radius:0 4px 4px 0}.bar.tall i{border-radius:2px}
+.fig .row small{display:block;line-height:1.55;font-size:.88rem;margin-top:.05rem}
+.fig .row .v{align-self:start}
+.pair{padding:.55rem 0}.pair:last-child{border-bottom:0}.pl{grid-template-columns:6.6em minmax(0,1fr) 3.4em}
+.care{line-height:1.8}
+.ruler small{font-weight:500;font-size:.85rem}
+@media(min-width:561px){.ruler td{vertical-align:top;line-height:1.55}.ruler th:first-child,.ruler td:first-child{width:12.5em}}
+@media(max-width:560px){.ruler tr{grid-template-columns:repeat(3,minmax(0,1fr))}.ruler td{line-height:1.45}}
+@media(max-width:480px){.pl{grid-template-columns:5.4em minmax(0,1fr) 3.2em}}
+/* COMPACT 出典が多いので、1つを短く見せる */
+.srclist{gap:.45rem}.srclist li{padding:.5rem .8rem;line-height:1.6;font-size:.95rem}.srclist dl{display:block;margin:.1rem 0 0;font-size:.88rem;line-height:1.6}.srclist dt{display:inline;margin:0}.srclist dt::after{content:"："}.srclist dd{display:inline}.srclist dd:not(:last-child)::after{content:"／"}
+:lang(en) .srclist dt::after{content:": "}:lang(en) .srclist dd:not(:last-child)::after{content:" / "}
+/* ROWFULL 小さい説明を、数字の下まで広く使う */
+.fig .row .k{display:contents}.fig .row .v{grid-row:1;grid-column:2}.fig .row small{grid-column:1/-1}
+/* FOUR 2回目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+/* FOUR 2回目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+
+.fig h4{font-size:1rem;margin:1rem 0 .1rem;color:var(--navy);border-top:2px solid #d8cdb8;padding-top:.5rem;line-height:1.5}.fig h3+h4{border-top:0;padding-top:0;margin-top:.3rem}
+.big3.four .v{font-size:clamp(1.15rem,5.4vw,1.5rem);line-height:1.5}.big3.four div{padding:.6rem .7rem}
+/* FOUR 2回目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+.why li>b:not(:first-child){display:inline;font-size:inherit;color:inherit}
+/* FOUR 2回目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+
+/* RENSAI シリーズの一覧 */
+.ren{border:1px solid var(--line);border-left:5px solid var(--brick);background:#fffdf8;border-radius:.6rem;padding:.5rem .9rem;margin:1rem 0;font-size:.95rem}.ren ul{list-style:none;margin:.2rem 0 0;padding:0}.ren li{margin:.15rem 0;line-height:1.6}.ren li a{display:inline-block;padding:.25rem 0}.ser{font-size:.62em;font-weight:700;color:#ffd9b8;letter-spacing:0}.dtable.tx th,.dtable.tx td{text-align:left!important}
+</style><meta name="hd-published" content="2026-12-29T07:02+09:00"><style>/* DATEORDER-20261216 */.meta .pub{color:var(--t1);font-weight:700;margin-right:8px;white-space:nowrap}.meta .upd{color:var(--t2);font-weight:400;margin-right:8px;white-space:nowrap}</style><style>/* DATAASOF-20261216 */.hd-asof{margin:10px 0 18px;padding:9px 12px;border-left:4px solid #4aa3df;background:rgba(127,127,127,.12);border-radius:6px;color:var(--t1);line-height:1.75}.hd-asof b{font-weight:700}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/tokushu/three-regions/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/tokushu/three-regions/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/tokushu/three-regions/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head>
+<body><!--HDLANG--><a id="hdLang" href="/en/tokushu/three-regions/" hreflang="en" lang="en" title="Read this page in English"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>English</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+
+<div class="back"><a href="../">← 特集の一覧へ戻る</a></div>
+<header>
+<div class="brand"><a href="../../">HiroDesk</a></div>
+<p class="eyebrow">特集 ｜ シリーズ「車で考える、正義と悪」3回目</p>
+<h1><span class="nw1">同じ車を、</span><span class="nw1">日本・ヨーロッパ・</span><span class="nw1">アメリカで走らせたら、</span><span class="nw1">いくらかかるか</span><span class="nw1 ser">（シリーズ3回目）</span></h1>
+<p class="lead">2回目の記事では、4つの車のお金を、日本の値段だけで計算しました。では、ヨーロッパなら、アメリカならどうなるのか。同じ4台を、それぞれの国の燃料と電気の値段で走らせてみると、「お得な車」の順番が変わりました。車の都デトロイトで働く人の数も、並べて見ます。</p>
+</header>
+<main><article><div class="meta"><span class="pub">掲載日 2026年12月29日(火)</span><span class="tag">車</span><span class="tag">お金</span><span class="tag">ヨーロッパ</span><span class="tag">アメリカ</span></div>
+<p class="hd-asof" data-asof="2026-12"><b>2026年12月現在のデータです。</b>日本とEUの燃料は2026年12月21日、アメリカは2026年11月の平均です。円に直すときは、12月24日の1ユーロ173.21円、1ドル約162円を使いました。「計算」は、この記事で計算した数字です。</p>
+<div class="big3">
+<div><span class="k">アメリカの軽油は、ガソリンの</span><span class="v">1.58倍</span><span class="s">2026年11月の平均の値段（計算） <span class="src">［<a href="#src1">出典1</a>］</span></span></div>
+<div><span class="k">ディーゼル車で10万km走る燃料代</span><span class="v"><!--g:JD-->約84万円<!--/g:JD--></span><span class="s">日本。アメリカでは<!--g:UD-->約136万円<!--/g:UD-->（計算）</span></div>
+<div><span class="k">デトロイトで車と部品を作る人</span><span class="v">約10万人</span><span class="s">2026年。2000年は約16万人（計算） <span class="src">［<a href="#src2">出典2</a>］</span></span></div>
+</div>
+<nav class="jump" aria-label="目次"><a href="#s1">先に答え</a><a href="#s2">燃料と電気の値段</a><a href="#s3">走るお金</a><a href="#s4">税を引いてみる</a><a href="#s5">アメリカの軽油</a><a href="#s6">車の値段</a><a href="#s7">デトロイトの今</a><a href="#s8">まとめ</a><a href="#sources">出典</a></nav><nav class="ren" aria-label="シリーズの一覧"><b>シリーズ「車で考える、正義と悪」</b><ul><li><a href="/tokushu/diesel-ev/">1回目　ディーゼル車は悪者？電気自動車は正義？</a></li><li><a href="/tokushu/four-cars/">2回目　4つの車を、後始末まで入れて比べる</a></li><li><b>3回目　同じ車を、日本・ヨーロッパ・アメリカで走らせたら（この記事）</b></li></ul></nav>
+<h2 id="s1"><span class="nw1">1｜先に答え。</span><span class="nw1">分かった、5つのこと</span></h2>
+<ul class="why">
+<li><b>① 走るお金がいちばん安いのは、3つとも電気自動車</b>家で充電したときです。ここは日本でも、EUでも、アメリカでも同じでした（計算）。</li>
+<li><b>② 走るお金がいちばん高い車は、国で変わる</b>日本とEUではガソリン車。アメリカでは<b>ディーゼル車</b>です（計算）。</li>
+<li><b>③ ディーゼルが安いのは、税のおかげ</b>税を引くと、軽油は、日本でも、EUでも、アメリカでも、ガソリンより高い燃料でした（計算）。</li>
+<li><b>④ 燃費の良さを差し引いても、いまのアメリカではディーゼルの負け</b>2025年までは勝っていました。2026年の値上がりで、逆になりました（計算）。</li>
+<li><b>⑤ デトロイトで車を作る人は、また減り始めている</b>2009年の底から戻りましたが、2022〜2023年を山に、下がっています。<span class="src">［<a href="#src2">出典2</a>］</span></li>
+</ul>
+
+<h2 id="s2"><span class="nw1">2｜燃料と電気の値段。</span><span class="nw1">まず、もとの数字から</span></h2>
+<table class="dtable cards c4"><thead><tr><th>1Lまたは1kWh、税こみ</th><th>日本</th><th>EUの平均</th><th>アメリカ</th></tr></thead><tbody>
+<tr><td data-l="">ガソリン</td><td data-l="日本">175.0円</td><td data-l="EU">約300円<br><small>1.732ユーロ</small></td><td data-l="アメリカ">約169円<br><small>1ガロン3.948ドル</small></td></tr>
+<tr><td data-l="">軽油</td><td data-l="日本">164.6円</td><td data-l="EU">約325円<br><small>1.876ユーロ</small></td><td data-l="アメリカ">約268円<br><small>1ガロン6.253ドル</small></td></tr>
+<tr><td data-l="">家の電気（1kWh）</td><td data-l="日本">31円</td><td data-l="EU">約49円<br><small>0.283ユーロ</small></td><td data-l="アメリカ">約31円<br><small>0.194ドル</small></td></tr>
+</tbody></table>
+<p class="note">1ガロンは約3.79L。<span class="src">［<a href="#src1">出典1</a>・<a href="#src3">出典3</a>・<a href="#src4">出典4</a>・<a href="#src5">出典5</a>・<a href="#src6">出典6</a>・<a href="#src7">出典7</a>］</span></p>
+<p>3つの国と地域で、<b>軽油がガソリンより安いのは、日本だけ</b>でした。</p>
+<div class="care"><b>日本の値段には、補助が入っています。</b>中東の争いで石油が高くなり、国は2026年3月19日から、ガソリンと軽油に補助を出しています。12月24日からの分は、1Lあたり17.2円。<span class="src">［<a href="#src8">出典8</a>］</span>お店の値段は、その分だけ低くなっています。4章では、これも元にもどして比べます。</div>
+
+<h2 id="s3"><span class="nw1">3｜走るお金。</span><span class="nw1">同じ4台で、10万km</span></h2>
+<p>車は、<a href="/tokushu/four-cars/">2回目</a>と同じ4台です。どれも長さ約4.7メートルの<b>乗用車</b>（SUV）で、トラックは入っていません。ガソリンとディーゼルはマツダのCX-60、ハイブリッドはトヨタのハリアー、電気はトヨタのbZ4X。燃費も、2回目と同じカタログの数字を使います。変えるのは、<b>燃料と電気の値段だけ</b>です。</p>
+<div class="fig"><h3>10万km走るのにかかる、燃料代と電気代（安い順）</h3>
+<!--g:F_RUN--><h4>日本</h4><div class="row"><span class="k">電気</span><span class="v">約34万円</span><span class="bar"><i style="background:#2f66b5;width:15.6%"></i></span></div><div class="row"><span class="k">ハイブリッド</span><span class="v">約77万円</span><span class="bar"><i style="background:#c9a227;width:35.0%"></i></span></div><div class="row"><span class="k">ディーゼル</span><span class="v">約84万円</span><span class="bar"><i style="background:#a8401f;width:38.0%"></i></span></div><div class="row"><span class="k">ガソリン</span><span class="v">約124万円</span><span class="bar"><i style="background:#8f8878;width:56.4%"></i></span></div><h4>EU（27か国の平均）</h4><div class="row"><span class="k">電気<small>3,140ユーロ</small></span><span class="v">約54万円</span><span class="bar"><i style="background:#2f66b5;width:24.7%"></i></span></div><div class="row"><span class="k">ハイブリッド<small>7,630ユーロ</small></span><span class="v">約132万円</span><span class="bar"><i style="background:#c9a227;width:60.1%"></i></span></div><div class="row"><span class="k">ディーゼル<small>9,520ユーロ</small></span><span class="v">約165万円</span><span class="bar"><i style="background:#a8401f;width:75.0%"></i></span></div><div class="row"><span class="k">ガソリン<small>12,280ユーロ</small></span><span class="v">約213万円</span><span class="bar"><i style="background:#8f8878;width:96.7%"></i></span></div><h4>アメリカ</h4><div class="row"><span class="k">電気<small>2,150ドル</small></span><span class="v">約35万円</span><span class="bar"><i style="background:#2f66b5;width:15.9%"></i></span></div><div class="row"><span class="k">ハイブリッド<small>4,590ドル</small></span><span class="v">約74万円</span><span class="bar"><i style="background:#c9a227;width:33.8%"></i></span></div><div class="row"><span class="k">ガソリン<small>7,400ドル</small></span><span class="v">約120万円</span><span class="bar"><i style="background:#8f8878;width:54.5%"></i></span></div><div class="row"><span class="k">ディーゼル<small>8,390ドル</small></span><span class="v">約136万円</span><span class="bar"><i style="background:#a8401f;width:61.7%"></i></span></div><!--/g:F_RUN-->
+<p>車の値段、税金、保険、修理は入っていません。電気は、家で充電した場合。計算。<span class="src">［<a href="#src1">出典1</a>・<a href="#src3">出典3</a>・<a href="#src4">出典4</a>・<a href="#src5">出典5</a>・<a href="#src6">出典6</a>］</span></p></div>
+<p>EUでは、どの車も、日本の約1.6〜2倍かかります。ガソリン車と電気自動車の差も大きくなり、約158万円です（計算）。ヨーロッパで電気自動車が売れる理由の1つが、ここに見えます。</p>
+<p>アメリカのガソリン車は、日本とほぼ同じ。ところがディーゼル車は、日本より約52万円も高くなります（計算）。</p>
+<h3>EUの中でも、電気の値段はちがう</h3>
+<p>家の電気は、ドイツで1kWh 0.362ユーロ、フランスで0.249ユーロ。<span class="src">［<a href="#src6">出典6</a>］</span>同じ電気自動車で10万km走ると、ドイツは約70万円、フランスは約48万円です（計算）。同じEUでも、1.5倍ちかくちがいます。</p>
+
+<h2 id="s4"><span class="nw1">4｜税を引いてみる。</span><span class="nw1">軽油は、本当に安いのか</span></h2>
+<p>お店の値段には、税が入っています。日本では、軽油の税はガソリンより安く、1Lあたりガソリンが28.7円、軽油が15.0円。長く続いた上乗せの税は、ガソリンが2025年12月31日、軽油が2026年4月1日になくなりました。<span class="src">［<a href="#src9">出典9</a>］</span></p>
+<p>そこで、国ごとの税を引き、日本の補助もなかったことにして、並べ直しました。</p>
+<div class="fig"><h3>税と補助をのぞいた、1Lの値段</h3>
+<!--g:F_NET--><h4>日本</h4><div class="row"><span class="k">ガソリン</span><span class="v">約146円</span><span class="bar"><i style="background:#8f8878;width:56.2%"></i></span></div><div class="row"><span class="k">軽油</span><span class="v">約152円</span><span class="bar"><i style="background:#a8401f;width:58.4%"></i></span></div><h4>EUの平均</h4><div class="row"><span class="k">ガソリン</span><span class="v">約152円</span><span class="bar"><i style="background:#8f8878;width:58.3%"></i></span></div><div class="row"><span class="k">軽油</span><span class="v">約192円</span><span class="bar"><i style="background:#a8401f;width:73.7%"></i></span></div><h4>アメリカ</h4><div class="row"><span class="k">ガソリン</span><span class="v">約147円</span><span class="bar"><i style="background:#8f8878;width:56.5%"></i></span></div><div class="row"><span class="k">軽油</span><span class="v">約242円</span><span class="bar"><i style="background:#a8401f;width:93.0%"></i></span></div><!--/g:F_NET-->
+<p>計算。日本は、消費税も引いています。軽油の税には、消費税はかかりません。<span class="src">［<a href="#src10">出典10</a>］</span>日本の石油石炭税（1Lあたり約3円）は、残っています。<span class="src">［<a href="#src1">出典1</a>・<a href="#src3">出典3</a>・<a href="#src5">出典5</a>・<a href="#src9">出典9</a>・<a href="#src11">出典11</a>］</span></p></div>
+<p>ガソリンは、3つとも約150円で、<b>ほとんど同じ</b>。ちがったのは、軽油です。そして、<b>どこでも軽油のほうが高い</b>。日本で軽油が安く見えるのは、燃料そのものが安いからではなく、税が安いからでした。</p>
+
+<h2 id="s5"><span class="nw1">5｜アメリカでは、なぜ</span><span class="nw1">軽油のほうが高いのか</span></h2>
+<p>「アメリカはガソリンをたくさん使う国だから、軽油は十分に作れず、高くなるのではないか」。この見方を、数字で確かめます。</p>
+<h3>合っていたところ</h3>
+<p>アメリカの製油所では、1バレル（42ガロン）の原油から、ガソリンが19〜20ガロン、軽油の仲間が11〜13ガロンできます。<span class="src">［<a href="#src12">出典12</a>］</span>どちらか片方だけを作ることはできません。<b>ガソリンのほうが、ずっと多くできる</b>のは本当です。</p>
+<h3>ちがっていたところ</h3>
+<p>では、足りないのか。じつはアメリカは、軽油の仲間を<b>外国へたくさん売っています</b>。2025年は、1日に約130万バレル（計算）。<span class="src">［<a href="#src13">出典13</a>］</span>国の中の量だけでなく、<b>世界中で取り合いになる値段</b>が、アメリカのお店の値段も動かしているのです。</p>
+<p>アメリカエネルギー情報局は、軽油が高い理由を3つ挙げています。<span class="src">［<a href="#src14">出典14</a>］</span></p>
+<ul class="plain">
+<li><b>世界で必要とされている</b>　ヨーロッパ、中国、インド、アメリカで、軽油の仲間がよく使われている。</li>
+<li><b>きれいな軽油にするお金</b>　硫黄を減らす決まりができて、作るお金と運ぶお金がふえた。</li>
+<li><b>税</b>　国の税が、ガソリンより1ガロンあたり6セント高い。</li>
+</ul>
+<p>2026年8月の値段の中身を見ると、ガソリンは約半分が原油のお金。軽油でいちばん大きいのは、<b>原油を軽油に変える所の取り分</b>で、約4割でした。<span class="src">［<a href="#src15">出典15</a>］</span></p>
+<h3>差し引いてみる</h3>
+<p>1ガロンあたりの差は、2.31ドル。ここから、1つずつ引いていきます（計算）。</p>
+<table class="dtable cards one"><thead><tr><th>差し引くもの</th><th>引いたあと、軽油は</th></tr></thead><tbody>
+<tr><td data-l="">何も引かない（お店の値段）</td><td data-l="引いたあと">58%高い <span class="src">［<a href="#src1">出典1</a>］</span></td></tr>
+<tr><td data-l="">税を引く</td><td data-l="引いたあと">65%高い。税のせいで高いのは、2.31ドルのうち約8セントだけ <span class="src">［<a href="#src11">出典11</a>］</span></td></tr>
+<tr><td data-l="">同じ熱の量で比べる</td><td data-l="引いたあと">お店の値段で、39%高い。軽油は1ガロンあたりの熱が14%多い <span class="src">［<a href="#src16">出典16</a>］</span></td></tr>
+<tr><td data-l="">同じ距離で比べる（CX-60）</td><td data-l="引いたあと">お店の値段で、13%高い。ディーゼル車は、同じ量で40%遠くまで走る</td></tr>
+</tbody></table>
+<p>ディーゼル車の燃費の良さを差し引いても、<b>まだ13%高い</b>。これが、いまのアメリカです。</p>
+<div class="fig"><h3>アメリカの軽油は、ガソリンの何倍か</h3>
+<!--g:F_RAT--><svg viewBox="0 0 360 270" role="img" aria-label="アメリカの軽油とガソリンの値段の比。1998年は1.11、2025年は1.13、2026年11月は1.58"><text x="2.0" y="16.0" font-size="14" text-anchor="start" fill="#26374d">ガソリンを1とした、軽油の値段</text><line x1="40.0" y1="242.0" x2="348.0" y2="242.0" stroke="#26374d" stroke-width="1.2"/><text x="35.0" y="247.0" font-size="13" text-anchor="end" fill="#26374d">0.8</text><line x1="40.0" y1="197.1" x2="348.0" y2="197.1" stroke="#d3c8b3" stroke-width="0.7"/><text x="35.0" y="202.1" font-size="13" text-anchor="end" fill="#26374d">1.0</text><line x1="40.0" y1="152.2" x2="348.0" y2="152.2" stroke="#d3c8b3" stroke-width="0.7"/><text x="35.0" y="157.2" font-size="13" text-anchor="end" fill="#26374d">1.2</text><line x1="40.0" y1="107.3" x2="348.0" y2="107.3" stroke="#d3c8b3" stroke-width="0.7"/><text x="35.0" y="112.3" font-size="13" text-anchor="end" fill="#26374d">1.4</text><line x1="40.0" y1="62.4" x2="348.0" y2="62.4" stroke="#d3c8b3" stroke-width="0.7"/><text x="35.0" y="67.4" font-size="13" text-anchor="end" fill="#26374d">1.6</text><line x1="40.0" y1="108.0" x2="348.0" y2="108.0" stroke="#2f66b5" stroke-width="1.8" stroke-dasharray="6 4"/><text x="46.0" y="101.0" font-size="13" text-anchor="start" fill="#2f66b5" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">この線より上は、ディーゼルの負け</text><path d="M40.0 172.9L50.6 187.9L61.2 187.1L71.9 185.9L82.5 185.9L93.1 189.4L103.7 192.3L114.3 175.1L125.0 177.6L135.6 184.0L146.2 152.5L156.8 180.0L167.4 178.6L178.1 174.9L188.7 175.2L199.3 171.8L209.9 166.8L220.6 169.9L231.2 181.4L241.8 176.8L252.4 162.4L263.0 159.8L273.7 150.9L284.3 181.9L294.9 146.8L305.5 156.5L316.1 172.4L326.8 168.0L337.4 122.7L346.9 66.1" fill="none" stroke="#a8401f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="220.6" cy="169.9" r="4" fill="#a8401f"/><text x="220.6" y="189.9" font-size="14" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">1.12</text><circle cx="294.9" cy="146.8" r="4" fill="#a8401f"/><text x="290.9" y="137.8" font-size="14" text-anchor="end" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">1.22</text><circle cx="326.8" cy="168.0" r="4" fill="#a8401f"/><text x="322.8" y="190.0" font-size="14" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">1.13</text><circle cx="346.9" cy="66.1" r="4" fill="#a8401f"/><text x="338.9" y="70.1" font-size="14" text-anchor="end" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">1.58</text><text x="61.2" y="262.0" font-size="13" text-anchor="middle" fill="#26374d">2000</text><text x="114.3" y="262.0" font-size="13" text-anchor="middle" fill="#26374d">2005</text><text x="167.4" y="262.0" font-size="13" text-anchor="middle" fill="#26374d">2010</text><text x="220.6" y="262.0" font-size="13" text-anchor="middle" fill="#26374d">2015</text><text x="273.7" y="262.0" font-size="13" text-anchor="middle" fill="#26374d">2020</text><text x="326.8" y="262.0" font-size="13" text-anchor="middle" fill="#26374d">2025</text></svg><!--/g:F_RAT-->
+<p>1年の平均。いちばん右は、2026年11月。青い点線は1.40倍で、CX-60のガソリン車とディーゼル車の燃料代が同じになる所です（計算）。<span class="src">［<a href="#src1">出典1</a>］</span></p></div>
+<p>2000年代のはじめ、2つの値段の差は1割もありませんでした。2022年には1.22倍まで開きましたが、2025年は1.13倍。燃費の良さを入れれば、<b>ディーゼル車の燃料代は、ガソリン車より約19%安かった</b>のです（計算）。逆になったのは、2026年でした。</p>
+<p>もう1つ、忘れてはいけないことがあります。ディーゼル車は、買うときにも高い。2回目の日本の値段では、同じCX-60で約48万円の差でした。燃料代で勝てなければ、その差は取りもどせません。</p>
+
+<h2 id="s6"><span class="nw1">6｜車の値段は、</span><span class="nw1">どこが安いのか</span></h2>
+<p>次は、買う値段です。3つの所で売っている、トヨタの2つの車で比べます。CX-60は、アメリカでは売っていません。<span class="src">［<a href="#src17">出典17</a>］</span></p>
+<table class="dtable cards c4"><thead><tr><th>いちばん安い型</th><th>日本</th><th>ドイツ</th><th>アメリカ</th></tr></thead><tbody>
+<tr><td data-l="">電気：bZ4X（57.7kWh）<br><small>アメリカの名前は bZ</small></td><td data-l="日本">480万円 <span class="src">［<a href="#src18">出典18</a>］</span></td><td data-l="ドイツ">約745万円<br><small>4万2,990ユーロ</small> <span class="src">［<a href="#src19">出典19</a>］</span></td><td data-l="アメリカ">約565万円<br><small>3万4,900ドル</small> <span class="src">［<a href="#src20">出典20</a>］</span></td></tr>
+<tr><td data-l="">ハイブリッド：RAV4</td><td data-l="日本">450万円<br><small>4輪で走る型</small> <span class="src">［<a href="#src21">出典21</a>］</span></td><td data-l="ドイツ">約762万円<br><small>4万3,990ユーロ</small> <span class="src">［<a href="#src22">出典22</a>］</span></td><td data-l="アメリカ">約517万円<br><small>3万1,900ドル</small> <span class="src">［<a href="#src23">出典23</a>］</span></td></tr>
+<tr><td data-l="">税をのぞくと（bZ4X）</td><td data-l="日本">約436万円</td><td data-l="ドイツ">約626万円</td><td data-l="アメリカ">約565万円</td></tr>
+</tbody></table>
+<p class="note">円とのやりとりは計算。日本は消費税10%、ドイツは付加価値税19%が入った値段です。アメリカの値段には、州の税も、運ぶ費用も入っていません。装備は、国ごとにちがいます。発表の時期もちがい、ドイツのbZ4Xは2025年7月、アメリカの2台は2026年型の値段です。</p>
+<p>円で見ると、日本がいちばん安い。ただし、これには<b>円の安さ</b>が入っています。日本の人にとって安いという意味ではなく、外国から見れば日本の車が安く見える、ということです。</p>
+
+<h2 id="s7"><span class="nw1">7｜車の都、</span><span class="nw1">デトロイトの今</span></h2>
+<p>デトロイトのまわりには、フォード、ゼネラルモーターズ（GM）、そしてステランティスのアメリカの拠点があります。アメリカ労働統計局の公開データで、<b>車と部品を作る人の数</b>を取り出しました。乗用車だけでなく、トラックを作る人も入っています。</p>
+<div class="fig"><h3>デトロイトのまわりで、車と部品を作る人</h3>
+<!--g:F_DET--><svg viewBox="0 0 360 262" role="img" aria-label="デトロイトのまわりで、車と部品を作る人の数。2000年16.1万人、2009年6.3万人、2026年10.0万人"><text x="2.0" y="16.0" font-size="14" text-anchor="start" fill="#26374d">万人</text><line x1="34.0" y1="234.0" x2="354.0" y2="234.0" stroke="#26374d" stroke-width="1.2"/><text x="29.0" y="239.0" font-size="13" text-anchor="end" fill="#26374d">0</text><line x1="34.0" y1="179.6" x2="354.0" y2="179.6" stroke="#d3c8b3" stroke-width="0.7"/><text x="29.0" y="184.6" font-size="13" text-anchor="end" fill="#26374d">5</text><line x1="34.0" y1="125.1" x2="354.0" y2="125.1" stroke="#d3c8b3" stroke-width="0.7"/><text x="29.0" y="130.1" font-size="13" text-anchor="end" fill="#26374d">10</text><line x1="34.0" y1="70.7" x2="354.0" y2="70.7" stroke="#d3c8b3" stroke-width="0.7"/><text x="29.0" y="75.7" font-size="13" text-anchor="end" fill="#26374d">15</text><rect x="34.8" y="76.6" width="9.1" height="157.4" fill="#2f66b5"/><rect x="45.5" y="70.4" width="9.1" height="163.6" fill="#2f66b5"/><rect x="56.1" y="61.4" width="9.1" height="172.6" fill="#2f66b5"/><rect x="66.8" y="58.3" width="9.1" height="175.7" fill="#2f66b5"/><text x="72.1" y="52.3" font-size="14" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">16.1</text><text x="72.1" y="254.0" font-size="13" text-anchor="middle" fill="#26374d">2000</text><rect x="77.5" y="72.1" width="9.1" height="161.9" fill="#2f66b5"/><rect x="88.1" y="73.9" width="9.1" height="160.1" fill="#2f66b5"/><rect x="98.8" y="83.8" width="9.1" height="150.2" fill="#2f66b5"/><rect x="109.5" y="93.7" width="9.1" height="140.3" fill="#2f66b5"/><rect x="120.1" y="103.2" width="9.1" height="130.8" fill="#2f66b5"/><text x="125.5" y="254.0" font-size="13" text-anchor="middle" fill="#26374d">2005</text><rect x="130.8" y="115.8" width="9.1" height="118.2" fill="#2f66b5"/><rect x="141.5" y="123.6" width="9.1" height="110.4" fill="#2f66b5"/><rect x="152.1" y="140.8" width="9.1" height="93.2" fill="#2f66b5"/><rect x="162.8" y="165.9" width="9.1" height="68.1" fill="#a8401f"/><text x="168.1" y="159.9" font-size="14" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">6.3</text><rect x="173.5" y="164.8" width="9.1" height="69.2" fill="#2f66b5"/><text x="178.8" y="254.0" font-size="13" text-anchor="middle" fill="#26374d">2010</text><rect x="184.1" y="155.2" width="9.1" height="78.8" fill="#2f66b5"/><rect x="194.8" y="146.9" width="9.1" height="87.1" fill="#2f66b5"/><rect x="205.5" y="140.3" width="9.1" height="93.7" fill="#2f66b5"/><rect x="216.1" y="133.8" width="9.1" height="100.2" fill="#2f66b5"/><rect x="226.8" y="127.5" width="9.1" height="106.5" fill="#2f66b5"/><text x="232.1" y="254.0" font-size="13" text-anchor="middle" fill="#26374d">2015</text><rect x="237.5" y="124.6" width="9.1" height="109.4" fill="#2f66b5"/><rect x="248.1" y="120.6" width="9.1" height="113.4" fill="#2f66b5"/><rect x="258.8" y="116.6" width="9.1" height="117.4" fill="#2f66b5"/><rect x="269.5" y="115.9" width="9.1" height="118.1" fill="#2f66b5"/><rect x="280.1" y="131.7" width="9.1" height="102.3" fill="#2f66b5"/><text x="285.5" y="254.0" font-size="13" text-anchor="middle" fill="#26374d">2020</text><rect x="290.8" y="118.3" width="9.1" height="115.7" fill="#2f66b5"/><rect x="301.5" y="111.6" width="9.1" height="122.4" fill="#2f66b5"/><text x="302.8" y="105.6" font-size="14" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">11.2</text><rect x="312.1" y="111.7" width="9.1" height="122.3" fill="#2f66b5"/><rect x="322.8" y="116.1" width="9.1" height="117.9" fill="#2f66b5"/><rect x="333.5" y="123.9" width="9.1" height="110.1" fill="#2f66b5"/><text x="338.8" y="254.0" font-size="13" text-anchor="middle" fill="#26374d">2025</text><rect x="344.1" y="125.0" width="9.1" height="109.0" fill="#2f66b5"/><text x="354.5" y="119.0" font-size="14" text-anchor="end" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">10.0</text></svg><!--/g:F_DET-->
+<p>1年の平均。2026年は11月まで。計算。<span class="src">［<a href="#src2">出典2</a>］</span></p></div>
+<p>2000年は約16万人。リーマン・ショックのあとの2009年には、約6万人まで減りました。そこから11万人あまりまで戻り、2022〜2023年を山に、また下がっています。2026年11月は約10万1,000人（速報）。まわりで働く人みんなの、約5%です（計算）。<span class="src">［<a href="#src2">出典2</a>］</span></p>
+<p>アメリカ全体では、2000年が約131万人、2026年11月が約96万8,000人。1時間の賃金は、事務の人なども入れた平均で39.25ドル。約6,360円です（計算）。<span class="src">［<a href="#src2">出典2</a>］</span></p>
+<h3>電気自動車への賭けと、引き返し</h3>
+<p>デトロイトの3社は、電気自動車に大きなお金を使いました。そして2025年の終わりから、計画を小さくしたことで生まれた損を、次々に発表しました。フォードが195億ドル、ステランティスが約260億ドル、GMが66億ドル。あわせて<b>約521億ドル、約8兆4,000億円</b>です（計算）。<span class="src">［<a href="#src24">出典24</a>］</span></p>
+<p>2026年の1〜9月に、3社のアメリカのブランドが売った電気自動車は、約10万7,000台。前の年の同じころの、半分以下でした。電気自動車を買う人への7,500ドルの税の優遇が、2025年9月に終わったことが、背景にあります。<span class="src">［<a href="#src25">出典25</a>］</span></p>
+<div class="fig"><h3>アメリカの新車の中の割合（2026年4〜6月）</h3>
+<!--g:F_MIX--><div class="row"><span class="k">エンジンだけの車<small>残りを計算</small></span><span class="v">約77%</span><span class="bar"><i style="background:#8f8878;width:77.0%"></i></span></div><div class="row"><span class="k">ハイブリッド車（充電しない）</span><span class="v">16%</span><span class="bar"><i style="background:#c9a227;width:16.0%"></i></span></div><div class="row"><span class="k">電気自動車<small>1年前は7%</small></span><span class="v">6%</span><span class="bar"><i style="background:#2f66b5;width:6.0%"></i></span></div><div class="row"><span class="k">充電できるハイブリッド車</span><span class="v">1.4%</span><span class="bar"><i style="background:#7fa3d6;width:1.4%"></i></span></div><!--/g:F_MIX-->
+<p>乗用車のほかに、小型のトラック（ピックアップなど）も入っています。<span class="src">［<a href="#src26">出典26</a>］</span></p></div>
+<p>ふえているのは、<b>充電しないハイブリッド車</b>です。ヨーロッパでも、いちばん売れたのはハイブリッド車でした（1回目の6章）。</p>
+<h3>仕事が減っているのは、デトロイトだけではない</h3>
+<p>ドイツの自動車産業で働く人も、2026年6月末に69万1,500人。1年で4万2,300人減りました。<span class="src">［<a href="#src27">出典27</a>］</span>電気自動車へ急いだヨーロッパでも、引き返したアメリカでも、車を作る人は減っています。どちらの数字も、理由を1つに決めてはいません。</p>
+
+<h2 id="s8">8｜まとめ</h2>
+<div class="matome">
+<p class="mlead"><u>「ディーゼルは安い」は、日本では本当で、いまのアメリカでは本当ではありません。車が変わったのではなく、国の税と、世界の燃料の値段が変えていました。</u></p>
+<h3>この記事でわかったこと</h3>
+<ol class="mlist">
+<li><b>同じ車でも、国が変われば答えが変わる</b>走るお金がいちばん高いのは、日本とEUではガソリン車、アメリカではディーゼル車でした。</li>
+<li><b>軽油が安い国は、軽油の税が安い国</b>税を引くと、軽油は3つともガソリンより高い。<u>ディーゼル車に乗る人の得は、国の決まりしだいで、なくなることがあります。</u></li>
+<li><b>使う人がへったから高くなった、とは言えない</b>アメリカは軽油を外国へ売るほど作っています。値段を動かしたのは、世界の取り合いと、軽油に変える所の取り分でした。</li>
+<li><b>働く人の数は、車の正義では決まらない</b>電気へ進んだ国でも、引き返した国でも、減っています。</li>
+</ol>
+<h3>まだ分からないこと</h3>
+<ul class="mlist">
+<li>アメリカの軽油が、いつ、いくらまで下がるのか。</li>
+<li>デトロイトの仕事の減りのうち、電気自動車のせいで減った分と、もどった分。統計には書いてありません。</li>
+</ul>
+</div>
+<p class="last-word">車のお得を決めているのは、エンジンだけではありません。<u>どこで走り、だれが税を決め、世界のだれが同じ燃料をほしがっているか。</u>値段の札の後ろを見ると、車の話は、世界の話になります。</p>
+
+<details class="more"><summary>計算の式と、数字の注意（押すと開く）</summary>
+<ul class="plain">
+<li><b>走るお金</b> ＝ 10万km ÷ 燃費 × 1Lの値段。燃費はガソリン14.1、ディーゼル19.7、ハイブリッド22.7km/L。電気は、1kmに0.111kWh</li>
+<li><b>円に直す</b>　1ドル ＝ 173.21 ÷ 1.0695 ＝ 約161.95円</li>
+<li><b>税をのぞいた日本のガソリン</b> ＝（175.0 ＋ 補助17.3）÷ 1.1 − 28.7 ＝ 約146円。軽油は（164.6 ＋ 17.3 − 15.0）÷ 1.1 ＝ 約152円。補助は、12月21日の値段にかかっていた週の額</li>
+<li><b>アメリカの税</b>　2026年1月。ガソリン 18.40 ＋ 33.27セント、軽油 24.40 ＋ 35.50セント。市や郡の税は入っていない</li>
+<li><b>同じ距離で13%高い</b> ＝ 1.58 ÷（19.7 ÷ 14.1）＝ 約1.13</li>
+<li><b>アメリカの軽油の仲間の輸出</b> ＝ メキシコ向け1日22万バレル ÷ その割合17% ＝ 約130万バレル</li>
+<li><b>デトロイト</b>　デトロイト、ウォーレン、ディアボーンの都市圏。「自動車を作る」と「自動車の部品を作る」を足した。働く場所の数で、住んでいる人の数ではない</li>
+<li><b>EUのガソリンと軽油</b>は、国ごとの使う量で重みをつけた、欧州委員会の平均</li>
+</ul></details>
+<nav class="ren" aria-label="シリーズの一覧"><b>シリーズ「車で考える、正義と悪」</b><ul><li><a href="/tokushu/diesel-ev/">1回目　ディーゼル車は悪者？電気自動車は正義？</a></li><li><a href="/tokushu/four-cars/">2回目　4つの車を、後始末まで入れて比べる</a></li><li><b>3回目　同じ車を、日本・ヨーロッパ・アメリカで走らせたら（この記事）</b></li></ul></nav>
+<h2 id="sources">出典</h2>
+<ol class="srclist">
+<li id="src1"><b>1　<a href="https://www.bls.gov/cpi/factsheets/average-prices.htm">Average Price Data（平均の値段。公開API）</a></b><dl><dt>発行元</dt><dd>アメリカ労働統計局</dd><dt>公表・更新日</dt><dd>2026年11月まで</dd><dt>参照箇所</dt><dd>レギュラーガソリン、軽油、家の電気。番号 APU000074714、APU000074717、APU000072610</dd></dl></li>
+<li id="src2"><b>2　<a href="https://www.bls.gov/ces/">Current Employment Statistics（働く人の数。公開API）</a></b><dl><dt>発行元</dt><dd>アメリカ労働統計局</dd><dt>公表・更新日</dt><dd>2026年11月まで（最近の月は速報）</dd><dt>参照箇所</dt><dd>デトロイトの車と部品（SMU26198203133610001、SMU26198203133630001）、全米（CES3133600101、CES3133600103）</dd></dl></li>
+<li id="src3"><b>3　<a href="https://nenryo-teigakuhikisage.go.jp/current_graph.pdf">ガソリンと軽油の全国平均価格の推移</a></b><dl><dt>発行元</dt><dd>資源エネルギー庁</dd><dt>公表・更新日</dt><dd>2026年12月21日の調査</dd><dt>参照箇所</dt><dd>ガソリン175.0円、軽油164.6円と、補助の額</dd></dl></li>
+<li id="src4"><b>4　<a href="https://www.eftc.or.jp/qa/">よくある質問（電力料金の目安単価）</a></b><dl><dt>発行元</dt><dd>全国家庭電気製品公正取引協議会</dd><dt>公表・更新日</dt><dd>2022年7月に改定</dd><dt>参照箇所</dt><dd>1kWh 31円</dd></dl></li>
+<li id="src5"><b>5　<a href="https://github.com/datasets/eu-fuel-prices">Weekly Oil Bulletin（燃料の値段の週報）を表にしたもの</a></b><dl><dt>発行元</dt><dd>欧州委員会、DataHub</dd><dt>公表・更新日</dt><dd>2026年12月21日の値</dd><dt>参照箇所</dt><dd>EUの平均。税こみと税ぬき</dd></dl></li>
+<li id="src6"><b>6　<a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table">Electricity prices for household consumers（家の電気の値段、nrg_pc_204）</a></b><dl><dt>発行元</dt><dd>欧州連合統計局</dd><dt>公表・更新日</dt><dd>2026年10月19日更新</dd><dt>参照箇所</dt><dd>2026年の前半、1年に2,500〜5,000kWh使う家、税こみ</dd></dl></li>
+<li id="src7"><b>7　<a href="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml">Euro foreign exchange reference rates</a></b><dl><dt>発行元</dt><dd>欧州中央銀行</dd><dt>公表・更新日</dt><dd>2026年12月24日</dd><dt>参照箇所</dt><dd>1ユーロ173.21円、1.0695ドル</dd></dl></li>
+<li id="src8"><b>8　<a href="https://nenryo-teigakuhikisage.go.jp/">緊急的激変緩和措置（燃料の補助）</a></b><dl><dt>発行元</dt><dd>資源エネルギー庁</dd><dt>公表・更新日</dt><dd>2026年12月24日からの額</dd><dt>参照箇所</dt><dd>補助の始まりと、しくみ</dd></dl></li>
+<li id="src9"><b>9　<a href="https://selectra.jp/energy/gasoline/tax">ガソリンと軽油の税の内わけ</a></b><dl><dt>発行元</dt><dd>セレクトラ</dd><dt>公表・更新日</dt><dd>2026年12月14日の調査をふくむ</dd><dt>参照箇所</dt><dd>ガソリン28.7円、軽油15.0円の税と、上乗せがなくなった日</dd></dl></li>
+<li id="src10"><b>10　<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6313.htm">No.6313 たばこ税、酒税などの個別消費税の取扱い</a></b><dl><dt>発行元</dt><dd>国税庁</dd><dt>公表・更新日</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>軽油の税には、消費税をかけないこと</dd></dl></li>
+<li id="src11"><b>11　<a href="https://www.eia.gov/tools/faqs/faq.php?id=10&amp;t=5">How much tax do we pay on a gallon of gasoline and diesel fuel?</a></b><dl><dt>発行元</dt><dd>アメリカエネルギー情報局</dd><dt>公表・更新日</dt><dd>2026年1月の税</dd><dt>参照箇所</dt><dd>連邦と州の税（1ガロン）</dd></dl></li>
+<li id="src12"><b>12　<a href="https://www.eia.gov/tools/faqs/faq.php?id=327&amp;t=9">How many gallons of gasoline and diesel fuel are made from one barrel of oil?</a></b><dl><dt>発行元</dt><dd>アメリカエネルギー情報局</dd><dt>公表・更新日</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>1バレルから取れる量</dd></dl></li>
+<li id="src13"><b>13　<a href="https://www.eia.gov/todayinenergy/detail.php?id=67304">U.S. petroleum product exports in 2025</a></b><dl><dt>発行元</dt><dd>アメリカエネルギー情報局</dd><dt>公表・更新日</dt><dd>2026年</dd><dt>参照箇所</dt><dd>軽油の仲間の輸出（メキシコ向けの量と割合から計算）</dd></dl></li>
+<li id="src14"><b>14　<a href="https://www.eia.gov/tools/faqs/faq.php?id=9&amp;t=9">Why are diesel fuel prices higher than gasoline prices?</a></b><dl><dt>発行元</dt><dd>アメリカエネルギー情報局</dd><dt>公表・更新日</dt><dd>2026年10月に見た内容</dd><dt>参照箇所</dt><dd>軽油が高い3つの理由</dd></dl></li>
+<li id="src15"><b>15　<a href="https://www.eia.gov/petroleum/gasdiesel/">Gasoline and Diesel Fuel Update</a></b><dl><dt>発行元</dt><dd>アメリカエネルギー情報局</dd><dt>公表・更新日</dt><dd>2026年11月17日に出た版</dd><dt>参照箇所</dt><dd>2026年8月の、値段の内わけ</dd></dl></li>
+<li id="src16"><b>16　<a href="https://www.eia.gov/energyexplained/units-and-calculators/">Units and calculators explained</a></b><dl><dt>発行元</dt><dd>アメリカエネルギー情報局</dd><dt>公表・更新日</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>1ガロンの熱の量</dd></dl></li>
+<li id="src17"><b>17　<a href="https://en.wikipedia.org/wiki/Mazda_CX-60">Mazda CX-60（ウィキペディア英語版）</a></b><dl><dt>発行元</dt><dd>ウィキペディア</dd><dt>公表・更新日</dt><dd>2026年12月28日に見た内容</dd><dt>参照箇所</dt><dd>売っている国</dd></dl></li>
+<li id="src18"><b>18　<a href="https://toyota.jp/bz4x/grade/">bZ4X 価格・グレード（公式）</a></b><dl><dt>発行元</dt><dd>トヨタ自動車</dd><dt>公表・更新日</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>日本の値段</dd></dl></li>
+<li id="src19"><b>19　<a href="https://www.electrive.net/2025/07/16/nach-technik-update-neuer-toyota-bz4x-kostet-ab-42-990-euro/">Neuer Toyota bZ4X kostet ab 42.990 Euro（ドイツ語）</a></b><dl><dt>発行元</dt><dd>エレクトライブ</dd><dt>公表・更新日</dt><dd>2025年7月16日</dd><dt>参照箇所</dt><dd>ドイツの値段</dd></dl></li>
+<li id="src20"><b>20　<a href="https://pressroom.toyota.com/toyota-bz-all-electric-suv-adds-range-charging-and-exterior-updates-for-2026/">Toyota bZ All Electric SUV Adds Range, Charging, and Exterior Updates for 2026</a></b><dl><dt>発行元</dt><dd>トヨタ（アメリカ）</dd><dt>公表・更新日</dt><dd>2025年</dd><dt>参照箇所</dt><dd>アメリカの値段</dd></dl></li>
+<li id="src21"><b>21　<a href="https://global.toyota/jp/newsroom/toyota/43738655.html">新型RAV4を発売</a></b><dl><dt>発行元</dt><dd>トヨタ自動車</dd><dt>公表・更新日</dt><dd>2025年12月17日</dd><dt>参照箇所</dt><dd>日本の値段。4輪で走る</dd></dl></li>
+<li id="src22"><b>22　<a href="https://ecomento.de/2026/04/08/toyota-rav4-der-6-generation-als-vollhybrid-und-plug-in-hybrid-bestellbar/">Toyota RAV4 der 6. Generation bestellbar（ドイツ語）</a></b><dl><dt>発行元</dt><dd>エコメント</dd><dt>公表・更新日</dt><dd>2026年4月8日</dd><dt>参照箇所</dt><dd>ドイツの値段</dd></dl></li>
+<li id="src23"><b>23　<a href="https://pressroom.toyota.com/the-next-adventure-begins-2026-rav4-arrives-this-winter/">The Next Adventure Begins: 2026 RAV4 Arrives this Winter</a></b><dl><dt>発行元</dt><dd>トヨタ（アメリカ）</dd><dt>公表・更新日</dt><dd>2025年10月22日</dd><dt>参照箇所</dt><dd>アメリカの値段</dd></dl></li>
+<li id="src24"><b>24　<a href="https://finance.yahoo.com/news/big-3-automakers-take-521-billion-hit-from-ev-pivot-142434779.html">Big 3 automakers take $52.1 billion hit from EV pivot</a></b><dl><dt>発行元</dt><dd>ヤフーファイナンス</dd><dt>公表・更新日</dt><dd>2026年2月</dd><dt>参照箇所</dt><dd>3社の損の額</dd></dl></li>
+<li id="src25"><b>25　<a href="https://electrek.co/2026/12/22/2026-ev-year-us-gave-up/">2026 in EVs: the year the US gave up while the world went electric</a></b><dl><dt>発行元</dt><dd>エレクトレック</dd><dt>公表・更新日</dt><dd>2026年12月22日</dd><dt>参照箇所</dt><dd>デトロイトの3社の、電気自動車の販売</dd></dl></li>
+<li id="src26"><b>26　<a href="https://www.eia.gov/todayinenergy/detail.php?id=67885">Hybrid sales rise while battery electric sales remain lower after tax credit expiration</a></b><dl><dt>発行元</dt><dd>アメリカエネルギー情報局</dd><dt>公表・更新日</dt><dd>2026年7月27日</dd><dt>参照箇所</dt><dd>2026年4〜6月の、新車の割合</dd></dl></li>
+<li id="src27"><b>27　<a href="https://www.presseportal.de/pm/32102/6333137">Stellenabbau in der Automobilindustrie（自動車産業の仕事の減り、ドイツ語）</a></b><dl><dt>発行元</dt><dd>ドイツ連邦統計局</dd><dt>公表・更新日</dt><dd>2026年</dd><dt>参照箇所</dt><dd>2026年6月末の、働く人の数</dd></dl></li>
+</ol>
+<p class="note">出典は、2026年12月28日(月)に確かめました。日本語への言いかえと、「計算」の数字は HiroDesk によるものです。アメリカ労働統計局のデータは、公開APIから取りました。取り出したあとのデータと、それを使った計算を、労働統計局が保証するものではありません。欧州連合統計局と、EUの燃料の週報の表は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>、ウィキペディアは <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a> で、数字を計算し直し、言葉を言いかえて使いました。車の会社や役所が、この記事をみとめたという意味ではありません。</p>
+</article></main>
+<div class="back" style="text-align:center;padding:1rem"><a href="../">← 特集の一覧へ戻る</a></div>
+<footer>HiroDesk ｜ 特集</footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
