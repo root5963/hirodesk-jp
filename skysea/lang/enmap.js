@@ -140,7 +140,7 @@
       var a = f.g[0]; if (!a) return; var i = f.t === 1 ? 0 : (a.length >> 2) * 2, gx = a[i], gy = a[i + 1]; if (gx < 0 || gx >= 1 || gy < 0 || gy >= 1) return;
       var wx = (s.x + gx) / n, wy = (s.y + gy) / n, la = Math.atan(Math.sinh(Math.PI * (1 - 2 * wy))) * 180 / Math.PI, lo = wx * 360 - 180, v = txt ? [txt, 0] : nm(f.p, la, lo, tw); if (!v || !v[0]) return;
       if (tw && s.z >= 11) town(la, lo);
-      out.push({ k: kind, t: v[0] + (sub || ""), r: RK[kind] * 1000 + (r || 0), wx: wx, wy: wy, la: la, lo: lo, mz: minz || 0, i: v[1] });
+      out.push({ k: kind, t: v[0] + (sub || ""), r: RK[kind] * 1000 + (r || 0), wx: wx, wy: wy, la: la, lo: lo, mz: minz || 0, i: v[1], ja: kind === "rail" ? f.p.name || "" : "" });
     }
     (L.place || []).forEach(function (f) { var c = f.p.class; if (c === "isolated_dwelling" || c === "farm") c = "hamlet"; if (c === "borough") c = "suburb"; if (c === "island" || c === "islet") add("island", f, 0, 0, 1); else if (ST[c]) add(c, f, c === "neighbourhood" || c === "quarter" || c === "hamlet" ? 12.6 : c === "suburb" ? 11 : 0, f.p.rank || 0, 1); });
     (L.water_name || []).forEach(function (f) { add("water", f, 0, 0, 1); });
@@ -162,7 +162,7 @@
       for (var x = x0; x <= x1; x++) for (var y = y0; y <= y1; y++) { var s = SRC.get(sz + "/" + ((x % n) + n) % n + "/" + y); if (s && s.lab) all = all.concat(s.lab); else { miss = true; src(sz, ((x % n) + n) % n, y); } }
       if (miss && lay && lay.sz === sz) { all = null; } else if (miss) { for (var d = 1; d <= 3; d++) SRC.forEach(function (s) { if (s.z === sz - d && s.lab) all = all.concat(s.lab); }); }
       if (all) {
-        all = all.filter(function (q) { return z >= q.mz; }).sort(function (a, b) { return a.r - b.r; });
+        all = all.filter(function (q) { return z >= q.mz && !(q.k === "rail" && window.SkyEki && SkyEki.takes(q)); }).sort(function (a, b) { return a.r - b.r; });
         var bx = boxes.map(function (b) { return b.slice(); }), put = [], txt = {}, lim = Math.min(170, W * H / 5200);
         for (var i = 0; i < all.length && put.length < lim; i++) {
           var q = all[i], p = xy(q); if (p[0] < -40 || p[1] < -20 || p[0] > W + 40 || p[1] > H + 20) continue;
@@ -189,7 +189,7 @@
   window.ENMAP = { roma: roma,
     od: function (z, x, y, cb) { make(z, x, y, 256, function (c) { if (!c) return cb(null); var a = c.getContext("2d").getImageData(0, 0, 256, 256).data; a.ink = z <= 9 ? 0.9 : 1; cb(a); }); },
     canvas: function (z, x, y, cb) { make(z, x, y, 512, cb); },
-    labels: labels, roma: roma, stat: function () { var a = 0, b = 0; SRC.forEach(function (s) { a++; if (s.lab) b += s.lab.length; }); return { src: a, names: b, put: lay ? lay.put.length : 0, run: run, wait: wait.length }; },
+    labels: labels, relay: function () { lay = null; }, rails: function (fn) { SRC.forEach(function (s) { (s.lab || []).forEach(function (q) { if (q.k === "rail") fn(q); }); }); }, roma: roma, stat: function () { var a = 0, b = 0; SRC.forEach(function (s) { a++; if (s.lab) b += s.lab.length; }); return { src: a, names: b, put: lay ? lay.put.length : 0, run: run, wait: wait.length }; },
     dump: function () { var o = {}; SRC.forEach(function (s) { ["place", "poi"].forEach(function (k) { (s.L && s.L[k] || []).forEach(function (f) { var c = f.p.class; o[k + "/" + c] = o[k + "/" + c] || [0, 0]; o[k + "/" + c][0]++; if (nm(f.p, 0, 0)) o[k + "/" + c][1]++; }); }); }); return o; }
   };
 })();

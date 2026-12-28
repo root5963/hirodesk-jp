@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><!--g:skysea-->
 <head>
-<meta charset="utf-8"><base href="../../skysea/"><script>window.HD_PUB_HOME="https://hirodesk.jp/en/";window.__hubNav=window.__hubYomi=window.__mobfix=true;</script><script>window.HD_LANG_PAGE="en";window.HD_LANG_URL={ja:"./",en:"../en/skysea/"};</script><meta name="description" content="See aircraft, trains, buses, weather, earthquakes, volcanoes and the shape of the land on one map of Japan and the world."><link rel="canonical" href="https://hirodesk.jp/en/skysea/"><!--c--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/skysea/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/skysea/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/skysea/"><script src="lang/lang.js?v=202612262149"></script><script src="lang/button.js?v=202612262149"></script><style id="pubHide">#shapesS,#mShapesS,#mWorld,#mAprs,#mTrack,#mGps,#mStuck,#aprsB,#digiB,#gpsB,#satOldB,#noritsuB,#p3dB,#trafficLink,#airBackB,.seg[aria-label="表示の切り替え"],#busBoxNone,#medBox [data-b=foot],#daichiBox [data-a=point],.zbg-s:has(+#satOldB),.zbg-s:has(+#aprsB){display:none!important}</style><link rel="stylesheet" href="pub_layout.css?v=202612262149"><script src="pub_layout.js?v=202612262149"></script><script>/* SKYSEA-PUB shim: 家のサーバーへの問い合わせを、公開した時点の保存に置きかえる */
+<meta charset="utf-8"><base href="../../skysea/"><script>window.HD_PUB_HOME="https://hirodesk.jp/en/";window.__hubNav=window.__hubYomi=window.__mobfix=true;</script><script>window.HD_LANG_PAGE="en";window.HD_LANG_URL={ja:"./",en:"../en/skysea/"};</script><meta name="description" content="See aircraft, trains, buses, weather, earthquakes, volcanoes and the shape of the land on one map of Japan and the world."><link rel="canonical" href="https://hirodesk.jp/en/skysea/"><!--c--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/skysea/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/skysea/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/skysea/"><script src="lang/lang.js?v=20261228eki"></script><script src="lang/button.js?v=202612262149"></script><style id="pubHide">#shapesS,#mShapesS,#mWorld,#mAprs,#mTrack,#mGps,#mStuck,#aprsB,#digiB,#gpsB,#satOldB,#noritsuB,#p3dB,#trafficLink,#airBackB,.seg[aria-label="表示の切り替え"],#busBoxNone,#medBox [data-b=foot],#daichiBox [data-a=point],.zbg-s:has(+#satOldB),.zbg-s:has(+#aprsB){display:none!important}</style><link rel="stylesheet" href="pub_layout.css?v=202612262149"><script src="pub_layout.js?v=202612262149"></script><script>/* SKYSEA-PUB shim: 家のサーバーへの問い合わせを、公開した時点の保存に置きかえる */
 (function(){var B=new URL(".",document.baseURI).pathname,of=window.fetch.bind(window);
 function m(u){try{var x=new URL(u,document.baseURI);if(x.origin!==location.origin)return null;var p=x.pathname;if(p.indexOf(B)===0)return null;
 if(/^\/api\/(gps|phone|watch)(\/|$)/.test(p)||/^\/api\/sky\/(track|route|photo|aprs)/.test(p)||p.indexOf("/p/apis/")===0)return "EMPTY";
@@ -718,6 +718,7 @@ function draw() {
   if (view.z >= 8.2 && !coCo) for (var m = 0; m < shown.length; m++) { var q = shown[m]; if (q[2].h !== sel && (q[2].f || q[2].r)) label(q[0] + q[3] * 0.5 + 5, q[1], q[2].f || q[2].r, 12, false); }
   if (freqMark && !sel && !selShip) { var fm = toScr(freqMark[0], freqMark[1]); g.beginPath(); g.arc(fm[0], fm[1], 7, 0, 6.2832); g.lineWidth = 2.5; g.strokeStyle = "#ffffff"; g.stroke(); g.beginPath(); g.arc(fm[0], fm[1], 150 * 1000 / 40075016 * S() / Math.cos(freqMark[0] * Math.PI / 180), 0, 6.2832); g.setLineDash([3, 6]); g.lineWidth = 1; g.strokeStyle = "rgba(255,255,255,.5)"; g.stroke(); g.setLineDash([]); }
   if (window.SkyLandmark && !SkyLandmark.front) { g.globalAlpha = 1; try { wrapDraw(function () { SkyLandmark.draw(); }); } catch (e) { } if (coDim) g.globalAlpha = 0.2; }   
+  if (window.SkyEki) { try { SkyEki.draw(); } catch (e) { } }   // EKIMEI-20261228 駅名（電車・バス・飛行機の絵の上）
   if (sp && spos) { var ss = toScrW(spos[0], spos[1]), CRS = window.SkyCrowd && SkyCrowd.on() && !dots, ssz = (CRS ? planeLenK(sp, PB, mppP, ss[0], ss[1], true) / 4.608 : planeSz(sp, PB, mppP)) * 1.12;
     if (CRS && planeEst(sp)) { var ls = toScrW(sp.la, sp.lo); g.save(); g.setLineDash([4, 4]); g.lineWidth = 1.6; g.strokeStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.moveTo(ls[0], ls[1]); g.lineTo(ss[0], ss[1]); g.stroke(); g.setLineDash([]); g.beginPath(); g.arc(ls[0], ls[1], 4, 0, 6.2832); g.lineWidth = 2; g.strokeStyle = "#ffffff"; g.stroke(); g.restore(); }   // CROWD-20261215 最後に受信した位置（白い輪）から、いま描いている推定の位置まで点線
     drawPlane(ss[0], ss[1], sp, ssz, true); label(ss[0] + ssz * 2.6 + 14, ss[1], sp.f || sp.r || sp.h, 15, true); if (CRS) label(ss[0] + ssz * 2.6 + 14, ss[1] + 18, planeSpd(sp), 13, true); }   // FITSCALE-20261215
@@ -1963,7 +1964,7 @@ window.__skysea = { cost: function () { return { draw: drawCost, showZ: showZ, w
 
 <script src="skysea_bus.js?v=20261222route"></script>
 <script src="skysea_jpbus.js?v=20261220grow4"></script>
-<script src="pub_rail.js?v=202612262149"></script><script src="skysea_train.js?v=20261222tracks"></script>
+<script src="pub_rail.js?v=20261228eki"></script><script src="skysea_train.js?v=20261222tracks"></script>
 
 
 
@@ -1985,7 +1986,7 @@ window.__skysea = { cost: function () { return { draw: drawCost, showZ: showZ, w
 <script src="skysea_zbgroup.js?v=20261215fit3"></script>
 
 
-<script src="skysea_landmark.js?v=20261220zoomall"></script><script src="skysea_jma.js?v=20261221a"></script><script src="skysea_wave.js?v=202612282030"></script><script src="skysea_tenki.js?v=202612282030"></script><script src="skysea_inat.js?v=20261221a"></script>         
+<script src="skysea_eki.js?v=20261228eki"></script><script src="skysea_landmark.js?v=20261220zoomall"></script><script src="skysea_jma.js?v=20261221a"></script><script src="skysea_wave.js?v=202612282030"></script><script src="skysea_tenki.js?v=202612282030"></script><script src="skysea_inat.js?v=20261221a"></script>         
 <script>(function () {   // 2026-11-24 色の見本（色の表 relief_palette.json からその場で描く）
   function go() {
     var R = window.HDRelief, c = document.getElementById("reliefLg"); if (!c) return;

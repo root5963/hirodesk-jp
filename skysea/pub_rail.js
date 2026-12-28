@@ -44,5 +44,5 @@
   }
   setTimeout(btn, 0);
   var at = document.getElementById("attr");
-  if (at) at.insertAdjacentHTML("beforeend", " ／ 線路 <a href=\"https://nlftp.mlit.go.jp/ksj/\" target=\"_blank\" rel=\"noopener\">国土数値情報（鉄道データ）</a>（国土交通省、CC BY 4.0）を加工して作成");
+  if (at) at.insertAdjacentHTML("beforeend", " ／ 線路と駅名 <a href=\"https://nlftp.mlit.go.jp/ksj/\" target=\"_blank\" rel=\"noopener\">国土数値情報（鉄道データ）</a>（国土交通省、CC BY 4.0）を加工して作成");
 })();
