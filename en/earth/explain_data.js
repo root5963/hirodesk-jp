@@ -42,13 +42,10 @@ window.EXPLAIN_DATA = {
         body: "The Moon's gravity pulls up the seawater right below it and on the opposite side of the Earth. This is the main cause of the tides." }
     ]},
     { name: "Air and sea", items: [
-      { k: "Wind flow", a: ["Wind"], one: "The direction and strength of the wind 10 m above the ground.",
-        body: "Weather forecasting uses the wind <b>10 m above the ground</b> as its standard, where buildings and the like have less effect. The lines are the trails of drifting particles: the longer the line and the brighter the color, the faster the wind. You can clearly see the swirl of a typhoon and the direction of seasonal winds." },
       { k: "Ocean & tidal currents", a: ["Current", "Tidal current"], one: "The flow of water in the sea.",
         body: "<b>Ocean currents</b> are large flows that always run the same way, like the Kuroshio. The Kuroshio flows from west to east south of Japan and carries warm water. <b>Tidal currents</b> flow back and forth with the rise and fall of the tide." },
       { k: "Tides", a: ["Tide"], one: "The rise and fall of the sea surface, about twice a day.",
-        body: "Tides are caused mainly by the Moon's gravity, and high and low tide repeat <b>about every 12 hours 25 minutes</b>. Around the new moon and full moon, the Sun's gravity adds to it, and we get \"spring tides,\" with a big difference between high and low.",
-        tip: "Set the wind and sea lines to 12 hours to see the tidal flow more easily." },
+        body: "Tides are caused mainly by the Moon's gravity, and high and low tide repeat <b>about every 12 hours 25 minutes</b>. Around the new moon and full moon, the Sun's gravity adds to it, and we get \"spring tides,\" with a big difference between high and low." },
       { k: "Sea temperature", one: "The temperature of the water at the surface of the sea.",
         body: "It is calculated once a day from satellite, ship and buoy observations. When the sea is warm, typhoons grow more easily, and the places where fish are caught change too." },
       { k: "Difference from normal", a: ["Sea temp. vs. normal", "About normal", "Below normal"], one: "How much higher or lower it is than in a usual year.",

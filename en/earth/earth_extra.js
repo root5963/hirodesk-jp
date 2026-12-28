@@ -42,7 +42,7 @@
   <button id="xsB" title="Click 2 points on the Earth to see a slice (cross-section) of the depths along that line">Cross-section (click 2 points)</button>
   <label><input type="checkbox" id="lTY" checked>Typhoon mode (opens when there is a typhoon)</label>
   <div id="tyMini" class="dim" style="font-size:11px"></div>`;
-  const after = document.getElementById("wLen") ? document.getElementById("wLen").parentNode : anchor;
+  const after = document.getElementById("oLen") ? document.getElementById("oLen").parentNode : anchor;
   if (after && after.parentNode) after.parentNode.insertBefore(panel, after.nextSibling);
   const xs = document.createElement("div");
   xs.className = "xbox"; xs.id = "xsBox";
@@ -53,7 +53,7 @@
   const ty = document.createElement("div");
   ty.className = "xbox"; ty.id = "tyBox";
   ty.innerHTML = `<span class="x" id="tyX">×</span><h3>Typhoon mode</h3><div id="tyInfo"></div>
-   <div style="margin:4px 0"><button id="tyGo">Turn to the typhoon</button><button id="tyAuto">Show wind and currents</button></div>
+   <div style="margin:4px 0"><button id="tyGo">Turn to the typhoon</button><button id="tyAuto">Show ocean currents</button></div>
    <div class="dim" style="font-size:11px">The typhoon's position is as announced by the JMA (via the NIED map service). No forecast circle or track is shown. For the latest, check the <a href="https://www.jma.go.jp/bosai/map.html#contents=typhoon" target="_blank" rel="noopener">JMA typhoon information</a>.</div>
    <canvas id="tyC" width="380" height="330" style="width:380px;height:330px"></canvas><div id="tySrc" class="dim" style="font-size:10px"></div>`;
   document.body.appendChild(ty);

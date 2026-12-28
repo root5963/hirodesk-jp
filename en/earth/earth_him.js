@@ -25,7 +25,7 @@
   Speed <select id="hmS"><option value="0.15">Very fast</option><option value="0.3">Fast</option><option value="0.6" selected>Normal</option><option value="1.2">Slow</option></select>
   <button id="hmLoad">Load and play</button> <button id="hmPlay">Stop</button>
   <label style="display:block"><input type="checkbox" id="hmF" checked>Then play the "next 3 hours" estimate too</label>
-  <label style="display:block"><input type="checkbox" id="hmSync" checked>Match the sunlight, wind and currents to the same time</label>
+  <label style="display:block"><input type="checkbox" id="hmSync" checked>Match the sunlight to the same time</label>
   <div id="hmBar"><i id="hmBarObs" style="left:0;background:#4a7bd0"></i><i id="hmBarFc" style="background:#c9783a"></i></div>
   <input type="range" id="hmPos" min="0" max="1000" value="0" style="width:100%">
   <div id="hmTime"></div><div id="hmMsg" class="dim"></div>

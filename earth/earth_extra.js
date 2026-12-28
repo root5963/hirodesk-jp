@@ -42,7 +42,7 @@
   <button id="xsB" title="地球の上で 2 点をクリックすると、その線に沿った深さの切り口（断面図）を出します">断面図（2点をクリック）</button>
   <label><input type="checkbox" id="lTY" checked>台風モード（台風が出たら自動で表示）</label>
   <div id="tyMini" class="dim" style="font-size:11px"></div>`;
-  const after = document.getElementById("wLen") ? document.getElementById("wLen").parentNode : anchor;
+  const after = document.getElementById("oLen") ? document.getElementById("oLen").parentNode : anchor;
   if (after && after.parentNode) after.parentNode.insertBefore(panel, after.nextSibling);
   const xs = document.createElement("div");
   xs.className = "xbox"; xs.id = "xsBox";
@@ -53,7 +53,7 @@
   const ty = document.createElement("div");
   ty.className = "xbox"; ty.id = "tyBox";
   ty.innerHTML = `<span class="x" id="tyX">×</span><h3>台風モード</h3><div id="tyInfo"></div>
-   <div style="margin:4px 0"><button id="tyGo">台風へ向く</button><button id="tyAuto">風と海流を表示</button></div>
+   <div style="margin:4px 0"><button id="tyGo">台風へ向く</button><button id="tyAuto">海流を表示</button></div>
    <div class="dim" style="font-size:11px">台風の位置は気象庁の発表です（防災科研の地図サービス経由）。予報円・進路の予想は出していません。最新は <a href="https://www.jma.go.jp/bosai/map.html#contents=typhoon" target="_blank" rel="noopener">気象庁の台風情報</a> で確かめてください。</div>
    <canvas id="tyC" width="380" height="330" style="width:380px;height:330px"></canvas><div id="tySrc" class="dim" style="font-size:10px"></div>`;
   document.body.appendChild(ty);

@@ -25,7 +25,7 @@
   速さ <select id="hmS"><option value="0.15">とても速い</option><option value="0.3">速い</option><option value="0.6" selected>ふつう</option><option value="1.2">ゆっくり</option></select>
   <button id="hmLoad">読み込んで再生</button> <button id="hmPlay">止める</button>
   <label style="display:block"><input type="checkbox" id="hmF" checked>続けて「この先3時間の予測」も流す</label>
-  <label style="display:block"><input type="checkbox" id="hmSync" checked>太陽の当たり方・風・海流も同じ時刻に合わせる</label>
+  <label style="display:block"><input type="checkbox" id="hmSync" checked>太陽の当たり方も同じ時刻に合わせる</label>
   <div id="hmBar"><i id="hmBarObs" style="left:0;background:#4a7bd0"></i><i id="hmBarFc" style="background:#c9783a"></i></div>
   <input type="range" id="hmPos" min="0" max="1000" value="0" style="width:100%">
   <div id="hmTime"></div><div id="hmMsg" class="dim"></div>

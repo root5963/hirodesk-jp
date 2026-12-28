@@ -85,9 +85,8 @@ body.split #cPick summary{color:var(--fg);font-size:13px;padding:4px 0}
  <label><input type="checkbox" id="lN" checked>City lights at night</label>
  <label><input type="checkbox" id="lT" checked>Your area</label>
  <label><input type="checkbox" id="lM" checked>Moon (point directly below)</label>
- <label><input type="checkbox" id="lW">Wind (10 m above ground, <span id="wAt">--</span>)</label>
- <label><input type="checkbox" id="lO">Ocean currents and tides (surface, <span id="oAt">--</span>)</label>
- <div class="dim" style="font-size:11px;line-height:1.5">Line = path of a particle. Length = distance moved in that time, color = speed<br>Wind <select id="wLen" title="Length of the wind lines"><option value="3">3 hours</option><option value="6" selected>6 hours</option><option value="12">12 hours</option></select> Sea <select id="oLen" title="Choose 12 hours to see the tides come and go"><option value="12">12 hours</option><option value="24">1 day</option><option value="72" selected>3 days</option></select></div>
+ <label><input type="checkbox" id="lO">World ocean currents (surface, <span id="oAt">--</span>)</label>
+ <div class="dim" style="font-size:11px;line-height:1.5">Line = path of a particle. Length = distance moved in that time, color = speed<br>Line length <select id="oLen" title="Length of the current lines"><option value="12">12 hours</option><option value="24">1 day</option><option value="72" selected>3 days</option></select></div>
  <div style="margin-top:4px" class="dim">Sea color</div>
  <select id="sstSel" title="Sea surface temperature. Clouds can hide it, so turn off the Himawari clouds to see it better"><option value="0">Do not show</option><option value="1">Sea temperature (daily analysis of observations)</option><option value="2">Sea temperature vs. average (warming, anomalies)</option></select>
  <div id="sstLeg" class="dim" style="font-size:11px"></div>
@@ -114,7 +113,7 @@ body.split #cPick summary{color:var(--fg);font-size:13px;padding:4px 0}
  <button id="home">Turn to your area</button>
  <button id="nNew">Next new moon</button><button id="nFull">Next full moon</button><button id="eSun">Next solar eclipse</button><button id="eMoon">Next lunar eclipse</button>
  <select id="per" title="Play through a whole period"><option value="">Play a period…</option><option value="1">Today (0:00–24:00)</option><option value="7">1 week</option><option value="30">1 month</option><option value="90">3 months</option><option value="365">12 months</option><option value="900">2–3 years</option></select>
- <button id="eqB" title="Number of quakes, by magnitude, by depth, per day, and the b-value">Earthquake statistics</button><button id="qaB" title="Watch videos of how shaking spreads in earthquakes in Japan, from NIED K-NET and KiK-net records (2026-11-30)" onclick="location.href='../shake/'">Shaking (video)</button>
+ <button id="eqB" title="Number of quakes, by magnitude, by depth, per day, and the b-value">Earthquake statistics</button>
  <button id="prt">Print</button>
  <span class="dim" id="live" style="margin-left:auto"></span>
 </div>
@@ -122,7 +121,7 @@ body.split #cPick summary{color:var(--fg);font-size:13px;padding:4px 0}
 <script src="/earth/earth_tex.js"></script>
 <script src="/earth/earth_data.js"></script>
 <script src="/earth/satellite.min.js"></script>
-<script src="/en/earth/constellations.js"></script><script src="/en/earth/asteroids.js"></script><script src="/earth/earth_debris.js"></script><script src="/earth/earth_starlink.js"></script><script src="/earth/earth_flow.js"></script><script src="/en/earth/earth_flow.names.js"></script>
+<script src="/en/earth/constellations.js"></script><script src="/en/earth/asteroids.js"></script><script src="/earth/earth_debris.js"></script><script src="/earth/earth_starlink.js"></script>
 <script>
 "use strict";
 const D2R=Math.PI/180, TSU={lat:window.HD_PUB_PLACE.lat,lon:window.HD_PUB_PLACE.lon};
@@ -462,7 +461,7 @@ function frame(now){const dt=now-last;last=now;
    const col=q[3]>300?[.55,.55,1]:q[3]>70?[1,.7,.2]:[1,.3,.25];L.push([v[0],v[1],v[2],Math.max(3,Math.pow(q[2],1.9)*.55)*(rec?1.4:1),col[0],col[1],col[2],rec?1:.25+.6*f])}
   drawPts(L,gl.POINTS,px)}
  if($("lD").checked){updDeb(simT,now);gl.uniform1f(gl.getUniformLocation(PP,"soft"),0);drawPts(debPos,gl.POINTS,px)}
- {gl.uniform1f(gl.getUniformLocation(PP,"soft"),0);flowDraw("cur",$("lO").checked);flowDraw("wind",$("lW").checked)}
+ {gl.uniform1f(gl.getUniformLocation(PP,"soft"),0);flowDraw("cur",$("lO").checked)}
  if($("lL").checked){updSL(simT,now);gl.uniform1f(gl.getUniformLocation(PP,"soft"),0);drawPts(slPos,gl.POINTS,px)}
  if(predMode){updPred(simT,now);gl.uniform1f(gl.getUniformLocation(PP,"soft"),0);drawPts(predPts,gl.POINTS,px)}
  let issTxt="";
@@ -579,9 +578,9 @@ async function loadSST(m){if(!m||sstBusy[m])return;sstBusy[m]=1;try{for(let back
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   sstTex[m]=tx;sstDate[m]=d;sstGot[m]=Date.now();return}sstDate[m]="not available"}catch(e){sstDate[m]="not available"}finally{sstBusy[m]=0}}
 const sstGot=[0,0,0];
-// ---------- 風・海流・潮流（1時間ごとの格子。粒が通った跡を線で描く）----------
-const FLOW={wind:null,cur:null};
-function flowLoad(){const f=window.EARTH_FLOW;if(!f)return;for(const k of ["wind","cur"]){const o=f[k];if(o&&o.grids&&o.grids.length){const nw=Date.now();o.grids=o.grids.filter(g=>{const m=Math.floor((nw-g.t0)/g.dt)+1;if(m<1)return false;if(g.nt>m)g.nt=m;return true});if(!o.grids.length)continue;o.grids.sort((a,b)=>a.step-b.step);FLOW[k]=o}}}
+// ---------- 世界の海流（NOAA。格子は earth_curg.js。粒が通った跡を線で描く）----------
+const FLOW={wind:null,cur:{grids:[]}};
+function flowLoad(){}
 flowLoad();
 function gUV(g,la,lo,ti){let y=(la-g.lat0)/g.step,x=(lo-g.lon0)/g.step;if(y<0||y>g.nlat-1)return null;
  if(g.glob)x=((x%g.nlon)+g.nlon)%g.nlon;else if(x<0||x>g.nlon-1)return null;
@@ -624,7 +623,6 @@ function flowDraw(k,on){if(k==="cur")flowTick++;const F=FLOW[k];if(!on||!F)retur
  gl.enableVertexAttribArray(a);gl.enableVertexAttribArray(s);gl.enableVertexAttribArray(cc);
  gl.vertexAttribPointer(a,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(s,1,gl.FLOAT,false,32,12);gl.vertexAttribPointer(cc,4,gl.FLOAT,false,32,16);
  gl.drawArrays(gl.LINES,0,G.n);gl.bindBuffer(gl.ARRAY_BUFFER,pb)}
-setInterval(()=>{const sc=document.createElement("script");sc.src="/earth/earth_flow.js?t="+Date.now();sc.onload=()=>{flowLoad();sc.remove()};sc.onerror=()=>sc.remove();document.head.appendChild(sc)},300000);
 // ---------- データの時刻パネル ----------
 let himSeen="",himGot=0;
 function agoTxt(ms){const m=Math.round(ms/60000);return m<1?"just now":m<90?m+" min ago":m<48*60?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
@@ -635,12 +633,8 @@ function updFresh(){const now=Date.now(),R=[],S=[];
  else row("Clouds (Himawari)",0,true,"loading / not available","Clouds --");
  row("Satellite photo (with clouds)",0,false,satOK?"Taken "+satDate+" (NOAA-20 VIIRS, once a day, previous day)":"loading / not available","");
  for(const m of [1,2]){const nm=m===1?"Sea temperature":"Sea temperature vs. average";if(sstDate[m])row(nm+" (GHRSST MUR)",0,false,"Analysis date "+sstDate[m]+" (once a day, released 1 to 2 days later)",m===sstMode?nm.replace(", difference from average","Diff.")+" "+sstDate[m].slice(5).replace("-","/"):"")}
- for(const k of ["wind","cur"]){const F=FLOW[k],nm=k==="wind"?"Wind (10 m above ground)":"Ocean currents and tides (surface)",sh=k==="wind"?"Wind":"Current";
-  if(!F){row(nm,0,true,"No data (press the surface button to load it)",sh+" --");continue}
-  const gs=F.grids,ft=Math.min(...gs.map(g=>new Date(g.fetched).getTime())),t0=Math.max(...gs.map(g=>g.t0)),t1=Math.min(Date.now(),...gs.map(g=>g.t0+(g.nt-1)*g.dt));
-  const out=simT<t0||simT>t1,hr=Math.floor(Math.max(t0,Math.min(t1,simT))/3600000)*3600000,old=now-ft>(k==="wind"?13:25)*3600000;
-  row(nm,hr,old||out,"Values from numerical forecast models (Open-Meteo), shown only up to now. Hourly values ("+gs.map(g=>g.name).join(", ")+")"+fmtJ(t0)+"–"+fmtJ(t1)+"  showing <b>"+fmtJ(hr)+"</b>"+(out?" (outside the data range; nearest time)":"")+"  fetched "+fmtJ(ft)+" ("+agoTxt(now-ft)+")"+(k==="cur"?"  Includes tides and waves. The original data is updated once a day":""),sh+" "+fmtJ(hr).split(" ")[1]);
-  $(k==="wind"?"wAt":"oAt").textContent=fmtJ(hr)+" values"}
+ {const g=FLOW.cur.grids[0];if(!g)row("World ocean currents",0,true,"No data","Current --");
+  else{const ft=new Date(g.fetched).getTime(),d=g.day.slice(5).replace("-","/");row("World ocean currents",g.t0,now-ft>3*86400000,"NOAA CoastWatch. One day of values calculated from sea surface height, for "+g.day+"","Current "+d);$("oAt").textContent=d}}
  row("Earthquakes, Kp, solar wind",0,false,"Fetched every minute while this screen is open (USGS, NOAA)","");
  try{const at=new Date(window.EARTH_STARLINK.at).getTime();row("Starlink orbits",at,now-at>2*86400000,"Fetched "+fmtJ(at)+" ("+agoTxt(now-at)+", CelesTrak)  Positions are calculated from the orbits","")}catch(e){}
  R.push("<span style='font-size:11px'>\"Observed / as of\" = the time the data describes. \"Fetched\" = the time this computer received it. Yellow = older than expected.</span>");
@@ -651,8 +645,7 @@ $("sstSel").onchange=()=>{sstMode=+$("sstSel").value;if(sstMode&&!sstTex[sstMode
 setInterval(()=>{if(sstMode){const d=new Date(Date.now()-86400000).toISOString().slice(0,10);if(sstDate[sstMode]&&sstDate[sstMode]<d&&now0()-sstGot[sstMode]>3*3600000)loadSST(sstMode)}},1800000);
 function now0(){return Date.now()}
 {const _sc=showClick;showClick=function(){_sc();if(!clicked)return;const D=(u,v)=>{const s=Math.hypot(u,v);return[s,D8[Math.round(((Math.atan2(u,v)/D2R)+360)%360/45)%8]]};let h="";
- if(FLOW.wind){const w=fUV(FLOW.wind,clicked.lat,clicked.lon);if(w){const d=D(-w[0],-w[1]);h+="<br>Wind "+d[0].toFixed(1)+" m/s (from "+d[1]+")"}}
- if(FLOW.cur){const c=fUV(FLOW.cur,clicked.lat,clicked.lon);if(c){const d=D(c[0],c[1]);h+="  Current "+(d[0]*3.6).toFixed(1)+" km/h (toward "+d[1]+")"}}
+ if(FLOW.cur){const c=fUV(FLOW.cur,clicked.lat,clicked.lon);if(c){const d=D(c[0],c[1]);h+="<br>Current "+(d[0]*3.6).toFixed(1)+" km/h (toward "+d[1]+")"}}
  if(h)$("click").innerHTML+=h}}
 // ---------- 地震：マウスを当てると詳しく（丸の大きさ＝マグニチュード・色＝震源の深さ）----------
 function rayLL(cx,cy,w,h){const C=camPos(),f=[-C[0],-C[1],-C[2]],fl=Math.hypot(...f);for(let i=0;i<3;i++)f[i]/=fl;
@@ -696,7 +689,6 @@ function eqStats(){const reg=$("eqReg").value,win=eqWin(),end=simT,days=Math.rou
 $("eqB").onclick=()=>{const o=$("eqst").style.display==="none";$("eqst").style.display=o?"":"none";$("eqB").classList.toggle("on",o);if(o)eqStats()};
 $("eqX").onclick=()=>$("eqB").onclick();$("eqReg").onchange=eqStats;$("qwin").addEventListener("change",()=>{if($("eqst").style.display!=="none")eqStats()});
 setInterval(()=>{if($("eqst").style.display!=="none")eqStats()},60000);
-$("wLen").onchange=()=>{FCFG.wind.hrs=+$("wLen").value;PART.wind=[];FGL.wind.n=0};
 $("oLen").onchange=()=>{FCFG.cur.hrs=+$("oLen").value;PART.cur=[];FGL.cur.n=0};
 // ---------- 折りたたみ（左右のパネル・下のボタン列）----------
 const FOLD_LBL={fresh:["Details","Close"],info:["▸ Show information","◂ Fold"],lay:["◂ Layers and forecasts","Fold ▸"],bar:["▸ Buttons","◂ Fold buttons"]};
@@ -716,7 +708,7 @@ if(bar){bar.insertBefore(b,bar.firstChild);}else{b.style.position="fixed";b.styl
 })();</script>
 <script src="/earth/earth_geo.js"></script><script src="/en/earth/earth_geo.names.js"></script><script src="/earth/earth_curg.js"></script><script src="/en/earth/earth_curg.names.js"></script><script src="/earth/earth_typhoon.js"></script><script src="/en/earth/earth_extra.js"></script>
 <script src="/en/earth/earth_him.js"></script>
-<script>/* 公開版の注意と出典（2026-12-08） */(function(){var L=document.getElementById("lay");if(!L)return;var d=document.createElement("div");d.id="pubNote";d.className="dim";d.style.cssText="font-size:11px;line-height:1.6;margin-top:8px;padding-top:6px;border-top:1px solid rgba(128,128,128,.35);white-space:normal;overflow-wrap:anywhere";d.innerHTML='<b>Please note</b>: this page is not a forecast or warning from the Japan Meteorological Agency. Wind and currents are values from numerical forecast models, contain errors, and are shown only up to now (no future forecast is shown). For your safety, see the latest information from the <a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">JMA</a>.<br><b>Sources</b>: Wind and currents <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.en" target="_blank" rel="noopener">CC BY 4.0</a>, processed for display. Currents: Generated using E.U. Copernicus Marine Service Information, doi:10.48670/moi-00016, doi:10.48670/moi-00017) / World currents NOAA CoastWatch / Satellite photos, clouds and sea temperature NASA GIBS (ESDIS; Himawari-9 by the JMA) / Typhoon positions JMA (via the JMA website and NIED map service; no forecast circles or tracks are shown) / Earthquakes U.S. Geological Survey, JMA (including via P2P Earthquake Information), EMSC-CSEM SeismicPortal (CC BY 4.0) / Space weather NOAA Space Weather Prediction Center / Star positions and constellation lines d3-celestial (&copy; 2015 Olaf Frohn, BSD-3-Clause) / Satellites CelesTrak. <a href="../credits/">Full list of sources</a>';L.appendChild(d)})();</script>
+<script>/* 公開版の注意と出典（2026-12-08） */(function(){var L=document.getElementById("lay");if(!L)return;var d=document.createElement("div");d.id="pubNote";d.className="dim";d.style.cssText="font-size:11px;line-height:1.6;margin-top:8px;padding-top:6px;border-top:1px solid rgba(128,128,128,.35);white-space:normal;overflow-wrap:anywhere";d.innerHTML='<b>Please note</b>: this page is not a forecast or warning from the Japan Meteorological Agency. World ocean currents are values calculated from sea surface height and contain errors. For your safety, see the latest information from the <a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener">JMA</a>.<br><b>Sources</b>: World currents NOAA CoastWatch / Satellite photos, clouds and sea temperature NASA GIBS (ESDIS; Himawari-9 by the JMA) / Typhoon positions JMA (via the JMA website and NIED map service; no forecast circles or tracks are shown) / Earthquakes U.S. Geological Survey, JMA (including via P2P Earthquake Information), EMSC-CSEM SeismicPortal (CC BY 4.0) / Space weather NOAA Space Weather Prediction Center / Star positions and constellation lines d3-celestial (&copy; 2015 Olaf Frohn, BSD-3-Clause) / Satellites CelesTrak. <a href="../credits/">Full list of sources</a>';L.appendChild(d)})();</script>
 <script src="/en/earth/explain_data.js?v=20261122e"></script><script src="/en/earth/explain_kit.js?v=20261122e"></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
 
