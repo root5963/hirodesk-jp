@@ -194,11 +194,20 @@
     fetch("rail_art/train_side.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { if (j && j.items) { SDOC = j.items; C.redraw(); } }).catch(function () { });
   }
+  var ONE = { mbta_green_line_type9: { std: 1, w: 460, h: 155, v: 1, name: "" }, mbta_commuter_rail: { std: 1, w: 462, h: 153, v: 1, name: "" } };   // NOROOF-20261228 編成図は無いが、1両の左右の絵（left.png・right.png）がある形式
+  function sMeta(id) { return (SDOC && SDOC[id]) || ONE[id] || (String(id).charAt(0) === "~" ? { std: 2, w: 800, h: 78 } : null); }
+  function noRoof() { return !!(window.SkyReal && SkyReal.train() && SkyReal.genTrain && sideOn()); }
+  function sideOne(id) {
+    var m = SIMG[id + "#1"];
+    if (!m) { m = SIMG[id + "#1"] = { n: 0 }; [["L", "left"], ["R", "right"]].forEach(function (p) { var im = SkyReal.retry(new Image()); im.onload = function () { try { m[p[0]] = SkyReal.pic(im, 1e9); } catch (e) { m[p[0]] = im; } m.n++; if (m.n >= 2) C.redraw(); }; im.src = "rail_art/" + id + "/" + p[1] + ".png"; }); }
+    return m.n >= 2 ? { L: m.L, R: m.R, s: ONE[id] } : null;
+  }
   function sideGet(id) {
+    if (id && noRoof()) { if (String(id).charAt(0) === "~") return SkyReal.genTrain(id.slice(1)); if (ONE[id] && !(SDOC && SDOC[id])) return sideOne(id); }
     if (!SDOC || !id || !SDOC[id] || !sideOn()) return null;
     var s = SDOC[id], k = id + "#" + s.v, m = SIMG[k];
     if (!m) {
-      m = SIMG[k] = { L: new Image(), R: new Image(), n: 0 };
+      m = SIMG[k] = { L: new Image(), R: new Image(), n: 0 }; if (window.SkyReal && SkyReal.retry) { SkyReal.retry(m.L); SkyReal.retry(m.R); }
       m.L.onload = m.R.onload = function () { m.n++; if (m.n >= 2) C.redraw(); };
       m.L.src = "rail_art/" + id + "/train_side_L.png?v=" + s.v; m.R.src = "rail_art/" + id + "/train_side_R.png?v=" + s.v;
     }
@@ -206,25 +215,32 @@
   }
   function sideThick(si, len) {   // 太さ：本当の高さ（1両の長さの約0.2）。引いた地図では見える太さ（6〜10px）にする
     var n = si.s.std || 1, r = si.s.h / (si.s.w / n);
+    if (window.SkyReal && SkyReal.train()) return SkyReal.trainTh(len / n * r, C.view.z);   // REAL-20261228 実物に近い太さ（10pxの下限をやめた）
     var per = len / n, tr = per * r, zz = C.view.z, want = 10 * Math.pow(1.22, Math.max(0, zz - 9));   // ZOOMGROW-20261220 寄るほど太く（1段ごとに1.22倍）。ただし本当の高さの2.2倍まで（絵がつぶれすぎない）
     return Math.max(tr, 10, Math.min(want, tr * 2.2));   // BALANCE2-20261219 寄れば本当の高さと長さの比。引いた地図でもバスの絵と並ぶ太さ（10px）   // 地図で分かる太さ（1両の長さの0.42、8〜28px）
   }
   // segs[0] が前の車体。[a=前の端, c=後ろの端]（画面の座標）。st は列車ごとの覚え（左右の切り替えのゆれ止め）
+  var TS = {};   // SMOOTH-20261228 列車ごとの覚え（30秒ごとに届き直しても続ける）
+  function tSt(st) { if (!st.b) return st; var k = key(st.b); return TS[k] || (TS[k] = {}); }
   function sideDraw(g, segs, si, th, st) {
+    st = tSt(st);
     var n = segs.length; if (!n) return;
     var f = segs[0][0], r = segs[n - 1][1], vx = f[0] - r[0], vy = f[1] - r[1], vl = Math.sqrt(vx * vx + vy * vy) || 1;
+    var SM = window.SkyReal && SkyReal.train() && SkyReal.flipK, sR0 = st.sR, tn = Date.now(), sy = 1; if (st.ts && tn - st.ts > 2500) st.sR = sR0 = null;
     if (st.sR == null) st.sR = vx >= 0; else if (st.sR && vx < -0.2 * vl) st.sR = false; else if (!st.sR && vx > 0.2 * vl) st.sR = true;
-    var im = st.sR ? si.R : si.L, W = im.naturalWidth, H = im.naturalHeight;
+    if (SM) { if (sR0 != null && sR0 !== st.sR && C.view.z >= 11 && (st.ux || 0) * vx + (st.uy || 0) * vy > 0) st.fy = tn; st.ux = vx; st.uy = vy; st.ts = tn; sy = SkyReal.flipK(st.fy, tn); }   // SMOOTH-20261228 左右の絵が替わる時、紙を裏返すようにつなぐ
+    var im = st.sR ? si.R : si.L, W = im.naturalWidth || im.width, H = im.naturalHeight || im.height;
     for (var j = n - 1; j >= 0; j--) {
       var a = segs[j][0], c = segs[j][1], dx = a[0] - c[0], dy = a[1] - c[1], L = Math.sqrt(dx * dx + dy * dy);
       if (L < 0.05) continue;
       var x0 = st.sR ? W * (1 - (j + 1) / n) : W * j / n, x1 = st.sR ? W * (1 - j / n) : W * (j + 1) / n;
-      g.save(); g.translate((a[0] + c[0]) / 2, (a[1] + c[1]) / 2); g.rotate(st.sR ? Math.atan2(dy, dx) : Math.atan2(-dy, -dx));
+      g.save(); g.imageSmoothingQuality = "high"; g.translate((a[0] + c[0]) / 2, (a[1] + c[1]) / 2); g.rotate(st.sR ? Math.atan2(dy, dx) : Math.atan2(-dy, -dx)); if (sy !== 1) g.scale(1, sy);
       g.drawImage(im, x0, 0, Math.max(1, x1 - x0), H, -L / 2 - 0.4, -th / 2, L + 0.8, th);
       g.restore();
     }
   }
   function sideStraight(g, si, len, th, hd, st) {   // 線路の形が無い所：向き（hd）にまっすぐ
+    if (window.SkyReal && SkyReal.train() && SkyReal.turnTo) { var hs = tSt(st); hs.hd = SkyReal.turnTo(hs.hd || { h: null, t: 0 }, hd, Date.now()); hd = hs.hd.h; }   // SMOOTH-20261228 線路の形が無い電車も、少しずつ向きを変える
     var s = Math.sin(hd * Math.PI / 180), c = -Math.cos(hd * Math.PI / 180);
     var f = [s * len / 2, c * len / 2], r = [-s * len / 2, -c * len / 2], n = Math.max(1, Math.min(30, Math.round(len / 8))), segs = [];
     for (var j = 0; j < n; j++) segs.push([[f[0] + (r[0] - f[0]) * j / n, f[1] + (r[1] - f[1]) * j / n], [f[0] + (r[0] - f[0]) * (j + 1) / n, f[1] + (r[1] - f[1]) * (j + 1) / n]]);
@@ -267,10 +283,24 @@
   function art(b) {
     var a = (b.src === "odpt" || b.src === "odptk") ? ART[b.line] : b.src === "kintetsu" ? CARS[kintetsuCar(b)] : b.src === "fin" ? CARS[finCar(b)] : b.src === "world" ? CARS[b.car] : null, m = a && ARTIMG[a.id];
     var f = a && FORM[a.id], fm = f && ARTIMG[a.id + "#f" + (f.v || 1)];   // FORMATION-20261210 編成の絵があればそちら（前から全両をつないだ絵）
+    if (noRoof()) {
+      var sg0 = a && sideGet(a.id); if (sg0) return { im: sg0.L, a: a, cars: (f && f.cars) || sg0.s.std || 1 };
+      return { im: SkyReal.genTrain(col(b)).L, a: { id: "~" + col(b), name: "" }, cars: 2, tmp: 1 };
+    }
     if (fm && fm.ok && f.cars > 1) return { im: fm.im, a: a, cars: f.cars };
+    if (window.SkyReal && SkyReal.train() && a) { var sg = sideGet(a.id), ti = (fm && fm.ok && fm.im) || (m && m.ok && m.im); if (sg && ti) return { im: ti, a: a, cars: sg.s.std || 1 }; }   // TRAM-20261228 1両の電車や、真上の編成の絵が無い形式も、横から見た編成図があればそれで描く
     return m && m.ok ? { im: m.im, a: a } : null;
   }
   var CARM_T = { metro_ginza_1000: 16, metro_marunouchi_2000: 18, yokohama_blue_3000v: 18, yokohama_green_10000: 16, toei_oedo_12000: 16.5 };   // SIZE-20261212 1両の長さ（m）。ほかは20m
+  var ALLM = { toei_arakawa_8900: 13, hsl_tram_artic: 27.6, adelaide_tram_citadis: 32, nyc_subway_r160: 184, nyc_subway_r211: 184, mbta_green_line_type9: 22.5, mbta_commuter_rail: 26 };
+  function fullM(ar) { return ALLM[ar.a.id] || ar.cars * (CARM_T[ar.a.id] || 20); }
+  var KT = 1, HQ = null, TID = "";   // KASANARI-20261229 重ならないように小さくする割合・ずらした場所・電車の番号
+  function realLen(ar, len, kpp) {   // 画面での編成の長さ：短い電車は、ほかの電車と同じ太さになる長さまで。寄れば本当の長さ
+    var L = len * flen(ar.cars), M = fullM(ar);
+    if (window.SkyReal && SkyReal.train()) { var th = SkyReal.thAt(C.view.z) * 1.15, s = sMeta(ar.a.id); L = Math.min(L, th * M / 4, s ? th * (s.w / s.h) : 1e9); }
+    return Math.min(2400, Math.max(L * KT, M / 1000 / kpp));
+  }
+  function topLen(len, el) { return window.SkyReal && SkyReal.train() ? Math.min(len, SkyReal.thAt(C.view.z) * 1.15 * (el.naturalHeight || el.height) / (el.naturalWidth || el.width)) : len; }   // 横の絵が無い電車も同じ太さに
   function flen(n) { return Math.max(1, Math.min(1.8, 0.7 + 0.11 * n)); }   // 編成の長さ：1両の絵の長さの何倍か（10両で1.8倍まで）
 
   // 仮の絵：真上から見た電車（前が上）。路線の色の帯。2両分の長さ
@@ -300,6 +330,7 @@
     var CR = (window.SkyCrowd && SkyCrowd.on()), len0 = z < 9 ? (CR && z >= 7 ? Math.round(Math.max(10, planePx(z) * 0.75)) : 0) :   // CROWD-20261215 拡大7〜9も点でなく小さな車両
       (window.SkyGrow ? Math.round(SkyGrow(planePx(9) * 1.1, z, 0.5)) : Math.round(Math.min(120, planePx(z) * 1.1 + Math.max(0, z - 12) * 8)));
       // SIZE-20261212 地図の縮尺に合わせる：引くと小さく、寄ると線路の上の本当の長さ（前は 26〜76＋飛行機の大きさで、引いた地図で大きすぎた）
+    var RT = window.SkyReal && SkyReal.train(); if (RT && len0) len0 = Math.min(len0, SkyReal.trainLen(z));
     var len = len0, thinT = z < 9 && !(CR && z >= 7), usedT = {};   var DBG = window.SkyTrainDbg = { z: z, len0: len0, cr: CR, list: [] };   // ZOOMGROW-20261220 確かめ用（大きさの記録）   // ONRAIL-20261129 引いた地図でも点でなく車両の形
     var ka = C.fromScr(W / 2, H / 2), kb = C.fromScr(W / 2 + 100, H / 2), kpp = km(ka, kb) / 100;   // 1ピクセルが何kmか
     railGeo();
@@ -307,31 +338,53 @@
     for (var id in cur) { var o = cur[id], p = posAt(o, t), q = C.toScr(p[0], p[1]); if (q[0] > -60 && q[1] > -60 && q[0] < W + 60 && q[1] < H + 60) list.push([q, o, id]); }
     list.forEach(function (it) {
       var q = it[0], o = it[1], b = o.b, isSel = sel && key(sel.b) === it[2];
-      if (thinT && !isSel) { var tk = Math.floor(q[0] / 30) + "_" + Math.floor(q[1] / 30); if (usedT[tk]) return; usedT[tk] = 1; }
-      if (!o.sn && RG && !o.tried) { o.tried = 1; onRail(o, null, t); if (o.sn) { var q2 = posAt(o, t); q = C.toScr(q2[0], q2[1]); } }   // 線路の形があとから届いたとき
-      var lenI = len, estT = CR && !(b.src === "fin" || b.src === "world");   // CROWD-20261215 編成ごと同じ倍率（両数・並び・間隔はそのまま）。駅に止まっている間は少し小さく、発車して空いたら元へ
-      if (CR && len) { var ar0 = art(b), fl0 = ar0 && ar0.cars ? flen(ar0.cars) : 1; lenI = len * SkyCrowd.k("t" + it[2], q[0], q[1], len * fl0 * (z >= 11 ? 0.32 : 0.5), {   /* ZOOMGROW-20261220 細長い電車を丸として重なりを測ると、離れていても小さくされていた（寄った地図では当たりの大きさを小さめに） */  min: 0.45, max: b.state === "停車中" ? 0.8 : 1, keep: isSel, w: 0.22 }); }
+      var PK = window.SkyPack && SkyPack.on() ? SkyPack : null; HQ = q; TID = it[2]; KT = 1;
+      if (thinT && !isSel && !PK) { var tk = Math.floor(q[0] / 30) + "_" + Math.floor(q[1] / 30); if (usedT[tk]) return; usedT[tk] = 1; }
+      if (!o.sn && RG && !o.tried) { o.tried = 1; onRail(o, null, t); if (o.sn) { var q2 = posAt(o, t); q = HQ = C.toScr(q2[0], q2[1]); } }   // 線路の形があとから届いたとき
+      var estT = CR && !(b.src === "fin" || b.src === "world");   // lenI は下の paint1 へ CROWD-20261215 編成ごと同じ倍率（両数・並び・間隔はそのまま）。駅に止まっている間は少し小さく、発車して空いたら元へ
+      if (PK) return one2(PK, g, it, q, o, b, isSel, len, kpp, t, z, RT, estT);
+      var lenI = len;
+      if (CR && len) { var ar0 = art(b), fl0 = ar0 && ar0.cars ? (RT ? realLen(ar0, len, kpp) / len : flen(ar0.cars)) : 1; lenI = len * SkyCrowd.k("t" + it[2], q[0], q[1], len * fl0 * (z >= 11 ? 0.32 : 0.5), {   /* ZOOMGROW-20261220 細長い電車を丸として重なりを測ると、離れていても小さくされていた（寄った地図では当たりの大きさを小さめに） */  min: RT ? 0.85 : 0.45, max: b.state === "停車中" ? (RT ? 0.9 : 0.8) : 1, keep: isSel, w: 0.22 }); }
+      paint1(g, it, q, o, b, isSel, len, lenI, kpp, t, z, RT, estT);
+    });
+  }
+  function paint1(g, it, q, o, b, isSel, len, lenI, kpp, t, z, RT, estT) {   // KASANARI-20261229 1編成を描く所を分けた（中身は同じ。押せる場所だけ、ずらした場所 HQ に）
+    var DBG = window.SkyTrainDbg;
       if (DBG.list.length < 40) DBG.list.push([it[2], Math.round(lenI), b.state, Math.round(q[0]), Math.round(q[1])]);
-      if (lenI && bent(g, o, b, q, lenI, kpp, t, isSel, z)) { if (estT) SkyCrowd.ring(g, q[0], q[1], lenI * 0.45); return; }
+      if (lenI && bent(g, o, b, q, lenI, kpp, t, isSel, z)) { if (estT) SkyCrowd.ring(g, q[0], q[1], RT ? 7.5 : lenI * 0.45); return; }
       g.save(); g.translate(q[0], q[1]);
       if (isSel) { g.shadowColor = "#ffffff"; g.shadowBlur = 10; }
       if (!len) {   // 遠くから見たときは路線の色の点
         g.fillStyle = col(b); g.strokeStyle = "#0b0f14"; g.lineWidth = 1.2;
         g.beginPath(); g.arc(0, 0, isSel ? 6 : 4, 0, 6.2832); g.fill(); g.stroke(); g.restore();
-        hits.push({ o: o, x: q[0], y: q[1], r: 9 }); return;
+        hits.push({ o: o, x: HQ[0], y: HQ[1], r: 9 }); return;
       }
-      var ar = art(b), el = ar ? ar.im : sprite(col(b)), Hh = ar && ar.cars ? lenI * flen(ar.cars) : lenI, Ww = Math.max(6, ar && ar.cars ? lenI * 0.25 : ar ? Hh * el.naturalWidth / el.naturalHeight : Hh * 16 / 64);
+      var ar = art(b), el = ar ? ar.im : sprite(col(b)), Hh = ar && ar.cars ? lenI * flen(ar.cars) : lenI, Ww = Math.max(6, ar && ar.cars ? lenI * 0.25 : ar ? (Hh = topLen(Hh, el)) * el.naturalWidth / el.naturalHeight : (Hh = topLen(Hh, el)) * 16 / 64);
       var si0 = ar && ar.cars ? sideGet(ar.a.id) : null;   // TRAINSIDE-20261219
-      if (si0) { if (b.state === "停車中" && !isSel) g.globalAlpha = 0.8; Ww = sideThick(si0, Hh); sideStraight(g, si0, Hh, Ww, (b.hd != null && isFinite(b.hd)) ? b.hd : 90, o); g.restore(); if (estT) SkyCrowd.ring(g, q[0], q[1], Hh * 0.55); tag(q, Ww, b, z, isSel); hits.push({ o: o, x: q[0], y: q[1], r: Math.max(12, Hh * 0.5) }); return; }
+      if (RT && ar && ar.cars) Hh = realLen(ar, lenI, kpp);   // REAL-20261228 線路の形が無い所でも、寄れば本当の長さ
+      if (si0) { if (b.state === "停車中" && !isSel) g.globalAlpha = 0.8; Ww = sideThick(si0, Hh); sideStraight(g, si0, Hh, Ww, (b.hd != null && isFinite(b.hd)) ? b.hd : 90, o); g.restore(); if (estT) SkyCrowd.ring(g, q[0], q[1], RT ? 7.5 : Hh * 0.55); tag(q, Ww, b, z, isSel); hits.push({ o: o, x: HQ[0], y: HQ[1], r: Math.max(12, Hh * 0.5) }); return; }
       if (b.hd != null && isFinite(b.hd)) g.rotate(b.hd * Math.PI / 180);
       if (b.state === "停車中" && !isSel) g.globalAlpha = 0.8;
-      g.drawImage(el, -Ww / 2, -Hh / 2, Ww, Hh); g.restore(); if (estT) SkyCrowd.ring(g, q[0], q[1], Hh * 0.55);
+      g.drawImage(el, -Ww / 2, -Hh / 2, Ww, Hh); g.restore(); if (estT) SkyCrowd.ring(g, q[0], q[1], RT ? 7.5 : Hh * 0.55);
       tag(q, Ww, b, z, isSel);
-      hits.push({ o: o, x: q[0], y: q[1], r: Math.max(12, Hh * 0.5) });
-    });
+      hits.push({ o: o, x: HQ[0], y: HQ[1], r: Math.max(12, Hh * 0.5) });
+  }
+  function one2(PK, g, it, q, o, b, isSel, len, kpp, t, z, RT, estT) {   // KASANARI-20261229 線路に沿った形で場所を聞いてから描く
+    var ar = art(b), lb = len * (b.state === "停車中" && !isSel ? 0.9 : 1), cars = ar && ar.cars, Lf = !len ? 9 : cars ? (RT ? realLen(ar, lb, kpp) : lb * flen(ar.cars)) : ar ? topLen(lb, ar.im) : topLen(lb, sprite(col(b)));
+    var si = cars ? sideGet(ar.a.id) : null, th = !len ? 9 : si ? sideThick(si, Lf) : Math.max(6, Lf * 0.2), pts = null, P = o.sn && RG ? RG[o.sn.i] : null, cs = P && len ? sNow(o, t) : null;
+    if (cs != null) { var d2 = (o.dir || 1) * Lf * kpp / 2, h2 = Math.max(0.2, 1 - th / Lf); pts = []; [h2, 0, -h2].forEach(function (u) { var a = ptAtX(P, cs + d2 * u), s = C.toScr(a[0], a[1]); pts.push(s[0] - q[0], s[1] - q[1]); }); }
+    var r = PK.put("t", it[2], q[0], q[1], Lf, th, b.hd == null ? 90 : +b.hd, o, { keep: isSel, pts: pts, kmin: cars && len ? Math.min(1, fullM(ar) / 1000 / kpp / Lf) : 0 });
+    if (r.hide) return; HQ = [r.x, r.y]; KT = RT && cars ? r.k : 1;
+    g.save(); g.translate(r.x - q[0], r.y - q[1]);
+    try { paint1(g, it, q, o, b, isSel, len, RT && cars ? lb : lb * r.k, kpp, t, z, RT, estT); } finally { g.restore(); KT = 1; }
   }
   // どこの鉄道かを名前で出す（引いた地図では会社の名前だけ、拡大すると路線と行き先も）
   function tag(q, Ww, b, z, isSel) {
+    if (window.SkyPack && SkyPack.on()) {   // KASANARI-20261229
+      if (z >= 12.5 || isSel) SkyPack.tag("t", TID, [{ t: (b.code ? b.code + " " : "") + (b.line || b.op) + (b.dest ? " " + b.dest + "行" : ""), fs: 11.5, wt: "700" }], { p: 1.5, big: isSel });
+      else if (z >= 9.5) SkyPack.tag("t", TID, [{ t: b.src === "kintetsu" ? "近鉄" : (b.op || b.line || ""), fs: 11, wt: "700" }], { p: 1 });
+      return;
+    }
     if (z >= 12.5 || isSel) C.label(q[0] + Ww + 4, q[1] - 6, (b.code ? b.code + " " : "") + (b.line || b.op) + (b.dest ? " " + b.dest + "行" : ""), 12, true);
     else if (z >= 9.5) C.label(q[0] + Ww + 4, q[1] - 6, b.src === "kintetsu" ? "近鉄" : (b.op || b.line || ""), 11, true);
   }
@@ -343,9 +396,11 @@
     var dir = o.dir || 1, ar = art(b), el = ar ? ar.im : sprite(col(b)), iw = el.naturalWidth || el.width, ih = el.naturalHeight || el.height;
     if (!iw || !ih) return false;
     var si = ar && ar.cars ? sideGet(ar.a.id) : null;   // TRAINSIDE-20261219
-    var Ww = Math.max(6, ar && ar.cars ? len * 0.25 : len * iw / ih);
-    if (ar && ar.cars) len = len * flen(ar.cars);   // FORMATION-20261210 編成の絵は太さはそのまま、長さを両数に合わせる
-    if (ar && ar.cars) { var tl = ar.cars * (CARM_T[ar.a.id] || 20) / 1000 / kpp; if (tl > len) len = Math.min(tl, 2400); }   // SIZE-20261212 寄ったら本当の編成の長さ（線路に沿って伸びる）
+    if (!(ar && ar.cars)) len = topLen(len, el);
+    var Ww = Math.max(6, ar && ar.cars ? len * 0.25 : len * iw / ih), RL = window.SkyReal && SkyReal.train() && ar && ar.cars;
+    if (RL) len = realLen(ar, len, kpp);   // TRAM-20261228
+    else if (ar && ar.cars) len = len * flen(ar.cars);   // FORMATION-20261210 編成の絵は太さはそのまま、長さを両数に合わせる
+    if (!RL && ar && ar.cars) { var tl = ar.cars * (CARM_T[ar.a.id] || 20) / 1000 / kpp; if (tl > len) len = Math.min(tl, 2400); }   // SIZE-20261212 寄ったら本当の編成の長さ（線路に沿って伸びる）
     var n = Math.max(2, Math.min(ar && ar.cars ? 30 : 12, Math.round(len / (ar && ar.cars ? 8 : 11)))), seg = len / n, Lkm = len * kpp, tot = P.cum[P.cum.length - 1], ang = null;
     g.save();
     if (isSel) { g.shadowColor = "#ffffff"; g.shadowBlur = 10; }
@@ -355,7 +410,7 @@
       var segs = [];
       for (var jj = 0; jj < n; jj++) { var sf2 = cs + dir * (Lkm / 2 - jj * Lkm / n), sr2 = cs + dir * (Lkm / 2 - (jj + 1) * Lkm / n), A2 = ptAtX(P, sf2), B2 = ptAtX(P, sr2); segs.push([C.toScr(A2[0], A2[1]), C.toScr(B2[0], B2[1])]); }
       Ww = sideThick(si, len); sideDraw(g, segs, si, Ww, o);
-      g.restore(); tag(q, Ww, b, z, isSel); hits.push({ o: o, x: q[0], y: q[1], r: Math.max(12, len * 0.5) }); return true;
+      g.restore(); tag(q, Ww, b, z, isSel); hits.push({ o: o, x: HQ[0], y: HQ[1], r: Math.max(12, len * 0.5) }); return true;
     }
     for (var j = n - 1; j >= 0; j--) {   // うしろの車体から描く
       var sf = cs + dir * (Lkm / 2 - j * Lkm / n), sr = cs + dir * (Lkm / 2 - (j + 1) * Lkm / n);
@@ -370,7 +425,7 @@
     }
     g.restore();
     tag(q, Ww, b, z, isSel);
-    hits.push({ o: o, x: q[0], y: q[1], r: Math.max(12, len * 0.5) });
+    hits.push({ o: o, x: HQ[0], y: HQ[1], r: Math.max(12, len * 0.5) });
     return true;
   }
   function pick(x, y) {
@@ -393,7 +448,7 @@
     if (b.hd != null) h += "<tr><td>向き</td><td>" + dirs[Math.round(b.hd / 45) % 8] + " へ</td></tr>";
     var a0 = (b.src === "odpt" || b.src === "odptk") ? ART[b.line] : b.src === "kintetsu" ? CARS[kintetsuCar(b)] : b.src === "fin" ? CARS[finCar(b)] : b.src === "world" ? CARS[b.car] : null;   // SIDECARD-20261214
     var sh = sideHtml(a0 && a0.id, SIDE, e), sf = sideFig(a0 && a0.id, e); if (sf || sh) h = h.replace("<table>", sf + sh + "<table>");   // TRAINSIDE-20261219 編成図
-    var ar = art(b); h += "<tr><td>絵</td><td>" + (ar ? e(ar.a.name) + ((ar.cars && sideGet(ar.a.id)) ? "（横から見た編成図・" + ar.cars + "両編成）" : "（真上から見た絵" + (ar.cars ? "・" + ar.cars + "両編成" : "") + "）") : "仮の絵（路線の色。車両の絵が届くと替わります）") + "</td></tr>";
+    var ar = art(b); h += "<tr><td>絵</td><td>" + (ar && !ar.tmp ? e(ar.a.name) + ((ar.cars && sideGet(ar.a.id)) ? "（横から見た編成図・" + ar.cars + "両編成）" : "（真上から見た絵" + (ar.cars ? "・" + ar.cars + "両編成" : "") + "）") : "仮の絵（路線の色。車両の絵が届くと替わります）") + "</td></tr>";
     h += "<tr><td>位置</td><td>北緯 " + (+b.lat).toFixed(5) + "・東経 " + (+b.lon).toFixed(5) + (b.src === "odpt" ? "（駅の位置と経過時間から計算）" : b.src === "kintetsu" ? "（駅・駅の間の表示から。数分おきに更新。その間は線路に沿って進めた見込みの位置）" : "（GPS）") + "</td></tr></table>";
     h += "<div class='foot'>出典：" + e(doc && doc.source ? doc.source[b.src] || "" : "") + "。</div>";
     body.innerHTML = h; box.style.display = "block";
@@ -565,7 +620,8 @@
     if (!fixLive()) C.label(q[0] + 12, q[1] + 4, me ? (meSrc === "携帯の足あとの記録" ? "足あとの最後の位置" : "現在地") : "えらんだ地域", 12, true);
     if (r > 20) C.label(q[0] - 16, q[1] - r - 6, NEAR_KM + "km", 11, true);
   }
-  window.SkyTrain = { drawGps: drawGps, toggleGps: toggleGps, draw: draw, pick: pick, info: info, sel: function () { return !!sel; }, unsel: function () { sel = null; },
+  if (window.SkyPack) SkyPack.layer("t", { grp: "train", name: function (o) { var b = o.b; return [(b.code ? b.code + " " : "") + (b.line || b.op || "電車") + (b.type ? " " + b.type : ""), (b.op || "") + (b.dest ? "　" + b.dest + "行" : "") + (b.state ? "　" + b.state : "")]; }, select: function (o) { C.unselect(); C.selectExternal(); sel = o; C.refreshInfo(); C.redraw(); } });
+  window.SkyTrain = { spots: function () { return hits; }, drawGps: drawGps, toggleGps: toggleGps, draw: draw, pick: pick, info: info, sel: function () { return !!sel; }, unsel: function () { sel = null; },
     liveCars: function () { var m = {}; if (!shown()) return m; for (var k in cur) { var c = cur[k].b && cur[k].b.car; if (c) m[c] = (m[c] || 0) + 1; } return m; },   // LIVECARS-20261213 実際の位置が届いている形式（見本の列車が本物と入れ替える）
     selKey: function (k) { var o = cur[k]; if (!o) return false; try { if (window.SkyRail) SkyRail.unsel(); if (window.SkyBus) SkyBus.unsel(); if (window.SkyBusJP) SkyBusJP.unsel(); } catch (e) { } C.selectExternal(); sel = o; C.refreshInfo(); C.redraw(); return true; },   // LIVE-20261201
     state: function () { var on = 0, mv = 0; for (var k in cur) { if (cur[k].sn) on++; if (cur[k].s0 != null) mv++; } var rn = 0, pr = null; for (var k2 in cur) if (cur[k2].run && cur[k2].sn) { rn++; if (pr == null && cur[k2].sc != null && cur[k2].tl) pr = [Math.round(cur[k2].sc * 1000) / 1000, Math.round(cur[k2].sn.s * 1000) / 1000, cur[k2].dir, Date.now() - cur[k2].tl, cur[k2].b.from + ">" + cur[k2].b.to].join(" "); } return { run: rn, probe: pr, show: shown(), n: Object.keys(cur).length, hits: hits.length, updated: doc && doc.updated, paths: RG ? RG.length : 0, onRail: on, along: mv, tracks: !!TRK, off: (function () { var a = []; for (var k in cur) { var c = cur[k]; if (c.sn) a.push([k, c.sn.i, +c.sn.d.toFixed(3), +(c.sc || 0).toFixed(2), c.dir]); } return a; })() }; } };

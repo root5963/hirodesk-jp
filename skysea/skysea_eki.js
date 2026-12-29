@@ -1,4 +1,3 @@
-// EKIMEI-20261228 駅の場所に駅名をはっきり出す（Hiro 2026-12-28 20:02「なかったら駅名だけ入れようよ」、公開版は 20:21）
 // ・電車とバスの絵より上に描く。字が重なる所は、大きな駅（乗り入れる路線が多い・新幹線・県庁の駅）を先に置く
 // ・近づくほど多く出す。同じ名前は 350m 以内を1つにまとめ（data/eki.json）、画面で近い所にもう1つは出さない
 // ・「地名」のボタンを切ると駅名も消える。確かめ用に ?eki=0 で出さない
@@ -37,19 +36,22 @@
     if (q.roundRect) q.roundRect(0.8, 0.8, w - 1.6, h - 1.6, 4); else q.rect(0.8, 0.8, w - 1.6, h - 1.6);
     q.fill(); q.stroke(); q.fillStyle = "#0b2340"; q.fillText(t, w / 2, h / 2 + 0.5); SP.set(k, c); return c;
   }
+  function spots() { var a = [], k = 0; [window.SkyTrain, window.SkyBus, window.SkyBusJP].forEach(function (L, i) { var h = L && L.spots ? L.spots() : []; if (i) h.forEach(function (p) { k += Math.round(p.x / 6) * 7 + Math.round(p.y / 6); }); a = a.concat(h); }); a.bk = k; return a; }
   function draw() {
     var v = C.view, z = v.z; if (z < (EN ? 12.5 : 9) || !on()) { last = []; key = ""; return; }
     if (!E) { load(); return; } if (EN) learn();
     var g = C.g(), D = C.dims(), W = D[0], H = D[1], s = 256 * Math.pow(2, z), d = Math.min(2, window.devicePixelRatio || 1);
     var min = z < 10 ? 13 : z < 11 ? 5 : z < 12 ? 4 : -9, fs = z < 12 ? 12 : z < 14 ? 13 : EN ? 14 : 15, pad = z < 12 ? 30 : z < 14 ? 4 + 13 * (14 - z) : 3, same = 230; if (EN && z < 15) pad += 9;   // 広く見る時ほど間をあける（電車とバスの絵を隠さない）
-    var hx = (W / 2 + 110) / s, hy = (H / 2 + 30) / s, box = [], a0 = g.globalAlpha, nk = [v.cx, v.cy, z, W, H, d, ver].join(); g.globalAlpha = 1;
+    var hx = (W / 2 + 110) / s, hy = (H / 2 + 30) / s, box = [], a0 = g.globalAlpha, TS = z >= 13 ? spots() : [], nk = [v.cx, v.cy, z, W, H, d, ver, TS.length, TS.bk].join(); g.globalAlpha = 1;
     if (nk === key) { paint(g, d); g.globalAlpha = a0; return; }   // 地図が動いていない間は、前に決めた置き場所をそのまま使う
     for (var i = 0; i < E.length; i++) {
       var e = E[i], nm = EN ? e.en : e.n; if (e.s < min) break; if (!nm) continue;   // 表は大きな駅から順
       var dx = e.x - v.cx, dy = e.y - v.cy; if (dx < -0.5) dx += 1; if (dx > hx || dx < -hx || dy > hy || dy < -hy) continue;
       var x = dx * s + W / 2, y = dy * s + H / 2, c = plate(nm, fs, d), ok = null, two = false;
-      for (var t = 0; t < 2 && !ok && !two; t++) {              // 駅のすぐ上、だめなら下
-        var b = [x - c.w / 2, t ? y + 9 : y - 9 - c.h, 0, 0]; b[2] = b[0] + c.w; b[3] = b[1] + c.h; ok = b;
+      for (var t = TS.length ? 0 : 4; t < 6 && !ok && !two; t++) {              // 駅のすぐ上、だめなら下
+        var dn = t % 2, off = t > 1 && t < 4 ? 24 : 9, b = [x - c.w / 2, dn ? y + off : y - off - c.h, 0, 0]; b[2] = b[0] + c.w; b[3] = b[1] + c.h; ok = b;
+        if (t < 4) for (var u = 0; u < TS.length; u++) { var q = TS[u]; if (q.x > b[0] - 8 && q.x < b[2] + 8 && q.y > b[1] - 7 && q.y < b[3] + 7) { ok = null; break; } }
+        if (!ok) continue;
         for (var k = 0; k < box.length; k++) {
           var o = box[k]; if (o.j === e.n && Math.abs(o.x - x) < same && Math.abs(o.y - y) < same) { two = true; ok = null; break; }
           if (b[0] - pad < o.b[2] && b[2] + pad > o.b[0] && b[1] - pad < o.b[3] && b[3] + pad > o.b[1]) { ok = null; break; }

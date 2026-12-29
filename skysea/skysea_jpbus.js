@@ -14,6 +14,10 @@
   var XSRC = [{ u: "ext/transit/odpt_keyed/buses.json", jp: true }, { u: "ext/transit/world_rt/buses.json", jp: false }], XB = [[], []], XF = {};
   var ALIAS = { odpt_toei_bus: "toei__toeibus" };
   var WCITY = [[60.17, 24.94], [63.43, 10.4], [58.97, 5.73], [-27.47, 153.03], [-34.93, 138.6], [42.36, -71.06], [40.71, -74.0]];
+  function busName(b) {   // BUSROAD2-20261228 内部の番号を出さない。路線の名前だけ、長ければ短く。無ければ会社の名前
+    var s = String(b.label || ""), m = /^[^:]*:(.+?):\d+:\d+(:|$)/.exec(s); if (m) s = m[1]; else if (/^[A-Za-z]+[A-Za-z.]*\.[\w.]+$/.test(s) || /^CAR_/.test(s)) s = "";
+    s = s.replace(/（[TＴ][^）]*）/, "").trim(); if (!s) s = fi(b).org || ""; return s.length > 22 ? s.slice(0, 21) + "…" : s;
+  }
   function fi(b) { return (doc && doc.feeds && doc.feeds[b.feed]) || XF[b.feed] || {}; }
   function ops(feed) { var org = feed.split("__")[0], a = [feed, org, org === "mie-kotsu" ? "mie_kotsu" : org.replace(/-/g, "_")]; if (ALIAS[feed]) a.unshift(ALIAS[feed]); return a; }
   function hasArt(feed) { return ops(feed).some(function (k) { return !!BUSART[k]; }); }
@@ -38,7 +42,7 @@
   function img(p) {
     if (!p) return null;
     var r = IM[p];
-    if (!r) { r = IM[p] = { el: new Image(), ok: null }; r.el.onload = function () { r.ok = r.el.naturalWidth > 0; artGen++; C.redraw(); }; r.el.onerror = function () { r.ok = false; }; r.el.src = /^((https?:)?\/|\.\/)/.test(p) ? p : VB + p; }
+    if (!r) { r = IM[p] = { el: new Image(), ok: null }; r.el.onload = function () { r.ok = r.el.naturalWidth > 0; artGen++; C.redraw(); }; r.el.onerror = function () { r.n = (r.n || 0) + 1; if (r.n < 6) setTimeout(function () { r.el.src = r.el.src; }, 900 * r.n + Math.random() * 500); else r.ok = false; }; r.el.src = /^((https?:)?\/|\.\/)/.test(p) ? p : VB + p; }
     return r.ok ? r.el : null;
   }
   var ARTC = {}, artGen = 0;
@@ -115,6 +119,7 @@
     return spr;
   }
 
+  function snapS() { var m = 0; if (doc) { if (doc._s) return doc._s; (doc.buses || []).forEach(function (b) { if (b.ts > m) m = b.ts; }); doc._s = m; } return m || Date.now() / 1000; }
   function load() {
     if (!shown()) return;
     fetch("ext/transit/jp_bus/latest.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
@@ -151,7 +156,12 @@
     var b = o.b, a = art(b.feed), d = o.dh != null ? o.dh : b.hd, has = d != null && isFinite(d), el, W, Hh;
     g.save(); g.translate(q[0], q[1]);
     if (isSel) { g.shadowColor = "#ffffff"; g.shadowBlur = 10; }
-    if ((Date.now() / 1000 - (b.ts || Date.now() / 1000)) > 180 && !isSel) g.globalAlpha = 0.45;
+    if ((snapS() - (b.ts || snapS())) > 180 && !isSel) g.globalAlpha = 0.45;
+    if (window.SkyReal && SkyReal.bus()) {   // REAL-20261228 いつも横から見た絵。右向き・左向きの絵を使い分け、裏返さない
+      var RV = a && a.views && (a.views.left || a.views.right) ? a.views : a && a.single ? (a.facesRight ? { right: a.single } : { left: a.single }) : { right: sprite() };
+      var rs = SkyReal.drawBus(g, "j" + b.feed + "|" + b.vid, 0, 0, has ? d : null, len * SkyReal.busLen(18, a && a.entry && a.entry.model) / SkyReal.busLen(18) * (isSel ? 1.25 : 1), RV);
+      g.restore(); return rs;
+    }
     if (a && a.views) {
       var v = a.views, s = has ? Math.sin(d * Math.PI / 180) : 1;
       if (v.top && has && Math.abs(s) < 0.5) {   // 北・南へ進むときは真上の絵を進む向きへ回す
@@ -180,17 +190,22 @@
     if (z < 7.5) return;
     var len = (typeof planeBase === "function") ? Math.round(Math.max(18, Math.min(46 * Math.min(2, Math.pow(1.2, Math.max(0, z - 12))), planeBase() * 0.8 + Math.max(0, z - 12) * 2))   /* ZOOMALL-20261220 寄るほど1段ごとに1.2倍（町 46px→最大92px） */) : (z < 9 ? 26 : Math.round(Math.min(84, 0.8 * Math.max(28, Math.min(150, Math.max(8, Math.min(27, 9 + (z - 5.6) * 3.3)) * 2.4)) * 0.85 + Math.max(0, z - 12) * 6)));
     if (z >= 9 && window.SkyGrow) len = Math.round(SkyGrow(33, z, 0.3));
+    var RB = window.SkyReal && SkyReal.bus(); if (RB) len = SkyReal.busLen(z);   // REAL-20261228 道路の幅に収まる大きさ
     var list = [];
-    for (var id in cur) { var o = cur[id], p = posAt(o, t), q = C.toScr(p[0], p[1]); if (q[0] > -80 && q[1] > -80 && q[0] < W + 80 && q[1] < H + 80) { var rf = roadFix(o, p, t, z); o.dh = rf ? rf.hd : null; if (rf) q = C.toScr(rf.lat, rf.lon); } if (q[0] > -80 && q[1] > -80 && q[0] < W + 80 && q[1] < H + 80) list.push([q, o, id]); }
+    for (var id in cur) { var o = cur[id], p = posAt(o, t), q = C.toScr(p[0], p[1]); if (q[0] > -80 && q[1] > -80 && q[0] < W + 80 && q[1] < H + 80) {
+      var br = RB && z >= 13 && window.SkyBusRoad && SkyBusRoad.pos ? SkyBusRoad.pos(id, o.b, t) : null;   // BUSROAD2-20261228 道の線の上を、道なりに走る
+      if (br) { o.dh = br.hd; var g1 = SkyReal.glide("j" + id, br.lat, br.lon, t, br.jump > 2500); q = C.toScr(g1.y, g1.x); if (br.run && z >= 13.5) SkyReal.want(180); }
+      else { var rf = roadFix(o, p, t, z); o.dh = rf ? rf.hd : null; if (RB && z >= 12) { var gp = SkyReal.glide("j" + id, rf ? rf.lat : +p[0], rf ? rf.lon : +p[1], t); q = C.toScr(gp.y, gp.x); } else if (rf) q = C.toScr(rf.lat, rf.lon); } }
+      if (q[0] > -80 && q[1] > -80 && q[0] < W + 80 && q[1] < H + 80) list.push([q, o, id]); }
     list.sort(function (a, b) { return a[0][1] - b[0][1]; });
     var thinB = z < 13, cellB = Math.max(20, len * 0.8), usedB = {};   // BUSTHIN-20261215 重なるバスは1か所1台を絵に、ほかは小さな青い点（町の中心で山にならない）
     list.forEach(function (it) {
       var q = it[0], o = it[1], isSel = sel && (sel.b.feed + "|" + sel.b.vid) === it[2];
       var CRJ = (window.SkyCrowd && SkyCrowd.on());   // CROWD-20261215 点に置き換えず、重なる所だけ小さく
       if (thinB && !isSel && !CRJ) { var kb = Math.floor(q[0] / cellB) + "_" + Math.floor(q[1] / cellB); if (usedB[kb]) { g.beginPath(); g.arc(q[0], q[1], 3, 0, 6.2832); g.fillStyle = "#2f7fe0"; g.fill(); g.lineWidth = 1; g.strokeStyle = "rgba(255,255,255,.9)"; g.stroke(); hits.push({ o: o, x: q[0], y: q[1], r: 8 }); return; } usedB[kb] = 1; }
-      var kJ = CRJ ? SkyCrowd.k("j" + it[2], q[0], q[1], len * 0.5, { min: 0.4, keep: isSel, w: 0.35 }) : 1, sz = drawOne(g, q, o, CRJ ? Math.max(8, len * kJ) : len, isSel);
-      if (CRJ && (Date.now() / 1000 - (o.b.ts || Date.now() / 1000)) > 180) SkyCrowd.ring(g, q[0], q[1], Math.max(sz[0], sz[1]) * 0.6);
-      if (z >= 12.5 || isSel) C.label(q[0] + sz[0] * 0.5 + 4, q[1] - sz[1] * 0.45, "バス " + (o.b.label || fi(o.b).org || ""), 12, true);
+      var kJ = CRJ ? SkyCrowd.k("j" + it[2], q[0], q[1], len * 0.5, { min: RB ? 0.8 : 0.4, keep: isSel, w: 0.35 }) : 1, sz = drawOne(g, q, o, CRJ ? Math.max(8, len * kJ) : len, isSel);
+      if (CRJ && (snapS() - (o.b.ts || snapS())) > 180) SkyCrowd.ring(g, q[0], q[1], RB ? Math.max(7, sz[0] * 0.3) : Math.max(sz[0], sz[1]) * 0.6);
+      if (isSel || (RB ? z >= 15 && SkyReal.labOk(q[0], q[1]) : z >= 12.5)) C.label(q[0] + sz[0] * 0.5 + 4, q[1] - sz[1] * 0.45, "バス " + busName(o.b), 12, true);
       hits.push({ o: o, x: q[0], y: q[1], r: Math.max(14, sz[0] * 0.5) });
     });
   }
@@ -205,7 +220,7 @@
     var e = C.esc, b = sel.b, f = fi(b), h = "", a = art(b.feed);
     var age = Math.max(0, Math.round(Date.now() / 1000 - b.ts));
     var dirs = ["北", "北東", "東", "南東", "南", "南西", "西", "北西"];
-    h += "<h2>バス " + e(b.label || b.vid) + "</h2><div class='sub'>🚌 " + e(f.org || "") + (f.name && f.name !== f.org ? "（" + e(f.name) + "）" : "") + "・" + e(f.pref || "") + "</div>";
+    h += "<h2>バス " + e(busName(b) || b.vid) + "</h2><div class='sub'>🚌 " + e(f.org || "") + (f.name && f.name !== f.org ? "（" + e(f.name) + "）" : "") + "・" + e(f.pref || "") + "</div>";
     h += "<div id='rt' style='border-color:#4caf50'><span style='color:#81c784'>● 走っています</span><small>" + (age < 90 ? age + "秒前の位置" : Math.round(age / 60) + "分前の位置") + "</small></div><table>";
     if (b.route) h += "<tr><td>系統</td><td>" + e(b.route) + "</td></tr>";
     if (b.trip) h += "<tr><td>便</td><td>" + e(b.trip) + "</td></tr>";
@@ -240,7 +255,7 @@
     if (at) at.insertAdjacentHTML("beforeend", " ／ 全国のバス 各社 GTFS-RT（gtfs-data.jp 掲載・CC BY 4.0／CC0）");
     paintNote();
   }
-  window.SkyBusJP = { draw: draw, pick: pick, info: info, sel: function () { return !!sel; }, unsel: function () { sel = null; },
+  window.SkyBusJP = { spots: function () { return hits; }, draw: draw, pick: pick, info: info, sel: function () { return !!sel; }, unsel: function () { sel = null; },
     art: art, state: function () { return { show: shown(), n: Object.keys(cur).length, hits: hits.length, updated: doc && doc.updated }; } };
   setTimeout(addHead, 0); load(); loadArt(); setTimeout(loadExtra, 1500); setInterval(function () { if (!document.hidden) loadExtra(); }, 30000);
   setInterval(function () { if (!document.hidden) loadArt(); }, 10 * 60 * 1000);   // 絵を足したら10分以内に地図にも出る

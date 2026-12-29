@@ -91,6 +91,7 @@
     return spr[key];
   }
 
+  function snapS() { var m = 0; if (doc) { if (doc._s) return doc._s; (doc.buses || []).forEach(function (b) { if (b.ts > m) m = b.ts; }); doc._s = m; } return m || Date.now() / 1000; }
   function load() {
     if (!show) return;
     fetch("ext/transit/mie_bus/latest.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
@@ -189,23 +190,34 @@
     if (z < 7.5) return;   // 日本全体を見ているときは出さない
     var len = (typeof planeBase === "function") ? Math.round(Math.max(18, Math.min(46 * Math.min(2, Math.pow(1.2, Math.max(0, z - 12))), planeBase() * 0.8 + Math.max(0, z - 12) * 2))   /* ZOOMALL-20261220 寄るほど1段ごとに1.2倍（町 46px→最大92px） */) : (z < 9 ? 26 : Math.round(Math.min(84, 0.8 * Math.max(28, Math.min(150, Math.max(8, Math.min(27, 9 + (z - 5.6) * 3.3)) * 2.4)) * 0.85 + Math.max(0, z - 12) * 6)));
     if (z >= 9 && window.SkyGrow) len = Math.round(SkyGrow(33, z, 0.3));
+    var RB = window.SkyReal && SkyReal.bus(); if (RB) { len = SkyReal.busLen(z); SkyReal.labReset(); }   // REAL-20261228 横から見た絵・道路の幅に収まる大きさ
     var sc = len / BW, list = [];
     for (var vid in cur) { var o = cur[vid], p = posAt(o, t), q = C.toScr(p[0], p[1]); if (q[0] > -80 && q[1] > -80 && q[0] < W + 80 && q[1] < H + 80) list.push([q, o, vid]); }
     list.sort(function (a, b) { return a[0][1] - b[0][1]; });   // 奥（上）から手前（下）へ描く
     list.forEach(function (it) {
       var q = it[0], o = it[1], isSel = sel && sel.b.vid === it[2], rf = o.P ? null : roadFix(o, posAt(o, t), t, z), hd = o.P ? hdB(o, t) : (rf ? rf.hd : (o.b.hd || 0)), right = !(hd > 180 && hd < 360);
-      if (rf) q = C.toScr(rf.lat, rf.lon);
-      var s = sprite("mie", isSel), CRB = (window.SkyCrowd && SkyCrowd.on()), kB = CRB ? SkyCrowd.k("b" + it[2], q[0], q[1], len * 0.5, { min: 0.45, keep: isSel, w: 0.35 }) : 1;   // CROWD-20261215
+      if (RB && z >= 12 && SkyReal.glide) { if (o.P) { if (z >= 13.5 && o.s1 !== o.s0 && t - o.t0 < 25000) SkyReal.want(180); } else { var pp = posAt(o, t), br = z >= 13 && window.SkyBusRoad && SkyBusRoad.pos ? SkyBusRoad.pos("m|" + it[2], o.b, t) : null; if (br) { hd = br.hd; if (br.run) SkyReal.want(180); } var gp = br ? SkyReal.glide("m" + it[2], br.lat, br.lon, t, br.jump > 2500) : SkyReal.glide("m" + it[2], rf ? rf.lat : +pp[0], rf ? rf.lon : +pp[1], t); q = C.toScr(gp.y, gp.x); } }   // SMOOTH-20261228
+      else if (rf) q = C.toScr(rf.lat, rf.lon);
+      var s = sprite("mie", isSel), CRB = (window.SkyCrowd && SkyCrowd.on()), kB = CRB ? SkyCrowd.k("b" + it[2], q[0], q[1], len * 0.5, { min: RB ? 0.8 : 0.45, keep: isSel, w: 0.35 }) : 1;   // CROWD-20261215
       // バスの絵（足もとが地点に来るように）
       var dw = BW * sc * kB, dh = BH * sc * kB;
       // 2026-11-25 乗り物の絵の台帳（vehicles/）：会社・形式の専用画像 → 会社の標準 → 無ければ今までの画像・描いた絵
+      var RV = null; if (RB) { try { var ra = window.SkyBusJP && SkyBusJP.art("mie_kotsu"); RV = ra && ra.views && ra.views.left && ra.views.right ? ra.views : null; } catch (e) { RV = null; } }
+      if (RB && !RV) RV = { right: s.cv };   // 会社の絵が読めるまでは、ここで描いた横の絵
+      if (RV) {   // REAL-20261228 右向き・左向きの絵を使い分け（裏返さない）
+        g.save(); if ((snapS() - (o.b.ts || snapS())) > 180 && !isSel) g.globalAlpha = 0.45; if (isSel) { g.shadowColor = "#ffffff"; g.shadowBlur = 10; }
+        var rs = SkyReal.drawBus(g, "m" + it[2], q[0], q[1], hd, len * kB * (isSel ? 1.25 : 1), RV); g.restore();
+        if (CRB && (snapS() - (o.b.ts || snapS())) > 180) SkyCrowd.ring(g, q[0], q[1], Math.max(7, rs[0] * 0.3));
+        if (isSel || (z >= 15 && SkyReal.labOk(q[0], q[1]))) C.label(q[0] + rs[0] * 0.5 + 4, q[1] - rs[1] * 0.45, "バス " + (o.b.label || ""), 12, true);
+        hits.push({ o: o, x: q[0], y: q[1], r: Math.max(14, rs[0] * 0.5) }); return;
+      }
       var V = null;
       try { V = window.SkyVehicles ? SkyVehicles.side("bus", { operator: "mie_kotsu", vid: o.b.vid, route: o.b.route || o.b.label, model: o.b.model }) : null; } catch (e) { V = null; }
       if (!V && IMG.ok) V = IMG;
       if (V) {   // 渡された画像：幅 64px（拡大13）を基準に、1段ごとに約1.35倍。縦横比はそのまま
         dw = Math.max(CRB ? 9 : 18, Math.min(z >= 9 && window.SkyGrow ? 9999 : 56, len * (V.scale || 1))   /* ZOOMGROW2-20261220 絵の台帳の画像も56pxで止めない */ * kB);   // BUSFIT-20261215 絵の台帳の画像も同じ大きさの決まりで
         dh = dw * V.el.naturalHeight / V.el.naturalWidth;
-        var stale = (Date.now() / 1000 - (o.b.ts || Date.now() / 1000)) > 180;   // PACK3-20261125 位置が3分以上古い
+        var stale = (snapS() - (o.b.ts || snapS())) > 180;   // PACK3-20261125 位置が3分以上古い
         g.save(); g.translate(q[0], q[1]); turn(g, hd, V.facesRight);
         if (stale && !isSel) g.globalAlpha = 0.45;
         if (isSel) { g.shadowColor = "#ffffff"; g.shadowBlur = 10; }
@@ -216,7 +228,7 @@
         g.drawImage(s.cv, -dw / 2, -dh / 2, dw, dh);
         g.restore();
       }
-      if (CRB && (Date.now() / 1000 - (o.b.ts || Date.now() / 1000)) > 180) SkyCrowd.ring(g, q[0], q[1], dw * 0.6);   // CROWD-20261215 3分以上受信が無い
+      if (CRB && (snapS() - (o.b.ts || snapS())) > 180) SkyCrowd.ring(g, q[0], q[1], dw * 0.6);   // CROWD-20261215 3分以上受信が無い
       if (z >= 12.5 || isSel) C.label(q[0] + dw * 0.5 + 4, q[1] - dh * 0.45, "バス " + (o.b.label || ""), 12, true);
       hits.push({ o: o, x: q[0], y: q[1], r: Math.max(14, dw * 0.5) });
     });
@@ -249,7 +261,7 @@
     var cnt = {}; (doc.buses || []).forEach(function (b) { cnt[b.area] = (cnt[b.area] || 0) + 1; });
     el.textContent = "いま走っているバス " + doc.count + " 台（" + Object.keys(cnt).map(function (k) { return (AREA[k] || k) + cnt[k]; }).join("・") + "）　" + (doc.updated || "").slice(11, 16) + " 時点"
       + (doc._missing ? "　位置が届いていない " + doc._missing + " 台は出していません" : "")
-      + (function () { var n = 0, t = Date.now() / 1000; for (var v in cur) if (t - (cur[v].b.ts || t) > 180) n++; return n ? "　薄い絵＝3分以上位置が更新されていない " + n + " 台" : ""; })();
+      + (function () { var n = 0, t = snapS(); for (var v in cur) if (t - (cur[v].b.ts || t) > 180) n++; return n ? "　薄い絵＝3分以上位置が更新されていない " + n + " 台" : ""; })();
   }
   function swatch() { return sprite("mie", false).cv.toDataURL(); }
   function addHead() {
@@ -257,9 +269,9 @@
     if (!head || document.getElementById("busBox")) return;
     var d = document.createElement("div"); d.id = "busBox";
     d.innerHTML = "<details class='mini' open><summary>🚌 バス（三重交通）</summary>" +
-      "<div class='lgRow'><img alt='' style='width:64px;height:auto;flex:none' src='vehicles/assets/mie_kotsu_route/128.png' onerror=\"this.onerror=null;this.src='" + swatch() + "'\"><span>いま走っているバス（絵の前が、進んでいる向きを向きます。東へ進むバスは絵を裏返すので、車体の文字が逆向きに見えることがあります。薄い絵は位置が3分以上届いていないバス。押すと詳しく出ます）</span></div>" +
+      "<div class='lgRow'><img alt='' style='width:64px;height:auto;flex:none' src='vehicles/assets/mie_kotsu_route/128.png' onerror=\"this.onerror=null;this.src='" + swatch() + "'\"><span>いま走っているバス（横から見た絵です。絵の前が、進んでいる向きを向きます。薄い絵は位置が3分以上届いていないバス。押すと詳しく出ます）</span></div>" +
       "<div id='busNote' style='font-size:13px;line-height:1.5'></div>" +
-      "<div style='font-size:12px;line-height:1.5;color:#9fb0c3'>少し拡大すると出ます。拡大するほど大きく描きます。右下の「バス」で切り替え。</div></details>";
+      "<div style='font-size:12px;line-height:1.5;color:#9fb0c3'>少し拡大すると出ます。いちばん拡大すると、道路の幅に収まるくらいの大きさです。右下の「バス」で切り替え。</div></details>";
     var lb = document.getElementById("landBody"); if (lb) lb.appendChild(d); else head.insertBefore(d, note);
     var at = document.getElementById("attr");
     if (at) at.insertAdjacentHTML("beforeend", " ／ バス 三重交通株式会社（CC BY 4.0）");
@@ -275,7 +287,7 @@
     pb();
   }
   window.SkyBusRoad = { state: function () { var n = 0, on = 0; for (var v in cur) { n++; if (cur[v].P) on++; } var f = {}; for (var k in SH) f[k] = SH[k] ? Object.keys(SH[k]).length : 0; return { n: n, onRoad: on, files: f }; } };
-  window.SkyBus = { draw: draw, pick: pick, info: info, sel: function () { return !!sel; }, unsel: function () { sel = null; },
+  window.SkyBus = { spots: function () { return hits; }, draw: draw, pick: pick, info: info, sel: function () { return !!sel; }, unsel: function () { sel = null; },
     state: function () { return { show: show, n: Object.keys(cur).length, hits: hits.length, btn: !!document.getElementById("busB") }; } };
   addHead(); addButton(); load();
   setInterval(function () { if (!document.hidden) load(); }, 30000);
