@@ -74,6 +74,7 @@
     var s = Math.max(0.5, Math.min(1.6, 0.6 + (z - 6) * 0.15)), showNum = z >= 6.5;   // 引いた地図では絵を小さく・数字は出さない（53海域が重ならないように）
     var ph = (Date.now() / 1800) % 6.283;
     g.save();
+    if (NM && NM.sea) D.areas.forEach(function (a) { var r = nowRow(a); if (r) { NM.sea(a, lv(r[2]), r); } });   // UMI-20261231 つながった海は、画面の外の海域の高さも使う
     D.areas.forEach(function (a) {
       var r = nowRow(a); if (!r) return;
       var q = C.toScr(a.lat, a.lon); if (q[0] < -60 || q[0] > W + 60 || q[1] < -60 || q[1] > H + 60) return;

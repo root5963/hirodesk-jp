@@ -2,7 +2,7 @@
 // ・気象庁ホームページの公開データを、見ている人の画面が直接読む：アメダス（10分ごと）・天気分布予報・警報
 //     雪＝雪だるま／雨＝傘／雪か雨か決まらない所＝傘に雪、雨と雪をまぜて降らせる／大雨・土砂災害の警報以上（と、暴風警報の中の雨）＝斜めの強い雨
 // ・観測の時刻が40分より古い時は、いまの天気として出さない
-// ・波：海面を計算で描いた動く絵（tenki_art/nami16、高さ1メートルごとに16枚）。高さの段階は skysea_wave.js の気象庁のデータ。向きは飾り
+// ・波：海面を計算で描いた動く絵（tenki_art/umi、高さ1メートルごとに16枚。つながった海として敷く）。高さの段階は skysea_wave.js の気象庁のデータ。向きは飾り
 // ・前の見た目：アドレスの最後に ?tenki=old
 // ・出典：気象庁ホームページ（加工して利用）
 (function () {
@@ -141,8 +141,7 @@
       if (!hole) { hole = mk(64, 64); var h = hole.getContext("2d"), q = h.createRadialGradient(32, 32, 14, 32, 32, 32); q.addColorStop(0, "#000"); q.addColorStop(1, "rgba(0,0,0,0)"); h.fillStyle = q; h.fillRect(0, 0, 64, 64); }
       var sn = C.seen ? C.seen() : [], r = Math.max(9, Math.min(26, 5 + C.view.z * 1.6)), n = 0;
       for (var i = sn.length - 1; i >= 0; i--) for (var j = 0; j < sn[i].length && n < 400; j++) {
-        var e = sn[i][j], rr = Math.max(r, Math.min(60, (+e[3] || 0) * 0.55)), hit = false;
-        for (var k = 0; k < waves.length; k++) { var v = waves[k]; if (v.x != null && Math.abs(v.x - e[0]) < v.w / 2 + rr && Math.abs(v.y - e[1]) < v.w * 0.3 + rr) { hit = true; break; } }
+        var e = sn[i][j], rr = Math.max(r, Math.min(60, (+e[3] || 0) * 0.55)), hit = onSea(e[0], e[1]);
         if (hit) { n++; c.drawImage(hole, e[0] - rr, e[1] - rr, rr * 2, rr * 2); }
       }
     }
@@ -150,51 +149,108 @@
   }
 
   // ---------- 波 ----------
-  // NAMI16-20261230 高さ1メートルきざみ16枚（tenki_art/nami16）。どの絵も同じ広さの海（横500m）なので、地図の上でも同じ大きさで出す。64コマで波2つ分
-  var ART = {}, COLS = 8, NF = 64, waveCv = null, nVis = 99;
-  function art(k, big) {   // big＝大きい絵（近づいた時だけ読む。同時に持つのは5枚まで）
-    var id = (big ? "L" : "S") + k, a = ART[id];
+  // UMI-20261231 つながった海。海域ごとの丸い絵をやめ、海岸のまわりの海ぜんぶに、上下左右がつながる動く絵（tenki_art/umi/nami_01〜16.webp、高さ1メートルごと）を敷く
+  // ・海域と海域の間は、近い海域の高さからなめらかに変える。沖へ行くほど薄くして、地図の海にとけこませる（予測があるのは沿岸の海なので、遠い沖までは出さない）
+  // ・umi.png＝海岸からの距離（km）。0.04度の升。水は半分すけるので、下の線や名前が読める
+  var ART = {}, COLS = 8, NF = 64, TW = 256, TH = 152, waveCv = null, layCv = null, tileCv = null, sizeCv = null;
+  var GX = 213.6177778, GY = 89.8329840, GS = 0.0284444444, GW = 731, GH = 784, dist = null, distBusy = false, sea = null, SEA = [], seaKey = "";
+  function art(k) {
+    var a = ART[k];
     if (!a) {
-      if (big) { var ks = Object.keys(ART).filter(function (x) { return x.charAt(0) === "L"; }); if (ks.length >= 5) { ks.sort(function (x, y) { return ART[x].t - ART[y].t; }); delete ART[ks[0]]; } }
-      a = ART[id] = { ok: false, big: big, im: new Image() }; a.im.onload = function () { a.ok = true; dirty = true; }; a.im.onerror = function () { a.e = "x"; setTimeout(function () { if (ART[id] === a) delete ART[id]; }, 8000); };   // 読めなかったら8秒後に読み直す
-      a.im.fetchPriority = "high"; a.im.src = "tenki_art/nami16/" + (big ? "large" : "small") + "/nami_" + (k < 10 ? "0" : "") + k + ".webp?v=2";
+      a = ART[k] = { ok: false, im: new Image() }; a.im.onload = function () { a.ok = true; dirty = true; }; a.im.onerror = function () { a.e = "x"; setTimeout(function () { if (ART[k] === a) delete ART[k]; }, 8000); };   // 読めなかったら8秒後に読み直す
+      a.im.fetchPriority = "high"; a.im.src = "tenki_art/umi/nami_" + (k < 10 ? "0" : "") + k + ".webp?v=1";
     }
-    a.t = performance.now(); return a;
+    return a;
   }
-  function nw() { return Math.max(46, Math.min(210, 50 * Math.pow(2, (C.view.z - 5.4) * 0.62))) * 1.1; }
-  function frame(c, k, x, y, w, ph, al) {
-    var big = w * dpr > 175 && nVis <= (small ? 3 : 6), a = art(k, big); if (big && !a.ok) a = art(k, false); if (!a.ok) return;
-    var FW = a.big ? 320 : 160, FH = a.big ? 188 : 94, f = (((ph % 1) + 1) % 1) * NF, i = Math.floor(f) % NF, q = f - Math.floor(f), h = w * FH / FW;
-    c.globalAlpha = al; c.drawImage(a.im, (i % COLS) * FW, Math.floor(i / COLS) * FH, FW, FH, x - w / 2, y - h / 2, w, h);
-    if (q > 0.12) { i = (i + 1) % NF; c.globalAlpha = al * q; c.drawImage(a.im, (i % COLS) * FW, Math.floor(i / COLS) * FH, FW, FH, x - w / 2, y - h / 2, w, h); }
-    c.globalAlpha = 1;
+  function loadDist() {
+    if (dist || distBusy) return; distBusy = true; var im = new Image(); im.fetchPriority = "high";
+    im.onload = function () { var c = mk(GW, GH), q = c.getContext("2d", { willReadFrequently: true }); q.drawImage(im, 0, 0); var d = q.getImageData(0, 0, GW, GH).data; dist = new Uint8Array(GW * GH); for (var i = 0; i < dist.length; i++) dist[i] = d[i * 4]; seaKey = ""; dirty = true; };
+    im.onerror = function () { setTimeout(function () { distBusy = false; dirty = true; }, 8000); }; im.src = "tenki_art/umi/umi.png?v=1";
   }
+  function ss(a, b, v) { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
+  function wy(la) { var q = Math.sin(la * Math.PI / 180); return (0.5 - Math.log((1 + q) / (1 - q)) / (4 * Math.PI)) * 256; }
+  function build() {   // 升ごとの波の高さと、段ごとの型を作る（データか拡大の段が変わった時だけ）
+    loadDist(); if (!dist || !SEA.length) return;
+    var zs = Math.max(4, Math.min(9, Math.round(C.view.z * 2) / 2)), key = zs + "|" + SEA.map(function (a) { return a.id + ":" + a.h; }).join(","); if (key === seaKey) return; seaKey = key;
+    var i, j, n = SEA.length, P = SEA.map(function (a) { return [((a.lon + 180) / 360 * 256 - GX) / GS, (wy(a.lat) - GY) / GS]; });
+    var km = 17 / Math.pow(2, zs - 5.4), d0 = Math.max(14, Math.min(34, km * 1.1)), d1 = Math.max(62, Math.min(140, km * 5.2));   // 引いた地図では帯を広くして、とぎれて見えないように
+    var KS = [], LK = {}; SEA.forEach(function (a) { if (!LK[a.k]) { LK[a.k] = { k: a.k, T: 0, n: 0 }; KS.push(LK[a.k]); } LK[a.k].T += a.T; LK[a.k].n++; }); KS.sort(function (a, b) { return a.k - b.k; });
+    var hs = new Float32Array(GW * GH), al = new Uint8Array(GW * GH), x0 = GW, y0 = GH, x1 = 0, y1 = 0;
+    for (j = 0; j < GH; j++) {
+      var la = Math.atan(Math.sinh(Math.PI * (1 - 2 * (GY + (j + 0.5) * GS) / 256))), kc = 4.448 * Math.cos(la);   // 1升の長さ km
+      for (i = 0; i < GW; i++) {
+        var o = j * GW + i, d = dist[o]; if (d >= d1) continue;
+        var sw = 0, sh = 0, best = 1e9; for (var m = 0; m < n; m++) { var u = P[m][0] - i, w = P[m][1] - j, q = u * u + w * w; if (q < best) best = q; q = 1 / (q * q + 0.5); sw += q; sh += q * SEA[m].h; }
+        var A = (1 - ss(d0, d1, d)) * (1 - ss(150, 230, Math.sqrt(best) * kc)); if (A < 0.01) continue;   // 予測の場所から遠い海には出さない
+        hs[o] = sh / sw; al[o] = Math.round(A * 255); if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j;
+      }
+    }
+    function ras(f) { var c = mk(GW, GH), q = c.getContext("2d"), D = q.createImageData(GW, GH), b = D.data; for (var o = 0; o < al.length; o++) if (al[o]) b[o * 4 + 3] = f(o); q.putImageData(D, 0, 0); return c; }
+    KS.forEach(function (L, i) {
+      L.T /= L.n; if (!i) return; var lo = L.k - 1, r = Math.min(0.5, 0.12 + 0.12 * (L.k - KS[i - 1].k)), bx = [GW, GH, 0, 0];
+      L.m = ras(function (o) { var v = Math.round(ss(lo - r, lo + 0.03, hs[o]) * 255); if (v) { var x = o % GW, y = (o - x) / GW; if (x < bx[0]) bx[0] = x; if (y < bx[1]) bx[1] = y; if (x > bx[2]) bx[2] = x; if (y > bx[3]) bx[3] = y; } return v; }); L.b = bx;
+    });
+    sea = { L: KS, al: al, m: ras(function (o) { return al[o]; }), b: [x0, y0, x1, y1] };
+  }
+  var BASE = [[48, 156, 232], [47, 150, 226], [46, 143, 218], [45, 137, 209], [43, 131, 200], [42, 124, 191], [42, 118, 182], [42, 111, 172], [42, 106, 164], [43, 101, 155], [44, 97, 146], [46, 95, 139], [48, 93, 133], [50, 92, 127], [52, 92, 122], [54, 91, 118]];   // 段ごとの、ふつうの水の色
+  function thin(tc, k) {   // ふつうの水はすけさせ、光・かげ・白い泡ほど濃くする（地図の海にとけこませる）
+    var I = tc.getImageData(0, 0, TW, TH), d = I.data, b = BASE[k - 1], s = (k - 1) / 15, a0 = (0.30 + 0.30 * s) * 255, m = 1.5 - 0.3 * s, r = b[0], g1 = b[1], b1 = b[2];
+    for (var i = 0; i < d.length; i += 4) { var x = Math.abs(d[i] - r), y = Math.abs(d[i + 1] - g1), z = Math.abs(d[i + 2] - b1); if (y > x) x = y; if (z > x) x = z; x = a0 + x * m; d[i + 3] = x > 247 ? 247 : x; }
+    tc.putImageData(I, 0, 0);
+  }
+  var wKey = "", wT = 0;
   function drawWaves(t) {
-    if (!waves.length) return;
-    if (!waveCv) waveCv = mk(8, 8); if (waveCv.width !== cv.width || waveCv.height !== cv.height) { waveCv.width = cv.width; waveCv.height = cv.height; }
-    var c = waveCv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, waveCv.width, waveCv.height); c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var i, j, q, n = 0;
-    for (i = 0; i < waves.length; i++) {
-      var v = waves[i], w = nw(v.k); q = C.toScr(v.lat, v.lon); v.x = null; if (q[0] < -w || q[0] > W + w || q[1] < -w || q[1] > H + w) continue;
-      v.x = q[0]; v.y = q[1]; v.w = w; n++; frame(c, v.k, q[0], q[1], w, still ? 0.3 + v.o : t / v.T + v.o, 0.94);
+    if (!SEA.length) return; build(); if (!sea) return;
+    var a0 = C.toScr(0, 0), S = (C.toScr(0, 10)[0] - a0[0]) / 10 * 360 / 256, X = function (i) { return a0[0] + (GX + i * GS - 128) * S; }, Y = function (j) { return a0[1] + (GY + j * GS - 128) * S; };
+    function area(b) {   // 画面の中で、その段がある四角（点の単位）。ここだけ塗って軽くする
+      var x0 = Math.max(0, Math.floor(X(b[0] - 1) * dpr)), y0 = Math.max(0, Math.floor(Y(b[1] - 1) * dpr)), x1 = Math.min(cv.width, Math.ceil(X(b[2] + 2) * dpr)), y1 = Math.min(cv.height, Math.ceil(Y(b[3] + 2) * dpr)); return x1 > x0 && y1 > y0 ? [x0, y0, x1 - x0, y1 - y0] : null;
     }
-    nVis = n; if (!n) return;
-    c.globalCompositeOperation = "destination-out";
-    var m = mask();
-    if (m && landV) {   // 型を作った時の地図の位置から、いまの位置へ合わせて重ねる
-      var a0 = C.toScr(0, 0), kk = (C.toScr(0, 10)[0] - a0[0]) / 10 / landV.k;
-      c.setTransform(kk, 0, 0, kk, (a0[0] - landV.x * kk) * dpr, (a0[1] - landV.y * kk) * dpr); c.drawImage(m, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var R = area(sea.b); if (R) {
+      if (!waveCv) { waveCv = mk(8, 8); layCv = mk(8, 8); tileCv = mk(TW, TH); sizeCv = mk(8, 8); }
+      var now = performance.now(), key = [a0[0].toFixed(1), a0[1].toFixed(1), S.toFixed(3), cv.width, cv.height, seaKey].join("|");
+      if (key !== wKey || holeOld || now - wT > (small ? 95 : 75)) { wKey = key; wT = now; pour(t, a0, S, X, Y, area, R); }   // 波の絵は1秒に11〜13回で足りる。雪や雨の間のコマでは、前の絵をそのまま使う
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = window.SkyJma && SkyJma.rainOn && SkyJma.rainOn() ? 0.72 : 1; g.drawImage(waveCv, R[0], R[1], R[2], R[3], R[0], R[1], R[2], R[3]); g.globalAlpha = 1;   /* RAINCOL-20261228 雨雲を出している時は波を薄く */ g.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = window.SkyJma && SkyJma.rainOn && SkyJma.rainOn() ? 0.3 : 1; g.drawImage(waveCv, 0, 0); g.globalAlpha = 1;   /* RAINCOL-20261228 雨雲を出している時は波を薄く */ g.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (C.view.z >= 6.5) {   // 高さの札
       g.font = "700 12px " + FONT; g.textBaseline = "middle"; g.textAlign = "center";
-      waves.forEach(function (v) { if (v.x == null) return; var s = v.h.toFixed(1) + "m", tw = g.measureText(s).width + 10, y = v.y + nw(v.k) * 0.27 + 4; g.fillStyle = "rgba(10,16,30,.8)"; box(g, v.x - tw / 2, y - 8, tw, 17, 5); g.fill(); g.fillStyle = v.col; g.fillText(s, v.x, y + 0.5); });
+      waves.forEach(function (v) { var q = C.toScr(v.lat, v.lon); v.x = q[0]; v.y = q[1]; var s = v.h.toFixed(1) + "m", tw = g.measureText(s).width + 10; g.fillStyle = "rgba(10,16,30,.8)"; box(g, v.x - tw / 2, v.y - 8, tw, 17, 5); g.fill(); g.fillStyle = v.col; g.fillText(s, v.x, v.y + 0.5); });
     }
+  }
+  function pour(t, a0, S, X, Y, area, R) {
+    fit(waveCv); fit(layCv); var c = waveCv.getContext("2d"), l = layCv.getContext("2d"), tc = tileCv.getContext("2d", { willReadFrequently: true }), any = false;
+    function on(x, r) { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.beginPath(); x.rect(r[0], r[1], r[2], r[3]); x.clip(); }
+    function grid(x, m) { x.setTransform(S * GS * dpr, 0, 0, S * GS * dpr, X(0) * dpr, Y(0) * dpr); x.drawImage(m, 0, 0); }
+    var sc = Math.max(0.55, Math.min(1, 0.62 * Math.pow(2, (C.view.z - 5.4) * 0.2))) * (small ? 0.88 : 1), p0 = C.toScr(36, 138), tw = Math.round(TW * sc * dpr), th = Math.round(TH * sc * dpr), ox = Math.round(p0[0] * dpr) % tw - tw, oy = Math.round(p0[1] * dpr) % th - th;   // 絵の大きさ。地図を動かすと絵も一緒に動く
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, waveCv.width, waveCv.height); on(c, R);
+    sea.L.forEach(function (L) {
+      var r = area(L.b || sea.b); if (!r) return; var a = art(L.k); if (!a.ok) return;
+      var f = still ? 20 : ((t / L.T + L.k * 0.37) % 1) * NF, i = Math.floor(f) % NF, q = f - Math.floor(f);
+      tc.globalAlpha = 1; tc.drawImage(a.im, i % COLS * TW, Math.floor(i / COLS) * TH, TW, TH, 0, 0, TW, TH);
+      if (q > 0.08) { i = (i + 1) % NF; tc.globalAlpha = q; tc.drawImage(a.im, i % COLS * TW, Math.floor(i / COLS) * TH, TW, TH, 0, 0, TW, TH); }   // 次のコマを混ぜて、なめらかに
+      thin(tc, L.k); if (sizeCv.width !== tw || sizeCv.height !== th) { sizeCv.width = tw; sizeCv.height = th; } var z = sizeCv.getContext("2d"); z.globalCompositeOperation = "copy"; z.drawImage(tileCv, 0, 0, tw, th);   // 先に大きさを合わせておくと、敷きつめるのが軽い
+      function pave(x) { x.setTransform(1, 0, 0, 1, ox, oy); x.fillStyle = x.createPattern(sizeCv, "repeat"); x.fillRect(r[0] - ox, r[1] - oy, r[2], r[3]); }
+      if (!L.m) pave(c);
+      else {   // 高い段は、その段の場所だけ入れかえる（前の段をその分けずってから足す）
+        on(l, r); l.clearRect(r[0], r[1], r[2], r[3]); pave(l); l.globalCompositeOperation = "destination-in"; grid(l, L.m); l.restore();
+        c.globalCompositeOperation = "destination-out"; if (any) { on(c, r); grid(c, L.m); c.restore(); } c.globalCompositeOperation = "lighter"; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(layCv, r[0], r[1], r[2], r[3], r[0], r[1], r[2], r[3]); c.globalCompositeOperation = "source-over";
+      }
+      any = true;
+    });
+    if (any) {
+      c.globalCompositeOperation = "destination-in"; grid(c, sea.m); c.globalCompositeOperation = "destination-out"; var m = mask();
+      if (m && landV) { var kk = S * 256 / 360 / landV.k; c.setTransform(kk, 0, 0, kk, (a0[0] - landV.x * kk) * dpr, (a0[1] - landV.y * kk) * dpr); c.drawImage(m, 0, 0); }   // 型を作った時の地図の位置から、いまの位置へ合わせて重ねる
+    }
+    c.restore();
+  }
+  function onSea(x, y) {   // その場所に波を出しているか（船や飛行機の穴あけ用）
+    if (!sea) return false; var a = C.toScr(0, 0), S = (C.toScr(0, 10)[0] - a[0]) / 10 * 360 / 256, i = Math.floor(((x - a[0]) / S + 128 - GX) / GS), j = Math.floor(((y - a[1]) / S + 128 - GY) / GS);
+    return i >= 0 && j >= 0 && i < GW && j < GH && sea.al[j * GW + i] > 40;
   }
   window.SkyNami = {   // skysea_wave.js から呼ばれる（海域ごとの場所・段階・高さ・周期）
     on: function () { return true; },
-    begin: function () { if (waves.length) dirty = true; waves = []; holeOld = true; },
-    put: function (a, L, r) { loadLand(); waves.push({ lat: a.lat, lon: a.lon, k: L.k, col: L.col, h: r[2], T: 2 * Math.max(2.4, Math.min(6, r[1] * 0.5)), o: hash(a.id) }); }
+    begin: function () { if (waves.length) dirty = true; waves = []; SEA = []; holeOld = true; },
+    sea: function (a, L, r) { loadLand(); SEA.push({ id: a.id, lat: a.lat, lon: a.lon, k: L.k, h: r[2], T: 2 * Math.max(2.4, Math.min(6, r[1] * 0.5)) }); },   // 画面の外の海域も渡す（間の海の高さを決めるため）
+    put: function (a, L, r) { waves.push({ lat: a.lat, lon: a.lon, k: L.k, col: L.col, h: r[2] }); }
   };
 
   // ---------- 印（雪だるま・傘）----------
@@ -332,7 +388,7 @@
     requestAnimationFrame(tick);
     if (document.hidden) { rafT = 0; return; }
     if (rafT) { var dt = Math.min(400, now - rafT); slow = slow * 0.94 + dt * 0.06; } rafT = now;
-    var need = (show && D) || waves.length;
+    var need = (show && D) || SEA.length;
     if (!need) { if (dirty && g) clear(); dirty = false; return; }
     var v = C.view, k = v.cx.toFixed(7) + v.cy.toFixed(7) + v.z.toFixed(4), moved = k !== vKey, gap = Math.max(1000 / FPS, cost * 3.2, slow > 45 ? Math.min(500, slow * 3) : 0); if (moved) movedT = now;   // 重い画面では間をあける
     if (!moved && (still ? !dirty : now - last < gap)) return;
