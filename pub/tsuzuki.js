@@ -1,21 +1,22 @@
 // 特集の記事のいちばん下に出す案内。TSUZUKI-20261231
 // ・「次に読む」「人に教える」「疑問を送る」「続きを読む（SNS）」の4つ。日本語と英語。
-// ・/pub/lang.js が、特集の記事（/tokushu/○○/ と /en/tokushu/○○/）でだけ読み込む。新しい記事にも自動で出る。
+// ・/pub/lang.js が、特集の記事（/tokushu/○○/ と /en/tokushu/○○/）、特集の一覧、入口（/ と /en/）で読み込む。新しい記事にも自動で出る。
+// ・入口では、特集の見出しの下に「新しい特集」を3つ、いちばん下の説明の前に「疑問を送る」「続きを読む」を出す。一覧では、いちばん下に後ろの2つを出す。
 // ・次に読む記事は、特集の一覧ページから、同じ話題の印が多い順に3つえらぶ。
 // ・外の会社のプログラムは読み込まない。教えるボタンは、ただのリンク。押した記録も取らない。
 // ・宣伝に使わない記事（NOSHARE）では「人に教える」を出さず、「次に読む」の候補にも入れない。
 (function () {
   "use strict";
-  var m = location.pathname.match(/^\/(en\/)?tokushu\/([^\/]+)\/(index\.html)?$/);
+  var m = location.pathname.match(/^\/(en\/)?(?:tokushu\/(?:([^\/]+)\/)?)?(index\.html)?$/);
   if (!m || document.getElementById("hdTsuzuki")) return;
-  var en = !!m[1], slug = m[2], list = en ? "/en/tokushu/" : "/tokushu/";
+  var en = !!m[1], slug = m[2] || "", top = !slug && !/tokushu/.test(location.pathname), list = en ? "/en/tokushu/" : "/tokushu/";
   var NOSHARE = ["dollar-debt", "treasury-holders", "kakuseizai", "unicef", "kifu-keisan"];
   var T = en ? {
-    next: "Read next", all: "See all features", tell: "Know someone who would like this?", copy: "Copy link", copied: "Copied",
+    next: "Read next", fresh: "New features", all: "See all features", tell: "Know someone who would like this?", copy: "Copy link", copied: "Copied",
     ask: "Is there something you have always wondered about?", askSub: "Send me your question. I will look for the data and may turn it into an article.", askBtn: "Send a question",
     follow: "Get the next article", followSub: "New articles are announced here. Follow whichever you use."
   } : {
-    next: "次に読む", all: "特集の一覧を見る", tell: "この記事を、だれかに教える", copy: "リンクをコピー", copied: "コピーしました",
+    next: "次に読む", fresh: "新しい特集", all: "特集の一覧を見る", tell: "この記事を、だれかに教える", copy: "リンクをコピー", copied: "コピーしました",
     ask: "「これ、本当かな」と思うことはありますか", askSub: "あなたの疑問を、公開されているデータで調べます。次の記事になるかもしれません。", askBtn: "疑問を送る",
     follow: "次の記事を受け取る", followSub: "新しい記事は、ここでお知らせします。使っているものをえらんでください。"
   };
@@ -39,14 +40,37 @@
   function sec(title, sub) { var s = el("section"); s.appendChild(el("h2", title)); if (sub) s.appendChild(el("p", sub)); return s; }
   function row(s, items) { var d = el("div", "", "r"); items.forEach(function (i) { d.appendChild(i); }); s.appendChild(d); return s; }
 
-  function build() {
-    var host = el("div"); host.id = "hdTsuzuki"; host.lang = en ? "en" : "ja";
+  // 入口は、明るい・暗いの切り替えに合わせて、ページの色を使う
+  var TOPCSS = ".b{max-width:none;margin:14px 0;padding:0;color:var(--text,#1f2733)}.in{background:var(--card,#fff);border-color:var(--line,#cfd6df)}h2{color:var(--head,#1f2733)}p{color:var(--sub,#46515f)}" +
+    "section,.n li{border-color:var(--line,#e1e6ec)}.n a,.all{color:var(--head,#12518f)}.r a:not(.m){background:transparent;color:var(--head,#1f2733);border-color:var(--sub,#8fa0b3)}.r a:not(.m):hover{text-decoration:underline}";
+  function frame(id) {
+    var host = el("div"); host.id = id; host.lang = en ? "en" : "ja";
     var root = host.attachShadow({ mode: "open" });
-    root.appendChild(el("style", CSS));
+    root.appendChild(el("style", CSS + (top ? TOPCSS : "")));
     var box = el("div", "", "b"), inn = el("div", "", "in"); box.appendChild(inn); root.appendChild(box);
-    var share = NOSHARE.indexOf(slug) < 0;
+    return { host: host, inn: inn };
+  }
+  function askFollow(inn) {
+    inn.appendChild(row(sec(T.ask, T.askSub), [link(T.askBtn, en ? "/en/contact/" : "/contact/", "m")]));
+    inn.appendChild(row(sec(T.follow, T.followSub), FOLLOW.map(function (f) { return link(f[0], f[1]); })));
+  }
 
-    var nx = sec(T.next), ul = el("ul", "", "n"); nx.appendChild(ul); nx.appendChild(link(T.all, list, "all")); inn.appendChild(nx);
+  function build() {
+    var f = frame("hdTsuzuki"), host = f.host, inn = f.inn, share = slug && NOSHARE.indexOf(slug) < 0;
+    if (!slug && !top) {
+      askFollow(inn);
+      var ft = document.querySelectorAll("footer"), fl = ft[ft.length - 1];
+      if (fl) fl.parentNode.insertBefore(host, fl); else document.body.appendChild(host);
+      return;
+    }
+    if (top) {
+      var tb = document.getElementById("tokushubar"), ff = document.getElementById("foot");
+      if (ff) { var g = frame("hdTsuzukiF"); askFollow(g.inn); ff.parentNode.insertBefore(g.host, ff); }
+      if (!tb) return;
+      tb.parentNode.insertBefore(host, tb.nextSibling);
+    }
+
+    var nx = sec(top ? T.fresh : T.next), ul = el("ul", "", "n"); nx.appendChild(ul); nx.appendChild(link(T.all, list, "all")); inn.appendChild(nx);
     fetch(list).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
       var cards = [].slice.call(new DOMParser().parseFromString(h, "text/html").querySelectorAll("a.card")).map(function (c, i) {
         var t = c.querySelector(".t"), s = (c.getAttribute("href") || "").replace(/\/+$/, "").split("/").pop();
@@ -74,8 +98,8 @@
         link("Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u), cp
       ]));
     }
-    inn.appendChild(row(sec(T.ask, T.askSub), [link(T.askBtn, en ? "/en/contact/" : "/contact/", "m")]));
-    inn.appendChild(row(sec(T.follow, T.followSub), FOLLOW.map(function (f) { return link(f[0], f[1]); })));
+    if (top) return;
+    askFollow(inn);
 
     var backs = document.querySelectorAll(".back,.hd-back.bottom"), foots = document.querySelectorAll("footer");
     var last = backs[backs.length - 1], foot = foots[foots.length - 1], at = null;
