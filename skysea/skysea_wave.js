@@ -1,6 +1,6 @@
 // 空と海　海の波の絵  WAVE-PUB-20261228
 // ・気象庁 波浪ガイダンス（海域ごとの最大有義波高・周期、3時間おき）を、見ている人の画面が直接読む。出典：気象庁ホームページ（加工して利用）
-// ・絵は skysea_tenki.js（SkyNami）。4段階：A 穏やか(～1m) / B やや高い(～2.5m) / C 高い(～4m) / D しけ(4m～)
+// ・絵は skysea_tenki.js（SkyNami）。NAMI16-20261230 高さ1メートルごとに16段（1m未満〜15m未満、いちばん上は15m以上）。言葉は気象庁の波浪表
 (function () {
   "use strict";
   var C = window.SkyCore; if (!C) return;
@@ -10,12 +10,12 @@
   var show = true; try { var sv = localStorage.getItem("skyseaWave"); if (sv === "0") show = false; } catch (e) { }
   var D = null, loading = false, btn = null, note = null, hits = [], pop = null;
   var LV = [
-    { k: "A", name: L2("穏やか", "calm"), max: 1.0, col: "#5ab4ff", n: 1, amp: 3.2, lw: 1.8 },
-    { k: "B", name: L2("やや高い", "moderate"), max: 2.5, col: "#7ee08a", n: 2, amp: 5.5, lw: 2.4 },
-    { k: "C", name: L2("高い", "high"), max: 4.0, col: "#ffa940", n: 3, amp: 9, lw: 3.1 },
-    { k: "D", name: L2("しけ", "very high"), max: 99, col: "#c58bff", n: 4, amp: 13, lw: 3.8 }
-  ];
-  function lv(h) { for (var i = 0; i < LV.length; i++) { if (h < LV[i].max) return LV[i]; } return LV[3]; }
+  ];   // NAMI16-20261230 1メートルきざみ16段。k＝絵の番号、col＝高さの数字の色
+  ["#5ab4ff", "#4fd0d8", "#7ee08a", "#c9e060", "#ffd24a", "#ffa940", "#ff8650", "#ff6b6b", "#f768a8", "#e57be0", "#c58bff", "#b79cff", "#b9b4ff", "#c9ccff", "#dde2ff", "#ffffff"].forEach(function (c, i) {
+    LV.push({ k: i + 1, name: i === 15 ? L2("15m以上", "15 m or more") : L2((i + 1) + "m未満", "under " + (i + 1) + " m"), max: i === 15 ? 999 : i + 1, col: c, n: Math.min(4, 1 + Math.floor(i / 2)), amp: Math.min(13, 3.2 + i * 1.6), lw: Math.min(3.8, 1.8 + i * 0.35) });
+  });
+  function lv(h) { for (var i = 0; i < LV.length; i++) { if (h < LV[i].max) return LV[i]; } return LV[LV.length - 1]; }
+  function umi(h) { return h <= 0.1 ? L2("おだやか", "calm sea") : h <= 0.5 ? L2("おだやかなほう", "smooth sea") : h <= 1.25 ? L2("多少波がある", "slight sea") : h <= 2.5 ? L2("波がやや高い", "moderate sea") : h <= 4 ? L2("波が高い", "rough sea") : h <= 6 ? L2("しける", "very rough sea") : h <= 9 ? L2("大しけ", "high sea") : L2("猛烈にしける", "very high sea"); }   // 気象庁 波浪表の言葉
   function parse(t) {   // 1行目は見出し。2〜7列目＝年・月・日・時・周期（秒）・波の高さ（m）
     var o = []; t.split(/\r?\n/).slice(1).forEach(function (l) { var c = l.split(","), n = c.slice(1, 7).map(Number); if (c.length < 7 || n.some(isNaN) || !n[0]) return; o.push([n[0] + "-" + ("0" + n[1]).slice(-2) + "-" + ("0" + n[2]).slice(-2) + "T" + ("0" + n[3]).slice(-2) + ":00", n[4], n[5]]); }); return o;
   }
@@ -57,7 +57,7 @@
       g.strokeStyle = "rgba(8,16,32,.55)"; g.lineWidth = L.lw * s + 2.2; g.stroke();
       g.strokeStyle = L.col; g.lineWidth = L.lw * s; g.stroke();
     }
-    if (L.k === "D") {   // しけ：白い波頭
+    if (L.k >= 5) {   // しけ：白い波頭
       g.fillStyle = "#fff";
       for (var c = -1; c <= 1; c++) {
         var cx = x + c * wl * 0.5, cy = y + Math.sin((c * 0.5) * 6.283 + ph) * L.amp * s - L.lw * s;
@@ -95,17 +95,17 @@
     if (document.getElementById("wvCss")) return; var s = document.createElement("style"); s.id = "wvCss";
     s.textContent = "#wvNote{position:fixed;z-index:55;left:8px;bottom:4px;font:400 10.5px " + FONT + ";color:#cfe0f5;background:rgba(10,16,30,.7);padding:2px 7px;border-radius:6px;max-width:min(92vw,520px)}" +
       "#wvPop{position:fixed;z-index:61;font:400 12.5px " + FONT + ";color:#eaf4ff;background:rgba(10,16,30,.94);border:1px solid #4a6a8f;border-radius:10px;padding:8px 10px;line-height:1.5;max-width:min(92vw,300px)}" +
-      "#wvPop b{font-size:13px}#wvPop .lg span{display:inline-block;width:18px;height:5px;margin:0 3px 2px 6px;vertical-align:middle;border-radius:2px}#wvPop .s{font-size:10.5px;color:#b8c8dc}";
+      "#wvPop .lg i{display:inline-block;box-sizing:border-box;width:16px;height:14px;font:700 9px/14px sans-serif;color:#0a101e;text-align:center;white-space:nowrap}#wvPop .lg i:last-of-type{width:27px}#wvPop b{font-size:13px}#wvPop .lg span{display:inline-block;width:18px;height:5px;margin:0 3px 2px 6px;vertical-align:middle;border-radius:2px}#wvPop .s{font-size:10.5px;color:#b8c8dc}";
     document.head.appendChild(s);
   }
   function legend() {
     var h = "<div class='lg'>";
-    LV.forEach(function (l) { h += "<span style='background:" + l.col + "'></span>" + l.k + " " + l.name; });
+    h += L2("波の高さ（m）", "Wave height (m)") + "<br>"; LV.forEach(function (l, i) { h += "<i style='background:" + l.col + "'>" + (i === 15 ? L2("15〜", "15+") : i % 5 === 0 ? i : "") + "</i>"; });
     return h + "</div>";
   }
   function showPop(hit, ev) {
     css(); if (!pop) { pop = document.createElement("div"); pop.id = "wvPop"; pop.setAttribute("data-mobfold-skip", "1"); document.body.appendChild(pop); }
-    var a = hit.a, rows = a.rows, h = "<div><b>" + a.name + "　" + hit.L.k + " " + hit.L.name + "</b></div>";
+    var a = hit.a, rows = a.rows, h = "<div><b>" + a.name + L2("　", ": ") + umi(hit.row[2]) + "</b></div>";
     var r = hit.row; h += L2("<div>いまごろの予測　波の高さ " + r[2].toFixed(1) + "m・周期 " + r[1].toFixed(1) + "秒</div>", "<div>Forecast for about now: waves " + r[2].toFixed(1) + " m, period " + r[1].toFixed(1) + " s</div>");
     // 今後72時間の小さな折れ線
     var cv = "<canvas id='wvCv' width='270' height='60' style='display:block;margin:3px 0;background:rgba(255,255,255,.05);border-radius:5px'></canvas>";
@@ -117,7 +117,7 @@
     rows.forEach(function (x, i) { var px = 4 + (262 * i) / Math.max(1, rows.length - 1), py = 56 - (x[2] / mx) * 50; if (i) cg.lineTo(px, py); else cg.moveTo(px, py); });
     cg.stroke();
     var ni = rows.indexOf(r); if (ni >= 0) { var nx = 4 + (262 * ni) / Math.max(1, rows.length - 1); cg.strokeStyle = "#fff"; cg.beginPath(); cg.moveTo(nx, 2); cg.lineTo(nx, 58); cg.stroke(); }
-    var x = Math.min(window.innerWidth - 310, Math.max(6, ev.clientX + 12)), y = Math.min(window.innerHeight - 190, Math.max(6, ev.clientY - 20));
+    var x = Math.min(window.innerWidth - pop.offsetWidth - 6, Math.max(6, ev.clientX + 12)), y = Math.min(window.innerHeight - pop.offsetHeight - 8, Math.max(6, ev.clientY - 20));
     pop.style.left = x + "px"; pop.style.top = y + "px";
   }
   function onClick(ev) {

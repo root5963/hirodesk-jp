@@ -2,7 +2,7 @@
 // ・気象庁ホームページの公開データを、見ている人の画面が直接読む：アメダス（10分ごと）・天気分布予報・警報
 //     雪＝雪だるま／雨＝傘／雪か雨か決まらない所＝傘に雪、雨と雪をまぜて降らせる／大雨・土砂災害の警報以上（と、暴風警報の中の雨）＝斜めの強い雨
 // ・観測の時刻が40分より古い時は、いまの天気として出さない
-// ・波：海面を計算で描いた動く絵（tenki_art/nami_A〜D.webp）。高さの段階は skysea_wave.js の気象庁のデータ。向きは飾り
+// ・波：海面を計算で描いた動く絵（tenki_art/nami16、高さ1メートルごとに16枚）。高さの段階は skysea_wave.js の気象庁のデータ。向きは飾り
 // ・前の見た目：アドレスの最後に ?tenki=old
 // ・出典：気象庁ホームページ（加工して利用）
 (function () {
@@ -113,7 +113,7 @@
   var landP = null, landCv = null, landBusy = false;
   function loadLand() {
     if (landP || landBusy) return; landBusy = true;
-    fetch("tenki_art/land.json?v=1").then(function (r) { return r.json(); }).then(function (j) {
+    fetch("tenki_art/land.json?v=1", { priority: "high" }).then(function (r) { return r.json(); }).then(function (j) {
       var p = new Path2D();   // 地球1周＝256 の座標
       j.r.forEach(function (a) { var x = 0, y = 0; for (var i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; if (i) p.lineTo(x / 1e4, y / 1e4); else p.moveTo(x / 1e4, y / 1e4); } p.closePath(); });
       landP = p; landKey = ""; dirty = true;
@@ -150,11 +150,21 @@
   }
 
   // ---------- 波 ----------
-  var ART = {}, FW = 200, FH = 118, COLS = 8, NF = 32, waveCv = null;
-  function art(k) { var a = ART[k]; if (!a) { a = ART[k] = { ok: false, im: new Image() }; a.im.onload = function () { a.ok = true; dirty = true; }; a.im.src = "tenki_art/nami_" + k + ".webp?v=1"; } return a; }
-  function nw(k) { return Math.max(46, Math.min(210, 50 * Math.pow(2, (C.view.z - 5.4) * 0.62))) * (k === "A" ? 0.92 : k === "B" ? 1 : k === "C" ? 1.12 : 1.25); }
+  // NAMI16-20261230 高さ1メートルきざみ16枚（tenki_art/nami16）。どの絵も同じ広さの海（横500m）なので、地図の上でも同じ大きさで出す。64コマで波2つ分
+  var ART = {}, COLS = 8, NF = 64, waveCv = null, nVis = 99;
+  function art(k, big) {   // big＝大きい絵（近づいた時だけ読む。同時に持つのは5枚まで）
+    var id = (big ? "L" : "S") + k, a = ART[id];
+    if (!a) {
+      if (big) { var ks = Object.keys(ART).filter(function (x) { return x.charAt(0) === "L"; }); if (ks.length >= 5) { ks.sort(function (x, y) { return ART[x].t - ART[y].t; }); delete ART[ks[0]]; } }
+      a = ART[id] = { ok: false, big: big, im: new Image() }; a.im.onload = function () { a.ok = true; dirty = true; }; a.im.onerror = function () { a.e = "x"; setTimeout(function () { if (ART[id] === a) delete ART[id]; }, 8000); };   // 読めなかったら8秒後に読み直す
+      a.im.fetchPriority = "high"; a.im.src = "tenki_art/nami16/" + (big ? "large" : "small") + "/nami_" + (k < 10 ? "0" : "") + k + ".webp?v=2";
+    }
+    a.t = performance.now(); return a;
+  }
+  function nw() { return Math.max(46, Math.min(210, 50 * Math.pow(2, (C.view.z - 5.4) * 0.62))) * 1.1; }
   function frame(c, k, x, y, w, ph, al) {
-    var a = art(k); if (!a.ok) return; var f = (((ph % 1) + 1) % 1) * NF, i = Math.floor(f) % NF, q = f - Math.floor(f), h = w * FH / FW;
+    var big = w * dpr > 175 && nVis <= (small ? 3 : 6), a = art(k, big); if (big && !a.ok) a = art(k, false); if (!a.ok) return;
+    var FW = a.big ? 320 : 160, FH = a.big ? 188 : 94, f = (((ph % 1) + 1) % 1) * NF, i = Math.floor(f) % NF, q = f - Math.floor(f), h = w * FH / FW;
     c.globalAlpha = al; c.drawImage(a.im, (i % COLS) * FW, Math.floor(i / COLS) * FH, FW, FH, x - w / 2, y - h / 2, w, h);
     if (q > 0.12) { i = (i + 1) % NF; c.globalAlpha = al * q; c.drawImage(a.im, (i % COLS) * FW, Math.floor(i / COLS) * FH, FW, FH, x - w / 2, y - h / 2, w, h); }
     c.globalAlpha = 1;
@@ -168,7 +178,7 @@
       var v = waves[i], w = nw(v.k); q = C.toScr(v.lat, v.lon); v.x = null; if (q[0] < -w || q[0] > W + w || q[1] < -w || q[1] > H + w) continue;
       v.x = q[0]; v.y = q[1]; v.w = w; n++; frame(c, v.k, q[0], q[1], w, still ? 0.3 + v.o : t / v.T + v.o, 0.94);
     }
-    if (!n) return;
+    nVis = n; if (!n) return;
     c.globalCompositeOperation = "destination-out";
     var m = mask();
     if (m && landV) {   // 型を作った時の地図の位置から、いまの位置へ合わせて重ねる
@@ -184,7 +194,7 @@
   window.SkyNami = {   // skysea_wave.js から呼ばれる（海域ごとの場所・段階・高さ・周期）
     on: function () { return true; },
     begin: function () { if (waves.length) dirty = true; waves = []; holeOld = true; },
-    put: function (a, L, r) { loadLand(); waves.push({ lat: a.lat, lon: a.lon, k: L.k, col: L.col, h: r[2], T: Math.max(2.4, Math.min(5.4, r[1] * 0.5)), o: hash(a.id) }); }
+    put: function (a, L, r) { loadLand(); waves.push({ lat: a.lat, lon: a.lon, k: L.k, col: L.col, h: r[2], T: 2 * Math.max(2.4, Math.min(6, r[1] * 0.5)), o: hash(a.id) }); }
   };
 
   // ---------- 印（雪だるま・傘）----------
@@ -367,7 +377,7 @@
     }
   }, true);
   window.addEventListener("resize", function () { small = Math.min(window.innerWidth, window.innerHeight) <= 600; FPS = small ? 20 : 25; landKey = layoutKey = vKey = ""; });
-  window.SkyTenki = { set: set, reload: load, err: "", state: function () { return { show: show, mode: MODE, data: D && { obs: D.obs, n: D.n, st: D.st.length, warn: D.warn.length, ok: D.warn_ok }, marks: marks.map(function (m) { return m.k + ":" + m.nm; }), waves: waves.length, land: !!landP, cost: +cost.toFixed(1), raf: +slow.toFixed(0), still: still, err: window.SkyTenki.err }; } };
+  window.SkyTenki = { set: set, reload: load, err: "", state: function () { return { show: show, mode: MODE, data: D && { obs: D.obs, n: D.n, st: D.st.length, warn: D.warn.length, ok: D.warn_ok }, marks: marks.map(function (m) { return m.k + ":" + m.nm; }), waves: waves.length, nami: Object.keys(ART).map(function (k) { return k + (ART[k].ok ? "" : "…") + (ART[k].e || ""); }).join(" "), land: !!landP, cost: +cost.toFixed(1), raf: +slow.toFixed(0), still: still, err: window.SkyTenki.err }; } };
   setTimeout(addUi, 0); setInterval(function () { if (!btn) addUi(); else paint(); }, 5000);
   load(); setInterval(load, 300000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { load(); vKey = ""; } });
