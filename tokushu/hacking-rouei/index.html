@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日本で続くハッキングと情報漏えい。いま、何が起きているのか | HiroDesk</title>
+<meta name="description" content="日本で続くハッキングと情報漏えい。いま、何が起きているのか。Hacking and data leaks in Japan: what is happening now? 国と会社の発表から、件数、2026年の主な事件、身代金ウイルス、なぜ止まらないのか、法律、今日できる守り方と相談先を、図と表でまとめました。">
+<meta name="hd-root" content="../../">
+<link rel="canonical" href="https://hirodesk.jp/tokushu/hacking-rouei/"><!--OGP--><meta property="og:type" content="article"><meta property="og:site_name" content="HiroDesk"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="日本で続くハッキングと情報漏えい。いま、何が起きているのか"><meta property="og:description" content="日本で続くハッキングと情報漏えい。いま、何が起きているのか。Hacking and data leaks in Japan: what is happening now? 国と会社の発表から、件数、2026年の主な事件、身代金ウイルス、なぜ止まらないのか、法律、今日できる守り方と相談先を、図と表でまとめました。"><meta property="og:url" content="https://hirodesk.jp/tokushu/hacking-rouei/"><meta property="og:image" content="https://hirodesk.jp/img/head_light.jpg"><meta name="twitter:card" content="summary_large_image"><!--/OGP-->
+<style>
+:root{color-scheme:light;--ink:#132339;--muted:#3f4f66;--paper:#fbf6e9;--navy:#142640;--brick:#9c3f24;--line:#c9bda8;--link:#1d4f7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.85 -apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Meiryo",BlinkMacSystemFont,"Yu Gothic",system-ui,sans-serif;overflow-wrap:anywhere;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--link);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.back{background:#f1ebdd;border-bottom:1px solid var(--line);padding:.5rem 1rem}
+.back a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+header{color:#fff;background:linear-gradient(130deg,#102037,#203657);padding:1rem max(1rem,calc((100% - 48rem)/2)) 2.4rem}
+header .brand{font-weight:800;letter-spacing:.08em;padding-bottom:.7rem;border-bottom:1px solid #a7b7cb}
+header .brand a{color:#fff;text-decoration:none}
+header .eyebrow .nw{white-space:nowrap}
+header .eyebrow{color:#f0c9a8;font-size:.95rem;font-weight:800;margin:1.3rem 0 .4rem}
+h1{font-size:clamp(1.45rem,7.2vw,3.2rem);line-height:1.3;margin:.3rem 0 .8rem;letter-spacing:.01em}
+header .lead{font-size:1.08rem;font-weight:600;margin:0 0 .8rem}
+header .dated{font-size:.86rem;color:#e6eaf1;margin:0}
+main{width:min(48rem,calc(100% - 2rem));margin:0 auto 3rem}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem .6rem;margin:1.1rem 0 0;font-size:.92rem}
+.meta .pub{font-weight:800;white-space:nowrap}
+.meta .tag{border:1px solid #a99f8b;border-radius:.5rem;padding:0 .5rem;color:var(--muted)}
+article p.hd-asof{margin:.8rem 0 1.4rem;padding:.6rem .8rem;border-left:4px solid var(--navy);background:#efe8d8;border-radius:6px;line-height:1.75;font-size:.95rem}
+.jump{display:flex;flex-wrap:wrap;gap:.4rem .6rem;margin:1rem 0 1.5rem}
+.jump a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);padding:.3rem .7rem;border:1px solid #8499b0;border-radius:6px;background:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+h2{font-size:clamp(1.25rem,4.6vw,1.65rem);line-height:1.5;margin:2.3rem 0 .7rem;padding-bottom:.4rem;border-bottom:2px solid var(--brick);scroll-margin-top:1rem;text-wrap:balance}
+p{margin:.9rem 0}
+.src{font-size:.95rem;white-space:normal}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem;margin:1rem 0}
+.big3 div{background:#fffdf8;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:.6rem;padding:.7rem .9rem}
+.big3 .k{display:block;font-size:.92rem;font-weight:700;color:var(--muted)}
+.big3 .v{display:block;font-size:1.9rem;font-weight:800;line-height:1.3;white-space:nowrap}
+.big3 .s{display:block;font-size:.92rem}
+.box{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.6rem 1rem 1rem;margin:1rem 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .7rem;align-items:baseline;padding:.45rem 0;border-bottom:1px dashed #d8cdb8}
+.row .k{font-weight:600}
+.row .v{font-weight:800;white-space:nowrap}
+.bar{grid-column:1/-1;height:12px;background:#e6ddc9;border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--navy)}
+.bar i.b2{background:var(--brick)}
+.bar i.b3{background:#c9a227}
+.key{font-size:.9rem;margin:.3rem 0}
+.key i{display:inline-block;width:1.2em;height:.7em;border-radius:3px;vertical-align:middle;margin:0 .3em 0 .6em}
+.note{font-size:.9rem;color:var(--muted);margin:.5rem 0}
+.srclist{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.srclist li{background:#fffdf8;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;scroll-margin-top:1rem}
+.srclist dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:.15rem .6rem;margin:.3rem 0 0;font-size:.93rem;line-height:1.65}
+.srclist dt{font-weight:700;color:var(--muted)}
+.srclist dd{margin:0}
+.row small{font-weight:400;font-size:.85rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+h3{font-size:1.1rem;margin:1.4rem 0 .4rem;color:var(--navy)}
+.nw1{display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.9rem;margin:.3rem 0}
+.legend i{display:inline-block;width:1em;height:1em;border-radius:3px;vertical-align:-.15em;margin-right:.3em}
+details.more{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.3rem 1rem;margin:1rem 0}
+details.more summary{font-weight:800;color:var(--navy);min-height:44px;display:flex;align-items:center;cursor:pointer}
+.matome{background:#fffdf8;border:2px solid var(--brick);border-radius:.8rem;padding:.4rem 1rem 1rem;margin:1rem 0}
+.matome p,.matome li{font-size:1.12rem;font-weight:600;line-height:1.9;color:#0b1a2e}
+.matome .mlead{font-size:1.15rem}
+.matome h3{font-size:1.2rem;font-weight:800;margin:1.2rem 0 .3rem;color:var(--brick)}
+.matome u{text-decoration:underline;text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:.22em}
+.mlist{margin:.4rem 0;padding-left:1.6em}
+.mlist li{margin:.7rem 0}
+.mlist li b{display:block;font-size:1.18rem;font-weight:800;color:var(--navy)}
+.matome .src{font-size:.95rem;font-weight:400}
+@media(max-width:420px){.matome p,.matome li{font-size:1.06rem}.mlist li b{font-size:1.12rem}.matome{padding:.3rem .8rem .8rem}}
+footer{background:var(--navy);color:#fff;padding:1rem;text-align:center;font-size:.9rem}
+@media(max-width:420px){body{font-size:16px}.srclist dl{grid-template-columns:minmax(0,1fr)}.srclist dt{margin-top:.3rem}.row{grid-template-columns:minmax(0,1fr)}}
+.legend i.d1,.legend i.d3,.legend i.d5{border:1px solid #8c8270}
+.row small.cl{grid-column:1/-1;font-size:.88rem;color:var(--muted)}
+.bar i.b2{background:#4d74a8}
+.legend i.m1,.legend i.m2{border:1px solid #8c8270}
+.fig{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.7rem .7rem .8rem;margin:1rem 0}
+.fig h3{margin:.1rem 0 .3rem}
+.fig svg{display:block;width:100%;height:auto;max-width:40rem;margin:0 auto}
+.fig p{margin:.4rem 0 0;font-size:.92rem;line-height:1.7}
+.care{border:2px solid #c9a227;background:#fff8e2;border-radius:.8rem;padding:.6rem 1rem;margin:1rem 0;font-size:.97rem}
+.care b{color:#6b4e00}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo .fig{margin:0}
+.row small.cl{display:block}
+.bar i.o{background:#a9b9d3}
+.bar i.r{background:var(--brick)}
+.dtable{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.dtable th,.dtable td{padding:.35rem .4rem;border-bottom:1px solid #d8cdb8;text-align:right}
+.dtable th:first-child,.dtable td:first-child{text-align:left}
+.dtable thead th{background:#efe8d8;font-size:.88rem;line-height:1.4}
+@media(max-width:560px){
+ .cards thead{display:none}.cards,.cards tbody{display:block}
+ .cards tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.1rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.5rem .8rem;margin:.5rem 0}
+ .cards td{border:0;padding:.1rem 0;text-align:left!important}
+ .cards td:first-child{grid-column:1/-1;font-weight:800;color:var(--navy)}
+ .cards td::before{content:attr(data-l);display:block;font-size:.85rem;color:var(--muted);line-height:1.4}
+ .cards td:first-child::before{display:none}
+}
+.src a{white-space:nowrap}
+body,.row small,.matome .src{font-weight:500}
+.bar i.g{background:#9c3f24}.bar i.h{background:#33508a}.bar i.x{background:#c9a227}
+.key i.g{background:#9c3f24}.key i.h{background:#33508a}.key i.x{background:#c9a227}.bar i.s,.key i.s{background:#5f7391}
+.pair{padding:.5rem 0;border-bottom:1px dashed #d8cdb8}
+.pair>b{display:block;margin-bottom:.15rem}
+.pl{display:grid;grid-template-columns:7.4em minmax(0,1fr) 6em;gap:.5rem;align-items:center;font-size:.95rem;line-height:1.5;margin:.15rem 0}
+.pl .bar{grid-column:auto}
+.pl .v{font-weight:800;text-align:right;white-space:nowrap}
+.pair small{color:var(--muted);font-size:.88rem;display:block}
+@media(max-width:480px){.calc .in{grid-template-columns:minmax(0,1fr)}.pl{grid-template-columns:6.5em minmax(0,1fr) 5.2em;gap:.35rem;font-size:.9rem}}
+.pl>span:first-child{white-space:nowrap}h2{text-wrap:wrap}@media(max-width:599px){.big3{grid-template-columns:minmax(0,1fr)}}@media(min-width:600px){.big3 .v{font-size:1.4rem;line-height:1.6}}
+ul.plain{padding-left:1.2em}ul.plain li{margin:.4rem 0}
+/* 借金とドルの記事で足した見た目 */
+.bar.tall{height:26px;border-radius:7px;margin:.5rem 0}
+.fig .row:last-child{border-bottom:0}
+.fig .row .bar{height:14px}
+.scene{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.3rem 1rem .6rem;margin:1rem 0}
+.why{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.7rem}
+.why li{background:#fffdf8;border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:.7rem;padding:.6rem .9rem .7rem}
+.why li>b{display:block;color:var(--navy);font-size:1.05rem}
+.step{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.6rem}
+.step li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:.1rem .8rem;background:#fffdf8;border:1px solid var(--line);border-radius:.6rem;padding:.6rem .9rem}
+.step b{color:var(--brick)}
+@media(max-width:480px){.step li{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:561px){.dtable th:first-child,.dtable td:first-child{min-width:7.5em;font-weight:800;color:var(--navy)}}
+.last-word{font-size:1.15rem;font-weight:700;line-height:1.9}.last-word u{text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:.22em}
+@media(max-width:420px){.fig .row{grid-template-columns:minmax(0,1fr) auto}}
+.key.two span{display:inline-block;margin-right:.6em}.key.two i{margin-left:0}
+
+@media(min-width:561px){.dtable thead th{white-space:nowrap;vertical-align:bottom}}
+@media(min-width:561px){.words th:last-child,.words td:last-child{text-align:left;padding-left:1.4rem}}
+body{font-weight:500}
+:lang(en){font-family:-apple-system,"Segoe UI",Roboto,system-ui,sans-serif}
+/* ディーゼルと電気の記事で足した見た目 */
+header{position:relative;background:linear-gradient(100deg,#4a2a1e 0%,#2b2f3d 48%,#173f7a 100%);padding-bottom:3.6rem}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#f3e3a6 0 34px,transparent 34px 68px) 0 11px/68px 4px repeat-x,#1b2028}
+header .eyebrow{color:#ffd9b8}
+.sqk{list-style:none;margin:.6rem 0 0;padding:0}.sqk li{display:grid;grid-template-columns:1.3em minmax(0,1fr) auto;gap:.1rem .4rem;padding:.3rem 0;border-bottom:1px dashed #d8cdb8;line-height:1.6;align-items:baseline}.sqk li:last-child{border-bottom:0}
+.sqk i{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.1em}.sqk b{white-space:nowrap}
+.two2{padding:.4rem 0}.two2+.two2{border-top:1px dashed #d8cdb8}
+.bar.tall{gap:2px;background:transparent}.bar i{border-radius:0 4px 4px 0}.bar.tall i{border-radius:2px}
+.fig .row small{display:block;line-height:1.55;font-size:.88rem;margin-top:.05rem}
+.fig .row .v{align-self:start}
+.pair{padding:.55rem 0}.pair:last-child{border-bottom:0}.pl{grid-template-columns:6.6em minmax(0,1fr) 3.4em}
+.care{line-height:1.8}
+.ruler small{font-weight:500;font-size:.85rem}
+@media(min-width:561px){.ruler td{vertical-align:top;line-height:1.55}.ruler th:first-child,.ruler td:first-child{width:12.5em}}
+@media(max-width:560px){.ruler tr{grid-template-columns:repeat(3,minmax(0,1fr))}.ruler td{line-height:1.45}}
+@media(max-width:480px){.pl{grid-template-columns:5.4em minmax(0,1fr) 3.2em}}
+/* COMPACT 出典が多いので、1つを短く見せる */
+.srclist{gap:.45rem}.srclist li{padding:.5rem .8rem;line-height:1.6;font-size:.95rem}.srclist dl{display:block;margin:.1rem 0 0;font-size:.88rem;line-height:1.6}.srclist dt{display:inline;margin:0}.srclist dt::after{content:"："}.srclist dd{display:inline}.srclist dd:not(:last-child)::after{content:"／"}
+:lang(en) .srclist dt::after{content:": "}:lang(en) .srclist dd:not(:last-child)::after{content:" / "}
+/* ROWFULL 小さい説明を、数字の下まで広く使う */
+.fig .row .k{display:contents}.fig .row .v{grid-row:1;grid-column:2}.fig .row small{grid-column:1/-1}
+/* FOUR 2本目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+/* FOUR 2本目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+
+.fig h4{font-size:1rem;margin:1rem 0 .1rem;color:var(--navy);border-top:2px solid #d8cdb8;padding-top:.5rem;line-height:1.5}.fig h3+h4{border-top:0;padding-top:0;margin-top:.3rem}
+.big3.four .v{font-size:clamp(1.15rem,5.4vw,1.5rem);line-height:1.5}.big3.four div{padding:.6rem .7rem}
+/* FOUR 2本目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+.why li>b:not(:first-child){display:inline;font-size:inherit;color:inherit}
+/* FOUR 2本目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+
+/* 見た目の土台 */
+header{background:linear-gradient(180deg,#0f1d36 0%,#1c3157 70%,#2a4470 100%);padding-bottom:4.6rem}
+header::after{height:54px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='54'%3E%3Cg fill='%23091426'%3E%3Cpath d='M0 54V34h26v-9h20v29zM52 54V20h24v34zM82 54V38h40v16zM128 54V28h18v26zM232 54V32h30v22zM268 54V16h22v38zM296 54V36h36v18zM336 54V26h24v28z'/%3E%3C/g%3E%3Cg fill='%23ffd569'%3E%3Cpath d='M6 40h4v4H6zM18 40h4v4h-4zM30 31h4v4h-4zM38 41h4v4h-4zM57 26h4v4h-4zM66 26h4v4h-4zM57 36h4v4h-4zM88 43h4v4h-4zM100 43h4v4h-4zM112 43h4v4h-4zM133 34h4v4h-4zM238 38h4v4h-4zM252 38h4v4h-4zM273 22h4v4h-4zM281 32h4v4h-4zM302 41h4v4h-4zM314 41h4v4h-4zM342 32h4v4h-4zM351 42h4v4h-4z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23c7d3e6' stroke-width='1.5'%3E%3Cpath d='M180 54 187 4l7 50M176 14h22M178 24h18M182 38h10M183 38l8-14M191 38l-8-14'/%3E%3C/g%3E%3Cg fill='none' stroke='%23c7d3e6' stroke-width='.8'%3E%3Cpath d='M0 14q88 22 176 0M198 14q81 20 162 0'/%3E%3C/g%3E%3C/svg%3E") 0 100%/360px 54px repeat-x}
+header .eyebrow{color:#ffd569}
+.row.jp .k,.row.jp .v,.mx b.j{color:#8f3214}
+.row .v.pos{font-size:1.1rem;color:#8f3214}@media(max-width:560px){.mk1 td:not(:first-child)::before{display:none}}
+.mx{padding:.35rem 0}.mx b{display:block;line-height:1.5}.mx .bar.tall{height:28px;margin:.1rem 0 0}.mx .bar.tall i{color:#fff;font:700 13px/28px system-ui,sans-serif;font-style:normal;padding-left:5px;white-space:nowrap;border-radius:4px}
+.mx .bar.tall i.dk{color:#1d1602}
+.futa{display:grid;gap:.7rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0}.futa>div{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.6rem 1rem .8rem}.futa h3{margin:.2rem 0 .3rem}.futa ul{margin:0;padding-left:1.1em}.futa li{margin:.3rem 0;line-height:1.7}
+@media(max-width:560px){.futa{grid-template-columns:minmax(0,1fr)}.jpt tr{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.fig .row small{margin-top:.15rem}details.more .dtable{margin:.3rem 0 .8rem}
+
+/* ハッキングの記事で足した見た目 */
+header{background:linear-gradient(180deg,#081a24 0%,#0f3340 55%,#1d5560 100%);padding-bottom:5rem}
+header .eyebrow{color:#a8ecd9}
+header::after{height:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='56'%3E%3Cg fill='%2305121a'%3E%3Cpath d='M0 56V14h52v42zM60 56V26h44v30zM112 56V8h52v48zM172 56V22h44v34zM224 56V12h52v44zM284 56V28h68v28z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23245a66' stroke-width='1.5'%3E%3Cpath d='M6 24h40M6 34h40M6 44h40M66 36h32M66 46h32M118 18h40M118 28h40M118 38h40M118 48h40M178 32h32M178 44h32M230 22h40M230 32h40M230 42h40M290 38h56M290 48h56'/%3E%3C/g%3E%3Cg fill='%237ff0c8'%3E%3Cpath d='M8 19h4v3H8zM8 29h4v3H8zM68 31h4v3h-4zM120 13h4v3h-4zM120 33h4v3h-4zM120 43h4v3h-4zM180 27h4v3h-4zM232 17h4v3h-4zM232 37h4v3h-4zM292 33h4v3h-4zM300 33h4v3h-4z'/%3E%3C/g%3E%3Cg fill='%23ff9a6b'%3E%3Cpath d='M8 39h4v3H8zM120 23h4v3h-4zM180 38h4v3h-4zM232 27h4v3h-4zM292 43h4v3h-4z'/%3E%3C/g%3E%3C/svg%3E") 0 100%/360px 56px repeat-x}
+.sos{background:#fff;border:3px solid #33508a;border-radius:.9rem;padding:.5rem 1rem 1rem;margin:1.1rem 0}
+.sos h3{margin:.9rem 0 .2rem}h2.sosh{border:0;margin:.4rem 0 .2rem;padding:0;font-size:1.25rem;color:#24407a}
+.sos p{margin:.4rem 0}.tel{list-style:none;margin:.5rem 0;padding:0}
+.tel li{display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:.1rem .9rem;align-items:center;padding:.45rem 0;border-top:1px solid #d8dfec;line-height:1.6}
+.tel b{font-size:1.2rem;white-space:nowrap}.tel a b{color:#1d4f7a}.tel a[href^=tel]{display:inline-flex;align-items:center;min-height:44px}.tel span{font-size:.97rem}
+@media(max-width:560px){.tel li{grid-template-columns:minmax(0,1fr)}.tel b{font-size:1.3rem}}
+.step li{grid-template-columns:8.2em minmax(0,1fr)}@media(max-width:480px){.step li{grid-template-columns:minmax(0,1fr)}}
+.pro{border-top:5px solid #a8401f!important}.con{border-top:5px solid #33508a!important}
+@media(max-width:560px){.kuni tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:561px){.kuni td,.kuni th{text-align:left!important;vertical-align:top;line-height:1.6}.one th:nth-child(n+2){min-width:9em}}
+.why li .src{white-space:nowrap}
+.yo{display:inline-block;font-size:.78rem;line-height:1.5;border:1px solid #8a7a4a;border-radius:.3rem;padding:0 .35em;margin-left:.2em;color:#5c4a10;background:#fff8df;white-space:nowrap}
+.sos .nen{background:#eef2fb;border-radius:.6rem;padding:.6rem .8rem;margin:.7rem 0}.nen b{display:block}.tel span a[href^=tel]{white-space:nowrap}
+</style><meta name="hd-published" content="2026-12-31T07:28+09:00"><style>/* DATEORDER-20261216 */.meta .pub{color:var(--t1);font-weight:700;margin-right:8px;white-space:nowrap}.meta .upd{color:var(--t2);font-weight:400;margin-right:8px;white-space:nowrap}</style><style>/* DATAASOF-20261216 */.hd-asof{margin:10px 0 18px;padding:9px 12px;border-left:4px solid #4aa3df;background:rgba(127,127,127,.12);border-radius:6px;color:var(--t1);line-height:1.75}.hd-asof b{font-weight:700}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/tokushu/hacking-rouei/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/tokushu/hacking-rouei/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/tokushu/hacking-rouei/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head>
+<body><!--HDLANG--><a id="hdLang" href="/en/tokushu/hacking-rouei/" hreflang="en" lang="en" title="Read this page in English"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>English</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+<div class="back"><a href="../">← 特集の一覧へ戻る</a></div>
+<header>
+<div class="brand"><a href="../../">HiroDesk</a></div>
+<p class="eyebrow">特集 ｜ 暮らしを守る</p>
+<h1><span class="nw1">日本で続く</span><span class="nw1">ハッキングと情報漏えい。</span><span class="nw1">いま、何が起きているのか</span></h1>
+<p class="lead">荷物の送り先、証券の口座、役所への申請。身近な所から、名前や住所がもれたという知らせが続いています。何が分かっていて、何がまだ分からないのか。なぜ止まらないのか。そして、知らせが届いたら何をすればよいのか。国と会社の発表から調べました。</p>
+</header>
+<main><article><div class="meta"><span class="pub">掲載日 2026年12月31日(木)</span><span class="tag">暮らしを守る</span><span class="tag">ネット</span><span class="tag">法律</span></div>
+<p class="hd-asof" data-asof="2026-12"><b>2026年12月31日現在の内容です。</b>佐川急便、楽天証券、損保ジャパン、デジタル庁、介護のしくみの続報は、12月31日の朝に見直しました。ほかは、12月30日に確かめた内容です。会社や役所の名前は、本人たちの公式の発表で確かめられた事件だけに出しています。調べが続いている事件が多く、人数はこのあとも変わります。攻撃のやり方や、盗まれた情報がある場所は書いていません。</p>
+<div class="sos"><h2 class="sosh">「情報がもれました」と知らせが届いた人へ</h2>
+<p><b>あわてて、その知らせのリンクを押さないでください。</b>にせの知らせもあります。会社の名前を自分で検索するか、いつものアプリから、公式のお知らせを開いて確かめます。</p>
+<ul class="tel">
+<li><b>パスワード</b><span>そのサービスのパスワードをすぐ変える。同じパスワードを使っているほかの所も変える<span class="src"><a href="#src1">[1]</a></span></span></li>
+<li><b>カードの番号</b><span>カード会社に電話して、止める、作り直す、を相談する。明細を見る<span class="src"><a href="#src1">[1]</a></span></span></li>
+<li><b>名前、住所、電話</b><span>知らない電話やメールに答えない。身に覚えのない着払いは受けとらない<span class="src"><a href="#src1">[1]</a></span></span></li>
+</ul>
+<p class="nen"><b>年末年始も、つながる所</b>お金を取られそう、こわい、というときは <a href="tel:110">110番</a>か、最寄りの警察署。マイナポータルの件は <a href="tel:0120950178">0120-95-0178</a>（12月29日から1月3日は9時30分から17時30分）<span class="src"><a href="#src2">[2]</a></span></p>
+<p class="note">ほかの相談先と時間は、<a href="#s12">記事の最後</a>にまとめました。</p></div>
+<div class="big3">
+<div><span class="k">外からの侵入で、もれたという報告</span><span class="v">16日で830件</span><span class="s">2026年10月1日から16日。9月は1か月で303件<span class="src"><a href="#src3">[3]</a></span></span></div>
+<div><span class="k">もれた、またはそのおそれがある人数</span><span class="v">のべ約2億6,000万人</span><span class="s">2026年4月から10月16日。同じ人を何度も数えた数<span class="src"><a href="#src3">[3]</a></span></span></div>
+<div><span class="k">データを人質にとるウイルスの被害</span><span class="v">半年で123件</span><span class="s">2026年1月から6月。半年の数では、これまでで最も多い<span class="src"><a href="#src4">[4]</a></span></span></div>
+</div>
+<nav class="jump" aria-label="目次"><a href="#s1">先に答え</a><a href="#s2">何が起きているか</a><a href="#s3">本当に増えたのか</a><a href="#s4">2026年の主な事件</a><a href="#s5">身代金ウイルス</a><a href="#s6">どこから入られるのか</a><a href="#s7">なぜ続くのか</a><a href="#s8">だれが、何のために</a><a href="#s9">身代金をはらうべきか</a><a href="#s10">海外とくらべる</a><a href="#s11">法律と国の動き</a><a href="#s12">守り方と相談先</a><a href="#s13">まとめ</a><a href="#sources">出典</a></nav>
+<h2 id="s1"><span class="nw1">1｜先に答え。</span><span class="nw1">分かった、6つのこと</span></h2>
+<ul class="why">
+<li><b>① 2026年の秋から、はっきり増えた</b>外からの侵入の報告は、10月の前半だけで、9月1か月の2倍をこえました。<span class="src"><a href="#src3">[3]</a></span></li>
+<li><b>② でも、件数でいちばん多いのは、うっかりミス</b>2025年度は、わたしまちがいや送りまちがいなどが約8割。外からの侵入は約1割でした。<span class="src"><a href="#src5">[5]</a></span></li>
+<li><b>③ 特別な技より、基本の対策のもれ</b>国は、多くの事件に「知られていた弱点をそのままにした」などの、基本の不備が共通していたと見ています。<span class="src"><a href="#src6">[6]</a></span></li>
+<li><b>④ 仕事を引き受ける会社が破られると、いっぺんに広がる</b>1つの会社への侵入で、369社や570社の情報がもれた例がありました。<span class="src"><a href="#src7">[7]</a><a href="#src8">[8]</a></span></li>
+<li><b>⑤ だれがやったのかは、まだ分からない</b>この秋に続いた事件の犯人について、国や警察が名指しした発表は、見つかりませんでした。</li>
+<li><b>⑥ 自分で防げる被害が、たくさんある</b>もれた情報は、取り返せません。けれど、パスワードを変え、知らない連絡に答えなければ、次の被害は減らせます。</li>
+</ul>
+
+<h2 id="s2"><span class="nw1">2｜いま、</span><span class="nw1">何が起きているのか</span></h2>
+<p>会社や役所は、個人の情報がもれたとき、国の個人情報保護委員会に報告します。そのうち「外からの不正アクセス」の数を、月ごとに見てみます。</p>
+<div class="fig"><h3>外からの侵入で、もれたという報告（2026年）</h3>
+<svg viewBox="0 0 360 236" role="img" aria-label="不正アクセスによる漏えいなどの報告。4月166件から9月303件、10月は16日までで830件"><text x="2.0" y="14.0" font-size="13" text-anchor="start" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">件</text><line x1="44.0" y1="196.0" x2="354.0" y2="196.0" stroke="#26374d" stroke-width="1.1"/><text x="39.0" y="200.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">0</text><line x1="44.0" y1="153.5" x2="354.0" y2="153.5" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="158.0" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">250</text><line x1="44.0" y1="111.0" x2="354.0" y2="111.0" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="115.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">500</text><line x1="44.0" y1="68.5" x2="354.0" y2="68.5" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="73.0" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">750</text><line x1="44.0" y1="26.0" x2="354.0" y2="26.0" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="30.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">1,000</text><rect x="51.1" y="167.8" width="30" height="28.2" fill="#7d93b5" rx="2"><title>4月 166件</title></rect><text x="66.1" y="162.8" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">166</text><text x="66.1" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">4月</text><rect x="95.4" y="168.3" width="30" height="27.7" fill="#7d93b5" rx="2"><title>5月 163件</title></rect><text x="110.4" y="163.3" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">163</text><text x="110.4" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">5月</text><rect x="139.7" y="164.5" width="30" height="31.5" fill="#7d93b5" rx="2"><title>6月 185件</title></rect><text x="154.7" y="159.5" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">185</text><text x="154.7" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">6月</text><rect x="184.0" y="160.0" width="30" height="36.0" fill="#7d93b5" rx="2"><title>7月 212件</title></rect><text x="199.0" y="155.0" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">212</text><text x="199.0" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">7月</text><rect x="228.3" y="156.1" width="30" height="39.9" fill="#7d93b5" rx="2"><title>8月 235件</title></rect><text x="243.3" y="151.1" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">235</text><text x="243.3" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">8月</text><rect x="272.6" y="144.5" width="30" height="51.5" fill="#7d93b5" rx="2"><title>9月 303件</title></rect><text x="287.6" y="139.5" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">303</text><text x="287.6" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">9月</text><rect x="316.9" y="54.9" width="30" height="141.1" fill="#a8401f" rx="2"><title>10月 830件</title></rect><text x="331.9" y="49.9" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">830</text><text x="331.9" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">10月</text><text x="331.9" y="228.0" font-size="11" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">16日まで</text></svg>
+<p>10月は16日までの速報。委員会へ直接とどいた分だけで、銀行や電話の会社の一部、役所の分は入っていない。<span class="src"><a href="#src3">[3]</a></span></p></div>
+<p>1日あたりにすると、9月は約10件、10月の前半は約52件です（計算）。<b>5倍のはやさ</b>になりました。</p>
+<p>1件の大きさも変わりました。</p>
+<table class="dtable cards c4"><thead><tr><th>1件でもれた人数</th><th>4月〜8月</th><th>9月</th><th>10月1日〜16日</th></tr></thead><tbody><tr><td data-l="">100万人をこえ、1,000万人まで</td><td data-l="4月〜8月">13件</td><td data-l="9月">4件</td><td data-l="10月1日〜16日">18件</td></tr><tr><td data-l="">1,000万人をこえる</td><td data-l="4月〜8月">1件</td><td data-l="9月">1件</td><td data-l="10月1日〜16日">4件</td></tr><tr><td data-l="">人数がまだ分からない</td><td data-l="4月〜8月">56件</td><td data-l="9月">57件</td><td data-l="10月1日〜16日">197件</td></tr></tbody></table>
+<p class="note">個人情報保護委員会の資料を、期間でまとめ直しました。<span class="src"><a href="#src3">[3]</a></span></p>
+<div class="care"><b>「約2億6,000万人」を、そのまま受けとらないでください。</b>同じ人が、いくつもの会社の分で何度も数えられています。1つの事件を、仕事を頼んだ会社と、頼まれた会社の両方が報告することもあります。「おそれ」の段階のものも入っています。<span class="src"><a href="#src3">[3]</a></span></div>
+<h3>国の見方</h3>
+<p>国のサイバー対策の司令塔（国家サイバー統括室）は、10月にこう説明しました。日本のウェブサイトなどを<b>すみずみまで調べて回り、弱い所を見つけて入りこみ、個人の情報を短い時間で盗んでいく</b>。そういう攻撃が続いている、という見方です。そして、相手を調べたり侵入したりするのに、AIを使っている可能性は高い、としました。<span class="src"><a href="#src9">[9]</a></span></p>
+<p>情報を守る専門の団体（JPCERTコーディネーションセンター）も、攻撃する側がAIを使っていた例を、実際に確かめています。<span class="src"><a href="#src10">[10]</a></span>ただし、<b>すべての事件が同じ手口だったとは言えず、分かっていることはまだ一部だけ</b>、とも書いています。<span class="src"><a href="#src11">[11]</a></span></p>
+
+<h2 id="s3"><span class="nw1">3｜事件は、</span><span class="nw1">本当に増えたのか</span></h2>
+<p>「もれた」という知らせが増えた理由は、1つではありません。<b>決まりが変わって見えるようになった分</b>と、<b>本当に増えた分</b>を、分けて考えます。</p>
+<h3>理由1　報告が、義務になった</h3>
+<div class="fig"><h3>会社などからの、もれたという報告（年度ごと）</h3>
+<svg viewBox="0 0 360 236" role="img" aria-label="会社などからの漏えいなどの報告。2021年度5,846件、2022年度7,685件、2023年度12,120件、2024年度19,056件、2025年度17,139件"><text x="2.0" y="14.0" font-size="13" text-anchor="start" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">件</text><line x1="52.0" y1="196.0" x2="354.0" y2="196.0" stroke="#26374d" stroke-width="1.1"/><text x="47.0" y="200.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">0</text><line x1="52.0" y1="153.5" x2="354.0" y2="153.5" stroke="#d3c8b3" stroke-width="0.8"/><text x="47.0" y="158.0" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">5,000</text><line x1="52.0" y1="111.0" x2="354.0" y2="111.0" stroke="#d3c8b3" stroke-width="0.8"/><text x="47.0" y="115.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">10,000</text><line x1="52.0" y1="68.5" x2="354.0" y2="68.5" stroke="#d3c8b3" stroke-width="0.8"/><text x="47.0" y="73.0" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">15,000</text><line x1="52.0" y1="26.0" x2="354.0" y2="26.0" stroke="#d3c8b3" stroke-width="0.8"/><text x="47.0" y="30.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">20,000</text><rect x="61.2" y="146.3" width="42" height="49.7" fill="#c3bba9" rx="2"><title>2021 5,846件</title></rect><text x="82.2" y="141.3" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">5,846</text><text x="82.2" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2021</text><text x="82.2" y="228.0" font-size="11" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">年度</text><rect x="121.6" y="130.7" width="42" height="65.3" fill="#7d93b5" rx="2"><title>2022 7,685件</title></rect><text x="142.6" y="125.7" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">7,685</text><text x="142.6" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2022</text><text x="142.6" y="228.0" font-size="11" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">義務に</text><rect x="182.0" y="93.0" width="42" height="103.0" fill="#7d93b5" rx="2"><title>2023 12,120件</title></rect><text x="203.0" y="88.0" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">12,120</text><text x="203.0" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2023</text><rect x="242.4" y="34.0" width="42" height="162.0" fill="#7d93b5" rx="2"><title>2024 19,056件</title></rect><text x="263.4" y="29.0" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">19,056</text><text x="263.4" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2024</text><rect x="302.8" y="50.3" width="42" height="145.7" fill="#7d93b5" rx="2"><title>2025 17,139件</title></rect><text x="323.8" y="45.3" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">17,139</text><text x="323.8" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2025</text></svg>
+<p>年度は4月から次の年の3月まで。<span class="src"><a href="#src5">[5]</a><a href="#src12">[12]</a><a href="#src13">[13]</a></span></p></div>
+<p>2022年4月から、一定の「もれ」は、国への報告と本人への知らせが<b>義務</b>になりました。1,000人をこえるとき、病気の情報など特に気をつける情報のとき、お金の被害が出そうなとき、わるい目的で盗まれたおそれがあるときです。<span class="src"><a href="#src14">[14]</a></span>それまで見えなかった「もれ」が、数に入るようになりました。</p>
+<p>2024年度の19,056件には、1つの会社の被害について、仕事を頼んでいた側などから出た2,745件が入っています。<span class="src"><a href="#src13">[13]</a></span>その分をのぞくと、2025年度の17,139件は、前の年より少し多い数です（計算）。2026年度は、前半の半年だけで10,784件。前の年の同じ時期は8,928件でした。<span class="src"><a href="#src15">[15]</a></span></p>
+<h3>理由2　多くは、人のうっかり</h3>
+<div class="fig"><h3>もれた原因（2025年度、13,345件）</h3>
+<div class="row"><span class="k">ちがう人に手わたした</span><span class="v">48.3%</span><span class="bar"><i style="background:#7d93b5;width:100.0%"></i></span><small>6,443件</small></div><div class="row"><span class="k">ちがう人に送った</span><span class="v">26.0%</span><span class="bar"><i style="background:#7d93b5;width:53.8%"></i></span><small>3,467件</small></div><div class="row"><span class="k">外からの不正アクセス</span><span class="v">9.4%</span><span class="bar"><i style="background:#a8401f;width:19.5%"></i></span><small>1,256件</small></div><div class="row"><span class="k">なくした</span><span class="v">5.7%</span><span class="bar"><i style="background:#7d93b5;width:11.9%"></i></span><small>764件</small></div><div class="row"><span class="k">中の人の不正</span><span class="v">0.6%</span><span class="bar"><i style="background:#c9a227;width:1.3%"></i></span><small>86件</small></div><div class="row"><span class="k">まちがえて捨てた</span><span class="v">0.6%</span><span class="bar"><i style="background:#7d93b5;width:1.3%"></i></span><small>85件</small></div><div class="row"><span class="k">盗まれた</span><span class="v">0.5%</span><span class="bar"><i style="background:#7d93b5;width:1.0%"></i></span><small>66件</small></div><div class="row"><span class="k">そのほか</span><span class="v">8.8%</span><span class="bar"><i style="background:#c3bba9;width:18.3%"></i></span><small>1,178件</small></div>
+<p>会社などから、委員会へ直接とどいた分。割合は計算。<span class="src"><a href="#src5">[5]</a></span></p></div>
+<p>ちがう人にわたす、送る、なくす、まちがえて捨てる。これを足すと<b>80.6%</b>です（計算）。もれた物の8割近くは、紙だけでした。そして、93.6%は1,000人以下の小さなものです。<span class="src"><a href="#src5">[5]</a></span></p>
+<div class="care"><b>件数と人数は、別の話です。</b>うっかりミスは件数が多く、1件の人数は少ない。外からの侵入は件数が少なく、1件で何百万人にもなることがある。どちらか一方だけ見ると、まちがえます。</div>
+<h3>理由3　外からの侵入そのものも、増えている</h3>
+<div class="fig"><h3>警察などがつかんだ、不正アクセスの数</h3>
+<svg viewBox="0 0 360 236" role="img" aria-label="警察などがつかんだ不正アクセス。2021年1,516件から2025年7,190件"><text x="2.0" y="14.0" font-size="13" text-anchor="start" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">件</text><line x1="44.0" y1="210.0" x2="354.0" y2="210.0" stroke="#26374d" stroke-width="1.1"/><text x="39.0" y="214.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">0</text><line x1="44.0" y1="164.0" x2="354.0" y2="164.0" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="168.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2,000</text><line x1="44.0" y1="118.0" x2="354.0" y2="118.0" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="122.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">4,000</text><line x1="44.0" y1="72.0" x2="354.0" y2="72.0" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="76.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">6,000</text><line x1="44.0" y1="26.0" x2="354.0" y2="26.0" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="30.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">8,000</text><rect x="54.0" y="175.1" width="42" height="34.9" fill="#7d93b5" rx="2"><title>2021年 1,516件</title></rect><text x="75.0" y="170.1" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">1,516</text><text x="75.0" y="227.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2021年</text><rect x="116.0" y="159.4" width="42" height="50.6" fill="#7d93b5" rx="2"><title>2022年 2,200件</title></rect><text x="137.0" y="154.4" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2,200</text><text x="137.0" y="227.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2022年</text><rect x="178.0" y="64.8" width="42" height="145.2" fill="#7d93b5" rx="2"><title>2023年 6,312件</title></rect><text x="199.0" y="59.8" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">6,312</text><text x="199.0" y="227.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2023年</text><rect x="240.0" y="86.8" width="42" height="123.2" fill="#7d93b5" rx="2"><title>2024年 5,358件</title></rect><text x="261.0" y="81.8" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">5,358</text><text x="261.0" y="227.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2024年</text><rect x="302.0" y="44.6" width="42" height="165.4" fill="#a8401f" rx="2"><title>2025年 7,190件</title></rect><text x="323.0" y="39.6" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">7,190</text><text x="323.0" y="227.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2025年</text></svg>
+<p>他人のIDで入りこむなど、法律で禁じられた行いの数。<span class="src"><a href="#src16">[16]</a></span></p></div>
+<p>2025年は7,190件で、4年前の約4.7倍（計算）。その多くは、入りこんだあとにお金をねらったものでした。ネット銀行からの不正な送金が4,747件、証券の口座での不正な取引が1,484件です。<span class="src"><a href="#src16">[16]</a></span></p>
+<p>2026年度は、外からの侵入でもれたという報告が、4月から10月16日までの半年あまりで2,094件。2025年度は1年で1,256件でした。<span class="src"><a href="#src3">[3]</a><a href="#src5">[5]</a></span>数え方が少しちがうので、ぴったりはくらべられません。それでも、<b>この秋の増え方は、決まりの変化だけでは説明できません</b>。報告の決まりは、2022年から大きく変わっていないからです。</p>
+
+<h2 id="s4"><span class="nw1">4｜2026年の、</span><span class="nw1">主な事件</span></h2>
+<div class="care"><b>この表の読み方。</b>「確認」は、もれたことを会社や役所が確かめたもの。「おそれ」は、もれたかもしれない、という段階のものです。同じではありません。人数は数え方がちがうので、足したり、順番をつけたりはできません。ここに名前があることは、ほかより対策が悪かったという意味ではありません。ていねいに公表した所ほど、くわしく書けています。</div>
+<table class="dtable cards one"><thead><tr><th>どこで</th><th>もれた物</th><th>どの段階か</th></tr></thead><tbody>
+<tr><td data-l="">KDDIの、プロバイダー向けメール<br>5月から6月</td><td data-l="もれた物">メールアドレス 約1,223万人分。うち約762万人分はパスワードも。auなどKDDI自身のメールは別のしくみ</td><td data-l="どの段階か"><b>確認</b><span class="src"><a href="#src17">[17]</a></span></td></tr>
+<tr><td data-l="">Eストアーの、ネット店づくりのサービス<br>5月から8月</td><td data-l="もれた物">買い物をした人などの名前や住所 約2,336万人分。うち約210万人分はカード番号の一部も。番号の全部は持っておらず、これだけで買い物はできないと説明</td><td data-l="どの段階か"><b>確認</b>。7,858店分<span class="src"><a href="#src18">[18]</a></span></td></tr>
+<tr><td data-l="">佐川急便<br>9月30日に気づく</td><td data-l="もれた物">6月21日から9月30日の荷物の、送り主と届け先の名前、住所、電話 最大約5,323万件。同じ人が何度も入る。カードや口座、パスワードはふくまない</td><td data-l="どの段階か"><b>おそれ</b>。悪用は確かめられていない<span class="src"><a href="#src19">[19]</a></span></td></tr>
+<tr><td data-l="">京王電鉄<br>9月26日に気づく</td><td data-l="もれた物">従業員と家族など約1.2万人、採用に応募した人 約160人、部屋を借りた人など 約150人</td><td data-l="どの段階か"><b>確認</b>。このほか、客や取引先など約1,063万人に<b>おそれ</b><span class="src"><a href="#src20">[20]</a></span></td></tr>
+<tr><td data-l="">アララの、メールを送るサービス<br>10月27日から31日</td><td data-l="もれた物">メールアドレス 約8,204万件。人の数とは一致しない。会社によっては名前や電話も</td><td data-l="どの段階か"><b>確認</b>。使っていた369社分<span class="src"><a href="#src7">[7]</a></span></td></tr>
+<tr><td data-l="">プレイドの、サイトを使う人を調べるサービス（KARTE）<br>11月13日</td><td data-l="もれた物">使っていた会社が入れたデータの一部。個人の情報をふくむ会社もある</td><td data-l="どの段階か"><b>確認</b>。570社分<span class="src"><a href="#src8">[8]</a></span></td></tr>
+<tr><td data-l="">楽天証券<br>10月から11月</td><td data-l="もれた物">名前、住所、生年月日など 約441万件。口座を開いていない人の約119万件もふくむ。ほかに、ログインIDなどだけの約1,198万口座</td><td data-l="どの段階か"><b>確認</b>。パスワードのもれと不正な取引は、確かめられていない。資産や年収などももれた約271万件には、おわびとして1人2,000円相当を渡すと発表<span class="src"><a href="#src21">[21]</a><a href="#src22">[22]</a><a href="#src23">[23]</a></span></td></tr>
+<tr><td data-l="">損保ジャパンの、アンケートを任せた会社<br>12月4日</td><td data-l="もれた物">契約した人の名前、連絡先、証券番号など。いちばん大きい区分で最大1,162万件。口座やカードの番号は確かめられていない</td><td data-l="どの段階か"><b>おそれ</b>。任せた会社のしくみから情報がもれたことは確認。件数は調べ直している<span class="src"><a href="#src24">[24]</a></span></td></tr>
+<tr><td data-l="">ドン・キホーテなどの会員サービス（majica）<br>12月16日に気づく</td><td data-l="もれた物">問い合わせの記録 748,515件。電話、名前、住所のほか、一部にカードや口座の番号も</td><td data-l="どの段階か"><b>確認</b><span class="src"><a href="#src25">[25]</a></span></td></tr>
+<tr><td data-l="">デジタル庁の、マイナポータルからの電子申請<br>12月19日に気づく</td><td data-l="もれた物">申請のとちゅうでやめたデータなど 約30万人分。うちマイナンバー 0.9万人、口座番号 1.1万人</td><td data-l="どの段階か"><b>おそれ</b>。悪用は確かめられていない<span class="src"><a href="#src2">[2]</a></span></td></tr>
+<tr><td data-l="">デジタル庁の、役所どうしのファイル共有<br>7月から11月</td><td data-l="もれた物">名前、住所、電話など 約6.1万件</td><td data-l="どの段階か"><b>おそれ</b><span class="src"><a href="#src26">[26]</a></span></td></tr>
+</tbody></table>
+<h3>暮らしが止まった</h3>
+<p>もれるだけではありません。侵入されると、調べて直すあいだ、サービスを止めるしかないことがあります。</p>
+<ul class="why">
+<li><b>役所への申請</b>マイナポータルからの引っこし、パスポート、児童手当などの電子申請が止まっています。期限がある手続きは、窓口か郵送で。1月のできるだけ早い時期の再開をめざしています。医療費などの自分の情報を見る所は、侵入された所とは別のしくみです。ただし12月29日から1月4日の朝8時30分までは、前から決まっていた点検のため、マイナポータル全体が止まっています。<span class="src"><a href="#src2">[2]</a><a href="#src27">[27]</a></span></li>
+<li><b>介護</b>12月12日から、介護の事業所を探すしくみや、介護のお金を請求するしくみなどが止まりました。384のIDが不正に使われ、振込先を変える申請の形跡もありましたが、無効にしました。請求のしくみは、12月21日の朝9時ごろをめやすに再開する、と発表されています。<span class="src"><a href="#src28">[28]</a><a href="#src29">[29]</a></span></li>
+<li><b>食べ物</b>7月13日、ニチレイの冷凍食品の出荷と、冷蔵倉庫の出し入れに影響が出ました。24日には、すべての拠点がふつうに戻りました。従業員や家族など約4.4万件、取引先6,849件、配送先の客3,308件の情報がもれたことも確かめられています。<span class="src"><a href="#src30">[30]</a></span></li>
+<li><b>宿</b>京王電鉄のグループのホテル「京王プレッソイン」は、9月26日から、新しい予約の受付を止めました。2か月あまりたった12月1日に、再開しています。<span class="src"><a href="#src20">[20]</a><a href="#src31">[31]</a></span></li>
+<li><b>病院</b>2月、ある病院でナースコールなどが使えなくなり、患者約13万人の情報がもれました。警察庁が、名前を出さずに紹介している例です。<span class="src"><a href="#src4">[4]</a></span></li>
+<li><b>会社や役所の土台</b>10月、データを預かる会社（IDCフロンティア）への侵入で、495の会社と自治体に影響が出ました。預かっていたデータの流出はなかったと、会社は発表しています。ただし、最大71社分の、客としての登録の情報がのぞかれました。<span class="src"><a href="#src32">[32]</a></span></li>
+<li><b>にせのメール</b>10月、お知らせメールのしくみを貸す会社（アルカディア）が悪用され、にせのメールが、確かめられただけで300万通をこえて送られました。<span class="src"><a href="#src33">[33]</a></span></li>
+</ul>
+
+<h2 id="s5"><span class="nw1">5｜データを人質にとる、</span><span class="nw1">ランサムウェア</span></h2>
+<p>ランサムウェアは、会社のデータに<b>かぎをかけて使えなくし、「もとに戻したければ金をはらえ」とおどす</b>ウイルスです。いまは、盗んだデータを「公開するぞ」と二重におどす手口が、ほとんどです（手口が分かった66件のうち61件）。<span class="src"><a href="#src4">[4]</a></span></p>
+<div class="fig"><h3>警察にとどいた、ランサムウェアの被害</h3>
+<svg viewBox="0 0 360 236" role="img" aria-label="ランサムウェアの被害の届け出。2020年下半期21件、2022年上半期114件、2026年上半期123件"><text x="2.0" y="14.0" font-size="13" text-anchor="start" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">件</text><line x1="34.0" y1="196.0" x2="354.0" y2="196.0" stroke="#26374d" stroke-width="1.1"/><text x="29.0" y="200.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">0</text><line x1="34.0" y1="139.3" x2="354.0" y2="139.3" stroke="#d3c8b3" stroke-width="0.8"/><text x="29.0" y="143.8" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">50</text><line x1="34.0" y1="82.7" x2="354.0" y2="82.7" stroke="#d3c8b3" stroke-width="0.8"/><text x="29.0" y="87.2" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">100</text><line x1="34.0" y1="26.0" x2="354.0" y2="26.0" stroke="#d3c8b3" stroke-width="0.8"/><text x="29.0" y="30.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">150</text><rect x="37.8" y="172.2" width="19" height="23.8" fill="#7d93b5" rx="2"><title>下 21件</title></rect><text x="47.3" y="167.2" font-size="11.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">21</text><text x="47.3" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">下</text><text x="47.3" y="228.0" font-size="11" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">'20</text><rect x="64.5" y="126.9" width="19" height="69.1" fill="#7d93b5" rx="2"><title>上 61件</title></rect><text x="74.0" y="121.9" font-size="11.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">61</text><text x="74.0" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">上</text><text x="74.0" y="228.0" font-size="11" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">'21</text><rect x="91.2" y="99.7" width="19" height="96.3" fill="#7d93b5" rx="2"><title>下 85件</title></rect><text x="100.7" y="94.7" font-size="11.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">85</text><text x="100.7" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">下</text><rect x="117.8" y="66.8" width="19" height="129.2" fill="#7d93b5" rx="2"><title>上 114件</title></rect><text x="127.3" y="61.8" font-size="11.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">114</text><text x="127.3" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">上</text><text x="127.3" y="228.0" font-size="11" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">'22</text><rect x="144.5" y="64.5" width="19" height="131.5" fill="#7d93b5" rx="2"><title>下 116件</title></rect><text x="154.0" y="59.5" font-size="11.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">116</text><text x="154.0" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">下</text><rect x="171.2" y="79.3" width="19" height="116.7" fill="#7d93b5" rx="2"><title>上 103件</title></rect><text x="180.7" y="74.3" font-size="11.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">103</text><text x="180.7" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">上</text><text x="180.7" y="228.0" font-size="11" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">'23</text><rect x="197.8" y="89.5" width="19" height="106.5" fill="#7d93b5" rx="2"><title>下 94件</title></rect><text x="207.3" y="84.5" font-size="11.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">94</text><text x="207.3" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">下</text><rect x="224.5" y="66.8" width="19" height="129.2" fill="#7d93b5" rx="2"><title>上 114件</title></rect><text x="234.0" y="61.8" font-size="11.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">114</text><text x="234.0" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">上</text><text x="234.0" y="228.0" font-size="11" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">'24</text><rect x="251.2" y="73.6" width="19" height="122.4" fill="#7d93b5" rx="2"><title>下 108件</title></rect><text x="260.7" y="68.6" font-size="11.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">108</text><text x="260.7" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">下</text><rect x="277.8" y="64.5" width="19" height="131.5" fill="#7d93b5" rx="2"><title>上 116件</title></rect><text x="287.3" y="59.5" font-size="11.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">116</text><text x="287.3" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">上</text><text x="287.3" y="228.0" font-size="11" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">'25</text><rect x="304.5" y="71.3" width="19" height="124.7" fill="#7d93b5" rx="2"><title>下 110件</title></rect><text x="314.0" y="66.3" font-size="11.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">110</text><text x="314.0" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">下</text><rect x="331.2" y="56.6" width="19" height="139.4" fill="#a8401f" rx="2"><title>上 123件</title></rect><text x="340.7" y="51.6" font-size="11.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">123</text><text x="340.7" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">上</text><text x="340.7" y="228.0" font-size="11" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">'26</text></svg>
+<p>上は1月から6月、下は7月から12月。<span class="src"><a href="#src4">[4]</a></span></p></div>
+<p>2022年から、半年に100件前後が続いています。急に減ることも、なくなることもありませんでした。</p>
+<div class="fig"><h3>被害にあった所の大きさ（2026年1月から6月）</h3>
+<div class="row"><span class="k">中小の会社</span><span class="v">79件</span><span class="bar"><i style="background:#a8401f;width:100.0%"></i></span><small>64%</small></div><div class="row"><span class="k">大きな会社</span><span class="v">31件</span><span class="bar"><i style="background:#7d93b5;width:39.2%"></i></span><small>25%</small></div><div class="row"><span class="k">団体など</span><span class="v">13件</span><span class="bar"><i style="background:#7d93b5;width:16.5%"></i></span><small>11%</small></div>
+<p><span class="src"><a href="#src4">[4]</a></span></p></div>
+<p><b>3件のうち2件近くは、中小の会社</b>です。「うちは小さいから、ねらわれない」は、当てはまりません。</p>
+<h3>もとに戻るまで</h3>
+<div class="fig"><h3>直すまでにかかった時間（48の答え）</h3>
+<div class="row"><span class="k">1週間より短い</span><span class="v">17</span><span class="bar"><i style="background:#7d93b5;width:100.0%"></i></span></div><div class="row"><span class="k">1週間から1か月まで</span><span class="v">6</span><span class="bar"><i style="background:#7d93b5;width:35.3%"></i></span></div><div class="row"><span class="k">1か月から2か月まで</span><span class="v">4</span><span class="bar"><i style="background:#a8401f;width:23.5%"></i></span></div><div class="row"><span class="k">2か月以上</span><span class="v">8</span><span class="bar"><i style="background:#a8401f;width:47.1%"></i></span></div><div class="row"><span class="k">まだ直っていない</span><span class="v">13</span><span class="bar"><i style="background:#a8401f;width:76.5%"></i></span><small>答えた時点で</small></div>
+<h4>調べて直すのにかかったお金（35の答え）</h4>
+<div class="row"><span class="k">1億円以上</span><span class="v">4</span><span class="bar"><i style="background:#a8401f;width:36.4%"></i></span></div><div class="row"><span class="k">5,000万円から1億円</span><span class="v">6</span><span class="bar"><i style="background:#a8401f;width:54.5%"></i></span></div><div class="row"><span class="k">1,000万円から5,000万円</span><span class="v">11</span><span class="bar"><i style="background:#a8401f;width:100.0%"></i></span></div><div class="row"><span class="k">500万円から1,000万円</span><span class="v">3</span><span class="bar"><i style="background:#7d93b5;width:27.3%"></i></span></div><div class="row"><span class="k">100万円から500万円</span><span class="v">5</span><span class="bar"><i style="background:#7d93b5;width:45.5%"></i></span></div><div class="row"><span class="k">100万円より少ない</span><span class="v">6</span><span class="bar"><i style="background:#7d93b5;width:54.5%"></i></span></div>
+<p>2026年1月から6月の被害。<span class="src"><a href="#src4">[4]</a></span></p></div>
+<p>1か月より長くかかった所と、まだ直っていない所を合わせると、半分をこえます。1,000万円以上かかった所は6割でした（計算）。</p>
+<h3>バックアップがあったのに、戻せなかった</h3>
+<div class="fig"><h3>バックアップから戻そうとした、40の所</h3>
+<p class="key two"><span><i style="background:#33508a"></i>もとに戻せた 11</span> <span><i style="background:#d9b3a4"></i>戻せなかった 29</span></p><svg viewBox="0 0 360 142" role="img" aria-label="バックアップから戻そうとした40のうち、戻せたのは11、戻せなかったのは29"><rect x="8.0" y="6.0" width="25" height="24" rx="3" fill="#33508a"/><path d="M14.0 6.0h13v7h-13z" fill="#fffdf8"/><rect x="43.5" y="6.0" width="25" height="24" rx="3" fill="#33508a"/><path d="M49.5 6.0h13v7h-13z" fill="#fffdf8"/><rect x="79.0" y="6.0" width="25" height="24" rx="3" fill="#33508a"/><path d="M85.0 6.0h13v7h-13z" fill="#fffdf8"/><rect x="114.5" y="6.0" width="25" height="24" rx="3" fill="#33508a"/><path d="M120.5 6.0h13v7h-13z" fill="#fffdf8"/><rect x="150.0" y="6.0" width="25" height="24" rx="3" fill="#33508a"/><path d="M156.0 6.0h13v7h-13z" fill="#fffdf8"/><rect x="185.5" y="6.0" width="25" height="24" rx="3" fill="#33508a"/><path d="M191.5 6.0h13v7h-13z" fill="#fffdf8"/><rect x="221.0" y="6.0" width="25" height="24" rx="3" fill="#33508a"/><path d="M227.0 6.0h13v7h-13z" fill="#fffdf8"/><rect x="256.5" y="6.0" width="25" height="24" rx="3" fill="#33508a"/><path d="M262.5 6.0h13v7h-13z" fill="#fffdf8"/><rect x="292.0" y="6.0" width="25" height="24" rx="3" fill="#33508a"/><path d="M298.0 6.0h13v7h-13z" fill="#fffdf8"/><rect x="327.5" y="6.0" width="25" height="24" rx="3" fill="#33508a"/><path d="M333.5 6.0h13v7h-13z" fill="#fffdf8"/><rect x="8.0" y="40.0" width="25" height="24" rx="3" fill="#33508a"/><path d="M14.0 40.0h13v7h-13z" fill="#fffdf8"/><rect x="43.5" y="40.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M49.5 40.0h13v7h-13z" fill="#fffdf8"/><rect x="79.0" y="40.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M85.0 40.0h13v7h-13z" fill="#fffdf8"/><rect x="114.5" y="40.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M120.5 40.0h13v7h-13z" fill="#fffdf8"/><rect x="150.0" y="40.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M156.0 40.0h13v7h-13z" fill="#fffdf8"/><rect x="185.5" y="40.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M191.5 40.0h13v7h-13z" fill="#fffdf8"/><rect x="221.0" y="40.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M227.0 40.0h13v7h-13z" fill="#fffdf8"/><rect x="256.5" y="40.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M262.5 40.0h13v7h-13z" fill="#fffdf8"/><rect x="292.0" y="40.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M298.0 40.0h13v7h-13z" fill="#fffdf8"/><rect x="327.5" y="40.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M333.5 40.0h13v7h-13z" fill="#fffdf8"/><rect x="8.0" y="74.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M14.0 74.0h13v7h-13z" fill="#fffdf8"/><rect x="43.5" y="74.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M49.5 74.0h13v7h-13z" fill="#fffdf8"/><rect x="79.0" y="74.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M85.0 74.0h13v7h-13z" fill="#fffdf8"/><rect x="114.5" y="74.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M120.5 74.0h13v7h-13z" fill="#fffdf8"/><rect x="150.0" y="74.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M156.0 74.0h13v7h-13z" fill="#fffdf8"/><rect x="185.5" y="74.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M191.5 74.0h13v7h-13z" fill="#fffdf8"/><rect x="221.0" y="74.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M227.0 74.0h13v7h-13z" fill="#fffdf8"/><rect x="256.5" y="74.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M262.5 74.0h13v7h-13z" fill="#fffdf8"/><rect x="292.0" y="74.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M298.0 74.0h13v7h-13z" fill="#fffdf8"/><rect x="327.5" y="74.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M333.5 74.0h13v7h-13z" fill="#fffdf8"/><rect x="8.0" y="108.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M14.0 108.0h13v7h-13z" fill="#fffdf8"/><rect x="43.5" y="108.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M49.5 108.0h13v7h-13z" fill="#fffdf8"/><rect x="79.0" y="108.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M85.0 108.0h13v7h-13z" fill="#fffdf8"/><rect x="114.5" y="108.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M120.5 108.0h13v7h-13z" fill="#fffdf8"/><rect x="150.0" y="108.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M156.0 108.0h13v7h-13z" fill="#fffdf8"/><rect x="185.5" y="108.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M191.5 108.0h13v7h-13z" fill="#fffdf8"/><rect x="221.0" y="108.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M227.0 108.0h13v7h-13z" fill="#fffdf8"/><rect x="256.5" y="108.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M262.5 108.0h13v7h-13z" fill="#fffdf8"/><rect x="292.0" y="108.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M298.0 108.0h13v7h-13z" fill="#fffdf8"/><rect x="327.5" y="108.0" width="25" height="24" rx="3" fill="#d9b3a4"/><path d="M333.5 108.0h13v7h-13z" fill="#fffdf8"/></svg>
+<p>2026年1月から6月。<span class="src"><a href="#src4">[4]</a></span></p></div>
+<p>バックアップ（写し）は、9割近くの所が取っていました（50のうち44）。それでも戻せたのは、40のうち11だけ。いちばん多い理由は、<b>写しまで、いっしょにかぎをかけられたり消されたりした</b>ことです。写しは、ふだんは線を外した所にも置く。取るだけでなく、戻せるか試しておく。これが大切です。<span class="src"><a href="#src4">[4]</a><a href="#src34">[34]</a></span></p>
+
+<h2 id="s6"><span class="nw1">6｜どこから、</span><span class="nw1">入られるのか</span></h2>
+<div class="fig"><h3>ランサムウェアの入り口（この5年、485件）</h3>
+<div class="row"><span class="k">会社の外から中へつなぐ機器</span><span class="v">60.4%</span><span class="bar"><i style="background:#a8401f;width:100.0%"></i></span><small>293件</small></div><div class="row"><span class="k">遠くからパソコンを動かすしくみ</span><span class="v">21.6%</span><span class="bar"><i style="background:#a8401f;width:35.8%"></i></span><small>105件</small></div><div class="row"><span class="k">メールや、その添付のファイル</span><span class="v">4.9%</span><span class="bar"><i style="background:#7d93b5;width:8.2%"></i></span><small>24件</small></div><div class="row"><span class="k">そのほか</span><span class="v">13.0%</span><span class="bar"><i style="background:#c3bba9;width:21.5%"></i></span><small>63件</small></div>
+<p>入り口が分かった分だけ。<span class="src"><a href="#src4">[4]</a></span></p></div>
+<p>あやしいメールを開いたから、という話をよく聞きます。けれど、いちばん多い入り口は、<b>会社の外から中へつなぐための機器</b>でした。家で仕事をするためなどに置いた「玄関」です。更新していない機器は、こわれたかぎのままの玄関と同じです。</p>
+<p>2026年の前半で、機器やソフトの直しがどうだったか答えた29の所のうち、<b>17は、直すための更新を入れていませんでした</b>。<span class="src"><a href="#src4">[4]</a></span></p>
+<h3>ウイルス対策ソフトだけでは、足りない</h3>
+<p>47の所のうち40は、ウイルス対策ソフトを入れていました。けれど、ソフトが見つけたのは、答えた33のうち10だけです。<span class="src"><a href="#src4">[4]</a></span>いらない、という意味ではありません。それだけでは守れない、という意味です。</p>
+<h3>気づくまでに、何日かかったか</h3>
+<div class="fig"><h3>侵入が始まってから、会社が気づくまで</h3>
+<div class="row"><span class="k">ネット店づくりのサービス（Eストアー）</span><span class="v">72日</span><span class="bar"><i style="background:#a8401f;width:90.0%"></i></span><small>5月21日から8月1日</small></div><div class="row"><span class="k">プロバイダー向けのメール（KDDI）</span><span class="v">32日</span><span class="bar"><i style="background:#a8401f;width:40.0%"></i></span><small>5月16日から6月17日</small></div><div class="row"><span class="k">ネット証券（楽天証券）</span><span class="v">20日</span><span class="bar"><i style="background:#a8401f;width:25.0%"></i></span><small>10月27日から11月16日</small></div>
+<p>会社の発表の日付から計算。もれた時期とは少しちがう。この3つを選んだのは、始まりと気づいた日が両方公表されているから。<span class="src"><a href="#src17">[17]</a><a href="#src18">[18]</a><a href="#src22">[22]</a></span></p></div>
+<p>どれも、入られてすぐには気づけませんでした。</p>
+
+<h2 id="s7"><span class="nw1">7｜なぜ、</span><span class="nw1">止まらないのか</span></h2>
+<ul class="why">
+<li><b>① 知られていた弱点が、そのままだった</b>国は、多くの事件に、知られた弱点の放置、サイトの設定の不備、作るときの対策不足が共通していたとしました。多くは、基本の対策を徹底すれば、防いだり軽くしたりできる、とも書いています。<span class="src"><a href="#src6">[6]</a></span></li>
+<li><b>② 仕事を任せた先に、情報が集まっている</b>2025年度、市や県などへの不正アクセス226件のうち、196件は<b>仕事を任せた会社</b>で起きました。<span class="src"><a href="#src5">[5]</a></span>自分の会社が気をつけていても、任せた先が破られれば、もれます。</li>
+<li><b>③ もういらない情報が、残っていた</b>契約が終わった会社のデータ、昔使っていた店のデータ、とちゅうでやめた申請のデータ。<span class="src"><a href="#src2">[2]</a><a href="#src8">[8]</a><a href="#src18">[18]</a></span>楽天証券は、試すための場所に、本物の客のデータをそのまま置いていました。<span class="src"><a href="#src22">[22]</a></span><b>持っていなければ、盗まれません。</b></li>
+<li><b>④ 小さな会社に、人とお金がない</b>2024年度の調査では、中小の会社の62.6%が、過去3期に対策のお金をかけていませんでした。約7割は、担当や決まりなどの体制も整っていません。被害にあった会社の約7割は、取引先にも影響が出たと答えています。<span class="src"><a href="#src35">[35]</a></span></li>
+<li><b>⑤ あとから調べる手がかりも、足りない</b>ランサムウェアの被害にあった48の所のうち、記録を全部残せていたのは10だけ。何が起きたか分からなければ、次も防げません。<span class="src"><a href="#src4">[4]</a></span></li>
+<li><b>⑥ 攻める側が、速くなった</b>AIで弱い所を調べる手間が減れば、これまで見のがされていた小さなすき間も見つかります。国は、いくつかの小さな弱点を、AIが組み合わせた可能性もあると見ています。弱点が知られてから攻撃されるまでの時間も、短くなっています。<span class="src"><a href="#src36">[36]</a></span></li>
+<li><b>⑦ もうかるから</b>身代金をはらう会社があり、だまし取れるお金がある。続ける理由が、攻める側にあります。</li>
+</ul>
+<h3>会社が悪いのか、攻める側が強すぎるのか</h3>
+<p>どちらも言えます。侵入は、はっきりした犯罪です。<b>いちばん悪いのは、盗んだ側</b>。被害にあった会社は、被害者でもあります。同時に、名前や住所を預かった以上、守る責任があります。基本の対策で防げたものが多かった、というのが国の見方です。<span class="src"><a href="#src6">[6]</a></span></p>
+
+<h2 id="s8"><span class="nw1">8｜だれが、何のために。</span><span class="nw1">盗まれた情報の行き先</span></h2>
+<p>警察庁は11月6日、この秋に続く不正アクセスのために、合同の捜査本部を置いたと発表しました。<span class="src"><a href="#src37">[37]</a></span>2026年12月31日までに、<b>「この国の、この集団がやった」という国や警察の発表は、見つかりませんでした。</b>うわさや推測で、特定の国や人をうたがうことはできません。</p>
+<h3>これまでに、公の機関が名指ししたもの</h3>
+<ul class="plain">
+<li><b>北朝鮮を背景とする集団</b>　2024年5月に、日本の暗号資産（ネット上のお金）の会社から約482億円相当を盗んだと、警察庁がアメリカのFBIなどと発表しました。<span class="src"><a href="#src38">[38]</a></span></li>
+<li><b>中国政府の支援を受けるとされる集団</b>　世界の通信などの網に入りこみ、情報を集めているとする国際的な注意の文書に、2025年8月、日本の警察庁なども名をつらねました。<span class="src"><a href="#src39">[39]</a></span></li>
+</ul>
+<p>これは、この秋の事件の犯人だという意味ではありません。</p>
+<h3>若い人の事件もある</h3>
+<p>2025年に、不正アクセスの法律をやぶったとして検挙されたのは248人。<b>14歳から19歳が81人</b>、20代が91人で、合わせて約7割でした（計算）。<span class="src"><a href="#src16">[16]</a></span>ゲームの友だちのアカウントに勝手に入ることも、犯罪になります。</p>
+<h3>盗まれた情報は、どう使われるのか</h3>
+<ul class="why">
+<li><b>会社をおどす</b>「はらわなければ公開する」とせまります。<span class="src"><a href="#src4">[4]</a></span></li>
+<li><b>なりすます</b>同じパスワードを使っている、ほかのサービスに入ろうとします。</li>
+<li><b>だます</b>名前や、買った物、荷物のことを知っていれば、にせの電話やメールは、ぐっと本物らしくなります。</li>
+</ul>
+<div class="fig"><h3>クレジットカードを不正に使われた額</h3>
+<svg viewBox="0 0 360 236" role="img" aria-label="クレジットカードの不正な利用の額。2021年330.1億円、2024年555.0億円、2025年510.5億円"><text x="2.0" y="14.0" font-size="13" text-anchor="start" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">億円</text><line x1="44.0" y1="210.0" x2="354.0" y2="210.0" stroke="#26374d" stroke-width="1.1"/><text x="39.0" y="214.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">0</text><line x1="44.0" y1="148.7" x2="354.0" y2="148.7" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="153.2" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">200</text><line x1="44.0" y1="87.3" x2="354.0" y2="87.3" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="91.8" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">400</text><line x1="44.0" y1="26.0" x2="354.0" y2="26.0" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="30.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">600</text><rect x="54.0" y="108.8" width="42" height="101.2" fill="#7d93b5" rx="2"><title>2021年 330.1億円</title></rect><text x="75.0" y="103.8" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">330.1</text><text x="75.0" y="227.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2021年</text><rect x="116.0" y="76.1" width="42" height="133.9" fill="#7d93b5" rx="2"><title>2022年 436.7億円</title></rect><text x="137.0" y="71.1" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">436.7</text><text x="137.0" y="227.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2022年</text><rect x="178.0" y="44.1" width="42" height="165.9" fill="#7d93b5" rx="2"><title>2023年 540.9億円</title></rect><text x="199.0" y="39.1" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">540.9</text><text x="199.0" y="227.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2023年</text><rect x="240.0" y="39.8" width="42" height="170.2" fill="#7d93b5" rx="2"><title>2024年 555.0億円</title></rect><text x="261.0" y="34.8" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">555.0</text><text x="261.0" y="227.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2024年</text><rect x="302.0" y="53.4" width="42" height="156.6" fill="#a8401f" rx="2"><title>2025年 510.5億円</title></rect><text x="323.0" y="48.4" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">510.5</text><text x="323.0" y="227.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2025年</text></svg>
+<p><span class="src"><a href="#src4">[4]</a></span></p></div>
+<p>2025年は、少し減りました。一方で、ネットを使った詐欺の被害は、2021年の408億円から、2025年は<b>3,184億円</b>へ、約7.8倍になっています（計算）。<span class="src"><a href="#src4">[4]</a></span></p>
+<div class="care"><b>ここは、つながりを言い切れません。</b>もれた情報が、どの詐欺にどれだけ使われたのか。それを示す公の数字は、見つかりませんでした。</div>
+
+<h2 id="s9"><span class="nw1">9｜身代金を、</span><span class="nw1">はらうべきか</span></h2>
+<p>警察庁は、はらえば犯罪グループの活動資金になる心配があり、<b>はらってもデータが戻る保証はない</b>と説明しています。<span class="src"><a href="#src34">[34]</a></span>それでも、はらう会社はあります。両方の事情をならべます。</p>
+<div class="futa"><div class="pro"><h3>はらう側の事情</h3><ul>
+<li>バックアップから戻そうとした40のうち、29は戻せなかった<span class="src"><a href="#src4">[4]</a></span></li>
+<li>直すのに2か月以上かかる所もある。その間、店も工場も止まる<span class="src"><a href="#src4">[4]</a></span></li>
+<li>日本では、はらった所の59%が、1回で戻ったという調査がある<span class="src"><a href="#src40">[40]</a></span></li></ul></div>
+<div class="con"><h3>はらうべきでない理由</h3><ul>
+<li>次の攻撃のお金になる。また、だれかが被害にあう<span class="src"><a href="#src34">[34]</a></span></li>
+<li>同じ調査で、約4割は、1回はらっただけでは戻らなかった<span class="src"><a href="#src40">[40]</a></span></li>
+<li>盗んだ情報を本当に消したかは、確かめようがない<span class="src"><a href="#src40">[40]</a></span></li></ul></div></div>
+<div class="fig"><h3>はらった日本の会社は、どうなったか</h3>
+<div class="mx"><div class="bar tall"><i style="background:#33508a;width:59%">1回で戻った 59%</i><i class="dk" style="background:#c9a227;width:19%">19%</i><i style="background:#a8401f;width:19%">19%</i><i style="background:#5c2413;width:3%"></i></div></div><p class="key two"><span><i style="background:#33508a"></i>1回はらって戻った</span> <span><i style="background:#c9a227"></i>もっとはらって戻った</span> <span><i style="background:#a8401f"></i>もっとはらえと言われ、あきらめた</span> <span><i style="background:#5c2413"></i>はらっても戻らなかった 4%</span></p>
+<p>四捨五入のため、足しても100にならない。情報を守る製品を売る会社の調査。<span class="src"><a href="#src40">[40]</a></span></p></div>
+<p>日本の会社1,000社あまりに聞いた別の調査では、被害にあった会社のうちはらった割合は、2024年の57.0%から、2026年は<b>43.8%</b>へ下がりました。<span class="src"><a href="#src41">[41]</a></span>この調査と上の調査は、聞いた相手がちがうので、数字はくらべられません。</p>
+
+<h2 id="s10"><span class="nw1">10｜日本だけが、</span><span class="nw1">ねらわれているのか</span></h2>
+<p>国ごとの公式の件数は、数え方がちがい、そのままくらべられません。そこで、<b>同じ質問を12か国でした調査</b>を1つだけ見ます。</p>
+<div class="fig"><h3>2025年に、ランサムウェアに感染した会社の割合</h3>
+<div class="row"><span class="k">アメリカ</span><span class="v">96%</span><span class="bar"><i style="background:#7d93b5;width:96.0%"></i></span></div><div class="row"><span class="k">アラブ首長国連邦</span><span class="v">94%</span><span class="bar"><i style="background:#7d93b5;width:94.0%"></i></span></div><div class="row"><span class="k">イギリス</span><span class="v">90%</span><span class="bar"><i style="background:#7d93b5;width:90.0%"></i></span></div><div class="row"><span class="k">インド</span><span class="v">90%</span><span class="bar"><i style="background:#7d93b5;width:90.0%"></i></span></div><div class="row"><span class="k">12か国の平均</span><span class="v">84%</span><span class="bar"><i style="background:#c9a227;width:84.0%"></i></span></div><div class="row"><span class="k">日本</span><span class="v">73%</span><span class="bar"><i style="background:#a8401f;width:73.0%"></i></span></div>
+<h4>感染した会社のうち、身代金をはらった割合</h4>
+<div class="row"><span class="k">アメリカ</span><span class="v">93%</span><span class="bar"><i style="background:#7d93b5;width:93.0%"></i></span></div><div class="row"><span class="k">アラブ首長国連邦</span><span class="v">81%</span><span class="bar"><i style="background:#7d93b5;width:81.0%"></i></span></div><div class="row"><span class="k">インド</span><span class="v">64%</span><span class="bar"><i style="background:#7d93b5;width:64.0%"></i></span></div><div class="row"><span class="k">イギリス</span><span class="v">58%</span><span class="bar"><i style="background:#7d93b5;width:58.0%"></i></span></div><div class="row"><span class="k">12か国の平均</span><span class="v">54%</span><span class="bar"><i style="background:#c9a227;width:54.0%"></i></span></div><div class="row"><span class="k">日本</span><span class="v">37%</span><span class="bar"><i style="background:#a8401f;width:37.0%"></i></span></div>
+<p>12か国の、情報を守る担当者953人への調査。両方の割合が文章で分かる国だけを表示。<span class="src"><a href="#src40">[40]</a></span></p></div>
+<p>この調査では、日本は12か国の平均より低い。ただ、2023年の38%から、2年で73%へ上がりました。前と同じ11か国の中で、<b>上がり方は最も大きい</b>とされています。<span class="src"><a href="#src40">[40]</a></span>日本だけの問題ではないけれど、日本も安全な場所ではなくなった、と読めます。</p>
+<div class="care"><b>この調査の弱い所。</b>情報を守る製品を売る会社が行い、担当者に聞いたものです。警察への届け出の数とは、大きさがまったくちがいます。割合そのものより、国どうしの差と、変わり方を見てください。</div>
+
+<h2 id="s11"><span class="nw1">11｜法律は、</span><span class="nw1">どう変わるのか</span></h2>
+<ol class="step">
+<li><b>2022年4月</b><span>情報がもれたときの、国への報告と本人への知らせが義務に<span class="src"><a href="#src14">[14]</a></span></span></li>
+<li><b>2025年5月</b><span>サイバー攻撃を、起きる前や起きている間に止めるための法律（サイバー対処能力強化法）ができる<span class="src"><a href="#src42">[42]</a></span></span></li>
+<li><b>2026年7月</b><span>個人情報保護法の改正が公布される。わるい使い方をした会社に、お金をはらわせるしくみ（課徴金）が入る<span class="src"><a href="#src43">[43]</a><a href="#src44">[44]</a></span></span></li>
+<li><b>2026年10月1日</b><span>電気や水道、通信などの大事な会社に、攻撃の報告を義務づける。警察や自衛隊が、攻撃のもとになる機械を止める措置も始まる<span class="src"><a href="#src45">[45]</a></span></span></li>
+<li><b>2026年11月6日</b><span>国が緊急の対策をまとめる。弱点の点検、いらない情報を減らすこと、相談の窓口など<span class="src"><a href="#src6">[6]</a></span></span></li>
+</ol>
+<h3>「もらした会社」への罰は、どうなったか</h3>
+<p>新しい課徴金の対象は、わるい目的での利用、だまして集めること、本人の同意なしに他人へわたすことなどです。<b>攻撃されて情報がもれたことや、守り方が足りなかったことは、対象に入っていません。</b><span class="src"><a href="#src44">[44]</a></span>もれた人から見れば物足りない、という受けとめもあるでしょう。被害者でもある会社に、どこまで責任を負わせるのか。答えの分かれる所です。</p>
+<h3>意見が大きく分かれる、「通信を見る」しくみ</h3>
+<p>強化法には、国が外国との通信の一部を集めて、攻撃のしるしを探すしくみがあります。この部分は、2025年5月23日の公布から2年6か月以内に始めると決まっています。<span class="src"><a href="#src42">[42]</a><a href="#src45">[45]</a></span>国の2026年9月の資料は、<b>2027年の秋から</b>としています。くわしい日付は、まだ確かめられませんでした。<span class="src"><a href="#src46">[46]</a></span>両方の、いちばん強い言い分をならべます。</p>
+<div class="futa"><div class="pro"><h3>必要だ、という側</h3><ul>
+<li>あやしいアクセスのほとんどは国外から来る。通信を見なければ、つかめない</li>
+<li>ほかの方法ではつかむのがとてもむずかしいときに限る。国内だけの通信は見ない</li>
+<li>人が見る前に、機械が、通信の種類などを示す部分だけを選び、残りは消す</li>
+<li>独立した委員会が、前もって審査し、国会にも報告する。首相は国会で、犯罪の捜査のために使うことは許されないと答えた<span class="src"><a href="#src42">[42]</a></span></li></ul></div>
+<div class="con"><h3>あぶない、という側</h3><ul>
+<li>憲法が守る「通信の秘密」をおかす。本人の同意なしに集められる</li>
+<li>犯罪の捜査でさえ裁判所の令状がいるのに、こちらはいらない</li>
+<li>本当に消したかを、外から確かめるしくみが足りない</li>
+<li>国内どうしのやりとりでも、国外のサーバーを通れば集められる。5人の委員会に、審査しきる力があるのか<span class="src"><a href="#src47">[47]</a></span></li></ul></div></div>
+<p>国会では、「通信の秘密などを不当に制限してはならない」という決まりが足され、始まってから3年をめどに見直すことになりました。<span class="src"><a href="#src42">[42]</a></span></p>
+
+<h2 id="s12"><span class="nw1">12｜今日できる守り方と、</span><span class="nw1">相談先</span></h2>
+<h3>家の人</h3>
+<ul class="plain">
+<li><b>パスワードを使い回さない</b>　1か所でもれても、ほかを守れます。まず、銀行、証券、買い物、メールから。</li>
+<li><b>2つ目のかぎをかける</b>　パスワードのほかに、携帯の確認などがいる設定（多要素認証）にします。<span class="src"><a href="#src9">[9]</a></span></li>
+<li><b>携帯とパソコンの更新を、ためない</b>　更新は、見つかった弱点をふさぐものです。</li>
+<li><b>メールやSMSのリンクから入らない</b>　いつものアプリか、自分でしまったページから開きます。</li>
+<li><b>明細を月に1回見る</b>　カードと銀行。少ない額でも、覚えがなければ電話します。</li>
+<li><b>使わないサービスは退会する</b>　預けた情報が少ないほど、もれる物も減ります。</li>
+</ul>
+<h3>お年寄りのいる家</h3>
+<ul class="plain">
+<li>電話で「情報がもれています」と言われたら、いったん切る。番号は、相手に聞かず、自分で調べてかけ直す。</li>
+<li>役所や会社の人が、電話やメールで、暗証番号やカードの番号を聞くことはない、と家族で決めておく。デジタル庁も、聞くことはないと説明しています。<span class="src"><a href="#src2">[2]</a></span></li>
+<li>海外からの電話がいらない家は、固定電話で<b>国際電話を止める</b>ことができる。無料です。<span class="src"><a href="#src48">[48]</a></span></li>
+</ul>
+<h3>小さな会社や、お店</h3>
+<ul class="plain">
+<li>外からつなぐ機器とソフトを、いちばん新しくする。だれが更新するかを決めておく。</li>
+<li>写し（バックアップ）を、線を外した所にも置く。年に1回は、戻せるか試す。</li>
+<li>もういらない客の情報を消す。やめた人のIDを消す。</li>
+<li>仕事を任せている会社に、どんな情報をわたしているか書き出す。</li>
+<li>入られたかも、と思ったら、<b>ネットから切り離す。電源は切らない。</b>切ると、調べるための記録が消えるおそれがあります。そして警察へ。<span class="src"><a href="#src34">[34]</a></span></li>
+<li>長い休みの前に、使わない機械は止めておく。国も、選び方の1つとしてあげています。<span class="src"><a href="#src36">[36]</a></span></li>
+</ul>
+<h3>もれた物ごとの、すること</h3>
+<table class="dtable cards one"><thead><tr><th>もれた物</th><th>すること</th></tr></thead><tbody>
+<tr><td data-l="">ID、パスワード</td><td data-l="すること">すぐ変える。同じ物を使うほかのサービスも変える</td></tr>
+<tr><td data-l="">カードの番号</td><td data-l="すること">カード会社に電話。止める、作り直すを相談。しばらく明細を見る</td></tr>
+<tr><td data-l="">名前、住所、電話、メール</td><td data-l="すること">急に来たメールやSMSは開かずに消す。覚えのない着払いは受けとらない</td></tr>
+<tr><td data-l="">免許証などの写し</td><td data-l="すること">知らないうちに借金をされないよう、信用情報機関（JICC、CIC、全国銀行個人信用情報センター）への届け出を考える</td></tr>
+</tbody></table>
+<p class="note">情報処理推進機構の案内を、短くまとめたもの。<span class="src"><a href="#src1">[1]</a></span></p>
+<div class="sos">
+<h3>相談先</h3>
+<ul class="tel">
+<li><a href="tel:110"><b>110番</b></a><span>お金を取られそう、だれかが来た、など急ぐとき。24時間</span></li>
+<li><a href="tel:%239110"><b>#9110</b></a><span>警察の相談専用。夜や土日祝は、当直の人か音声の案内。年末年始は受けていない県もあるので、そのときは最寄りの警察署へ<span class="src"><a href="#src6">[6]</a><a href="#src49">[49]</a></span></span></li>
+<li><a href="tel:188"><b>188</b></a><span>消費者ホットライン。あやしい請求や契約の相談。近くの窓口につながる。平日のほか、土日祝も10時から16時。国民生活センターは12月29日から1月3日は休み<span class="src"><a href="#src6">[6]</a><a href="#src50">[50]</a></span></span></li>
+<li><a href="tel:0359787509"><b>03-5978-7509</b></a><span>情報処理推進機構の安心相談窓口。ウイルスや、もれた時の対処。平日10時から17時。年末年始は休み<span class="src"><a href="#src6">[6]</a></span></span></li>
+<li><a href="tel:0120950178"><b>0120-95-0178</b></a><span>マイナンバー総合フリーダイヤル。マイナポータルの件はここ。平日9時30分から20時、土日祝と12月29日から1月3日は17時30分まで<span class="src"><a href="#src2">[2]</a></span></span></li>
+<li><a href="tel:0364579849"><b>03-6457-9849</b></a><span>個人情報保護法の相談ダイヤル。会社の対応に納得できないとき。平日9時30分から17時30分<span class="src"><a href="#src6">[6]</a></span></span></li>
+<li><a href="tel:0570016811"><b>0570-016811</b></a><span>金融庁の相談室。銀行や証券のこと。平日10時から17時。つながらないときは <a href="tel:0352516811">03-5251-6811</a><span class="src"><a href="#src6">[6]</a></span></span></li>
+<li><a href="tel:0356453361"><b>03-5645-3361</b></a><span>日本クレジット協会。カードのこと。平日10時から12時、13時から16時<span class="src"><a href="#src6">[6]</a></span></span></li>
+<li><a href="tel:0120210364"><b>0120-210-364</b></a><span>国際電話を止める申しこみ。固定電話が対象、無料。係の人は平日9時から17時、音声の案内は24時間<span class="src"><a href="#src48">[48]</a></span></span></li>
+</ul>
+<h3>会社やお店の人</h3>
+<ul class="tel">
+<li><a href="tel:0367595760"><b>03-6759-5760</b></a><span>情報処理推進機構の不正アクセス特別相談窓口。平日9時30分から17時30分（12時から13時をのぞく）。12月29日から1月3日は休み<span class="src"><a href="#src6">[6]</a><a href="#src36">[36]</a></span></span></li>
+</ul>
+<p class="note">番号と時間は、国と県のページで、2026年12月30日に見た内容です。変わることがあります。「平日」とだけ書いた窓口は、年末年始は休みと考えておいてください。</p></div>
+
+<h2 id="s13"><span class="nw1">13｜まとめ</span></h2>
+<div class="matome">
+<p class="mlead">情報は、もう「もれるかもしれない」ではなく、<u>「もれている」と思って暮らす時代</u>になりました。でも、できることはたくさんあります。</p>
+<ol class="mlist">
+<li><b>増えたのは本当</b>2026年の秋、外からの侵入は急に増えました。ただし件数でいえば、約8割は<u>人のうっかり</u>です（2025年度）。両方に、手を打つ必要があります。</li>
+<li><b>防げたものが、多かった</b>国が見つけたのは、特別な技よりも、<u>基本の対策のもれ</u>でした。更新する。いらない情報を消す。任せた先を確かめる。</li>
+<li><b>「確認」と「おそれ」を分ける</b>大きな数字ほど、同じ人が何度も入っています。<u>足し算をせず、続きの発表を待つ</u>。犯人も、まだ分かっていません。</li>
+<li><b>守る力と、見られない権利</b>攻撃を止めるために通信を見るのか。<u>安全と自由の、どちらも手放さない見張り方</u>が、これからの宿題です。</li>
+</ol>
+<p>今日やることは、3つだけ。<u>使い回しのパスワードを変える。2つ目のかぎをかける。知らせのリンクは押さず、自分で開く。</u>もれた情報は取り返せなくても、次の被害は減らせます。</p>
+</div>
+<h3>まだ分からないこと</h3>
+<ul class="plain">
+<li>この秋の一連の事件が、同じ犯人によるものかどうか。</li>
+<li>佐川急便、損保ジャパン、マイナポータルの電子申請などで、本当にもれたのはどれだけか。調べが続いています。</li>
+<li>もれた情報が、どの詐欺にどれだけ使われたか。</li>
+<li>10月17日よりあとの、全国の報告の数。いちばん新しい公表は、10月16日までの速報でした。</li>
+<li>国が外国との通信を見るしくみが、2027年の秋の、何月何日に始まるか。</li>
+</ul>
+<details class="more"><summary>計算のしかたと、数字の注意を見る</summary>
+<ul class="plain">
+<li><b>1日あたり</b>　9月は303 ÷ 30 ＝ 10.1件。10月は830 ÷ 16 ＝ 51.9件。5倍は、51.9 ÷ 10.1 ＝ 5.1。</li>
+<li><b>もれた原因</b>　年次報告の、報告した会社、任せた先、どちらか不明の3つを足しました。合計13,345件。うっかりの分は、6,443＋3,467＋85＋764 ＝ 10,759件で80.6%です。</li>
+<li><b>2024年度から1社の分をのぞく</b>　19,056 − 2,745 ＝ 16,311件。</li>
+<li><b>2,094件と1,256件</b>　2026年度は速報を受けた数、2025年度は処理が終わった数で、少しちがいます。2024年度の不正アクセスは3,878件ですが、1社の大きな被害の分が多く入っています。</li>
+<li><b>不正アクセスは4.7倍</b>　7,190 ÷ 1,516 ＝ 4.74。</li>
+<li><b>若い人は約7割</b>　（81＋91）÷ 248 ＝ 69.4%。</li>
+<li><b>ネットを使った詐欺</b>　3,184 ÷ 408 ＝ 7.80。</li>
+<li><b>ランサムウェアの答えの数</b>　質問ごとに、答えた所の数がちがいます。警察にとどいた分だけなので、本当の数はもっと多いと考えられます。</li>
+<li><b>載せなかったもの</b>　報道やまとめサイトの集計だけのもの、会社や役所の発表で確かめられなかった事件は、載せていません。</li>
+</ul></details>
+
+<h2 id="sources">出典</h2>
+<p class="note">会社や役所の発表は、記事に使った所を元の文と照らしました。長い資料は、使った所だけを読んでいます。</p>
+<ol class="srclist"><li id="src1"><b>1　<a href="https://www.ipa.go.jp/security/anshin/attention/2026/mgdayori20261026.html">安心相談窓口だより（情報がもれたときの対処）</a></b><dl><dt>発行元</dt><dd>情報処理推進機構</dd><dt>日付</dt><dd>2026年10月26日</dd><dt>参照箇所</dt><dd>もれた物ごとの対処</dd></dl></li>
+<li id="src2"><b>2　<a href="https://www.digital.go.jp/press/20261225_01">マイナポータルを利用した電子申請システムなどへの不正アクセスについて</a></b><dl><dt>発行元</dt><dd>デジタル庁</dd><dt>日付</dt><dd>2026年12月28日に更新</dd><dt>参照箇所</dt><dd>人数、止まっている手続き、窓口、「電話やメールで聞かない」という説明</dd></dl></li>
+<li id="src3"><b>3　<a href="https://www.ppc.go.jp/files/pdf/261028_sankoushiryou-2.pdf">不正アクセスによる漏えい等報告の状況（10月28日の委員会の参考資料2）</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2026年10月28日</dd><dt>参照箇所</dt><dd>月ごとの件数と人数の規模。4月1日から10月16日、速報</dd></dl></li>
+<li id="src4"><b>4　<a href="https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf">令和8年上半期におけるサイバー空間をめぐる脅威の情勢等（統計）</a></b><dl><dt>発行元</dt><dd>警察庁</dd><dt>日付</dt><dd>2026年9月10日</dd><dt>参照箇所</dt><dd>ランサムウェア、入り口、直すまでの日数と費用、カードとネット詐欺の額、病院の例</dd></dl></li>
+<li id="src5"><b>5　<a href="https://www.ppc.go.jp/files/pdf/080707_annual_report.pdf">令和7年度 年次報告</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2026年7月</dd><dt>参照箇所</dt><dd>2025年度の件数、原因、人数の規模、役所の委託先</dd></dl></li>
+<li id="src6"><b>6　<a href="https://www.cas.go.jp/jp/seisaku/cybersecurity_kakuryokaigi/dai2/shiryo1.pdf">緊急対策パッケージ（第2回 資料1）</a></b><dl><dt>発行元</dt><dd>関係閣僚会議</dd><dt>日付</dt><dd>2026年11月6日</dd><dt>参照箇所</dt><dd>共通していた不備、4つの柱、相談窓口の表</dd></dl></li>
+<li id="src7"><b>7　<a href="https://www.arara.com/dcms_media/other/arara_20261204.pdf">当社が提供する「アララメッセージ」への不正アクセスに関する調査結果および再発防止策について</a></b><dl><dt>発行元</dt><dd>アララ</dd><dt>日付</dt><dd>2026年12月4日</dd><dt>参照箇所</dt><dd>件数、契約していた会社の数</dd></dl></li>
+<li id="src8"><b>8　<a href="https://plaid.co.jp/news/20261120/">「KARTE」への不正アクセスに関する調査結果</a></b><dl><dt>発行元</dt><dd>プレイド</dd><dt>日付</dt><dd>2026年11月20日</dd><dt>参照箇所</dt><dd>会社の数、契約が終わった会社の情報、サービスの停止</dd></dl></li>
+<li id="src9"><b>9　<a href="https://www.cas.go.jp/jp/seisaku/cybersecurity_kakuryokaigi/dai1/shiryo1.pdf">サイバーセキュリティの関係閣僚会議 第1回 資料1</a></b><dl><dt>発行元</dt><dd>国家サイバー統括室</dd><dt>日付</dt><dd>2026年10月26日</dd><dt>参照箇所</dt><dd>今年の攻撃の特徴、AIについての見方、個人へのお願い</dd></dl></li>
+<li id="src10"><b>10　<a href="https://blogs.jpcert.or.jp/ja/2026/10/web_api_attacks.html">連続不正アクセス事案の攻撃手法に関する調査</a></b><dl><dt>発行元</dt><dd>JPCERTコーディネーションセンター</dd><dt>日付</dt><dd>2026年10月15日</dd><dt>参照箇所</dt><dd>AIが使われた例</dd></dl></li>
+<li id="src11"><b>11　<a href="https://www.jpcert.or.jp/at/2026/at260030.html">直近で相次いでいる国内組織における不正アクセスに関する注意喚起</a></b><dl><dt>発行元</dt><dd>JPCERTコーディネーションセンター</dd><dt>日付</dt><dd>2026年10月8日、10月23日に更新</dd><dt>参照箇所</dt><dd>すべてが同じ手口とは言えないこと、分かっていることが限られること</dd></dl></li>
+<li id="src12"><b>12　<a href="https://www.ppc.go.jp/files/pdf/050609_annual_report.pdf">令和4年度 年次報告</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2023年6月</dd><dt>参照箇所</dt><dd>2021年度と2022年度の件数</dd></dl></li>
+<li id="src13"><b>13　<a href="https://www.ppc.go.jp/files/pdf/070610_annual_report.pdf">令和6年度 年次報告</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2025年6月</dd><dt>参照箇所</dt><dd>2023年度と2024年度の件数、1社の被害で報告が増えたこと</dd></dl></li>
+<li id="src14"><b>14　<a href="https://www.ppc.go.jp/news/kaiseihou_feature/roueitouhoukoku_gimuka/">漏えい等報告の義務化</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>2022年4月からの義務と、報告が要る場合</dd></dl></li>
+<li id="src15"><b>15　<a href="https://www.ppc.go.jp/files/pdf/R8_kamihanki.pdf">令和8年度上半期の活動実績</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2026年11月11日</dd><dt>参照箇所</dt><dd>2026年度前半の報告の件数</dd></dl></li>
+<li id="src16"><b>16　<a href="https://www.soumu.go.jp/main_content/001059979.pdf">不正アクセス行為の発生状況</a></b><dl><dt>発行元</dt><dd>警察庁、総務省、経済産業省</dd><dt>日付</dt><dd>2026年3月12日</dd><dt>参照箇所</dt><dd>2021年から2025年の件数、そのあとの行い、検挙された人の年齢</dd></dl></li>
+<li id="src17"><b>17　<a href="https://newsroom.kddi.com/news/assets/2026/kddi_nr_s-73_4619/kddi_nr_s-73_4619_pdf_01.pdf">ISP事業者向けメールシステムに対する不正アクセスについてのお詫びとご報告</a></b><dl><dt>発行元</dt><dd>KDDI</dd><dt>日付</dt><dd>2026年7月6日、7月21日に更新</dd><dt>参照箇所</dt><dd>期間、人数</dd></dl></li>
+<li id="src18"><b>18　<a href="https://estore.jp/press/20261016/">不正アクセスによる個人情報漏えいに関するお知らせ（最終報）</a></b><dl><dt>発行元</dt><dd>Eストアー</dd><dt>日付</dt><dd>2026年10月16日</dd><dt>参照箇所</dt><dd>期間、人数、カード番号の一部</dd></dl></li>
+<li id="src19"><b>19　<a href="https://www2.sagawa-exp.co.jp/information/detail/425/">お客さま情報の流出の可能性についての、よくある質問</a></b><dl><dt>発行元</dt><dd>佐川急便</dd><dt>日付</dt><dd>2026年12月21日</dd><dt>参照箇所</dt><dd>人数の数え方、ふくまれる情報、ふくまれない情報</dd></dl></li>
+<li id="src20"><b>20　<a href="https://www.keio.co.jp/news/update/news_release/news_release2026/pdf/nr20261124_newsrelease.pdf">ランサムウェア攻撃による個人情報漏洩に関するお知らせとお詫び</a></b><dl><dt>発行元</dt><dd>京王電鉄</dd><dt>日付</dt><dd>2026年11月24日</dd><dt>参照箇所</dt><dd>確かめられた人数と、おそれのある人数、ホテルの予約</dd></dl></li>
+<li id="src21"><b>21　<a href="https://www.rakuten-sec.co.jp/web/info/info20261124-04.html">お客様の情報漏えいに関するお詫びとお知らせ（第2報）</a></b><dl><dt>発行元</dt><dd>楽天証券</dd><dt>日付</dt><dd>2026年11月24日</dd><dt>参照箇所</dt><dd>件数、ふくまれない情報</dd></dl></li>
+<li id="src22"><b>22　<a href="https://www.rakuten-sec.co.jp/web/info/info20261204-02.html">お客様情報漏えいに関する経緯と今後の対応について（第3報）</a></b><dl><dt>発行元</dt><dd>楽天証券</dd><dt>日付</dt><dd>2026年12月4日</dd><dt>参照箇所</dt><dd>期間、原因</dd></dl></li>
+<li id="src23"><b>23　<a href="https://www.rakuten-sec.co.jp/web/company/newsrelease/pdf/press2026121101.pdf">お客様情報漏えいに関する取り組み進捗およびお客様への対応について（第4報）</a></b><dl><dt>発行元</dt><dd>楽天証券</dd><dt>日付</dt><dd>2026年12月11日</dd><dt>参照箇所</dt><dd>おわびの金額と、対象の件数</dd></dl></li>
+<li id="src24"><b>24　<a href="https://www.sompo-japan.co.jp/-/media/SJNK/files/news/2026/20261221_1.pdf">外部委託先システムへの不正アクセスによるお客さま情報の漏えいについて（第2報）</a></b><dl><dt>発行元</dt><dd>損害保険ジャパン</dd><dt>日付</dt><dd>2026年12月21日</dd><dt>参照箇所</dt><dd>区分ごとの最大の件数、窓口</dd></dl></li>
+<li id="src25"><b>25　<a href="https://ppih.co.jp/pdf/20261218_release.pdf">majica 不正アクセスに関する個人情報漏えいのお詫びとお知らせ</a></b><dl><dt>発行元</dt><dd>パン・パシフィック・インターナショナルホールディングス</dd><dt>日付</dt><dd>2026年12月18日</dd><dt>参照箇所</dt><dd>件数と、ふくまれる情報</dd></dl></li>
+<li id="src26"><b>26　<a href="https://digital.go.jp/press/2d392f0d-68ee-4c04-af72-9902e8dad315">ファイル共有サービス上のファイルの漏えいの可能性について（続報）</a></b><dl><dt>発行元</dt><dd>デジタル庁</dd><dt>日付</dt><dd>2026年12月28日</dd><dt>参照箇所</dt><dd>期間、件数</dd></dl></li>
+<li id="src27"><b>27　<a href="https://www.digital.go.jp/press/20261228_01">マイナポータルの一部機能停止に伴う各種申請・届出等への対応について</a></b><dl><dt>発行元</dt><dd>デジタル庁</dd><dt>日付</dt><dd>2026年12月28日</dd><dt>参照箇所</dt><dd>年末年始にマイナポータル全体が止まる期間</dd></dl></li>
+<li id="src28"><b>28　<a href="https://www.mhlw.go.jp/stf/newpage_78152.html">介護サービス情報公表システム及び電子請求受付システムへの不正アクセス事案について</a></b><dl><dt>発行元</dt><dd>厚生労働省</dd><dt>日付</dt><dd>2026年12月18日</dd><dt>参照箇所</dt><dd>止めたシステム、不正に使われたID、影響</dd></dl></li>
+<li id="src29"><b>29　<a href="https://www.kokuho.or.jp/supporter/lib/261218_5122_osirase.pdf">介護電子請求受付システムへの不正アクセスについて</a></b><dl><dt>発行元</dt><dd>国民健康保険中央会</dd><dt>日付</dt><dd>2026年12月18日</dd><dt>参照箇所</dt><dd>請求のしくみを再開するめやす</dd></dl></li>
+<li id="src30"><b>30　<a href="https://www.nichirei.co.jp/news/2026/532.html">当社グループでのシステム障害発生について（最終報）</a></b><dl><dt>発行元</dt><dd>ニチレイ</dd><dt>日付</dt><dd>2026年12月15日</dd><dt>参照箇所</dt><dd>止まった仕事、戻った日、もれた件数</dd></dl></li>
+<li id="src31"><b>31　<a href="https://www.presso-inn.com/news/20261130-1/">「京王プレッソイン」販売再開のお知らせ</a></b><dl><dt>発行元</dt><dd>京王プレッソイン</dd><dt>日付</dt><dd>2026年11月30日</dd><dt>参照箇所</dt><dd>予約を止めた日と、再開した日</dd></dl></li>
+<li id="src32"><b>32　<a href="https://www.idcf.jp/news/topics/20261027001">【第7報】不正アクセスに関する調査結果および今後の対応について</a></b><dl><dt>発行元</dt><dd>IDCフロンティア</dd><dt>日付</dt><dd>2026年10月27日</dd><dt>参照箇所</dt><dd>影響を受けた数、流出の有無、のぞかれた登録の情報</dd></dl></li>
+<li id="src33"><b>33　<a href="https://raiden.site.ktaiwork.jp/archives/4597">弊社サービスへの不正アクセスに伴う一連の対応について</a></b><dl><dt>発行元</dt><dd>アルカディア</dd><dt>日付</dt><dd>2026年10月13日、12月21日に更新</dd><dt>参照箇所</dt><dd>最終報告（11月30日）の、送られた数</dd></dl></li>
+<li id="src34"><b>34　<a href="https://www.npa.go.jp/bureau/cyber/countermeasures/ransom.html">ランサムウェア被害防止対策</a></b><dl><dt>発行元</dt><dd>警察庁</dd><dt>日付</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>身代金についての説明、被害にあったときの動き</dd></dl></li>
+<li id="src35"><b>35　<a href="https://www.ipa.go.jp/pressrelease/2024/press20250214.html">2024年度 中小企業等実態調査結果（速報版）</a></b><dl><dt>発行元</dt><dd>情報処理推進機構</dd><dt>日付</dt><dd>2025年2月14日</dd><dt>参照箇所</dt><dd>お金をかけていない会社、被害の額と日数、取引先への影響</dd></dl></li>
+<li id="src36"><b>36　<a href="https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html">2026年度 年末年始におけるセキュリティ対策について</a></b><dl><dt>発行元</dt><dd>国家サイバー統括室、情報処理推進機構</dd><dt>日付</dt><dd>2026年12月17日</dd><dt>参照箇所</dt><dd>AIについての見方、使わないものを止める選び方、会社向けの窓口の休み</dd></dl></li>
+<li id="src37"><b>37　<a href="https://www.npa.go.jp/news/release/2026/20261106news.pdf">企業等を対象とする高度な技術を悪用した不正アクセス行為に起因する大規模な個人情報等の流出事案に係る警察庁長官の指示について</a></b><dl><dt>発行元</dt><dd>警察庁</dd><dt>日付</dt><dd>2026年11月6日</dd><dt>参照箇所</dt><dd>合同の捜査本部</dd></dl></li>
+<li id="src38"><b>38　<a href="https://www.npa.go.jp/bureau/cyber/pdf/020241224_pa.pdf">北朝鮮を背景とするサイバー攻撃グループTraderTraitorによる暗号資産関連事業者を標的としたサイバー攻撃について</a></b><dl><dt>発行元</dt><dd>警察庁</dd><dt>日付</dt><dd>2024年12月24日</dd><dt>参照箇所</dt><dd>482億円相当を盗んだとする発表</dd></dl></li>
+<li id="src39"><b>39　<a href="https://www.npa.go.jp/bureau/cyber/koho/caution/caution20250827.html">「ソルトタイフーン（Salt Typhoon）」に関する国際アドバイザリーへの共同署名について</a></b><dl><dt>発行元</dt><dd>警察庁、国家サイバー統括室</dd><dt>日付</dt><dd>2025年8月27日</dd><dt>参照箇所</dt><dd>文書の題と、共同署名</dd></dl></li>
+<li id="src40"><b>40　<a href="https://www.proofpoint.com/jp/blog/threat-protection/japan-ransomware-infection-rate-doubles">ランサムウェア感染率と身代金支払率 12か国調査 2026</a></b><dl><dt>発行元</dt><dd>プルーフポイント（情報を守る製品を売る会社）</dd><dt>日付</dt><dd>2026年10月26日</dd><dt>参照箇所</dt><dd>国ごとの割合、はらった後の結果</dd></dl></li>
+<li id="src41"><b>41　<a href="https://www.jipdec.or.jp/library/it-resarch/it-resarch2026-03.html">企業IT利活用動向調査2026（セキュリティの編）</a></b><dl><dt>発行元</dt><dd>日本情報経済社会推進協会</dd><dt>日付</dt><dd>2026年4月16日</dd><dt>参照箇所</dt><dd>身代金をはらった割合の移り変わり。2026年1月の調査</dd></dl></li>
+<li id="src42"><b>42　<a href="https://www.sangiin.go.jp/japanese/annai/chousa/rippou_chousa/backnumber/2025pdf/20250725003.pdf">能動的サイバー防御2法案の国会論議（2）</a></b><dl><dt>発行元</dt><dd>参議院の調査室</dd><dt>日付</dt><dd>2025年7月25日</dd><dt>参照箇所</dt><dd>政府の説明、国会で出た心配、直された点</dd></dl></li>
+<li id="src43"><b>43　<a href="https://www.ppc.go.jp/news/press/2026/260717/">改正する法律の公布について</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2026年7月17日</dd><dt>参照箇所</dt><dd>公布の日</dd></dl></li>
+<li id="src44"><b>44　<a href="https://www.ppc.go.jp/files/pdf/260717_kaiseihounitsuite.pdf">個人情報保護法等の一部を改正する法律について</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2026年7月17日</dd><dt>参照箇所</dt><dd>課徴金の対象</dd></dl></li>
+<li id="src45"><b>45　<a href="https://security-portal.cyber.go.jp/guidance/pdf/law_handbook/law_handbook_3.pdf">サイバーセキュリティ関係法令Q&Aハンドブック Ver. 3.0</a></b><dl><dt>発行元</dt><dd>国家サイバー統括室</dd><dt>日付</dt><dd>2026年10月</dd><dt>参照箇所</dt><dd>始まる日、報告の義務、攻撃元を止める措置と承認</dd></dl></li>
+<li id="src46"><b>46　<a href="https://www.cao.go.jp/cybersecurity/pdf/sekousetsumei.pdf">サイバー対処能力強化法等の施行について</a></b><dl><dt>発行元</dt><dd>内閣官房国家サイバー統括室、内閣府</dd><dt>日付</dt><dd>2026年9月</dd><dt>参照箇所</dt><dd>1ページの図。通信情報の利用は「来年秋より施行」</dd></dl></li>
+<li id="src47"><b>47　<a href="https://jlaf.jp/wp-content/uploads/2025/03/2025.3.12%E3%80%80%E5%9B%A3%E8%83%BD%E5%8B%95%E7%9A%84%E3%82%B5%E3%82%A4%E3%83%90%E3%83%BC%E9%98%B2%E5%BE%A1%E6%B3%95%E6%A1%88%E5%8F%8D%E5%AF%BE%E6%84%8F%E8%A6%8B%E6%9B%B8-%E3%80%90%E7%A2%BA%E5%AE%9A%E7%89%88%E3%80%91.pdf">能動的サイバー防御法案に反対する意見書</a></b><dl><dt>発行元</dt><dd>自由法曹団（弁護士の団体）</dd><dt>日付</dt><dd>2025年3月12日</dd><dt>参照箇所</dt><dd>反対の理由</dd></dl></li>
+<li id="src48"><b>48　<a href="https://www.pref.kyoto.jp/fukei/anzen/seiki_t/furikome/kokusaidenwa-kyuushi.html">国際電話の利用休止</a></b><dl><dt>発行元</dt><dd>京都府警察</dd><dt>日付</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>番号、時間、無料であること</dd></dl></li>
+<li id="src49"><b>49　<a href="https://www.pref.nagano.lg.jp/police/soudan/seian/9110.html">警察の相談ダイヤル #9110</a></b><dl><dt>発行元</dt><dd>長野県警察</dd><dt>日付</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>年末年始に受けていない県の例</dd></dl></li>
+<li id="src50"><b>50　<a href="https://www.kokusen.go.jp/map/weekend_madoguchi.html">土曜、日曜、祝日に利用できる相談窓口</a></b><dl><dt>発行元</dt><dd>国民生活センター</dd><dt>日付</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>土日祝の時間、年末年始の休み</dd></dl></li></ol>
+</article></main>
+<div class="back" style="text-align:center;padding:1rem"><a href="../">← 特集の一覧へ戻る</a></div>
+<footer>HiroDesk ｜ 特集</footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
