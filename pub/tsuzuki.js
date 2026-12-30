@@ -1,0 +1,87 @@
+// 特集の記事のいちばん下に出す案内。TSUZUKI-20261231
+// ・「次に読む」「人に教える」「疑問を送る」「続きを読む（SNS）」の4つ。日本語と英語。
+// ・/pub/lang.js が、特集の記事（/tokushu/○○/ と /en/tokushu/○○/）でだけ読み込む。新しい記事にも自動で出る。
+// ・次に読む記事は、特集の一覧ページから、同じ話題の印が多い順に3つえらぶ。
+// ・外の会社のプログラムは読み込まない。教えるボタンは、ただのリンク。押した記録も取らない。
+// ・宣伝に使わない記事（NOSHARE）では「人に教える」を出さず、「次に読む」の候補にも入れない。
+(function () {
+  "use strict";
+  var m = location.pathname.match(/^\/(en\/)?tokushu\/([^\/]+)\/(index\.html)?$/);
+  if (!m || document.getElementById("hdTsuzuki")) return;
+  var en = !!m[1], slug = m[2], list = en ? "/en/tokushu/" : "/tokushu/";
+  var NOSHARE = ["dollar-debt", "treasury-holders", "kakuseizai", "unicef", "kifu-keisan"];
+  var T = en ? {
+    next: "Read next", all: "See all features", tell: "Know someone who would like this?", copy: "Copy link", copied: "Copied",
+    ask: "Is there something you have always wondered about?", askSub: "Send me your question. I will look for the data and may turn it into an article.", askBtn: "Send a question",
+    follow: "Get the next article", followSub: "New articles are announced here. Follow whichever you use."
+  } : {
+    next: "次に読む", all: "特集の一覧を見る", tell: "この記事を、だれかに教える", copy: "リンクをコピー", copied: "コピーしました",
+    ask: "「これ、本当かな」と思うことはありますか", askSub: "あなたの疑問を、公開されているデータで調べます。次の記事になるかもしれません。", askBtn: "疑問を送る",
+    follow: "次の記事を受け取る", followSub: "新しい記事は、ここでお知らせします。使っているものをえらんでください。"
+  };
+  var FOLLOW = [
+    ["X", "https://x.com/NuraiNurao"], ["Threads", "https://www.threads.com/@radiojac"],
+    ["Bluesky", "https://bsky.app/profile/hirodesk.bsky.social"], ["Facebook", "https://www.facebook.com/1538913859305266"],
+    ["mixi2", "https://mixi.social/@hirodesk"], ["Pinterest", "https://www.pinterest.com/hirodesk/"]
+  ];
+  var CSS = ":host{all:initial;display:block}*{box-sizing:border-box}" +
+    ".b{max-width:768px;margin:32px auto;padding:0 16px;font-family:'BIZ UDPGothic','Hiragino Sans','Noto Sans JP','Yu Gothic UI',Meiryo,system-ui,sans-serif;font-size:17px;line-height:1.7;color:#1f2733}" +
+    ".in{background:#fff;border:1px solid #cfd6df;border-radius:14px;padding:8px 24px}" +
+    "section{padding:20px 0;border-top:1px solid #e1e6ec}section:first-child{border-top:0}" +
+    "h2{margin:0 0 8px;font-size:20px;line-height:1.5}p{margin:0 0 12px;color:#46515f;font-size:16px}" +
+    "ul{list-style:none;margin:0;padding:0}.n li{border-bottom:1px solid #edf0f4}.n a{display:block;padding:12px 0;color:#12518f;font-weight:700;text-decoration:none}" +
+    ".n a:hover{text-decoration:underline}.r{display:flex;flex-wrap:wrap;gap:10px}.all{display:inline-block;margin-top:12px;color:#12518f}" +
+    ".r a,.r button{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #8fa0b3;border-radius:22px;background:#fff;color:#1f2733;font:inherit;font-size:16px;text-decoration:none;cursor:pointer}" +
+    ".r a:hover,.r button:hover{background:#eef3f8}.r a.m{background:#12518f;border-color:#12518f;color:#fff;font-weight:700}.r a.m:hover{background:#0d3f70}" +
+    "a:focus-visible,button:focus-visible{outline:3px solid #e08a00;outline-offset:2px}@media(max-width:480px){.in{padding:4px 16px}}@media print{.b{display:none}}";
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+  function link(text, href, cls) { var a = el("a", text, cls); a.href = href; if (/^https:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; }
+  function sec(title, sub) { var s = el("section"); s.appendChild(el("h2", title)); if (sub) s.appendChild(el("p", sub)); return s; }
+  function row(s, items) { var d = el("div", "", "r"); items.forEach(function (i) { d.appendChild(i); }); s.appendChild(d); return s; }
+
+  function build() {
+    var host = el("div"); host.id = "hdTsuzuki"; host.lang = en ? "en" : "ja";
+    var root = host.attachShadow({ mode: "open" });
+    root.appendChild(el("style", CSS));
+    var box = el("div", "", "b"), inn = el("div", "", "in"); box.appendChild(inn); root.appendChild(box);
+    var share = NOSHARE.indexOf(slug) < 0;
+
+    var nx = sec(T.next), ul = el("ul", "", "n"); nx.appendChild(ul); nx.appendChild(link(T.all, list, "all")); inn.appendChild(nx);
+    fetch(list).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+      var cards = [].slice.call(new DOMParser().parseFromString(h, "text/html").querySelectorAll("a.card")).map(function (c, i) {
+        var t = c.querySelector(".t"), s = (c.getAttribute("href") || "").replace(/\/+$/, "").split("/").pop();
+        return { s: s, t: t ? t.textContent.trim() : "", i: i, g: [].map.call(c.querySelectorAll(".tag"), function (x) { return x.textContent.trim(); }) };
+      });
+      var me = cards.filter(function (c) { return c.s === slug; })[0], tags = me ? me.g : [];
+      cards.filter(function (c) { return c.t && /^[\w-]+$/.test(c.s) && c.s !== slug && NOSHARE.indexOf(c.s) < 0; })
+        .map(function (c) { c.n = c.g.filter(function (g) { return tags.indexOf(g) >= 0; }).length; return c; })
+        .sort(function (a, b) { return b.n - a.n || a.i - b.i; }).slice(0, 3)
+        .forEach(function (c) { var li = el("li"); li.appendChild(link(c.t, list + c.s + "/")); ul.appendChild(li); });
+    }).catch(function () { });
+
+    if (share) {
+      var can = document.querySelector('link[rel="canonical"]'), og = document.querySelector('meta[property="og:title"]');
+      var url = can ? can.href : location.origin + location.pathname, title = og ? og.content : document.title;
+      var u = encodeURIComponent(url), t = encodeURIComponent(title), both = encodeURIComponent(title + "\n" + url);
+      var cp = el("button", T.copy); cp.type = "button";
+      cp.addEventListener("click", function () {
+        if (!navigator.clipboard) { window.prompt(T.copy, url); return; }
+        navigator.clipboard.writeText(url).then(function () { cp.textContent = T.copied; setTimeout(function () { cp.textContent = T.copy; }, 2500); }, function () { window.prompt(T.copy, url); });
+      });
+      inn.appendChild(row(sec(T.tell), [
+        link("LINE", "https://social-plugins.line.me/lineit/share?url=" + u), link("X", "https://x.com/intent/post?text=" + t + "&url=" + u),
+        link("Threads", "https://www.threads.com/intent/post?text=" + both), link("Bluesky", "https://bsky.app/intent/compose?text=" + both),
+        link("Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u), cp
+      ]));
+    }
+    inn.appendChild(row(sec(T.ask, T.askSub), [link(T.askBtn, en ? "/en/contact/" : "/contact/", "m")]));
+    inn.appendChild(row(sec(T.follow, T.followSub), FOLLOW.map(function (f) { return link(f[0], f[1]); })));
+
+    var backs = document.querySelectorAll(".back,.hd-back.bottom"), foots = document.querySelectorAll("footer");
+    var last = backs[backs.length - 1], foot = foots[foots.length - 1], at = null;
+    if (last && !last.closest("header") && last.getBoundingClientRect().top + window.pageYOffset > document.documentElement.scrollHeight * 0.6) at = last;
+    if (foot && (!at || (foot.compareDocumentPosition(at) & 4))) at = foot;
+    if (at) at.parentNode.insertBefore(host, at); else document.body.appendChild(host);
+  }
+  if (document.readyState === "complete") build(); else window.addEventListener("load", build);
+})();
