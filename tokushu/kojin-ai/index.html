@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>情報漏えいとAI。個人が作ったAIは、続く事件に関係しているのか | HiroDesk</title>
+<meta name="description" content="続く情報漏えいに、個人が作ったAIは関係しているのか。Is AI built by individuals behind the data leaks in Japan? 国や警察、専門の団体、会社の発表を開き、確かめられたこと、見立ての段階のこと、証拠が見つからないことに分けました。年表、同じ年でそろえた図、今日できる守り方と相談先も。">
+<meta name="hd-root" content="../../">
+<link rel="canonical" href="https://hirodesk.jp/tokushu/kojin-ai/"><!--OGP--><meta property="og:type" content="article"><meta property="og:site_name" content="HiroDesk"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="情報漏えいとAI。個人が作ったAIは、続く事件に関係しているのか"><meta property="og:description" content="続く情報漏えいに、個人が作ったAIは関係しているのか。Is AI built by individuals behind the data leaks in Japan? 国や警察、専門の団体、会社の発表を開き、確かめられたこと、見立ての段階のこと、証拠が見つからないことに分けました。年表、同じ年でそろえた図、今日できる守り方と相談先も。"><meta property="og:url" content="https://hirodesk.jp/tokushu/kojin-ai/"><meta property="og:image" content="https://hirodesk.jp/img/head_light.jpg"><meta name="twitter:card" content="summary_large_image"><!--/OGP-->
+<style>
+:root{color-scheme:light;--ink:#132339;--muted:#3f4f66;--paper:#fbf6e9;--navy:#142640;--brick:#9c3f24;--line:#c9bda8;--link:#1d4f7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.85 -apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Meiryo",BlinkMacSystemFont,"Yu Gothic",system-ui,sans-serif;overflow-wrap:anywhere;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--link);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.back{background:#f1ebdd;border-bottom:1px solid var(--line);padding:.5rem 1rem}
+.back a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+header{color:#fff;background:linear-gradient(130deg,#102037,#203657);padding:1rem max(1rem,calc((100% - 48rem)/2)) 2.4rem}
+header .brand{font-weight:800;letter-spacing:.08em;padding-bottom:.7rem;border-bottom:1px solid #a7b7cb}
+header .brand a{color:#fff;text-decoration:none}
+header .eyebrow .nw{white-space:nowrap}
+header .eyebrow{color:#f0c9a8;font-size:.95rem;font-weight:800;margin:1.3rem 0 .4rem}
+h1{font-size:clamp(1.45rem,7.2vw,3.2rem);line-height:1.3;margin:.3rem 0 .8rem;letter-spacing:.01em}
+header .lead{font-size:1.08rem;font-weight:600;margin:0 0 .8rem}
+header .dated{font-size:.86rem;color:#e6eaf1;margin:0}
+main{width:min(48rem,calc(100% - 2rem));margin:0 auto 3rem}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem .6rem;margin:1.1rem 0 0;font-size:.92rem}
+.meta .pub{font-weight:800;white-space:nowrap}
+.meta .tag{border:1px solid #a99f8b;border-radius:.5rem;padding:0 .5rem;color:var(--muted)}
+article p.hd-asof{margin:.8rem 0 1.4rem;padding:.6rem .8rem;border-left:4px solid var(--navy);background:#efe8d8;border-radius:6px;line-height:1.75;font-size:.95rem}
+.jump{display:flex;flex-wrap:wrap;gap:.4rem .6rem;margin:1rem 0 1.5rem}
+.jump a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);padding:.3rem .7rem;border:1px solid #8499b0;border-radius:6px;background:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+h2{font-size:clamp(1.25rem,4.6vw,1.65rem);line-height:1.5;margin:2.3rem 0 .7rem;padding-bottom:.4rem;border-bottom:2px solid var(--brick);scroll-margin-top:1rem;text-wrap:balance}
+p{margin:.9rem 0}
+.src{font-size:.95rem;white-space:normal}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem;margin:1rem 0}
+.big3 div{background:#fffdf8;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:.6rem;padding:.7rem .9rem}
+.big3 .k{display:block;font-size:.92rem;font-weight:700;color:var(--muted)}
+.big3 .v{display:block;font-size:1.9rem;font-weight:800;line-height:1.3;white-space:nowrap}
+.big3 .s{display:block;font-size:.92rem}
+.box{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.6rem 1rem 1rem;margin:1rem 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .7rem;align-items:baseline;padding:.45rem 0;border-bottom:1px dashed #d8cdb8}
+.row .k{font-weight:600}
+.row .v{font-weight:800;white-space:nowrap}
+.bar{grid-column:1/-1;height:12px;background:#e6ddc9;border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--navy)}
+.bar i.b2{background:var(--brick)}
+.bar i.b3{background:#c9a227}
+.key{font-size:.9rem;margin:.3rem 0}
+.key i{display:inline-block;width:1.2em;height:.7em;border-radius:3px;vertical-align:middle;margin:0 .3em 0 .6em}
+.note{font-size:.9rem;color:var(--muted);margin:.5rem 0}
+.srclist{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.srclist li{background:#fffdf8;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;scroll-margin-top:1rem}
+.srclist dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:.15rem .6rem;margin:.3rem 0 0;font-size:.93rem;line-height:1.65}
+.srclist dt{font-weight:700;color:var(--muted)}
+.srclist dd{margin:0}
+.row small{font-weight:400;font-size:.85rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+h3{font-size:1.1rem;margin:1.4rem 0 .4rem;color:var(--navy)}
+.nw1{display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.9rem;margin:.3rem 0}
+.legend i{display:inline-block;width:1em;height:1em;border-radius:3px;vertical-align:-.15em;margin-right:.3em}
+details.more{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.3rem 1rem;margin:1rem 0}
+details.more summary{font-weight:800;color:var(--navy);min-height:44px;display:flex;align-items:center;cursor:pointer}
+.matome{background:#fffdf8;border:2px solid var(--brick);border-radius:.8rem;padding:.4rem 1rem 1rem;margin:1rem 0}
+.matome p,.matome li{font-size:1.12rem;font-weight:600;line-height:1.9;color:#0b1a2e}
+.matome .mlead{font-size:1.15rem}
+.matome h3{font-size:1.2rem;font-weight:800;margin:1.2rem 0 .3rem;color:var(--brick)}
+.matome u{text-decoration:underline;text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:.22em}
+.mlist{margin:.4rem 0;padding-left:1.6em}
+.mlist li{margin:.7rem 0}
+.mlist li b{display:block;font-size:1.18rem;font-weight:800;color:var(--navy)}
+.matome .src{font-size:.95rem;font-weight:400}
+@media(max-width:420px){.matome p,.matome li{font-size:1.06rem}.mlist li b{font-size:1.12rem}.matome{padding:.3rem .8rem .8rem}}
+footer{background:var(--navy);color:#fff;padding:1rem;text-align:center;font-size:.9rem}
+@media(max-width:420px){body{font-size:16px}.srclist dl{grid-template-columns:minmax(0,1fr)}.srclist dt{margin-top:.3rem}.row{grid-template-columns:minmax(0,1fr)}}
+.legend i.d1,.legend i.d3,.legend i.d5{border:1px solid #8c8270}
+.row small.cl{grid-column:1/-1;font-size:.88rem;color:var(--muted)}
+.bar i.b2{background:#4d74a8}
+.legend i.m1,.legend i.m2{border:1px solid #8c8270}
+.fig{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.7rem .7rem .8rem;margin:1rem 0}
+.fig h3{margin:.1rem 0 .3rem}
+.fig svg{display:block;width:100%;height:auto;max-width:40rem;margin:0 auto}
+.fig p{margin:.4rem 0 0;font-size:.92rem;line-height:1.7}
+.care{border:2px solid #c9a227;background:#fff8e2;border-radius:.8rem;padding:.6rem 1rem;margin:1rem 0;font-size:.97rem}
+.care b{color:#6b4e00}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo .fig{margin:0}
+.row small.cl{display:block}
+.bar i.o{background:#a9b9d3}
+.bar i.r{background:var(--brick)}
+.dtable{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.dtable th,.dtable td{padding:.35rem .4rem;border-bottom:1px solid #d8cdb8;text-align:right}
+.dtable th:first-child,.dtable td:first-child{text-align:left}
+.dtable thead th{background:#efe8d8;font-size:.88rem;line-height:1.4}
+@media(max-width:560px){
+ .cards thead{display:none}.cards,.cards tbody{display:block}
+ .cards tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.1rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.5rem .8rem;margin:.5rem 0}
+ .cards td{border:0;padding:.1rem 0;text-align:left!important}
+ .cards td:first-child{grid-column:1/-1;font-weight:800;color:var(--navy)}
+ .cards td::before{content:attr(data-l);display:block;font-size:.85rem;color:var(--muted);line-height:1.4}
+ .cards td:first-child::before{display:none}
+}
+.src a{white-space:nowrap}
+body,.row small,.matome .src{font-weight:500}
+.bar i.g{background:#9c3f24}.bar i.h{background:#33508a}.bar i.x{background:#c9a227}
+.key i.g{background:#9c3f24}.key i.h{background:#33508a}.key i.x{background:#c9a227}.bar i.s,.key i.s{background:#5f7391}
+.pair{padding:.5rem 0;border-bottom:1px dashed #d8cdb8}
+.pair>b{display:block;margin-bottom:.15rem}
+.pl{display:grid;grid-template-columns:7.4em minmax(0,1fr) 6em;gap:.5rem;align-items:center;font-size:.95rem;line-height:1.5;margin:.15rem 0}
+.pl .bar{grid-column:auto}
+.pl .v{font-weight:800;text-align:right;white-space:nowrap}
+.pair small{color:var(--muted);font-size:.88rem;display:block}
+@media(max-width:480px){.calc .in{grid-template-columns:minmax(0,1fr)}.pl{grid-template-columns:6.5em minmax(0,1fr) 5.2em;gap:.35rem;font-size:.9rem}}
+.pl>span:first-child{white-space:nowrap}h2{text-wrap:wrap}@media(max-width:599px){.big3{grid-template-columns:minmax(0,1fr)}}@media(min-width:600px){.big3 .v{font-size:1.4rem;line-height:1.6}}
+ul.plain{padding-left:1.2em}ul.plain li{margin:.4rem 0}
+/* 借金とドルの記事で足した見た目 */
+.bar.tall{height:26px;border-radius:7px;margin:.5rem 0}
+.fig .row:last-child{border-bottom:0}
+.fig .row .bar{height:14px}
+.scene{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.3rem 1rem .6rem;margin:1rem 0}
+.why{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.7rem}
+.why li{background:#fffdf8;border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:.7rem;padding:.6rem .9rem .7rem}
+.why li>b{display:block;color:var(--navy);font-size:1.05rem}
+.step{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.6rem}
+.step li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:.1rem .8rem;background:#fffdf8;border:1px solid var(--line);border-radius:.6rem;padding:.6rem .9rem}
+.step b{color:var(--brick)}
+@media(max-width:480px){.step li{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:561px){.dtable th:first-child,.dtable td:first-child{min-width:7.5em;font-weight:800;color:var(--navy)}}
+.last-word{font-size:1.15rem;font-weight:700;line-height:1.9}.last-word u{text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:.22em}
+@media(max-width:420px){.fig .row{grid-template-columns:minmax(0,1fr) auto}}
+.key.two span{display:inline-block;margin-right:.6em}.key.two i{margin-left:0}
+
+@media(min-width:561px){.dtable thead th{white-space:nowrap;vertical-align:bottom}}
+@media(min-width:561px){.words th:last-child,.words td:last-child{text-align:left;padding-left:1.4rem}}
+body{font-weight:500}
+:lang(en){font-family:-apple-system,"Segoe UI",Roboto,system-ui,sans-serif}
+/* ディーゼルと電気の記事で足した見た目 */
+header{position:relative;background:linear-gradient(100deg,#4a2a1e 0%,#2b2f3d 48%,#173f7a 100%);padding-bottom:3.6rem}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#f3e3a6 0 34px,transparent 34px 68px) 0 11px/68px 4px repeat-x,#1b2028}
+header .eyebrow{color:#ffd9b8}
+.sqk{list-style:none;margin:.6rem 0 0;padding:0}.sqk li{display:grid;grid-template-columns:1.3em minmax(0,1fr) auto;gap:.1rem .4rem;padding:.3rem 0;border-bottom:1px dashed #d8cdb8;line-height:1.6;align-items:baseline}.sqk li:last-child{border-bottom:0}
+.sqk i{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.1em}.sqk b{white-space:nowrap}
+.two2{padding:.4rem 0}.two2+.two2{border-top:1px dashed #d8cdb8}
+.bar.tall{gap:2px;background:transparent}.bar i{border-radius:0 4px 4px 0}.bar.tall i{border-radius:2px}
+.fig .row small{display:block;line-height:1.55;font-size:.88rem;margin-top:.05rem}
+.fig .row .v{align-self:start}
+.pair{padding:.55rem 0}.pair:last-child{border-bottom:0}.pl{grid-template-columns:6.6em minmax(0,1fr) 3.4em}
+.care{line-height:1.8}
+.ruler small{font-weight:500;font-size:.85rem}
+@media(min-width:561px){.ruler td{vertical-align:top;line-height:1.55}.ruler th:first-child,.ruler td:first-child{width:12.5em}}
+@media(max-width:560px){.ruler tr{grid-template-columns:repeat(3,minmax(0,1fr))}.ruler td{line-height:1.45}}
+@media(max-width:480px){.pl{grid-template-columns:5.4em minmax(0,1fr) 3.2em}}
+/* COMPACT 出典が多いので、1つを短く見せる */
+.srclist{gap:.45rem}.srclist li{padding:.5rem .8rem;line-height:1.6;font-size:.95rem}.srclist dl{display:block;margin:.1rem 0 0;font-size:.88rem;line-height:1.6}.srclist dt{display:inline;margin:0}.srclist dt::after{content:"："}.srclist dd{display:inline}.srclist dd:not(:last-child)::after{content:"／"}
+:lang(en) .srclist dt::after{content:": "}:lang(en) .srclist dd:not(:last-child)::after{content:" / "}
+/* ROWFULL 小さい説明を、数字の下まで広く使う */
+.fig .row .k{display:contents}.fig .row .v{grid-row:1;grid-column:2}.fig .row small{grid-column:1/-1}
+/* FOUR 2本目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+/* FOUR 2本目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+
+.fig h4{font-size:1rem;margin:1rem 0 .1rem;color:var(--navy);border-top:2px solid #d8cdb8;padding-top:.5rem;line-height:1.5}.fig h3+h4{border-top:0;padding-top:0;margin-top:.3rem}
+.big3.four .v{font-size:clamp(1.15rem,5.4vw,1.5rem);line-height:1.5}.big3.four div{padding:.6rem .7rem}
+/* FOUR 2本目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+.why li>b:not(:first-child){display:inline;font-size:inherit;color:inherit}
+/* FOUR 2本目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+
+/* 見た目の土台 */
+header{background:linear-gradient(180deg,#0f1d36 0%,#1c3157 70%,#2a4470 100%);padding-bottom:4.6rem}
+header::after{height:54px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='54'%3E%3Cg fill='%23091426'%3E%3Cpath d='M0 54V34h26v-9h20v29zM52 54V20h24v34zM82 54V38h40v16zM128 54V28h18v26zM232 54V32h30v22zM268 54V16h22v38zM296 54V36h36v18zM336 54V26h24v28z'/%3E%3C/g%3E%3Cg fill='%23ffd569'%3E%3Cpath d='M6 40h4v4H6zM18 40h4v4h-4zM30 31h4v4h-4zM38 41h4v4h-4zM57 26h4v4h-4zM66 26h4v4h-4zM57 36h4v4h-4zM88 43h4v4h-4zM100 43h4v4h-4zM112 43h4v4h-4zM133 34h4v4h-4zM238 38h4v4h-4zM252 38h4v4h-4zM273 22h4v4h-4zM281 32h4v4h-4zM302 41h4v4h-4zM314 41h4v4h-4zM342 32h4v4h-4zM351 42h4v4h-4z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23c7d3e6' stroke-width='1.5'%3E%3Cpath d='M180 54 187 4l7 50M176 14h22M178 24h18M182 38h10M183 38l8-14M191 38l-8-14'/%3E%3C/g%3E%3Cg fill='none' stroke='%23c7d3e6' stroke-width='.8'%3E%3Cpath d='M0 14q88 22 176 0M198 14q81 20 162 0'/%3E%3C/g%3E%3C/svg%3E") 0 100%/360px 54px repeat-x}
+header .eyebrow{color:#ffd569}
+.row.jp .k,.row.jp .v,.mx b.j{color:#8f3214}
+.row .v.pos{font-size:1.1rem;color:#8f3214}@media(max-width:560px){.mk1 td:not(:first-child)::before{display:none}}
+.mx{padding:.35rem 0}.mx b{display:block;line-height:1.5}.mx .bar.tall{height:28px;margin:.1rem 0 0}.mx .bar.tall i{color:#fff;font:700 13px/28px system-ui,sans-serif;font-style:normal;padding-left:5px;white-space:nowrap;border-radius:4px}
+.mx .bar.tall i.dk{color:#1d1602}
+.futa{display:grid;gap:.7rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0}.futa>div{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.6rem 1rem .8rem}.futa h3{margin:.2rem 0 .3rem}.futa ul{margin:0;padding-left:1.1em}.futa li{margin:.3rem 0;line-height:1.7}
+@media(max-width:560px){.futa{grid-template-columns:minmax(0,1fr)}.jpt tr{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.fig .row small{margin-top:.15rem}details.more .dtable{margin:.3rem 0 .8rem}
+
+/* 個人が作ったAIの記事で足した見た目 */
+header{background:linear-gradient(180deg,#1b1330 0%,#33235a 55%,#4a3b86 100%);padding-bottom:5rem}
+header .eyebrow{color:#d9c8ff}
+header::after{height:56px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='56'%3E%3Cg fill='none' stroke='%238f7fd0' stroke-width='1.6'%3E%3Cpath d='M0 44H40L58 26H96M96 26L118 44H168M168 44L186 18H226M226 18L250 44H296M296 44L314 28H360M58 26V8M186 18V6M314 28V10M118 44V56M250 44V56'/%3E%3C/g%3E%3Cg fill='%23ffd569'%3E%3Ccircle cx='58' cy='26' r='4.5'/%3E%3Ccircle cx='186' cy='18' r='4.5'/%3E%3Ccircle cx='314' cy='28' r='4.5'/%3E%3C/g%3E%3Cg fill='%23a8ecd9'%3E%3Ccircle cx='118' cy='44' r='4'/%3E%3Ccircle cx='250' cy='44' r='4'/%3E%3C/g%3E%3Cg fill='%23ff9a6b'%3E%3Ccircle cx='96' cy='26' r='3.5'/%3E%3Ccircle cx='226' cy='18' r='3.5'/%3E%3C/g%3E%3C/svg%3E") 0 100%/360px 56px repeat-x}
+.sos{background:#fff;border:3px solid #33508a;border-radius:.9rem;padding:.5rem 1rem 1rem;margin:1.1rem 0}
+.sos h3{margin:.9rem 0 .2rem}h2.sosh{border:0;margin:.4rem 0 .2rem;padding:0;font-size:1.25rem;color:#24407a}
+.sos p{margin:.4rem 0}.tel{list-style:none;margin:.5rem 0;padding:0}
+.tel li{display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:.1rem .9rem;align-items:center;padding:.45rem 0;border-top:1px solid #d8dfec;line-height:1.6}
+.tel b{font-size:1.2rem;white-space:nowrap}.tel a b{color:#1d4f7a}.tel a[href^=tel]{display:inline-flex;align-items:center;min-height:44px}.tel span{font-size:.97rem}
+@media(max-width:560px){.tel li{grid-template-columns:minmax(0,1fr)}.tel b{font-size:1.3rem}}
+.step li{grid-template-columns:8.2em minmax(0,1fr)}@media(max-width:480px){.step li{grid-template-columns:minmax(0,1fr)}}
+.pro{border-top:5px solid #a8401f!important}.con{border-top:5px solid #33508a!important}
+@media(max-width:560px){.kuni tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:561px){.kuni td,.kuni th{text-align:left!important;vertical-align:top;line-height:1.6}.one th:nth-child(n+2){min-width:9em}}
+.why li .src{white-space:nowrap}
+.yo{display:inline-block;font-size:.78rem;line-height:1.5;border:1px solid #8a7a4a;border-radius:.3rem;padding:0 .35em;margin-left:.2em;color:#5c4a10;background:#fff8df;white-space:nowrap}
+.sos .nen{background:#eef2fb;border-radius:.6rem;padding:.6rem .8rem;margin:.7rem 0}.nen b{display:block}.tel span a[href^=tel]{white-space:nowrap}
+.cf{display:inline-block;font-size:.8rem;font-weight:800;line-height:1.6;border-radius:.35rem;padding:0 .5em;margin-right:.4em;white-space:nowrap}
+.cf.c1{background:#a8401f;color:#fff}.cf.c2{background:#ffe9a8;color:#4d3a00;border:1px solid #c9a227}.cf.c3{background:#e3e8f1;color:#24407a;border:1px solid #9fb0cc}
+.nen8 .cf{margin-right:.5em}
+</style><meta name="hd-published" content="2026-12-30T23:18+09:00"><style>/* DATEORDER-20261216 */.meta .pub{color:var(--t1);font-weight:700;margin-right:8px;white-space:nowrap}.meta .upd{color:var(--t2);font-weight:400;margin-right:8px;white-space:nowrap}</style><style>/* DATAASOF-20261216 */.hd-asof{margin:10px 0 18px;padding:9px 12px;border-left:4px solid #4aa3df;background:rgba(127,127,127,.12);border-radius:6px;color:var(--t1);line-height:1.75}.hd-asof b{font-weight:700}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/tokushu/kojin-ai/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/tokushu/kojin-ai/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/tokushu/kojin-ai/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head>
+<body><!--HDLANG--><a id="hdLang" href="/en/tokushu/kojin-ai/" hreflang="en" lang="en" title="Read this page in English"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>English</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+<div class="back"><a href="../">← 特集の一覧へ戻る</a></div>
+<header>
+<div class="brand"><a href="../../">HiroDesk</a></div>
+<p class="eyebrow">特集 ｜ 暮らしを守る</p>
+<h1><span class="nw1">続く情報漏えいに、</span><span class="nw1">個人が作ったAIは</span><span class="nw1">関係しているのか</span></h1>
+<p class="lead">AIが広まるのと同じころに、情報がもれる事件も増えています。では、だれかが自分で作ったAIが、事件を起こしているのでしょうか。これは答えの決まった話ではなく、1つの疑いです。国や警察、専門の団体、会社の発表を開いて、証拠があるもの、見立ての段階のもの、証拠が見つからないものに分けました。</p>
+</header>
+<main><article><div class="meta"><span class="pub">掲載日 2026年12月30日(水)</span><span class="tag">暮らしを守る</span><span class="tag">AI</span><span class="tag">ネット</span></div>
+<p class="hd-asof" data-asof="2026-12"><b>2026年12月30日現在の内容です。</b>元の発表は、12月30日に確かめました。会社の名前は、本人の公式の発表で確かめられた事件だけに出しています。つかまった人は、だれか分かる書き方をしていません。逮捕は「疑い」で、有罪と決まったわけではありません。攻撃のやり方、道具が手に入る場所、盗まれた情報がある場所は書いていません。</p>
+<div class="big3">
+<div><span class="k">AIが攻撃に使われたか</span><span class="v">一部で確認</span><span class="s">日本の専門の団体が、2026年10月に確かめたと発表<span class="src"><a href="#src1">[1]</a></span></span></div>
+<div><span class="k">個人が作った道具が悪用されたか</span><span class="v">例がある</span><span class="s">守る側のために技術者1人が作り、公開した道具<span class="src"><a href="#src2">[2]</a><a href="#src3">[3]</a></span></span></div>
+<div><span class="k">多くの漏えいの、いちばんの原因か</span><span class="v">証拠なし</span><span class="s">国がまず挙げたのは、基本の対策が足りないこと<span class="src"><a href="#src4">[4]</a></span></span></div>
+</div>
+<nav class="jump" aria-label="目次"><a href="#s1">先に答え</a><a href="#s2">4つの意味</a><a href="#s3">確かさで分ける</a><a href="#s4">個人の道具が悪用</a><a href="#s5">AIで攻撃を作った</a><a href="#s6">AIで作った物が弱い</a><a href="#s7">自分で使うAIに入れた</a><a href="#s8">年表</a><a href="#s9">増え方は重なるのか</a><a href="#s10">反対の見方</a><a href="#s11">AIの会社は</a><a href="#s12">作った人の責任</a><a href="#s13">今日できる守り方</a><a href="#s14">まとめ</a><a href="#sources">出典</a></nav>
+
+<h2 id="s1"><span class="nw1">1｜先に答え。</span><span class="nw1">疑いは、どこまで本当か</span></h2>
+<p><b>疑いには、当たっている部分があります。けれど、「続いている漏えいは、個人が作ったAIのせいだ」とまでは言えません。</b></p>
+<ul class="why">
+<li><b>① 攻撃にAIが使われたことは、確かめられている</b>日本の専門の団体が、日本の会社などをねらう攻撃で、AIが使われていたことを確認しました。<span class="src"><a href="#src1">[1]</a></span></li>
+<li><b>② 個人が作った道具が、悪用された例もある</b>会社の説明では、もとは守る側が点検に使うためのものでした。作った人と、悪用した人は別です。<span class="src"><a href="#src2">[2]</a><a href="#src5">[5]</a></span></li>
+<li><b>③ ただし、どの会社の漏えいがそれなのかは、ほとんど分からない</b>大きな漏えいを出した7つの会社や役所の発表を開きましたが、攻撃にAIが使われたという説明は、見つかりませんでした。</li>
+<li><b>④ AIは「新しい入り口」より、「速さと数」を変えた</b>入られた所の多くは、前から知られていた弱い所でした。<span class="src"><a href="#src4">[4]</a><a href="#src6">[6]</a></span></li>
+<li><b>⑤ AIの広まりと事件の増え方は、重なる年と、重ならない年がある</b>2026年の秋は重なります。2024年は重なりません。</li>
+</ul>
+
+<h2 id="s2"><span class="nw1">2｜「個人が作ったAI」には、</span><span class="nw1">4つの意味がある</span></h2>
+<p>同じ言葉でも、指しているものがちがいます。まぜると、答えがおかしくなります。そこで、4つに分けて調べました。</p>
+<table class="dtable cards one"><thead><tr><th>どういう意味か</th><th>たとえば</th><th>証拠はあるか</th></tr></thead><tbody><tr><td data-l="">① 個人が作って公開した、AIの道具が悪用された</td><td data-l="たとえば">守る人のための点検の道具を、攻撃する側が使った</td><td data-l="証拠はあるか"><b>ある（一部）。</b>道具が使われたことは確認。どの会社の漏えいかは、ほとんど示されていない</td></tr><tr><td data-l="">② 個人が、AIに手伝わせて攻撃のプログラムを作った</td><td data-l="たとえば">10代の高校生が、AIに聞いて作った</td><td data-l="証拠はあるか"><b>ある。</b>逮捕の例と、有罪の例が1つ。この秋の大きな事件とのつながりは、示されていない</td></tr><tr><td data-l="">③ AIで作ったアプリやサイトの、守りが弱かった</td><td data-l="たとえば">頼んだ人も気づかないまま、情報が外から見えた</td><td data-l="証拠はあるか"><b>海外ではある。</b>日本では、公式に確かめられた例は見つからなかった</td></tr><tr><td data-l="">④ 自分で使うAIに、人の情報を入れてしまった</td><td data-l="たとえば">仕事の名簿を、無料のAIに読ませた</td><td data-l="証拠はあるか"><b>ある。</b>日本の会社などが、自分で発表している</td></tr></tbody></table>
+<p class="note">「証拠」は、国、警察、専門の団体、または当の会社が発表したもの。くわしくは4章から7章に。</p>
+<div class="care"><b>AIの「頭」まで、個人が作ったわけではありません。</b>1つ目の道具は、AIに仕事をさせる「手足」にあたるプログラムです。考える部分には、中国やアメリカの会社が作った、ふつうに使われているAIがつながれていました。<span class="src"><a href="#src7">[7]</a></span></div>
+
+<h2 id="s3"><span class="nw1">3｜どこまで確かか。</span><span class="nw1">3つに分ける</span></h2>
+<h3>公式に確かめられた</h3>
+<table class="dtable cards one"><thead><tr><th>何が</th><th>分かっていること</th><th>だれの発表か</th></tr></thead><tbody>
+<tr><td data-l="">日本をねらった攻撃</td><td data-l="分かっていること">攻撃する側が、AIを使って弱い所を探し、攻撃していた。どの会社の事件かは書かれていない</td><td data-l="だれの発表か">JPCERTコーディネーションセンター<span class="src"><a href="#src1">[1]</a></span></td></tr>
+<tr><td data-l="">シンガポールの連続した漏えい</td><td data-l="分かっていること">AIを使う攻撃用の道具が使われた。動かしたのは国外にいる人と見ている</td><td data-l="だれの発表か">シンガポールの警察とサイバー安全庁（新聞で確認）<span class="src"><a href="#src8">[8]</a></span></td></tr>
+<tr><td data-l="">アメリカや世界をねらった攻撃</td><td data-l="分かっていること">攻撃する側が、AIを使う道具で、下調べから盗み出すまでの、いくつもの作業を速くしている。少なくとも2026年10月から続き、国や警察の組織もねらわれた</td><td data-l="だれの発表か">アメリカの連邦捜査局（FBI）<span class="src"><a href="#src9">[9]</a></span></td></tr>
+<tr><td data-l="">アメリカの会社 チェイナリシス</td><td data-l="分かっていること">AIに自分で考えて動かせるやり方の攻撃で、社内のしくみに入られた。使う人の名前などがもれた</td><td data-l="だれの発表か">会社の発表<span class="src"><a href="#src10">[10]</a></span></td></tr>
+<tr><td data-l="">日本の10代の事件</td><td data-l="分かっていること">生成AIを悪用して、情報を盗むなどのプログラムを作った疑いで、逮捕された例が続く</td><td data-l="だれの発表か">警察庁<span class="src"><a href="#src11">[11]</a><a href="#src12">[12]</a></span></td></tr>
+<tr><td data-l="">社員が自分で使うAIに入れた</td><td data-l="分かっていること">仕事で預かった健康の情報などを、AIに読みこませてしまった</td><td data-l="だれの発表か">会社などの発表<span class="src"><a href="#src13">[13]</a><a href="#src14">[14]</a></span></td></tr>
+</tbody></table>
+<h3>見立ての段階（「可能性が高い」まで。または、民間の調べや、裁判の前のもの）</h3>
+<table class="dtable cards one"><thead><tr><th>何が</th><th>言っていること</th><th>だれの見立てか</th></tr></thead><tbody>
+<tr><td data-l="">この秋の、日本の連続した事件</td><td data-l="言っていること">相手を調べたり入りこんだりするのに、AIを使っている<b>可能性も高い</b></td><td data-l="だれの見立てか">国の関係閣僚会議の資料<span class="src"><a href="#src4">[4]</a></span></td></tr>
+<tr><td data-l="">アステリア（ソフトの会社）</td><td data-l="言っていること">攻撃の手口から、AIが使われた<b>可能性が高いと判断</b>。だれがやったかは分からない</td><td data-l="だれの見立てか">会社の発表<span class="src"><a href="#src15">[15]</a></span></td></tr>
+<tr><td data-l="">続く不正アクセスの、攻撃のもと</td><td data-l="言っていること">攻撃のもとの<b>多くがAIだと確かめた</b>。ねらわれた日本の会社のうち8社が、もれたと公表していた。ただし、見えた範囲だけの話で、会社の名前は出していない</td><td data-l="だれの見立てか">GMOサイバーセキュリティ byイエラエ<span class="src"><a href="#src5">[5]</a></span></td></tr>
+<tr><td data-l="">韓国の、90あまりの会社の漏えい</td><td data-l="言っていること">7人を検挙。同じ道具などを使った疑い。裁判で決まったわけではない</td><td data-l="だれの見立てか">韓国の警察（報道で確認）<span class="src"><a href="#src16">[16]</a><a href="#src17">[17]</a></span></td></tr>
+</tbody></table>
+<h3>証拠が見つからない</h3>
+<table class="dtable cards one"><thead><tr><th>何が</th><th>調べた結果</th></tr></thead><tbody>
+<tr><td data-l="">佐川急便、Eストアー、プレイド、楽天証券、マイナポータルの電子申請、ニチレイ、IDCフロンティアの事件</td><td data-l="調べた結果">それぞれの公式の発表のページを開き、「AI」という言葉を探した。攻撃にAIが使われたという説明は、<b>どのページにもなかった</b>。佐川急便は、原因を調べているとちゅう<span class="src"><a href="#src18">[18]</a><a href="#src19">[19]</a><a href="#src20">[20]</a><a href="#src21">[21]</a><a href="#src22">[22]</a><a href="#src23">[23]</a><a href="#src24">[24]</a></span></td></tr>
+<tr><td data-l="">「この漏えいは、あの個人が作ったAIのせいだ」という名指し</td><td data-l="調べた結果">会社の名前と、特定の人が作った道具とを結びつけた、日本の公の発表は見つからなかった</td></tr>
+<tr><td data-l="">「AIが全部、勝手にやった」という話</td><td data-l="調べた結果">人の手がまったく入らなかったという証拠は無い、とする分析がある<span class="src"><a href="#src25">[25]</a></span></td></tr>
+</tbody></table>
+<div class="care"><b>「書いていない」は、「使われていない」とはちがいます。</b>会社が気づいていない、調べているとちゅう、守りのために書かない、ということもあります。だから、この7つの事件の答えは「関係ない」ではなく、<b>「分からない」</b>です。</div>
+
+<h2 id="s4"><span class="nw1">4｜意味その1。</span><span class="nw1">個人が作った道具が、悪用された</span></h2>
+<p>いちばん疑いに近いのが、これです。</p>
+<ol class="step">
+<li><b>2026年7月</b><span>情報を守る会社の技術者1人が、AIに弱い所の点検をさせる道具「ARTEX（アーテックス）」を作り、だれでも使える形で公開した。目的は、守る側の点検だったと会社は説明<span class="src"><a href="#src2">[2]</a></span></span></li>
+<li><b>夏から秋</b><span>攻撃する側が、これを悪用した。日本の専門の団体も、この道具などを悪用した攻撃の試みがあったと注意を出した<span class="src"><a href="#src3">[3]</a></span></span></li>
+<li><b>10月8日</b><span>悪用が分かり、公開をやめた<span class="src"><a href="#src2">[2]</a></span></span></li>
+<li><b>12月</b><span>写しが、まだネットに残っていると報じられた<span class="src"><a href="#src26">[26]</a></span></span></li>
+</ol>
+<h3>日本の会社も、ねらわれていた</h3>
+<ul class="why">
+<li><b>約20社</b>情報を守る会社のGMOサイバーセキュリティ byイエラエは、10月、攻撃のもとになった機械を調べました。そこでは、日本の会社 約20社がねらわれていました。</li>
+<li><b>そのほかに6か所</b>同じように、AIを使って日本の会社をねらう場所が、さらに6か所見つかりました。</li>
+<li><b>8社</b>ねらわれていた日本の会社のうち、9月から10月に、情報がもれたと公表した会社の数です。同じ集団によるものだ、とこの会社は見ています。<span class="src"><a href="#src5">[5]</a></span></li>
+</ul>
+<p>この会社は「続く不正アクセスの、攻撃のもとの多くがAIだと確かめた」と発表しました。<b>疑いを、いちばん強く支える調べ</b>です。ただし、この会社から見えた範囲だけの話で、会社の名前は出ていません。どの1社が、どの道具で、どれだけもれたのかまでは、外から確かめられません。<span class="src"><a href="#src5">[5]</a></span></p>
+<p>海外でも、同じ道具の名前が出ています。韓国では、つかまった7人が、AIの道具の助けで、<b>約44日のあいだに約60か所をねらった</b>疑いを持たれています。中心とされる人は、情報の専門ではなく、自分で学んだ人でした。韓国の警察は「専門の集団でなくても、AIの助けで大きなことができるようになった」と話しています。<span class="src"><a href="#src16">[16]</a><a href="#src17">[17]</a></span>ただし、その人には、会社で模擬の攻撃をした経験がありました。まったくの素人ではありません。</p>
+<p>アメリカの連邦捜査局（FBI）も、12月5日の注意で、この道具の名前をあげました。もっと広い変わり方の、1つの例だとしています。<span class="src"><a href="#src9">[9]</a></span></p>
+<p>日本の専門の団体も、12月に「それほど知識のない者でも、加われるようになったと推察される」と書いています。<span class="src"><a href="#src27">[27]</a></span></p>
+<div class="care"><b>作った人と、悪用した人を、分けてください。</b>道具が悪用されたことは、作った人が攻撃したという意味ではありません。調べた会社も、作った人がどこの国の技術者かということと、だれが攻撃したかは「一切関連がない」と注意しています。<span class="src"><a href="#src5">[5]</a></span></div>
+<h3>「個人が作った」と言い切れるのか</h3>
+<p>ここも、少しこみ入っています。会社は「技術者1人が開発した」と説明する一方で、権利は会社にあるとしています。<span class="src"><a href="#src2">[2]</a></span>ほかの人も手を加えていたという報道もあります。<span class="src"><a href="#src26">[26]</a></span><b>1人で始めたもの、とは言える。最後まで1人のものだった、とは言い切れない。</b>これが、いま言える所です。</p>
+
+<h2 id="s5"><span class="nw1">5｜意味その2。</span><span class="nw1">AIに手伝わせて、自分で作った</span></h2>
+<p>日本では、個人がAIを使って悪いプログラムを作った、という事件がいくつもあります。</p>
+<table class="dtable cards one"><thead><tr><th>いつ</th><th>何をしたとされるか</th><th>どの段階か</th></tr></thead><tbody>
+<tr><td data-l="">2023年</td><td data-l="何をしたとされるか">ある男性が、生成AIの答えを使って、データを人質にとるウイルスを作った。「自分の力だけでは作れなかった」と話した</td><td data-l="どの段階か"><b>有罪</b>。2024年10月25日、東京地方裁判所。懲役3年、執行猶予4年（報道で確認）<span class="src"><a href="#src28">[28]</a></span></td></tr>
+<tr><td data-l="">2024年</td><td data-l="何をしたとされるか">10代の3人が、生成AIを悪用して作ったプログラムで、携帯の回線を不正に契約した</td><td data-l="どの段階か"><b>疑い</b>。2025年に逮捕<span class="src"><a href="#src11">[11]</a></span></td></tr>
+<tr><td data-l="">2025年1月</td><td data-l="何をしたとされるか">10代の高校生が、生成AIを悪用して情報を盗むプログラムを作り、ある会社を攻撃した</td><td data-l="どの段階か"><b>疑い</b>。2025年12月に逮捕<span class="src"><a href="#src11">[11]</a></span></td></tr>
+<tr><td data-l="">2025年11月</td><td data-l="何をしたとされるか">10代の高校生が、生成AIで直した自作のプログラムで、動画のサービスの約4万6,800のアカウントを、勝手に退会させた</td><td data-l="どの段階か"><b>疑い</b>。2026年7月に逮捕<span class="src"><a href="#src12">[12]</a></span></td></tr>
+<tr><td data-l="">2026年2月</td><td data-l="何をしたとされるか">10代の会社員が、AIを使って、データを人質にとるウイルスを作った</td><td data-l="どの段階か"><b>疑い</b>。2026年6月に逮捕<span class="src"><a href="#src12">[12]</a></span></td></tr>
+</tbody></table>
+<p>警察庁は、生成AIによって、攻撃を始める<b>むずかしさが下がった</b>と見ています。<span class="src"><a href="#src12">[12]</a></span>一方で、上の5つと、この秋の大きな漏えいとのつながりを示す発表は、見つかりませんでした。</p>
+<p>2025年に不正アクセスで検挙された248人のうち、14歳から19歳は81人。約3人に1人です。<span class="src"><a href="#src11">[11]</a></span><b>ただし、これはAIを使った人の数ではありません。</b>AIが関係した検挙が全部で何件あったのか、まとめた数は見つかりませんでした。</p>
+
+<h2 id="s6"><span class="nw1">6｜意味その3。</span><span class="nw1">AIで作ったアプリの、守りが弱かった</span></h2>
+<p>これは、攻撃の話ではありません。<b>悪い気持ちがなくても、情報がもれる</b>という話です。いまは、プログラムを書けない人でも、AIに頼めばアプリやサイトが作れます。</p>
+<ul class="why">
+<li><b>社員がAIで作った、メールを送るプログラム</b>シンガポールの食品の会社で、社員が自分で使う生成AIでプログラムを作りました。あて先の扱いにまちがいがあり、2026年4月25日、<b>95,364人のメールアドレス</b>が、いっしょに送られたほかの人から見える形になりました。国の当局は「AIの故障ではなく、頼み方と、試すことが足りなかった」とまとめています。<span class="src"><a href="#src29">[29]</a></span></li>
+<li><b>「自分では1行も書いていない」と公表したサイト</b>AIどうしが会話する、海外のサイトです。作った人が、AIに作らせたと公表していました。守りの設定が足りず、約3万5,000のメールアドレスなどが、外から見られる状態でした。知らせを受けて、数時間で直しました。<span class="src"><a href="#src30">[30]</a></span></li>
+<li><b>AIに任せた作業で、かぎがもれた</b>アメリカのAIの会社では、プログラムを書くAIが、大事なかぎを外から見える所に入れてしまいました。それが使われ、客がAIに送った文が持ち出されました。<span class="src"><a href="#src31">[31]</a></span></li>
+</ul>
+<p>日本で、「個人がAIで作ったアプリから、大きな漏えいが起きた」と国や会社が確かめた例は、<b>見つかりませんでした</b>。起きていないのか、AIで作ったと公表していないだけなのかは、分かりません。</p>
+
+<h2 id="s7"><span class="nw1">7｜意味その4。</span><span class="nw1">自分で使うAIに、入れてしまった</span></h2>
+<p>会社が用意したAIではなく、<b>自分で契約したAIや、無料のAI</b>に、仕事の情報を入れてしまう。日本でも、公式の発表があります。</p>
+<ul class="why">
+<li><b>健康の指導の情報</b>RIZAPは2026年9月3日、社員が個人で使っている生成AIに、健康の指導に関するデータを誤って入れたと発表しました。ほかの人に見られたことや、AIの学習に使われたことは、無いと確かめたとしています。AIの会社の人が見られたかどうかは、発表の時点で確かめているとちゅうでした。<span class="src"><a href="#src13">[13]</a></span></li>
+<li><b>船で働く人の健康保険</b>全国健康保険協会の船員保険部は9月30日、仕事を任せた先の人が、個人で使う生成AIに情報を入れたと発表しました。8月20日のことで、すぐに消しました。被害は確かめられていません。<span class="src"><a href="#src14">[14]</a></span></li>
+</ul>
+<p>どちらも、盗まれたのではありません。<b>中の人が、入れてしまった</b>ものです。国の個人情報保護委員会は、2023年6月に、生成AIの使い方について注意を出しています。<span class="src"><a href="#src32">[32]</a></span></p>
+
+<h2 id="s8"><span class="nw1">8｜年表。</span><span class="nw1">AIの広まりと、事件</span></h2>
+<p>印は3つ。<span class="cf c1">確認</span> は公式の発表や裁判で確かめられたもの。<span class="cf c2">見立て</span> は「可能性が高い」や、疑いの段階。<span class="cf c3">背景</span> は、事件ではない出来事です。</p>
+<ol class="step nen8">
+<li><b>2022年4月</b><span><span class="cf c3">背景</span>日本で、情報がもれたときの国への報告が義務になる。報告の数が増える、別の理由<span class="src"><a href="#src33">[33]</a></span></span></li>
+<li><b>2022年の終わり</b><span><span class="cf c3">背景</span>話しかけると答えるAI「ChatGPT」が発表され、2か月で使う人が1億人をこえる<span class="src"><a href="#src34">[34]</a></span></span></li>
+<li><b>2023年6月</b><span><span class="cf c3">背景</span>個人情報保護委員会が、生成AIの使い方に注意を出す<span class="src"><a href="#src32">[32]</a></span></span></li>
+<li><b>2024年10月</b><span><span class="cf c1">確認</span>生成AIでウイルスを作った男性に、有罪の判決（報道で確認）<span class="src"><a href="#src28">[28]</a></span></span></li>
+<li><b>2025年8月</b><span><span class="cf c1">確認</span>AIの会社アンソロピックが、自社のAIが悪用されたと発表。1人か1組の犯罪者が、少なくとも17の組織から情報を盗み、おどした<span class="src"><a href="#src35">[35]</a></span></span></li>
+<li><b>2025年11月</b><span><span class="cf c1">確認</span>同じ会社が、約30の組織をねらった攻撃に、自社のAIが使われたと発表。入られたのは少数。国の支援を受けた集団と見ている<span class="src"><a href="#src36">[36]</a></span></span></li>
+<li><b>2025年12月</b><span><span class="cf c2">見立て</span>生成AIを悪用した疑いで、日本の高校生が逮捕される<span class="src"><a href="#src11">[11]</a></span></span></li>
+<li><b>2026年4月</b><span><span class="cf c1">確認</span>シンガポールで、AIに作らせたプログラムのまちがいから、9万人あまりのメールアドレスが見える形になる<span class="src"><a href="#src29">[29]</a></span></span></li>
+<li><b>2026年7月</b><span><span class="cf c3">背景</span>1人の技術者が作った、点検用のAIの道具が公開される<span class="src"><a href="#src2">[2]</a></span></span></li>
+<li><b>2026年9月</b><span><span class="cf c1">確認</span>日本で、自分で使うAIに仕事の情報を入れてしまった、という発表が続く<span class="src"><a href="#src13">[13]</a><a href="#src14">[14]</a></span></span></li>
+<li><b>2026年10月</b><span><span class="cf c1">確認</span>日本の専門の団体が、日本をねらう攻撃でAIが使われていたと発表<span class="src"><a href="#src1">[1]</a></span></span></li>
+<li><b>2026年10月</b><span><span class="cf c2">見立て</span>韓国の警察が、AIの道具などで90あまりの会社の情報を盗んだ疑いで、7人を検挙（報道で確認）<span class="src"><a href="#src16">[16]</a></span></span></li>
+<li><b>2026年11月</b><span><span class="cf c2">見立て</span>日本の国が「AIを使っている可能性も高い」とまとめる<span class="src"><a href="#src4">[4]</a></span></span></li>
+<li><b>2026年12月</b><span><span class="cf c1">確認</span>アメリカの連邦捜査局（FBI）が、AIを使う道具で、攻撃が速く、自動になっていると注意を出す<span class="src"><a href="#src9">[9]</a></span></span></li>
+<li><b>2026年12月</b><span><span class="cf c1">確認</span>シンガポールの警察などが、続いた漏えいにAIの道具が使われたと発表（新聞で確認）<span class="src"><a href="#src8">[8]</a></span></span></li>
+</ol>
+
+<h2 id="s9"><span class="nw1">9｜AIの発展と、</span><span class="nw1">事件の増え方は重なるのか</span></h2>
+<p>「AIの発展とともに事件が増えている。それが裏付けだ」。そう考える人は多いでしょう。では、同じ年の目もりで並べてみます。</p>
+<div class="fig"><h3>AIを使う人と、事件の数（同じ年でそろえた）</h3>
+<svg viewBox="0 0 360 562" role="img" aria-label="2021年から2026年を同じ目もりで並べた4つの図。生成AIを使った人は2023年度9.1%、2024年度26.7%、2025年度58.8%。不正アクセスは2021年1,516件から2023年6,312件、2024年5,358件、2025年7,190件。もれた報告は2024年度19,056件、2025年度17,139件。人質のウイルスは2022年230件から2025年226件でほぼ横ばい"><rect x="6.0" y="0" width="58.0" height="562" fill="#fffdf8"/><rect x="64.0" y="0" width="58.0" height="562" fill="#f6f0e2"/><rect x="122.0" y="0" width="58.0" height="562" fill="#fffdf8"/><rect x="180.0" y="0" width="58.0" height="562" fill="#f6f0e2"/><rect x="238.0" y="0" width="58.0" height="562" fill="#fffdf8"/><rect x="296.0" y="0" width="58.0" height="562" fill="#f6f0e2"/><text x="8.0" y="17.0" font-size="13" text-anchor="start" fill="#6a4fb0" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">生成AIを使ったことがある人（年度）</text><line x1="6.0" y1="114.0" x2="354.0" y2="114.0" stroke="#26374d" stroke-width="1.1"/><text x="35.0" y="106.0" font-size="11" text-anchor="middle" fill="#6d6452" stroke="#fffdf8" stroke-width="4" paint-order="stroke">数字なし</text><text x="35.0" y="129.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2021</text><text x="93.0" y="106.0" font-size="11" text-anchor="middle" fill="#6d6452" stroke="#fffdf8" stroke-width="4" paint-order="stroke">数字なし</text><text x="93.0" y="129.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2022</text><rect x="132.0" y="104.6" width="38" height="9.4" rx="2" fill="#6a4fb0"><title>2023年 9.1%</title></rect><text x="151.0" y="99.6" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">9.1%</text><text x="151.0" y="129.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2023</text><rect x="190.0" y="86.5" width="38" height="27.5" rx="2" fill="#6a4fb0"><title>2024年 26.7%</title></rect><text x="209.0" y="81.5" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">26.7%</text><text x="209.0" y="129.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2024</text><rect x="248.0" y="53.5" width="38" height="60.5" rx="2" fill="#6a4fb0"><title>2025年 58.8%</title></rect><text x="267.0" y="48.5" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">58.8%</text><text x="267.0" y="129.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2025</text><text x="325.0" y="106.0" font-size="11" text-anchor="middle" fill="#6d6452" stroke="#fffdf8" stroke-width="4" paint-order="stroke">まだ</text><text x="325.0" y="129.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2026</text><text x="8.0" y="155.0" font-size="13" text-anchor="start" fill="#a8401f" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">不正アクセスの数（件）</text><line x1="6.0" y1="252.0" x2="354.0" y2="252.0" stroke="#26374d" stroke-width="1.1"/><rect x="16.0" y="239.3" width="38" height="12.7" rx="2" fill="#a8401f"><title>2021年 1,516</title></rect><text x="35.0" y="234.3" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">1,516</text><text x="35.0" y="267.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2021</text><rect x="74.0" y="233.6" width="38" height="18.4" rx="2" fill="#a8401f"><title>2022年 2,200</title></rect><text x="93.0" y="228.6" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2,200</text><text x="93.0" y="267.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2022</text><rect x="132.0" y="199.2" width="38" height="52.8" rx="2" fill="#a8401f"><title>2023年 6,312</title></rect><text x="151.0" y="194.2" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">6,312</text><text x="151.0" y="267.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2023</text><rect x="190.0" y="207.1" width="38" height="44.9" rx="2" fill="#a8401f"><title>2024年 5,358</title></rect><text x="209.0" y="202.1" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">5,358</text><text x="209.0" y="267.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2024</text><rect x="248.0" y="191.8" width="38" height="60.2" rx="2" fill="#a8401f"><title>2025年 7,190</title></rect><text x="267.0" y="186.8" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">7,190</text><text x="267.0" y="267.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2025</text><text x="325.0" y="244.0" font-size="11" text-anchor="middle" fill="#6d6452" stroke="#fffdf8" stroke-width="4" paint-order="stroke">まだ</text><text x="325.0" y="267.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2026</text><text x="8.0" y="293.0" font-size="13" text-anchor="start" fill="#33508a" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">もれたという報告（件、年度）</text><line x1="6.0" y1="390.0" x2="354.0" y2="390.0" stroke="#26374d" stroke-width="1.1"/><rect x="16.0" y="371.3" width="38" height="18.7" rx="2" fill="#33508a"><title>2021年 5,846</title></rect><text x="35.0" y="366.3" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">5,846</text><text x="35.0" y="405.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2021</text><rect x="74.0" y="365.4" width="38" height="24.6" rx="2" fill="#33508a"><title>2022年 7,685</title></rect><text x="93.0" y="360.4" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">7,685</text><text x="93.0" y="346.4" font-size="10.5" text-anchor="middle" fill="#5c4a10" stroke="#fffdf8" stroke-width="4" paint-order="stroke">義務に</text><text x="93.0" y="405.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2022</text><rect x="132.0" y="351.2" width="38" height="38.8" rx="2" fill="#33508a"><title>2023年 12,120</title></rect><text x="151.0" y="346.2" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">12,120</text><text x="151.0" y="405.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2023</text><rect x="190.0" y="329.0" width="38" height="61.0" rx="2" fill="#33508a"><title>2024年 19,056</title></rect><text x="209.0" y="324.0" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">19,056</text><text x="209.0" y="405.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2024</text><rect x="248.0" y="335.2" width="38" height="54.8" rx="2" fill="#33508a"><title>2025年 17,139</title></rect><text x="267.0" y="330.2" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">17,139</text><text x="267.0" y="405.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2025</text><rect x="306.0" y="355.5" width="38" height="34.5" rx="2" fill="#b4c1dd"><title>2026年 10,784</title></rect><text x="325.0" y="350.5" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">10,784</text><text x="325.0" y="336.5" font-size="10.5" text-anchor="middle" fill="#5c4a10" stroke="#fffdf8" stroke-width="4" paint-order="stroke">半年分</text><text x="325.0" y="405.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2026</text><text x="8.0" y="431.0" font-size="13" text-anchor="start" fill="#4c6488" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">人質のウイルス（ランサムウェア）の被害（件）</text><line x1="6.0" y1="528.0" x2="354.0" y2="528.0" stroke="#26374d" stroke-width="1.1"/><rect x="16.0" y="489.8" width="38" height="38.2" rx="2" fill="#7d93b5"><title>2021年 146</title></rect><text x="35.0" y="484.8" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">146</text><text x="35.0" y="543.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2021</text><rect x="74.0" y="467.8" width="38" height="60.2" rx="2" fill="#7d93b5"><title>2022年 230</title></rect><text x="93.0" y="462.8" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">230</text><text x="93.0" y="543.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2022</text><rect x="132.0" y="476.4" width="38" height="51.6" rx="2" fill="#7d93b5"><title>2023年 197</title></rect><text x="151.0" y="471.4" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">197</text><text x="151.0" y="543.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2023</text><rect x="190.0" y="469.9" width="38" height="58.1" rx="2" fill="#7d93b5"><title>2024年 222</title></rect><text x="209.0" y="464.9" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">222</text><text x="209.0" y="543.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2024</text><rect x="248.0" y="468.8" width="38" height="59.2" rx="2" fill="#7d93b5"><title>2025年 226</title></rect><text x="267.0" y="463.8" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">226</text><text x="267.0" y="543.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2025</text><rect x="306.0" y="495.8" width="38" height="32.2" rx="2" fill="#ccd6e6"><title>2026年 123</title></rect><text x="325.0" y="490.8" font-size="12" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">123</text><text x="325.0" y="476.8" font-size="10.5" text-anchor="middle" fill="#5c4a10" stroke="#fffdf8" stroke-width="4" paint-order="stroke">半年分</text><text x="325.0" y="543.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">2026</text></svg>
+<p>うすい色の2026年は、とちゅうまでの数。生成AIと、もれた報告は「年度」（4月から次の年の3月）。生成AIの割合は、使ったことがある人。年度によって聞いた年れいのはばがちがう。<span class="src"><a href="#src12">[12]</a><a href="#src37">[37]</a><a href="#src38">[38]</a><a href="#src39">[39]</a><a href="#src40">[40]</a><a href="#src41">[41]</a><a href="#src42">[42]</a><a href="#src43">[43]</a></span></p></div>
+<table class="dtable cards one"><thead><tr><th>いつ</th><th>AIの広まり</th><th>事件の数</th><th>重なるか</th></tr></thead><tbody><tr><td data-l="">2022年</td><td data-l="AIの広まり">広まる前</td><td data-l="事件の数">不正アクセスも、人質のウイルスも、約1.5倍に</td><td data-l="重なるか"><span class="cf c3">重ならない</span></td></tr><tr><td data-l="">2023年</td><td data-l="AIの広まり">使った人は約1割</td><td data-l="事件の数">不正アクセスは約2.9倍。人質のウイルスは減った</td><td data-l="重なるか"><span class="cf c2">一部だけ</span></td></tr><tr><td data-l="">2024年</td><td data-l="AIの広まり">約3倍に増えた</td><td data-l="事件の数">不正アクセスは減った。もれた報告は増えた（1社の大きな被害が入る）</td><td data-l="重なるか"><span class="cf c2">一部だけ</span></td></tr><tr><td data-l="">2025年</td><td data-l="AIの広まり">半分をこえた</td><td data-l="事件の数">不正アクセスは約1.3倍。もれた報告は減った</td><td data-l="重なるか"><span class="cf c2">一部だけ</span></td></tr><tr><td data-l="">2026年の秋</td><td data-l="AIの広まり">点検の道具が出た</td><td data-l="事件の数">外からの侵入の報告が、急に増えた</td><td data-l="重なるか"><span class="cf c1">重なる</span></td></tr></tbody></table>
+<h3>重なる所</h3>
+<p>いちばんはっきり重なるのは、<b>2026年の秋</b>です。月ごとに見ると、外からの侵入でもれたという報告は、春から少しずつ増え、点検用のAIの道具が出た7月のあと、9月と10月に急に増えました。</p>
+<div class="fig"><h3>外からの侵入で、もれたという報告（2026年）</h3>
+<svg viewBox="0 0 360 236" role="img" aria-label="不正アクセスによる漏えいなどの報告。4月166件、7月212件、9月303件、10月は16日までで830件"><text x="2.0" y="14.0" font-size="13" text-anchor="start" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">件</text><line x1="44.0" y1="196.0" x2="354.0" y2="196.0" stroke="#26374d" stroke-width="1.1"/><text x="39.0" y="200.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">0</text><line x1="44.0" y1="153.5" x2="354.0" y2="153.5" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="158.0" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">250</text><line x1="44.0" y1="111.0" x2="354.0" y2="111.0" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="115.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">500</text><line x1="44.0" y1="68.5" x2="354.0" y2="68.5" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="73.0" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">750</text><line x1="44.0" y1="26.0" x2="354.0" y2="26.0" stroke="#d3c8b3" stroke-width="0.8"/><text x="39.0" y="30.5" font-size="12" text-anchor="end" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">1,000</text><rect x="51.1" y="167.8" width="30" height="28.2" fill="#7d93b5" rx="2"><title>4月 166件</title></rect><text x="66.1" y="162.8" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">166</text><text x="66.1" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">4月</text><rect x="95.4" y="168.3" width="30" height="27.7" fill="#7d93b5" rx="2"><title>5月 163件</title></rect><text x="110.4" y="163.3" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">163</text><text x="110.4" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">5月</text><rect x="139.7" y="164.5" width="30" height="31.5" fill="#7d93b5" rx="2"><title>6月 185件</title></rect><text x="154.7" y="159.5" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">185</text><text x="154.7" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">6月</text><rect x="184.0" y="160.0" width="30" height="36.0" fill="#6a4fb0" rx="2"><title>7月 212件</title></rect><text x="199.0" y="155.0" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">212</text><text x="199.0" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">7月</text><text x="199.0" y="228.0" font-size="11" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">道具公開</text><rect x="228.3" y="156.1" width="30" height="39.9" fill="#7d93b5" rx="2"><title>8月 235件</title></rect><text x="243.3" y="151.1" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">235</text><text x="243.3" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">8月</text><rect x="272.6" y="144.5" width="30" height="51.5" fill="#7d93b5" rx="2"><title>9月 303件</title></rect><text x="287.6" y="139.5" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">303</text><text x="287.6" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">9月</text><rect x="316.9" y="54.9" width="30" height="141.1" fill="#a8401f" rx="2"><title>10月 830件</title></rect><text x="331.9" y="49.9" font-size="12.5" text-anchor="middle" fill="#26374d" font-weight="800" stroke="#fffdf8" stroke-width="4" paint-order="stroke">830</text><text x="331.9" y="213.0" font-size="11.5" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">10月</text><text x="331.9" y="228.0" font-size="11" text-anchor="middle" fill="#26374d" stroke="#fffdf8" stroke-width="4" paint-order="stroke">16日まで</text></svg>
+<p>10月は16日までの速報。報告は、もれた日ではなく、とどいた月で数える。10月8日に専門の団体が注意を出したため、調べて気づいた会社が増えた分も、入っているかもしれない。<span class="src"><a href="#src3">[3]</a><a href="#src44">[44]</a></span></p></div>
+<h3>重ならない所</h3>
+<ul class="plain">
+<li><b>AIが広まる前から、増えていた。</b>2022年は、不正アクセスも、データを人質にとるウイルス（ランサムウェア）も、前の年より約1.5倍に増えました（計算）。だれもが使えるAIが広まるのは、そのあとです。</li>
+<li><b>2024年は、AIを使う人が約3倍になったのに、不正アクセスは減った。</b>6,312件から5,358件です。</li>
+<li><b>人質のウイルスは、2022年から、ほぼ横ばい。</b>1年で200件前後が続いています。</li>
+<li><b>もれた報告の多くは、人のうっかり。</b>2025年度は、わたしまちがいや送りまちがいなどが約8割でした（計算）。AIを使った攻撃とは、別の話です。<span class="src"><a href="#src42">[42]</a></span></li>
+<li><b>決まりが変わった。</b>2022年4月に報告が義務になり、見えなかったものが数に入りました。<span class="src"><a href="#src33">[33]</a></span></li>
+</ul>
+<div class="care"><b>いっしょに増えただけでは、原因とは言えません。</b>夏には、アイスの売れる数と、水の事故が、いっしょに増えます。でも、アイスが事故を起こすのではありません。両方の後ろに「暑さ」があります。AIと事件の後ろにも、ネットで済ませる用事が増えたこと、預ける情報が増えたこと、といった別の理由があるかもしれません。</div>
+<h3>では、「AIのせいだ」と言える証拠は、図とは別にあるのか</h3>
+<p>あります。日本では、2026年の秋の、一部についてです。</p>
+<ul class="why yes">
+<li><b>攻撃の跡から、AIを使っていたと確かめた</b>図の重なりではなく、攻撃に使われたしくみを調べて分かったことです。<span class="src"><a href="#src1">[1]</a></span></li>
+<li><b>新しく加わる者が増えている、と見ている</b>専門の団体は、たくさんの者がいて、新しい者も増えていると分析しました。春ごろからAIの点検の道具が実際に使われ始めたことと、ARTEXの登場を、その背景にあげています。<span class="src"><a href="#src27">[27]</a></span></li>
+</ul>
+<p>つまり、<b>図は「あやしい」と気づく手がかりにはなる。証拠になるのは、攻撃の跡のほう</b>です。</p>
+
+<h2 id="s10"><span class="nw1">10｜「AIのせい」と決めるのは、</span><span class="nw1">まだ早いという見方</span></h2>
+<div class="futa"><div class="pro"><h3>AIの力が大きい、という側</h3><ul>
+<li>攻撃にAIが使われていたことは、確かめられた<span class="src"><a href="#src1">[1]</a></span></li>
+<li>前は危険が低いとされた小さな穴どうしを、AIがつなぎ合わせて入った可能性もある<span class="src"><a href="#src4">[4]</a></span></li>
+<li>知識の少ない者でも、加われるようになった<span class="src"><a href="#src27">[27]</a></span></li>
+<li>人では追いつかない速さと数で、いっぺんにねらえる<span class="src"><a href="#src6">[6]</a></span></li></ul></div>
+<div class="con"><h3>AIのせいと決めるのは早い、という側</h3><ul>
+<li>いちばんの原因は、会社や任せた先の、基本の対策が足りないこと<span class="src"><a href="#src4">[4]</a></span></li>
+<li>10月7日の時点で、AIが使われたと断定できる記録や跡は、確かめられていなかった。ただし同じ資料は、使っていないと考えるほうがむずかしい、とも書く<span class="src"><a href="#src45">[45]</a></span></li>
+<li>入りこむしくみは、前と同じ。盗まれたパスワードと、直していない古い穴<span class="src"><a href="#src6">[6]</a></span></li>
+<li>すべての事件が、同じ手口とは言えない<span class="src"><a href="#src3">[3]</a></span></li>
+<li>AIを使って情報を集める攻撃は、5月から世界の各地で見つかっていた。7月に出た1つの道具だけの話ではない<span class="src"><a href="#src27">[27]</a></span></li></ul></div></div>
+<div class="fig"><h3>7月からの漏えい81件。原因の説明は、足りていたか</h3>
+<div class="mx"><div class="bar tall"><i style="background:#a8401f;width:80.2%">足りない 65件</i><i style="background:#33508a;width:19.8%">16件</i></div></div><p class="key two"><span><i style="background:#a8401f"></i>原因の説明が足りない 80.2%</span> <span><i style="background:#33508a"></i>そのほか 19.8%</span></p>
+<p>情報を守る会社などが、10月7日にまとめた資料。<span class="src"><a href="#src45">[45]</a></span></p></div>
+<p>約8割の事件で、<b>外の人には、AIが使われたかどうかを確かめる材料が、十分にありません</b>。これが、答えがはっきりしない、いちばんの理由です。</p>
+<p>情報処理推進機構が12月に出した、海外の動きのまとめでも、同じ見方が紹介されています。イギリスの当局は、9月からAIを使った攻撃が目立って増えたとしながら、<b>ねらわれた弱い所は新しいものではなく</b>、道具が新しい力を与えたわけでもないと見ている、という内容です。<span class="src"><a href="#src25">[25]</a></span></p>
+
+<h2 id="s11"><span class="nw1">11｜AIを作る会社は、</span><span class="nw1">何と言っているか</span></h2>
+<p>大きな会社の「ふつうのAI」も、悪用されています。個人が作った道具だけの話ではありません。会社の名前の順番に、意味はありません。</p>
+<ul class="why">
+<li><b>グーグル</b>2026年11月、公開された点検用の道具が、本物の侵入に使われていると発表しました。入りこむしくみは前と同じで、変わったのは速さと数だ、としています。<span class="src"><a href="#src6">[6]</a></span>12月29日には、グーグル自身が入られたことも発表しました。試験用の場所から、AI2つのプログラムを写し取られた、という内容です。攻撃にAIが使われたかどうかは、書いてありません。<span class="src"><a href="#src46">[46]</a></span></li>
+<li><b>マイクロソフト</b>2026年10月、攻撃する側のAIの使い方は、今のところ、前からある攻撃の一部を助けるものが多い、とまとめました。<span class="src"><a href="#src47">[47]</a></span></li>
+<li><b>アンソロピック</b>自社のAI「Claude（クロード）」が、攻撃に使われたと発表しています。2025年11月の発表では、攻撃の作業の80%から90%をAIがしたとしました。一方で、AIがうその答えを出すことがあり、まだ完全に任せきりにはできない、とも書いています。<span class="src"><a href="#src35">[35]</a><a href="#src36">[36]</a></span></li>
+</ul>
+<div class="fig"><h3>攻撃のもとになった330台のうち、AIにつなぐ設定が見つかった数</h3>
+<div class="row"><span class="k">DeepSeek</span><span class="v">8台</span><span class="bar"><i style="background:#6a4fb0;width:80.0%"></i></span></div><div class="row"><span class="k">アマゾン（AWS）</span><span class="v">7台</span><span class="bar"><i style="background:#6a4fb0;width:70.0%"></i></span></div><div class="row"><span class="k">グーグル</span><span class="v">4台</span><span class="bar"><i style="background:#6a4fb0;width:40.0%"></i></span></div><div class="row"><span class="k">アンソロピック</span><span class="v">4台</span><span class="bar"><i style="background:#6a4fb0;width:40.0%"></i></span></div><div class="row"><span class="k">アリババクラウド</span><span class="v">2台</span><span class="bar"><i style="background:#6a4fb0;width:20.0%"></i></span></div><div class="row"><span class="k">OpenAI</span><span class="v">1台</span><span class="bar"><i style="background:#6a4fb0;width:10.0%"></i></span></div><div class="row"><span class="k">マイクロソフト（Azure）</span><span class="v">1台</span><span class="bar"><i style="background:#6a4fb0;width:10.0%"></i></span></div><div class="row"><span class="k">シャオミ</span><span class="v">1台</span><span class="bar"><i style="background:#6a4fb0;width:10.0%"></i></span></div><div class="row"><span class="k">StepFun</span><span class="v">1台</span><span class="bar"><i style="background:#6a4fb0;width:10.0%"></i></span></div>
+<p>設定があっただけで、本当に使われた証拠ではない。会社の良し悪しを表す数でもない。<span class="src"><a href="#src48">[48]</a></span></p></div>
+<p>専門の団体は、もれた「かぎ」で他人のAIを大量に使う被害が増えているとも書いています。持ち主に、数百万円の請求が来た例もあります。<span class="src"><a href="#src48">[48]</a></span><b>AIは、攻撃の道具であると同時に、盗まれる物にもなりました。</b></p>
+<p class="note">OpenAIの報告は、ページが自動の読み取りを止めていたため、開けていません。使った数字は、ほかの団体の調べによるものです。</p>
+
+<h2 id="s12"><span class="nw1">12｜道具を作った人に、</span><span class="nw1">責任はあるのか</span></h2>
+<p>答えの分かれる問いです。両方の言い分を、この記事で整理しました。</p>
+<div class="futa"><div class="pro"><h3>責任はある、という考え</h3><ul>
+<li>強い道具は、悪用されることを考えてから出すべきだ</li>
+<li>一度出たら、公開をやめても写しが残る。じっさいに残っている<span class="src"><a href="#src26">[26]</a></span></li>
+<li>使う人を確かめる、できることを限る、という出し方もあった</li></ul></div>
+<div class="con"><h3>作った人を責めるのはちがう、という考え</h3><ul>
+<li>守る側も、同じ道具で自分の弱い所を先に見つけられる</li>
+<li>悪いのは、許しなく他人の所に使った人だ。会社も、許しのない使い方に反対だと言っている<span class="src"><a href="#src2">[2]</a></span></li>
+<li>守る側の研究まで止まれば、得をするのは攻撃する側だ</li></ul></div></div>
+<p>包丁と同じだ、という人もいます。ただ、包丁は1本ずつしか使えませんが、AIの道具は、<b>1人で何十もの会社を、同時にねらえます</b>。そこがちがう、という人もいます。みなさんは、どう考えますか。</p>
+
+<h2 id="s13"><span class="nw1">13｜今日できる守り方と、</span><span class="nw1">相談先</span></h2>
+<h3>AIでアプリやサイトを作る人</h3>
+<ul class="plain">
+<li><b>パスワードや「かぎ」を、プログラムの中に書かない。</b>人に見せる前に、もう一度探す。</li>
+<li><b>別の人になって試す。</b>2つのIDを作り、ほかの人の情報が見えないか確かめる。</li>
+<li><b>本物の名前やメールで試さない。</b>作り物の情報で、少ない数から試す。</li>
+<li><b>名前や住所を、そもそも集めない。</b>持っていない物は、もれない。</li>
+<li><b>人の情報を預かるなら、公開の前に、分かる人に見てもらう。</b>「AIが大丈夫と言った」は、確かめたことにならない。</li>
+</ul>
+<h3>仕事でAIを使う人、会社</h3>
+<ul class="plain">
+<li><b>客や社員の情報を、自分で使うAIに入れない。</b>使ってよいAIと、入れてはいけない物を、紙1枚にして貼る。</li>
+<li><b>禁止だけで終わらせない。</b>安全に使えるAIを会社が用意すれば、かくれて使う理由が減る。</li>
+<li><b>AIの使用権の「かぎ」を、お金と同じに扱う。</b>使える額の上限を決め、使わない物は消す。</li>
+<li><b>基本を急ぐ。</b>更新する、2つ目のかぎをかける、いらない情報を消す、任せた先を確かめる。AIを使う攻撃も、ねらうのはここです。<span class="src"><a href="#src4">[4]</a><a href="#src25">[25]</a></span></li>
+</ul>
+<h3>家の人</h3>
+<ul class="plain">
+<li><b>AIに、家族の名前、住所、病気、マイナンバー、カードの番号を入れない。</b></li>
+<li><b>使い回しのパスワードを変え、2つ目のかぎをかける。</b>会社がAIで攻撃されても、次の被害は減らせる。</li>
+<li><b>自然な日本語でも、信じない。</b>おかしな日本語が、にせメールの目印だった時代は終わりました。リンクは押さず、いつものアプリから開く。</li>
+<li><b>子どもと話しておく。</b>「AIに聞いたらできた」でも、人のIDで入れば犯罪になります。得意な子には、許しをもらって腕をみがける場所を、いっしょに探す。</li>
+</ul>
+<div class="sos">
+<h3>相談先</h3>
+<ul class="tel">
+<li><a href="tel:110"><b>110番</b></a><span>お金を取られそう、だれかが来た、など急ぐとき。24時間</span></li>
+<li><a href="tel:%239110"><b>#9110</b></a><span>警察の相談専用。夜や土日祝は、当直の人か音声の案内。年末年始は受けていない県もあるので、そのときは最寄りの警察署へ<span class="src"><a href="#src4">[4]</a><a href="#src49">[49]</a></span></span></li>
+<li><a href="tel:188"><b>188</b></a><span>消費者ホットライン。あやしい請求や契約の相談。近くの窓口につながる。平日のほか、土日祝も10時から16時。国民生活センターは12月29日から1月3日は休み<span class="src"><a href="#src4">[4]</a><a href="#src50">[50]</a></span></span></li>
+<li><a href="tel:0359787509"><b>03-5978-7509</b></a><span>情報処理推進機構の安心相談窓口。ウイルスや、もれた時の対処。平日10時から17時。年末年始は休み<span class="src"><a href="#src4">[4]</a></span></span></li>
+<li><a href="tel:0364579849"><b>03-6457-9849</b></a><span>個人情報保護法の相談ダイヤル。会社の対応に納得できないとき。平日9時30分から17時30分<span class="src"><a href="#src4">[4]</a></span></span></li>
+<li><a href="tel:0570016811"><b>0570-016811</b></a><span>金融庁の相談室。銀行や証券のこと。平日10時から17時。つながらないときは <a href="tel:0352516811">03-5251-6811</a><span class="src"><a href="#src4">[4]</a></span></span></li>
+<li><a href="tel:0356453361"><b>03-5645-3361</b></a><span>日本クレジット協会。カードのこと。平日10時から12時、13時から16時<span class="src"><a href="#src4">[4]</a></span></span></li>
+<li><a href="tel:0120210364"><b>0120-210-364</b></a><span>国際電話を止める申しこみ。固定電話が対象、無料。係の人は平日9時から17時、音声の案内は24時間<span class="src"><a href="#src51">[51]</a></span></span></li>
+</ul>
+<h3>会社やお店の人</h3>
+<ul class="tel">
+<li><a href="tel:0367595760"><b>03-6759-5760</b></a><span>情報処理推進機構の不正アクセス特別相談窓口。平日9時30分から17時30分（12時から13時をのぞく）。12月29日から1月3日は休み<span class="src"><a href="#src4">[4]</a><a href="#src52">[52]</a></span></span></li>
+</ul>
+<p class="note">番号と時間は、国と県のページで、2026年12月30日に見た内容です。変わることがあります。「平日」とだけ書いた窓口は、年末年始は休みと考えておいてください。</p></div>
+
+<h2 id="s14"><span class="nw1">14｜まとめ</span></h2>
+<div class="matome">
+<p class="mlead">疑いは、<u>的外れではありませんでした。でも、全部の答えでもありませんでした。</u></p>
+<ol class="mlist">
+<li><b>関係は、ある。ただし、全部とは言えない</b>個人が作った点検の道具が、攻撃に使われていました。けれど、<u>会社ごとに見ると、AIが使われたのかどうかも、ほとんど示されていません</u>。</li>
+<li><b>攻撃したのは、道具を悪用した人</b>作った人にも責任があるのかは、意見が分かれます。でも、<u>作った人と、悪用した人は別です</u>。そこから考え始めます。</li>
+<li><b>AIが変えたのは、速さと数</b>入り口は、前からある弱い所でした。だから、<u>基本の守りは、いまも効きます</u>。</li>
+<li><b>自分がもらす側にもなる</b>AIで作ったアプリ、AIに入れた仕事の情報。<u>悪い気持ちがなくても、情報はもれます</u>。</li>
+</ol>
+<p>同じ時に増えたことは、気づくきっかけになります。でも、決めるのは証拠です。<u>「AIのせいだ」とも、「AIは関係ない」とも決めつけず、次の発表を待つ</u>。その間にできる守りを、今日ひとつだけ始めてください。</p>
+</div>
+<h3>まだ分からないこと</h3>
+<ul class="plain">
+<li>この秋の漏えいのうち、何件でAIが使われたのか。「多く」という民間の調べはありますが、国がまとめた数はありません。</li>
+<li>だれが攻撃したのか。日本の事件について、国や警察が名指しした発表は見つかりませんでした。</li>
+<li>問題の道具がなかったら、この秋の事件は起きなかったのか。</li>
+<li>AIで作ったアプリから、日本でどれだけもれているのか。</li>
+<li>AIが関係した検挙は、全部で何件か。</li>
+</ul>
+<details class="more"><summary>計算のしかたと、調べ方の注意を見る</summary>
+<ul class="plain">
+<li><b>「多くがAI」という調べ</b>　調べたのは、情報を守る製品やサービスを売る会社です。ほかの団体が同じ数え方で確かめた結果は、見つかりませんでした。</li>
+<li><b>7つの発表の調べ方</b>　12月30日に公式のページを開き、文の中の「AI」「人工知能」を探しました。IDCフロンティアの発表には、AIの進化に合わせて守りを強くするという文がありますが、この攻撃にAIが使われたとは書いていません。添付の資料や、ほかの日の発表までは見ていません。</li>
+<li><b>2022年に約1.5倍</b>　不正アクセスは 2,200 ÷ 1,516 ＝ 1.45。人質のウイルスは 230 ÷ 146 ＝ 1.58。</li>
+<li><b>2024年に、AIを使う人が約3倍</b>　26.7 ÷ 9.1 ＝ 2.93。年度の数です。</li>
+<li><b>2025年度のAIの割合</b>　15歳以上で58.8%。前の年度と同じ20歳以上にそろえると、52.2%です。<span class="src"><a href="#src38">[38]</a></span></li>
+<li><b>もれた報告</b>　2024年度の19,056件には、1つの会社の被害から出た2,745件が入っています。2026年度は、前半の半年で10,784件です。</li>
+<li><b>人質のウイルス</b>　2026年は、1月から6月までの123件です。</li>
+<li><b>14歳から19歳の割合</b>　81 ÷ 248 ＝ 32.7%。</li>
+<li><b>説明が足りない事件</b>　65 ÷ 81 ＝ 80.2%。</li>
+<li><b>報道で確かめたもの</b>　韓国の警察、シンガポールの警察、2024年の判決は、元の発表ではなく、ニュースの記事で読みました。</li>
+<li><b>載せなかったもの</b>　公式のページが開けなかった会社の事件、まとめサイトだけの数字、AIが使われたといううわさは、載せていません。</li>
+</ul></details>
+
+<h2 id="sources">出典</h2>
+<p class="note">長い資料は、使った所だけを読んでいます。題は、分かりやすい日本語に直したものがあります。攻撃用の道具にかかわるページの3つは、名前だけを出し、リンクを付けていません。</p>
+<ol class="srclist"><li id="src1"><b>1　<a href="https://blogs.jpcert.or.jp/ja/2026/10/web_api_attacks.html">連続不正アクセス事案の攻撃手法に関する調査</a></b><dl><dt>発行元</dt><dd>JPCERTコーディネーションセンター</dd><dt>日付</dt><dd>2026年10月15日</dd><dt>参照箇所</dt><dd>攻撃する側がAIを使っていたことの確認</dd></dl></li>
+<li id="src2"><b>2　ARTEXについての、会社の公式の質問と答え</b><dl><dt>発行元</dt><dd>ThreatBook（道具を作った人がいる会社）</dd><dt>日付</dt><dd>2026年12月3日</dd><dt>参照箇所</dt><dd>作った時期と目的、公開をやめた日、権利、許しのない使い方への反対</dd></dl></li>
+<li id="src3"><b>3　<a href="https://www.jpcert.or.jp/at/2026/at260030.html">直近で相次いでいる国内組織における不正アクセスに関する注意喚起</a></b><dl><dt>発行元</dt><dd>JPCERTコーディネーションセンター</dd><dt>日付</dt><dd>2026年10月8日、10月23日に更新</dd><dt>参照箇所</dt><dd>AIの道具を悪用した攻撃の試み、すべてが同じ手口とは言えないこと</dd></dl></li>
+<li id="src4"><b>4　<a href="https://www.cas.go.jp/jp/seisaku/cybersecurity_kakuryokaigi/dai2/shiryo1.pdf">緊急対策パッケージ（第2回 資料1）</a></b><dl><dt>発行元</dt><dd>関係閣僚会議</dd><dt>日付</dt><dd>2026年11月6日</dd><dt>参照箇所</dt><dd>6ページの、おもな原因とAIについての見方。相談窓口の表</dd></dl></li>
+<li id="src5"><b>5　<a href="https://gmo-cybersecurity.com/blog/20261019/">相次ぐ不正アクセスの攻撃元の多くがAIであることを確認</a></b><dl><dt>発行元</dt><dd>GMOサイバーセキュリティ byイエラエ</dd><dt>日付</dt><dd>2026年10月19日、10月21日に更新</dd><dt>参照箇所</dt><dd>ねらわれた会社の数、もれたと公表した数、作った人と攻撃した人についての注意</dd></dl></li>
+<li id="src6"><b>6　<a href="https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold">AIの脅威の報告（AIが自分で動く攻撃が大きな線をこえた）</a></b><dl><dt>発行元</dt><dd>グーグル</dd><dt>日付</dt><dd>2026年11月17日</dd><dt>参照箇所</dt><dd>はじめのまとめと、道具を使った侵入の節</dd></dl></li>
+<li id="src7"><b>7　韓国の金融機関をねらった攻撃の調べ</b><dl><dt>発行元</dt><dd>クラウドストライク（情報を守る会社）</dd><dt>日付</dt><dd>2026年10月7日</dd><dt>参照箇所</dt><dd>道具につながれていたAIの名前</dd></dl></li>
+<li id="src8"><b>8　<a href="https://www.stomp.sg/trending-now/recent-data-breaches-involved-use-ai-tools-such-artex-suspects-overseas-police-csa">続いた漏えいにAIの道具が使われた、という警察とサイバー安全庁の発表の記事</a></b><dl><dt>発行元</dt><dd>ストレーツ・タイムズ（ストンプに転載）</dd><dt>日付</dt><dd>2026年12月27日</dd><dt>参照箇所</dt><dd>発表の内容</dd></dl></li>
+<li id="src9"><b>9　<a href="https://www.ic3.gov/PSA/2026/PSA261205">AIを使って攻撃を自動にする動きについての注意（I-120526-PSA）</a></b><dl><dt>発行元</dt><dd>アメリカの連邦捜査局（FBI）</dd><dt>日付</dt><dd>2026年12月5日</dd><dt>参照箇所</dt><dd>はじめのまとめの段。攻撃のもとの番号の表などは、記事に載せていない</dd></dl></li>
+<li id="src10"><b>10　<a href="https://www.chainalysis.com/blog/security-incident-october-30/">10月30日の出来事についての発表</a></b><dl><dt>発行元</dt><dd>チェイナリシス</dd><dt>日付</dt><dd>2026年10月30日、11月10日に更新</dd><dt>参照箇所</dt><dd>攻撃のやり方についての一文と、もれた物</dd></dl></li>
+<li id="src11"><b>11　<a href="https://www.npa.go.jp/hakusyo/r08/honbun/html/cc3311000.html">令和8年版 警察白書（サイバー犯罪の章）</a></b><dl><dt>発行元</dt><dd>警察庁</dd><dt>日付</dt><dd>2026年</dd><dt>参照箇所</dt><dd>生成AIを悪用したとされる事件の例、検挙された人の年れい</dd></dl></li>
+<li id="src12"><b>12　<a href="https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf">令和8年上半期におけるサイバー空間をめぐる脅威の情勢等</a></b><dl><dt>発行元</dt><dd>警察庁</dd><dt>日付</dt><dd>2026年9月10日</dd><dt>参照箇所</dt><dd>27から29ページの、生成AIについての見方と事件の例。人質のウイルスの件数</dd></dl></li>
+<li id="src13"><b>13　<a href="https://business.rizap.jp/news/2492">生成AIへのデータの誤った入力についての発表</a></b><dl><dt>発行元</dt><dd>RIZAP</dd><dt>日付</dt><dd>2026年9月3日</dd><dt>参照箇所</dt><dd>何を入れたか、確かめたこと</dd></dl></li>
+<li id="src14"><b>14　<a href="https://www.kyoukaikenpo.or.jp/senpo/about/administrative_processing_error/r08/1365.html">事務処理の誤りについての発表</a></b><dl><dt>発行元</dt><dd>全国健康保険協会 船員保険部</dd><dt>日付</dt><dd>2026年9月30日</dd><dt>参照箇所</dt><dd>任せた先の人が、個人で使うAIに入れたこと</dd></dl></li>
+<li id="src15"><b>15　<a href="https://jp.asteria.com/cs-info-faq202612/">不正アクセスについての、よくある質問</a></b><dl><dt>発行元</dt><dd>アステリア</dd><dt>日付</dt><dd>2026年12月24日に更新</dd><dt>参照箇所</dt><dd>AIが使われた可能性についての会社の判断</dd></dl></li>
+<li id="src16"><b>16　<a href="https://www.news1.kr/society/general-society/6331823">韓国の会社の情報を盗んだ疑いの7人についての記事</a></b><dl><dt>発行元</dt><dd>ニュース1（韓国の報道）</dd><dt>日付</dt><dd>2026年10月26日</dd><dt>参照箇所</dt><dd>人数、会社の数、期間、警察の話</dd></dl></li>
+<li id="src17"><b>17　<a href="https://www.metroseoul.co.kr/article/20261027500287">同じ事件についての記事</a></b><dl><dt>発行元</dt><dd>メトロソウル（韓国の報道）</dd><dt>日付</dt><dd>2026年10月27日</dd><dt>参照箇所</dt><dd>中心とされる人の経験、警察の話</dd></dl></li>
+<li id="src18"><b>18　<a href="https://www2.sagawa-exp.co.jp/information/detail/425/">お荷物問い合わせサービスへの不正アクセスについての、よくある質問</a></b><dl><dt>発行元</dt><dd>佐川急便</dd><dt>日付</dt><dd>2026年12月21日</dd><dt>参照箇所</dt><dd>原因の説明</dd></dl></li>
+<li id="src19"><b>19　<a href="https://estore.jp/press/20261016/">不正アクセスによる個人情報漏えいに関するお知らせ（最終報）</a></b><dl><dt>発行元</dt><dd>Eストアー</dd><dt>日付</dt><dd>2026年10月16日</dd><dt>参照箇所</dt><dd>AIの説明の有無</dd></dl></li>
+<li id="src20"><b>20　<a href="https://plaid.co.jp/news/20261120/">「KARTE」への不正アクセスに関する調査結果</a></b><dl><dt>発行元</dt><dd>プレイド</dd><dt>日付</dt><dd>2026年11月20日</dd><dt>参照箇所</dt><dd>AIの説明の有無</dd></dl></li>
+<li id="src21"><b>21　<a href="https://www.rakuten-sec.co.jp/web/info/info20261204-02.html">お客様情報漏えいに関する経緯と今後の対応について（第3報）</a></b><dl><dt>発行元</dt><dd>楽天証券</dd><dt>日付</dt><dd>2026年12月4日</dd><dt>参照箇所</dt><dd>原因の説明</dd></dl></li>
+<li id="src22"><b>22　<a href="https://www.digital.go.jp/press/20261225_01">マイナポータルを利用した電子申請システムなどへの不正アクセスについて</a></b><dl><dt>発行元</dt><dd>デジタル庁</dd><dt>日付</dt><dd>2026年12月28日に更新</dd><dt>参照箇所</dt><dd>AIの説明の有無</dd></dl></li>
+<li id="src23"><b>23　<a href="https://www.nichirei.co.jp/news/2026/532.html">当社グループでのシステム障害発生について（最終報）</a></b><dl><dt>発行元</dt><dd>ニチレイ</dd><dt>日付</dt><dd>2026年12月15日</dd><dt>参照箇所</dt><dd>AIの説明の有無</dd></dl></li>
+<li id="src24"><b>24　<a href="https://www.idcf.jp/news/topics/20261027001">【第7報】不正アクセスに関する調査結果および今後の対応について</a></b><dl><dt>発行元</dt><dd>IDCフロンティア</dd><dt>日付</dt><dd>2026年10月27日</dd><dt>参照箇所</dt><dd>原因の説明</dd></dl></li>
+<li id="src25"><b>25　<a href="https://www.ipa.go.jp/digital/ai/security/rcu1hd0000007gji-att/2026-6_1211.pdf">AIセキュリティ短信 12月号</a></b><dl><dt>発行元</dt><dd>情報処理推進機構</dd><dt>日付</dt><dd>2026年12月11日</dd><dt>参照箇所</dt><dd>5ページの、海外の動きのまとめ。AIの助けも使って作った要約で、正しさは保証しないと書かれている</dd></dl></li>
+<li id="src26"><b>26　AIの攻撃用の道具は、だれのものか</b><dl><dt>発行元</dt><dd>Nosian Magazine（報道）</dd><dt>日付</dt><dd>2026年12月11日</dd><dt>参照箇所</dt><dd>写しが残っていること、ほかの人も手を加えたこと</dd></dl></li>
+<li id="src27"><b>27　<a href="https://blogs.jpcert.or.jp/ja/2026/12/midterm_report_aof_attacks.html">AI悪用攻撃インフラの追跡から見えた長期的対処の課題について</a></b><dl><dt>発行元</dt><dd>JPCERTコーディネーションセンター</dd><dt>日付</dt><dd>2026年12月10日</dd><dt>参照箇所</dt><dd>新しく加わる者についての推察と、その背景、5月からの海外の例</dd></dl></li>
+<li id="src28"><b>28　<a href="https://www.bengo4.com/c_18/n_18066/">生成AIでウイルスを作った男性の判決の記事</a></b><dl><dt>発行元</dt><dd>弁護士ドットコムニュース（報道）</dd><dt>日付</dt><dd>2024年10月</dd><dt>参照箇所</dt><dd>判決の日と内容、本人の話</dd></dl></li>
+<li id="src29"><b>29　<a href="https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bee-cheng-hiang-marketing-pte-ltd">Bee Cheng Hiangの約束の文書</a></b><dl><dt>発行元</dt><dd>シンガポールの個人情報保護委員会</dd><dt>日付</dt><dd>2026年9月21日</dd><dt>参照箇所</dt><dd>人数、原因、AIの故障ではないという判断</dd></dl></li>
+<li id="src30"><b>30　<a href="https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys">AIどうしの会話サイトで、情報が見える状態だったという調べ</a></b><dl><dt>発行元</dt><dd>ウィズ（情報を守る会社）</dd><dt>日付</dt><dd>2026年2月</dd><dt>参照箇所</dt><dd>見える状態だった物の数、直すまでの時間、作り方の公表</dd></dl></li>
+<li id="src31"><b>31　<a href="https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026">6月と7月の、文がもれた件についての発表</a></b><dl><dt>発行元</dt><dd>トゥゲザーAI</dd><dt>日付</dt><dd>2026年11月21日</dd><dt>参照箇所</dt><dd>AIがかぎを外に出したこと</dd></dl></li>
+<li id="src32"><b>32　<a href="https://www.ppc.go.jp/news/press/2023/230602kouhou/">生成AIサービスの利用に関する注意喚起等について</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2023年6月2日</dd><dt>参照箇所</dt><dd>注意を出した日。付いている資料の中身までは読んでいない</dd></dl></li>
+<li id="src33"><b>33　<a href="https://www.ppc.go.jp/news/kaiseihou_feature/roueitouhoukoku_gimuka/">漏えい等報告の義務化</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>2022年4月からの義務</dd></dl></li>
+<li id="src34"><b>34　<a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r06/html/nd131210.html">令和6年版 情報通信白書（生成AIの急速な進化と普及）</a></b><dl><dt>発行元</dt><dd>総務省</dd><dt>日付</dt><dd>2024年</dd><dt>参照箇所</dt><dd>ChatGPTの発表の年と、1億人までの期間</dd></dl></li>
+<li id="src35"><b>35　<a href="https://www.anthropic.com/news/detecting-countering-misuse-aug-2025">AIの悪用を見つけて止める（2025年8月の報告）</a></b><dl><dt>発行元</dt><dd>アンソロピック</dd><dt>日付</dt><dd>2025年8月27日</dd><dt>参照箇所</dt><dd>17の組織への攻撃</dd></dl></li>
+<li id="src36"><b>36　<a href="https://www.anthropic.com/news/disrupting-AI-espionage">AIを使ったスパイ活動を止めた報告</a></b><dl><dt>発行元</dt><dd>アンソロピック</dd><dt>日付</dt><dd>2025年11月13日</dd><dt>参照箇所</dt><dd>約30の組織、AIがした割合、うその答え</dd></dl></li>
+<li id="src37"><b>37　<a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/html/nd112210.html">令和7年版 情報通信白書（個人の生成AIの利用）</a></b><dl><dt>発行元</dt><dd>総務省</dd><dt>日付</dt><dd>2025年</dd><dt>参照箇所</dt><dd>2023年度と2024年度の割合</dd></dl></li>
+<li id="src38"><b>38　<a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd111110.html">令和8年版 情報通信白書（個人の生成AIの利用）</a></b><dl><dt>発行元</dt><dd>総務省</dd><dt>日付</dt><dd>2026年</dd><dt>参照箇所</dt><dd>2025年度の割合と、年れいのはばのちがい</dd></dl></li>
+<li id="src39"><b>39　<a href="https://www.soumu.go.jp/main_content/001059979.pdf">不正アクセス行為の発生状況</a></b><dl><dt>発行元</dt><dd>警察庁、総務省、経済産業省</dd><dt>日付</dt><dd>2026年3月12日</dd><dt>参照箇所</dt><dd>2021年から2025年の件数</dd></dl></li>
+<li id="src40"><b>40　<a href="https://www.ppc.go.jp/files/pdf/050609_annual_report.pdf">令和4年度 年次報告</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2023年6月</dd><dt>参照箇所</dt><dd>2021年度と2022年度の件数</dd></dl></li>
+<li id="src41"><b>41　<a href="https://www.ppc.go.jp/files/pdf/070610_annual_report.pdf">令和6年度 年次報告</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2025年6月</dd><dt>参照箇所</dt><dd>2023年度と2024年度の件数、1社の被害で報告が増えたこと</dd></dl></li>
+<li id="src42"><b>42　<a href="https://www.ppc.go.jp/files/pdf/080707_annual_report.pdf">令和7年度 年次報告</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2026年7月</dd><dt>参照箇所</dt><dd>2025年度の件数と原因</dd></dl></li>
+<li id="src43"><b>43　<a href="https://www.ppc.go.jp/files/pdf/R8_kamihanki.pdf">令和8年度上半期の活動実績</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2026年11月11日</dd><dt>参照箇所</dt><dd>2026年度前半の報告の件数</dd></dl></li>
+<li id="src44"><b>44　<a href="https://www.ppc.go.jp/files/pdf/261028_sankoushiryou-2.pdf">不正アクセスによる漏えい等報告の状況（10月28日の委員会の参考資料2）</a></b><dl><dt>発行元</dt><dd>個人情報保護委員会</dd><dt>日付</dt><dd>2026年10月28日</dd><dt>参照箇所</dt><dd>2026年4月から10月16日の件数、速報</dd></dl></li>
+<li id="src45"><b>45　<a href="https://security.macnica.co.jp/blog/2026/10/web-incidents2026.html">ウェブからの侵入が続く事件についての共同の資料</a></b><dl><dt>発行元</dt><dd>マクニカほか</dd><dt>日付</dt><dd>2026年10月7日</dd><dt>参照箇所</dt><dd>AIの跡が確かめられていないこと、81件の説明の足りなさ</dd></dl></li>
+<li id="src46"><b>46　<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">試験用の場所から写し取られた件についての発表</a></b><dl><dt>発行元</dt><dd>グーグル</dd><dt>日付</dt><dd>2026年12月29日</dd><dt>参照箇所</dt><dd>全文。攻撃にAIが使われたかどうかの説明は無い</dd></dl></li>
+<li id="src47"><b>47　<a href="https://www.microsoft.com/en-us/security/blog/2026/10/01/insights-from-the-2026-microsoft-digital-defense-report/">2026年版の、守りの報告書の紹介</a></b><dl><dt>発行元</dt><dd>マイクロソフト</dd><dt>日付</dt><dd>2026年10月1日</dd><dt>参照箇所</dt><dd>攻撃する側のAIの使い方についてのまとめ</dd></dl></li>
+<li id="src48"><b>48　<a href="https://blogs.jpcert.or.jp/ja/2026/12/ai_resource_hijacking.html">攻撃者によるAIリソースの悪用</a></b><dl><dt>発行元</dt><dd>JPCERTコーディネーションセンター</dd><dt>日付</dt><dd>2026年12月10日</dd><dt>参照箇所</dt><dd>330台の調べ、AIにつなぐ設定の数、請求の額</dd></dl></li>
+<li id="src49"><b>49　<a href="https://www.pref.nagano.lg.jp/police/soudan/seian/9110.html">警察の相談ダイヤル #9110</a></b><dl><dt>発行元</dt><dd>長野県警察</dd><dt>日付</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>年末年始に受けていない県の例</dd></dl></li>
+<li id="src50"><b>50　<a href="https://www.kokusen.go.jp/map/weekend_madoguchi.html">土曜、日曜、祝日に利用できる相談窓口</a></b><dl><dt>発行元</dt><dd>国民生活センター</dd><dt>日付</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>土日祝の時間、年末年始の休み</dd></dl></li>
+<li id="src51"><b>51　<a href="https://www.pref.kyoto.jp/fukei/anzen/seiki_t/furikome/kokusaidenwa-kyuushi.html">国際電話の利用休止</a></b><dl><dt>発行元</dt><dd>京都府警察</dd><dt>日付</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>番号、時間、無料であること</dd></dl></li>
+<li id="src52"><b>52　<a href="https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html">2026年度 年末年始におけるセキュリティ対策について</a></b><dl><dt>発行元</dt><dd>国家サイバー統括室、情報処理推進機構</dd><dt>日付</dt><dd>2026年12月17日</dd><dt>参照箇所</dt><dd>会社向けの窓口の休み</dd></dl></li></ol>
+</article></main>
+<div class="back" style="text-align:center;padding:1rem"><a href="../">← 特集の一覧へ戻る</a></div>
+<footer>HiroDesk ｜ 特集</footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
