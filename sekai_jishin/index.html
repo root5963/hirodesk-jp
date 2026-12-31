@@ -122,7 +122,7 @@ function draw(j){
  [...fs].reverse().forEach(f=>{const p=f.properties,c=f.geometry.coordinates,d=c[2];
   const r=Math.max(3,Math.pow(1.75,p.mag)*0.9);
   const m=L.circleMarker([c[1],c[0]],{radius:r,color:"rgba(0,0,0,.55)",weight:1,fillColor:dcol(d),fillOpacity:.78}).addTo(layer);
-  m.bindPopup(`<b style="font-size:16px">M${p.mag.toFixed(1)}　${esc(p.place||"")}</b><br>${jst(p.time)}（${ago(p.time)}）<br>深さ ${d.toFixed(0)} km`+(p.tsunami?"<br><b style='color:#ffd36b'>津波の情報の対象になった地震です（USGS の印）</b>":"")+`<br><a href="${esc(p.url)}" target="_blank" rel="noopener">USGS の詳しいページ（英語）</a>`);
+  m.bindPopup(`<b style="font-size:16px">M${p.mag.toFixed(1)}　${esc(p.place||"")}</b><br>${jst(p.time)}（${ago(p.time)}）<br>深さ ${d.toFixed(0)} km`+(p.tsunami?"<br><b style='color:#ffd36b'>津波の情報の対象になった地震です（USGS の印）</b>":"")+`<br><a ${"href"}="${esc(p.url)}" target="_blank" rel="noopener">USGS の詳しいページ（英語）</a>`);
   marks[f.id]=m});
  fs.forEach(f=>{const p=f.properties,c=f.geometry.coordinates;
   const b=document.createElement("button");b.type="button";b.className="ev";

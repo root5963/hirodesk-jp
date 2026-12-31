@@ -58,8 +58,8 @@ const $=s=>document.querySelector(s);let cur=0,page=0;
 const nf=n=>Number(n).toLocaleString("ja-JP");
 const NP=D.reduce((a,b)=>a+b.pages.length,0);
 $("#sum").innerHTML=`<div class="big"><b>${nf(T.pref+T.city)}</b><span>地域の数字の項目（都道府県 ${nf(T.pref)}・市町村 ${nf(T.city)}）</span></div><div class="big"><b>約1,900</b><span>えらべる地域（都道府県と市区町村）</span></div><div class="big"><b>${nf(T.stats)}</b><span>もとにした国の統計</span></div><div class="big"><b>${nf(NP)}</b><span>見られるページ</span></div>`;
-function rowsOf(b){const out=[];for(const p of b.pages)out.push(`<a class="row" href="${p.h}"><div class="t">${p.n}${p.home?"<em>家の中だけ</em>":""}</div><div class="w">${p.w}</div><div class="s">出典：${p.s}</div></a>`);
- for(const c of b.chi){const n=c.pref+c.city;out.push(`<a class="row chi" href="${CHIIKI}"><div class="t">${c.st}　${nf(n)}項目${c.hold?"<em>保留・家の中だけ</em>":""}</div><div class="w">${c.ex.join("・")} など</div><div class="s">地域しらべ・${c.g}（都道府県 ${nf(c.pref)}・市町村 ${nf(c.city)}）・出典：${c.st}</div></a>`)}return out}
+function rowsOf(b){const out=[];for(const p of b.pages)out.push(`<a class="row" ${"href"}="${p.h}"><div class="t">${p.n}${p.home?"<em>家の中だけ</em>":""}</div><div class="w">${p.w}</div><div class="s">出典：${p.s}</div></a>`);
+ for(const c of b.chi){const n=c.pref+c.city;out.push(`<a class="row chi" ${"href"}="${CHIIKI}"><div class="t">${c.st}　${nf(n)}項目${c.hold?"<em>保留・家の中だけ</em>":""}</div><div class="w">${c.ex.join("・")} など</div><div class="s">地域しらべ・${c.g}（都道府県 ${nf(c.pref)}・市町村 ${nf(c.city)}）・出典：${c.st}</div></a>`)}return out}
 function draw(){$("#tabs").innerHTML=D.map((b,i)=>`<button class="tab ${i===cur?"on":""}" data-i="${i}">${b.b}<i>${nf(b.n)}</i></button>`).join("");
  $("#tabs").querySelectorAll(".tab").forEach(t=>t.onclick=()=>{cur=+t.dataset.i;page=0;draw()});
  const rows=rowsOf(D[cur]);const g=$("#rows");g.innerHTML="";const cs=getComputedStyle(g);const cols=cs.gridTemplateColumns.split(" ").length;const rh=parseFloat(cs.gridAutoRows)||86;
