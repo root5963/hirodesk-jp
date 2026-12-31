@@ -43,11 +43,27 @@
   // 入口は、明るい・暗いの切り替えに合わせて、ページの色を使う
   var TOPCSS = ".b{max-width:none;margin:14px 0;padding:0;color:var(--text,#1f2733)}.in{background:var(--card,#fff);border-color:var(--line,#cfd6df)}h2{color:var(--head,#1f2733)}p{color:var(--sub,#46515f)}" +
     "section,.n li{border-color:var(--line,#e1e6ec)}.n a,.all{color:var(--head,#12518f)}.r a:not(.m){background:transparent;color:var(--head,#1f2733);border-color:var(--sub,#8fa0b3)}.r a:not(.m):hover{text-decoration:underline}";
+  // 記事と一覧は、ページの地の色が暗いときだけ、暗い色にする
+  var DARK = ".k{color:#e6eaf0}.k .in{background:#1d252c;border-color:#3a4650}.k p{color:#b4bec9}.k section,.k .n li{border-color:#34404a}.k .n a,.k .all{color:#8fcdf0}" +
+    ".k .r a:not(.m),.k .r button{background:transparent;color:#e6eaf0;border-color:#7d8b98}.k .r a:not(.m):hover,.k .r button:hover{background:#2b3640}";
+  function isDark() {
+    for (var i = 0, e = [document.body, document.documentElement]; i < 2; i++) {
+      var c = (getComputedStyle(e[i]).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+      if (c.length >= 3 && (c.length < 4 || c[3] > 0.5)) return c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 < 90;
+    }
+    return false;
+  }
   function frame(id) {
     var host = el("div"); host.id = id; host.lang = en ? "en" : "ja";
     var root = host.attachShadow({ mode: "open" });
-    root.appendChild(el("style", CSS + (top ? TOPCSS : "")));
+    root.appendChild(el("style", CSS + (top ? TOPCSS : DARK)));
     var box = el("div", "", "b"), inn = el("div", "", "in"); box.appendChild(inn); root.appendChild(box);
+    if (!top) {
+      var paint = function () { box.classList.toggle("k", isDark()); };
+      paint();
+      if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", function () { setTimeout(paint, 50); }); }
+      new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    }
     return { host: host, inn: inn };
   }
   function askFollow(inn) {
