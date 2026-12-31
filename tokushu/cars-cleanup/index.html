@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最後に残るもの。エンジン、電池、水素のタンクを、どう片づけるのか（シリーズ6回目） | HiroDesk</title>
+<meta name="description" content="エンジンの車、電気自動車、燃料電池車。使い終わったあと、どんな手順で、何時間かけて、いくらで片づけるのか。水素のタンクはなぜ、くだけないのか。そして人々は、残るものをどう思っているのか。">
+<meta name="hd-root" content="../../">
+<link rel="canonical" href="https://hirodesk.jp/tokushu/cars-cleanup/"><!--OGP--><meta property="og:type" content="article"><meta property="og:site_name" content="HiroDesk"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="最後に残るもの。エンジン、電池、水素のタンクを、どう片づけるのか（シリーズ6回目）"><meta property="og:description" content="エンジンの車、電気自動車、燃料電池車。使い終わったあと、どんな手順で、何時間かけて、いくらで片づけるのか。水素のタンクはなぜ、くだけないのか。そして人々は、残るものをどう思っているのか。"><meta property="og:url" content="https://hirodesk.jp/tokushu/cars-cleanup/"><meta property="og:image" content="https://hirodesk.jp/img/head_light.jpg"><meta name="twitter:card" content="summary_large_image"><!--/OGP-->
+<style>
+
+:root{color-scheme:light;--ink:#132339;--muted:#3f4f66;--paper:#fbf6e9;--navy:#142640;--brick:#9c3f24;--line:#c9bda8;--link:#1d4f7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.85 -apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Meiryo",BlinkMacSystemFont,"Yu Gothic",system-ui,sans-serif;overflow-wrap:anywhere;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--link);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.back{background:#f1ebdd;border-bottom:1px solid var(--line);padding:.5rem 1rem}
+.back a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1.1rem;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+header{color:#fff;background:linear-gradient(130deg,#102037,#203657);padding:1rem max(1rem,calc((100% - 48rem)/2)) 2.4rem}
+header .brand{font-weight:800;letter-spacing:.08em;padding-bottom:.7rem;border-bottom:1px solid #a7b7cb}
+header .brand a{color:#fff;text-decoration:none}
+header .eyebrow .nw{white-space:nowrap}
+header .eyebrow{color:#f0c9a8;font-size:.95rem;font-weight:800;margin:1.3rem 0 .4rem}
+h1{font-size:clamp(1.45rem,7.2vw,3.2rem);line-height:1.3;margin:.3rem 0 .8rem;letter-spacing:.01em}
+header .lead{font-size:1.08rem;font-weight:600;margin:0 0 .8rem}
+header .dated{font-size:.86rem;color:#e6eaf1;margin:0}
+main{width:min(48rem,calc(100% - 2rem));margin:0 auto 3rem}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem .6rem;margin:1.1rem 0 0;font-size:.92rem}
+.meta .pub{font-weight:800;white-space:nowrap}
+.meta .tag{border:1px solid #a99f8b;border-radius:.5rem;padding:0 .5rem;color:var(--muted)}
+article p.hd-asof{margin:.8rem 0 1.4rem;padding:.6rem .8rem;border-left:4px solid var(--navy);background:#efe8d8;border-radius:6px;line-height:1.75;font-size:.95rem}
+.jump{display:flex;flex-wrap:wrap;gap:.4rem .6rem;margin:1rem 0 1.5rem}
+.jump a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);padding:.3rem .7rem;border:1px solid #8499b0;border-radius:6px;background:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+h2{font-size:clamp(1.25rem,4.6vw,1.65rem);line-height:1.5;margin:2.3rem 0 .7rem;padding-bottom:.4rem;border-bottom:2px solid var(--brick);scroll-margin-top:1rem;text-wrap:balance}
+p{margin:.9rem 0}
+.src{font-size:.95rem;white-space:normal}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem;margin:1rem 0}
+.big3 div{background:#fffdf8;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:.6rem;padding:.7rem .9rem}
+.big3 .k{display:block;font-size:.92rem;font-weight:700;color:var(--muted)}
+.big3 .v{display:block;font-size:1.9rem;font-weight:800;line-height:1.3;white-space:nowrap}
+.big3 .s{display:block;font-size:.92rem}
+.box{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.6rem 1rem 1rem;margin:1rem 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .7rem;align-items:baseline;padding:.45rem 0;border-bottom:1px dashed #d8cdb8}
+.row .k{font-weight:600}
+.row .v{font-weight:800;white-space:nowrap}
+.bar{grid-column:1/-1;height:12px;background:#e6ddc9;border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--navy)}
+.bar i.b2{background:var(--brick)}
+.bar i.b3{background:#c9a227}
+.key{font-size:.9rem;margin:.3rem 0}
+.key i{display:inline-block;width:1.2em;height:.7em;border-radius:3px;vertical-align:middle;margin:0 .3em 0 .6em}
+.note{font-size:.9rem;color:var(--muted);margin:.5rem 0}
+.srclist{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.srclist li{background:#fffdf8;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;scroll-margin-top:1rem}
+.srclist dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:.15rem .6rem;margin:.3rem 0 0;font-size:.93rem;line-height:1.65}
+.srclist dt{font-weight:700;color:var(--muted)}
+.srclist dd{margin:0}
+.row small{font-weight:400;font-size:.85rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+h3{font-size:1.1rem;margin:1.4rem 0 .4rem;color:var(--navy)}
+.nw1{display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.9rem;margin:.3rem 0}
+.legend i{display:inline-block;width:1em;height:1em;border-radius:3px;vertical-align:-.15em;margin-right:.3em}
+details.more{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.3rem 1rem;margin:1rem 0}
+details.more summary{font-weight:800;color:var(--navy);min-height:44px;display:flex;align-items:center;cursor:pointer}
+.matome{background:#fffdf8;border:2px solid var(--brick);border-radius:.8rem;padding:.4rem 1rem 1rem;margin:1rem 0}
+.matome p,.matome li{font-size:1.12rem;font-weight:600;line-height:1.9;color:#0b1a2e}
+.matome .mlead{font-size:1.15rem}
+.matome h3{font-size:1.2rem;font-weight:800;margin:1.2rem 0 .3rem;color:var(--brick)}
+.matome u{text-decoration:underline;text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:.22em}
+.mlist{margin:.4rem 0;padding-left:1.6em}
+.mlist li{margin:.7rem 0}
+.mlist li b{display:block;font-size:1.18rem;font-weight:800;color:var(--navy)}
+.matome .src{font-size:.95rem;font-weight:400}
+@media(max-width:420px){.matome p,.matome li{font-size:1.06rem}.mlist li b{font-size:1.12rem}.matome{padding:.3rem .8rem .8rem}}
+footer{background:var(--navy);color:#fff;padding:1rem;text-align:center;font-size:.9rem}
+@media(max-width:420px){body{font-size:16px}.srclist dl{grid-template-columns:minmax(0,1fr)}.srclist dt{margin-top:.3rem}.row{grid-template-columns:minmax(0,1fr)}}
+.legend i.d1,.legend i.d3,.legend i.d5{border:1px solid #8c8270}
+.row small.cl{grid-column:1/-1;font-size:.88rem;color:var(--muted)}
+.bar i.b2{background:#4d74a8}
+.legend i.m1,.legend i.m2{border:1px solid #8c8270}
+.fig{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.7rem .7rem .8rem;margin:1rem 0}
+.fig h3{margin:.1rem 0 .3rem}
+.fig svg{display:block;width:100%;height:auto;max-width:40rem;margin:0 auto}
+.fig p{margin:.4rem 0 0;font-size:.92rem;line-height:1.7}
+.care{border:2px solid #c9a227;background:#fff8e2;border-radius:.8rem;padding:.6rem 1rem;margin:1rem 0;font-size:.97rem}
+.care b{color:#6b4e00}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo .fig{margin:0}
+.row small.cl{display:block}
+.bar i.o{background:#a9b9d3}
+.bar i.r{background:var(--brick)}
+.dtable{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.dtable th,.dtable td{padding:.35rem .4rem;border-bottom:1px solid #d8cdb8;text-align:right}
+.dtable th:first-child,.dtable td:first-child{text-align:left}
+.dtable thead th{background:#efe8d8;font-size:.88rem;line-height:1.4}
+@media(max-width:560px){
+ .cards thead{display:none}.cards,.cards tbody{display:block}
+ .cards tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.1rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:#fff;padding:.5rem .8rem;margin:.5rem 0}
+ .cards td{border:0;padding:.1rem 0;text-align:left!important}
+ .cards td:first-child{grid-column:1/-1;font-weight:800;color:var(--navy)}
+ .cards td::before{content:attr(data-l);display:block;font-size:.85rem;color:var(--muted);line-height:1.4}
+ .cards td:first-child::before{display:none}
+}
+.src a{white-space:nowrap}
+body,.row small,.matome .src{font-weight:500}
+.bar i.g{background:#9c3f24}.bar i.h{background:#33508a}.bar i.x{background:#c9a227}
+.key i.g{background:#9c3f24}.key i.h{background:#33508a}.key i.x{background:#c9a227}.bar i.s,.key i.s{background:#5f7391}
+.pair{padding:.5rem 0;border-bottom:1px dashed #d8cdb8}
+.pair>b{display:block;margin-bottom:.15rem}
+.pl{display:grid;grid-template-columns:7.4em minmax(0,1fr) 6em;gap:.5rem;align-items:center;font-size:.95rem;line-height:1.5;margin:.15rem 0}
+.pl .bar{grid-column:auto}
+.pl .v{font-weight:800;text-align:right;white-space:nowrap}
+.pair small{color:var(--muted);font-size:.88rem;display:block}
+@media(max-width:480px){.calc .in{grid-template-columns:minmax(0,1fr)}.pl{grid-template-columns:6.5em minmax(0,1fr) 5.2em;gap:.35rem;font-size:.9rem}}
+.pl>span:first-child{white-space:nowrap}h2{text-wrap:wrap}@media(max-width:599px){.big3{grid-template-columns:minmax(0,1fr)}}@media(min-width:600px){.big3 .v{font-size:1.4rem;line-height:1.6}}
+ul.plain{padding-left:1.2em}ul.plain li{margin:.4rem 0}
+/* 借金とドルの記事で足した見た目 */
+.bar.tall{height:26px;border-radius:7px;margin:.5rem 0}
+.fig .row:last-child{border-bottom:0}
+.fig .row .bar{height:14px}
+.scene{background:#fffdf8;border:1px solid var(--line);border-radius:.8rem;padding:.3rem 1rem .6rem;margin:1rem 0}
+.why{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.7rem}
+.why li{background:#fffdf8;border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:.7rem;padding:.6rem .9rem .7rem}
+.why li>b{display:block;color:var(--navy);font-size:1.05rem}
+.step{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.6rem}
+.step li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:.1rem .8rem;background:#fffdf8;border:1px solid var(--line);border-radius:.6rem;padding:.6rem .9rem}
+.step b{color:var(--brick)}
+@media(max-width:480px){.step li{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:561px){.dtable th:first-child,.dtable td:first-child{min-width:7.5em;font-weight:800;color:var(--navy)}}
+.last-word{font-size:1.15rem;font-weight:700;line-height:1.9}.last-word u{text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:.22em}
+@media(max-width:420px){.fig .row{grid-template-columns:minmax(0,1fr) auto}}
+.key.two span{display:inline-block;margin-right:.6em}.key.two i{margin-left:0}
+
+@media(min-width:561px){.dtable thead th{white-space:nowrap;vertical-align:bottom}}
+@media(min-width:561px){.words th:last-child,.words td:last-child{text-align:left;padding-left:1.4rem}}
+body{font-weight:500}
+:lang(en){font-family:-apple-system,"Segoe UI",Roboto,system-ui,sans-serif}
+/* ディーゼルと電気の記事で足した見た目 */
+header{position:relative;background:linear-gradient(100deg,#4a2a1e 0%,#2b2f3d 48%,#173f7a 100%);padding-bottom:3.6rem}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#f3e3a6 0 34px,transparent 34px 68px) 0 11px/68px 4px repeat-x,#1b2028}
+header .eyebrow{color:#ffd9b8}
+.sqk{list-style:none;margin:.6rem 0 0;padding:0}.sqk li{display:grid;grid-template-columns:1.3em minmax(0,1fr) auto;gap:.1rem .4rem;padding:.3rem 0;border-bottom:1px dashed #d8cdb8;line-height:1.6;align-items:baseline}.sqk li:last-child{border-bottom:0}
+.sqk i{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.1em}.sqk b{white-space:nowrap}
+.two2{padding:.4rem 0}.two2+.two2{border-top:1px dashed #d8cdb8}
+.bar.tall{gap:2px;background:transparent}.bar i{border-radius:0 4px 4px 0}.bar.tall i{border-radius:2px}
+.fig .row small{display:block;line-height:1.55;font-size:.88rem;margin-top:.05rem}
+.fig .row .v{align-self:start}
+.pair{padding:.55rem 0}.pair:last-child{border-bottom:0}.pl{grid-template-columns:6.6em minmax(0,1fr) 3.4em}
+.care{line-height:1.8}
+.ruler small{font-weight:500;font-size:.85rem}
+@media(min-width:561px){.ruler td{vertical-align:top;line-height:1.55}.ruler th:first-child,.ruler td:first-child{width:12.5em}}
+@media(max-width:560px){.ruler tr{grid-template-columns:repeat(3,minmax(0,1fr))}.ruler td{line-height:1.45}}
+@media(max-width:480px){.pl{grid-template-columns:5.4em minmax(0,1fr) 3.2em}}
+/* COMPACT 出典が多いので、1つを短く見せる */
+.srclist{gap:.45rem}.srclist li{padding:.5rem .8rem;line-height:1.6;font-size:.95rem}.srclist dl{display:block;margin:.1rem 0 0;font-size:.88rem;line-height:1.6}.srclist dt{display:inline;margin:0}.srclist dt::after{content:"："}.srclist dd{display:inline}.srclist dd:not(:last-child)::after{content:"／"}
+:lang(en) .srclist dt::after{content:": "}:lang(en) .srclist dd:not(:last-child)::after{content:" / "}
+/* ROWFULL 小さい説明を、数字の下まで広く使う */
+.fig .row .k{display:contents}.fig .row .v{grid-row:1;grid-column:2}.fig .row small{grid-column:1/-1}
+/* FOUR 2回目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+/* FOUR 2回目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+
+.fig h4{font-size:1rem;margin:1rem 0 .1rem;color:var(--navy);border-top:2px solid #d8cdb8;padding-top:.5rem;line-height:1.5}.fig h3+h4{border-top:0;padding-top:0;margin-top:.3rem}
+.big3.four .v{font-size:clamp(1.15rem,5.4vw,1.5rem);line-height:1.5}.big3.four div{padding:.6rem .7rem}
+/* FOUR 2回目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+.why li>b:not(:first-child){display:inline;font-size:inherit;color:inherit}
+/* FOUR 2回目の記事と、合う・合わないの見た目 */
+.why.yes li{border-left-color:#a8401f}.why.no li{border-left-color:#2f66b5}
+@media(max-width:560px){.cards.mk tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rng{padding:.45rem 0;border-bottom:1px dashed #d8cdb8}.rng:last-of-type{border-bottom:0}.rng .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem}.rng .top b{white-space:nowrap}.rng small{display:block;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.rng .bar{height:14px;background:#efe8d8;margin-top:.2rem}.rng .bar i{border-radius:4px;flex:none}
+.big3.four{grid-template-columns:repeat(2,minmax(0,1fr))}.best{background:#fff3c9;font-weight:800}
+@media(max-width:560px){.cards.c4 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.c5 tr{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.one tr{grid-template-columns:minmax(0,1fr)}.cards td.best{border-radius:4px;padding:.1rem .3rem}}
+@media(min-width:561px){.one td,.one th{text-align:left!important;vertical-align:top;line-height:1.6}.one td:first-child{white-space:normal}}
+
+/* RENSAI シリーズの一覧 */
+.ren{border:1px solid var(--line);border-left:5px solid var(--brick);background:#fffdf8;border-radius:.6rem;padding:.5rem .9rem;margin:1rem 0;font-size:.95rem}.ren ul{list-style:none;margin:.2rem 0 0;padding:0}.ren li{margin:.15rem 0;line-height:1.6}.ren li a{display:inline-block;padding:.25rem 0}.ser{font-size:.62em;font-weight:700;color:#ffd9b8;letter-spacing:0}.dtable.tx th,.dtable.tx td{text-align:left!important}
+</style><meta name="hd-published" content="2027-01-01T08:07+09:00"><style>/* DATEORDER-20261216 */.meta .pub{color:var(--t1);font-weight:700;margin-right:8px;white-space:nowrap}.meta .upd{color:var(--t2);font-weight:400;margin-right:8px;white-space:nowrap}</style><style>/* DATAASOF-20261216 */.hd-asof{margin:10px 0 18px;padding:9px 12px;border-left:4px solid #4aa3df;background:rgba(127,127,127,.12);border-radius:6px;color:var(--t1);line-height:1.75}.hd-asof b{font-weight:700}</style><!--HDLANG--><link rel="alternate" hreflang="ja" href="https://hirodesk.jp/tokushu/cars-cleanup/"><link rel="alternate" hreflang="en" href="https://hirodesk.jp/en/tokushu/cars-cleanup/"><link rel="alternate" hreflang="x-default" href="https://hirodesk.jp/tokushu/cars-cleanup/"><style>#hdLang{position:absolute;top:8px;right:10px;z-index:2147483600;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;padding:6px 11px;border-radius:999px;background:#fff;color:#1d3b5c;border:1px solid #7f9bbd;font:700 13px/1.3 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.28);width:auto;margin:0}#hdLang{flex-direction:row;flex-wrap:nowrap;flex:none;height:auto;min-height:0}#hdLang:hover{background:#e8f0fa}#hdLang.in{position:static;box-shadow:none}#hdLang.row{position:static;display:flex;width:max-content;margin:8px 10px 0 auto}@media(max-width:379px){#hdLang{padding:6px 8px;font-size:12px}}@media print{#hdLang{display:none!important}}</style><!--/HDLANG--></head>
+<body><!--HDLANG--><a id="hdLang" href="/en/tokushu/cars-cleanup/" hreflang="en" lang="en" title="Read this page in English"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:none"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4"/></g></svg>English</a><script src="/pub/lang.js?v=20261226"></script><!--/HDLANG-->
+
+<div class="back"><a href="../">← 特集の一覧へ戻る</a></div>
+<header>
+<div class="brand"><a href="../../">HiroDesk</a></div>
+<p class="eyebrow">特集 ｜ シリーズ「車で考える、正義と悪」6回目</p>
+<h1><span class="nw1">最後に残るもの。</span><span class="nw1">エンジン、電池、</span><span class="nw1">水素のタンク</span><span class="nw1 ser">（シリーズ6回目）</span></h1>
+<p class="lead">車の話は、いつも「走るとき」で終わります。でも、どの車にも最後の日が来ます。エンジンは、とかせば鉄にもどります。では、大きな電池は。水素のタンクは。解体する人の手引きを開いて、手順と、手間と、お金と、残るごみを、1台ずつ見ていきます。</p>
+</header>
+<main><article><div class="meta"><span class="pub">掲載日 2027年1月1日(金)</span><span class="tag">車</span><span class="tag">電池</span><span class="tag">水素</span><span class="tag">リサイクル</span></div>
+<p class="hd-asof" data-asof="2026-12"><b>2026年12月29日現在の数値です。</b>12月29日までに、元の資料で確かめました。資料によって、数字の年はちがいます。車のリサイクルは2024年度、燃料電池車の台数は2026年3月末、水素のタンクに近いものの値段は2014年の数字です。「計算」は、この記事で計算した数字です。このあとに出た数字は、入っていません。</p>
+<div class="big3">
+<div><span class="k">日本で、車が捨てられるまでの年数（平均）</span><span class="v">17.0年</span><span class="s">2024年度 <span class="src">［<a href="#src1">出典1</a>］</span></span></div>
+<div><span class="k">燃料電池車「ミライ」を解体する手引きの長さ</span><span class="v">106ページ</span><span class="s">水素の抜き方と、タンクのこわし方がのっている <span class="src">［<a href="#src2">出典2</a>］</span></span></div>
+<div><span class="k">使い終わった電気自動車の電池を心配する人（アメリカ）</span><span class="v">74%</span><span class="s">環境や体への害について。2025年12月 <span class="src">［<a href="#src3">出典3</a>］</span></span></div>
+</div>
+<nav class="jump" aria-label="目次"><a href="#s1">先に答え</a><a href="#s2">エンジンの車</a><a href="#s3">大きな電池</a><a href="#s4">燃料電池車</a><a href="#s5">何年もつのか</a><a href="#s6">1台のお金</a><a href="#s7">人々の思い</a><a href="#s8">まとめ</a><a href="#sources">出典</a></nav><nav class="ren" aria-label="シリーズの一覧"><b>シリーズ「車で考える、正義と悪」</b><ul><li><a href="/tokushu/diesel-ev/">1回目　ディーゼル車は悪者？電気自動車は正義？</a></li><li><a href="/tokushu/four-cars/">2回目　4つの車を、後始末まで入れて比べる</a></li><li><a href="/tokushu/three-regions/">3回目　同じ車を、日本・ヨーロッパ・アメリカで走らせたら</a></li><li><a href="/tokushu/diesel-power/">4回目　力のいる所では、なぜ今もディーゼルなのか</a></li><li><a href="/tokushu/sea-justice/">5回目　海は、だれが守るのか</a></li><li><b>6回目　最後に残るもの。エンジン、電池、水素のタンク（この記事）</b></li></ul></nav>
+<h2 id="s1"><span class="nw1">1｜先に答え。</span><span class="nw1">分かった、5つのこと</span></h2>
+<ul class="why">
+<li><b>① エンジンの車は、いまも「売れるごみ」</b>解体する会社は、お金をはらって古い車を買い取っています。<span class="src">［<a href="#src4">出典4</a>］</span></li>
+<li><b>② 大きな電池は、お金をはらって処理するもの</b>1個で約3万〜8万8,000円という見方があります。金属を売っても足りません。<span class="src">［<a href="#src5">出典5</a>］</span></li>
+<li><b>③ 燃料電池車は、いちばん手間がかかる</b>水素を抜き、タンクに穴を開けてこわし、部品ごとに別の会社へ渡します。<span class="src">［<a href="#src2">出典2</a>］</span></li>
+<li><b>④ 燃料電池車で残るのは、水素のタンク</b>炭素繊維のタンクは、3本で約112kg。ふつうの車といっしょに、くだくことができません。<span class="src">［<a href="#src2">出典2</a>］</span></li>
+<li><b>⑤ 燃料電池車1台の後始末がいくらか、公表された数字は見つからなかった</b>台数が少なく、決まった値段がまだないのかもしれません。この記事では、近いものの値段を並べます。</li>
+</ul>
+
+<h2 id="s2"><span class="nw1">2｜エンジンの車は、</span><span class="nw1">どう片づけるのか</span></h2>
+<p>「エンジンは鉄のかたまりだから、とかせばいい」。大きく見れば、その通りです。車の重さの約7割は鉄で、とかして、また使えます。<span class="src">［<a href="#src4">出典4</a>］</span></p>
+<ol class="plain">
+<li><b>集める</b>　古い車を引き取る。2024年度は、日本で256万台。<span class="src">［<a href="#src1">出典1</a>］</span></li>
+<li><b>抜く</b>　燃料、オイル、エアコンのガス、エアバッグを取り出す。</li>
+<li><b>外す</b>　エンジン、タイヤ、触媒など、売れる部品を外す。</li>
+<li><b>くだく</b>　残りをくだいて、磁石などで鉄やアルミを分ける。</li>
+<li><b>残りを燃やす</b>　分けられなかったくずを、燃料や材料にする。</li>
+</ol>
+<p>経済産業省が頼んだ調べでは、解体する会社は、乗用車1台を<b>平均で約2万8,000円</b>で買っていました（2012年度）。<span class="src">［<a href="#src4">出典4</a>］</span>ごみなのに、買う人がいる。鉄や部品が売れるからです。</p>
+<h3>では、残るごみはゼロなのか</h3>
+<p>ゼロではありません。1台をくだくと、プラスチックやガラス、ゴム、布がまざったくずが、<b>約192kg</b>出ます。その96.7%は、燃やして熱を使ったり、材料にしたりしています。最後にうめるのは、<b>1台あたり約6kg</b>。2005年度は64kgでした。<span class="src">［<a href="#src1">出典1</a>］</span></p>
+<div class="fig"><h3>くだいたくずのうち、最後にうめる量（1台あたり）</h3>
+<!--g:F_ASR--><div class="row"><span class="k">2005年度</span><span class="v">64kg</span><span class="bar"><i style="background:#a8401f;width:91.4%"></i></span></div><div class="row"><span class="k">2024年度</span><span class="v">6kg</span><span class="bar"><i style="background:#2f66b5;width:8.6%"></i></span></div><!--/g:F_ASR-->
+<p><span class="src">［<a href="#src1">出典1</a>］</span></p></div>
+<p>法律とお金のしくみを作ってから、約20年で10分の1より少なくなりました。<b>後始末は、はじめから上手だったのではなく、上手になったのです。</b></p>
+
+<h2 id="s3"><span class="nw1">3｜電気自動車の、</span><span class="nw1">大きな電池</span></h2>
+<h3>寿命は、思ったより長い</h3>
+<p>カナダの会社が2万2,700台より多い電気自動車を調べたところ、電池の力は、<b>1年に平均2.3%</b>ずつへっていました。急速充電を多く使う車は、1年に約3.0%。ゆっくり充電する車は、約1.5%です。<span class="src">［<a href="#src6">出典6</a>］</span>同じ割合でへり続けるとすると、8年で約83%、17年でも約67%が残る計算になります。ただし、古い電池の数字はまだ少なく、先のことは、はっきりしません。</p>
+<h3>片づける手順と、手間</h3>
+<table class="dtable cards c4 tx"><thead><tr><th>電池</th><th>車から外す</th><th>ばらす</th><th>処理のお金</th></tr></thead><tbody>
+<tr><td data-l="">電気自動車（日産リーフ）</td><td data-l="車から外す">約29分（機械を使う）</td><td data-l="ばらす">約1時間46分、2人で</td><td data-l="処理のお金">約3万〜8万8,000円</td></tr>
+<tr><td data-l="">ハイブリッド車（ホンダ フィット）</td><td data-l="車から外す">約10分（機械で助ける）</td><td data-l="ばらす">約48分、1人で</td><td data-l="処理のお金">約4,000〜1万2,000円</td></tr>
+</tbody></table>
+<p class="note">2022年度に北九州で行った試し。処理のお金は、1kgあたり100〜300円とした推定。<span class="src">［<a href="#src5">出典5</a>］</span></p>
+<ol class="plain">
+<li><b>電気を切る</b>　高い電圧があるので、絶縁の手袋をして、つなぎ目を切る。</li>
+<li><b>外して運ぶ</b>　重い電池をつり上げる。きずがあると、燃え出すことがある。</li>
+<li><b>熱を加える</b>　燃えやすい液やプラスチックを、熱でなくす。</li>
+<li><b>くだいて分ける</b>　鉄、銅、アルミと、黒い粉に分ける。</li>
+<li><b>黒い粉から取り出す</b>　コバルトとニッケルを、液にとかして取り出す。</li>
+</ol>
+<p>黒い粉からは、コバルトとニッケルの92〜95%を取り出せました。けれど、<b>リチウムは、この試しでは、まだ取り出せていません。</b>プラスチックやゴムは、燃やす計画です。<span class="src">［<a href="#src5">出典5</a>］</span></p>
+<h3>もうかる電池と、もうからない電池</h3>
+<p>「電池にはコバルトが入っているから、宝の山だ」と言う人もいます。海外の研究では、1kWhあたり約21ドルの赤字から、約22ドルの黒字まで、<b>電池の種類、運ぶ距離、働く人の賃金で、大きく変わりました。</b><span class="src">［<a href="#src7">出典7</a>］</span></p>
+<p>しかも、中国では、コバルトもニッケルも使わない「リン酸鉄」の電池が主流になりました。作るときは、よいことです。でも、<b>捨てるときは、売れるものが少なくなります。</b>国の会議も、ごみとして処理する電池がふえることを心配しています。<span class="src">［<a href="#src8">出典8</a>］</span></p>
+<div class="care"><b>いま、だれがはらっているのか。</b>電池を集めて処理するお金は、自動車会社が、自分から出しています。買うときのリサイクル料金には、入っていません。国の会議は、会社がやめたり、日本からいなくなったりしたら、お金をはらう人がいなくなるおそれがある、と書いています。<span class="src">［<a href="#src8">出典8</a>］</span></div>
+
+<h2 id="s4"><span class="nw1">4｜燃料電池車。</span><span class="nw1">いちばん長い手引き</span></h2>
+<p>水素で走る車には、3つの特別な部品があります。水素と酸素から電気を作る<b>燃料電池</b>、水素を入れる<b>タンク</b>、そして小さめの<b>電池</b>です。トヨタは、ミライを解体する人のために、106ページの手引きを公開しています。<span class="src">［<a href="#src2">出典2</a>］</span></p>
+<h3>解体の手順（トヨタ ミライ）</h3>
+<ol class="plain">
+<li><b>外に置く</b>　火の気から8m以上はなし、風通しのよい外に置く。上に車を重ねない。</li>
+<li><b>電池を外す</b>　約45kg。フォークリフトなどでつる。</li>
+<li><b>水素を抜く</b>　上に長い管を立てて、少しずつ空へ逃がす。管を立てる作業は2人で。気温が0度より低い日は、できない。</li>
+<li><b>タンクを外す</b>　車を横に倒して、3本を外す。約46kg、40kg、26kg。</li>
+<li><b>タンクをこわす</b>　中に水を入れて水素を追い出し、穴を開けて、二度と使えないようにする。</li>
+<li><b>燃料電池を外す</b>　約77kg。豊田通商のグループの会社が、見積もりをして買い取る。</li>
+<li><b>残りの車をくだく</b>　ここから先は、ふつうの車と同じ。</li>
+</ol>
+<p>水素のガスを抜くことと、タンクをこわすことは、事故をふせぐため、同じ会社が続けて行う決まりです。<span class="src">［<a href="#src2">出典2</a>］</span></p>
+<h3>タンクが、残る</h3>
+<p>水素のタンクは、軽くて強い<b>炭素繊維</b>と、かたまると二度ととけない樹脂でできています。手引きには、いまの車のリサイクル工場にまぜると、機械の電気がショートするおそれがあるので、<b>別にして、産業廃棄物として処分するように</b>、と書いてあります。<span class="src">［<a href="#src2">出典2</a>］</span></p>
+<p>環境省の2014年の調べでは、こうした炭素繊維の材料は、ほとんどが<b>うめ立て</b>られていました。鉄をとかす炉に入れて、燃料の代わりにする試しもしています。<span class="src">［<a href="#src9">出典9</a>］</span>鉄はとかせば鉄にもどりますが、この樹脂は、とかしてもどすことができません。「廃棄物が残る」という心配は、いまのところ当たっています。</p>
+<h3>燃料電池そのものは、宝でもあり、心配でもある</h3>
+<ul class="plain">
+<li><b>宝</b>　電気を作る膜に、<b>白金（プラチナ）</b>が使われている。だから、買い取ってくれる。</li>
+<li><b>手間</b>　ドイツの大学とホンダの研究では、ばらすのに約1時間41分、膜まで分けるとさらに約1時間59分。<span class="src">［<a href="#src10">出典10</a>］</span></li>
+<li><b>お金</b>　1年に1万個を処理できれば、1個438ユーロ（約7万6,000円）まで下がる。数が少ないと、もっと高い。取り出した白金を売れば、黒字にできるやり方もある、という計算。<span class="src">［<a href="#src10">出典10</a>］</span></li>
+<li><b>心配</b>　膜は、自然の中で分解しにくい「フッ素の樹脂」。燃やし方や捨て方の害は、まだ調べる必要がある、と研究者は書いている。<span class="src">［<a href="#src10">出典10</a>］</span></li>
+</ul>
+<p>日本で走っている燃料電池車は、2026年3月末で<b>8,935台</b>。<span class="src">［<a href="#src11">出典11</a>］</span>全部を1年で捨てても、1万個になりません。安く処理できる数には、まだとどいていないのです。</p>
+
+<h2 id="s5"><span class="nw1">5｜何年もつのか。</span><span class="nw1">寿命を並べる</span></h2>
+<table class="dtable cards one"><thead><tr><th>何が</th><th>どれくらい</th></tr></thead><tbody>
+<tr><td data-l="">日本の車（捨てられるまでの平均）</td><td data-l="寿命">17.0年。2005年度は12.0年だった <span class="src">［<a href="#src1">出典1</a>］</span></td></tr>
+<tr><td data-l="">電気自動車の電池</td><td data-l="寿命">1年に平均2.3%ずつ力がへる <span class="src">［<a href="#src6">出典6</a>］</span></td></tr>
+<tr><td data-l="">乗用車の水素タンク</td><td data-l="寿命">15年で、使ってはいけない決まり。大きな車のタンクは、2022年に20年へのびた <span class="src">［<a href="#src12">出典12</a>・<a href="#src13">出典13</a>］</span></td></tr>
+<tr><td data-l="">燃料電池（アメリカの調べ、2016年）</td><td data-l="寿命">約4,100時間で、力が1割へる見込み。目標は8,000時間、約24万km <span class="src">［<a href="#src14">出典14</a>］</span></td></tr>
+<tr><td data-l="">燃料電池（トヨタの新しい型）</td><td data-l="寿命">前の型の2倍で、ディーゼルエンジンと同じくらいと、会社は説明 <span class="src">［<a href="#src15">出典15</a>］</span></td></tr>
+</tbody></table>
+<p>ここに、見落としやすい点があります。日本の車は平均17年使われるのに、乗用車の水素タンクは15年で期限が来ます。<b>まだ走れる車でも、タンクを替えるか、手ばなすかを、先に決めなければなりません。</b>替えるときの値段は、公表された数字が見つかりませんでした。</p>
+
+<h2 id="s6"><span class="nw1">6｜1台あたり、</span><span class="nw1">いくらかかるのか</span></h2>
+<div class="fig"><h3>特別な部品の、後始末のお金（1台あたり、多い方の見方）</h3>
+<!--g:F_COST--><div class="row"><span class="k">エンジン<small>特別なお金はなし</small></span><span class="v">売れる</span><span class="bar"><i style="background:#b9ae98;width:0.6%"></i></span></div><div class="row"><span class="k">ハイブリッド車の電池<small>4,000円から</small></span><span class="v">1.2万円</span><span class="bar"><i style="background:#c9a227;width:10.9%"></i></span></div><div class="row"><span class="k">電気自動車の電池<small>3万円から</small></span><span class="v">8.8万円</span><span class="bar"><i style="background:#2f66b5;width:80.0%"></i></span></div><div class="row"><span class="k">燃料電池車の、燃料電池<small>1年に1万個のとき。白金を売る前</small></span><span class="v">7.6万円</span><span class="bar"><i style="background:#a8401f;width:69.1%"></i></span></div><div class="row"><span class="k">燃料電池車の、タンク3本<small>7.5万円から。にたタンクの値段で計算</small></span><span class="v">10.5万円</span><span class="bar"><i style="background:#a8401f;width:95.5%"></i></span></div><!--/g:F_COST-->
+<p>バーは多い方の数字、小さい字は幅。燃料電池車の2つは、ミライの本当の値段ではなく、近いものの数字です。<span class="src">［<a href="#src5">出典5</a>・<a href="#src9">出典9</a>・<a href="#src10">出典10</a>］</span></p></div>
+<ul class="plain">
+<li><b>エンジン</b>　売れるので、特別なお金はかからない。車を買うときに、リサイクル料金を約1万〜1万7,000円はらっている（2回目を参照）。</li>
+<li><b>電気自動車の電池</b>　日産リーフで約3万〜8万8,000円。<span class="src">［<a href="#src5">出典5</a>］</span></li>
+<li><b>燃料電池</b>　438ユーロ、約7万6,000円から。ただし、1年に1万個を処理したときの計算。白金が売れれば、その分は戻る。<span class="src">［<a href="#src10">出典10</a>］</span></li>
+<li><b>水素のタンク</b>　天然ガスの車で使う、にたつくりのタンクで、1本2万5,000〜3万5,000円（2014年の調べ）。ミライは3本なので、同じ値段なら7万5,000〜10万5,000円（計算）。<span class="src">［<a href="#src9">出典9</a>］</span></li>
+</ul>
+<p>燃料電池車には、このほかに小さな電池の処理もあります。お金は、白金がいくらで売れるかで大きく変わるので、はっきりとは言えません。けれど、<b>手間は、エンジンがいちばん軽く、電気自動車が中くらい、燃料電池車がいちばん重い</b>。ここまでは、言えます。</p>
+<div class="care"><b>公平に見るために。</b>これは、いま台数がとても少ない燃料電池車と、年に256万台を片づけているエンジンの車を、くらべた数字です。エンジンの車も、2005年度には、いまの10倍以上のくずをうめていました。台数がふえれば、下がる余地があります。</div>
+
+<h2 id="s7"><span class="nw1">7｜燃やしたあとに残るものを、</span><span class="nw1">人々はどう思っているのか</span></h2>
+<div class="fig"><h3>アメリカの大人に聞いた（2,218人、2025年12月）</h3>
+<!--g:F_US--><div class="row"><span class="k">環境や体への害が心配</span><span class="v">74%</span><span class="bar"><i style="background:#a8401f;width:74.0%"></i></span></div><div class="row"><span class="k">火事が心配</span><span class="v">73%</span><span class="bar"><i style="background:#a8401f;width:73.0%"></i></span></div><div class="row"><span class="k">正しく片づけられている自信がない</span><span class="v">44%</span><span class="bar"><i style="background:#c9a227;width:44.0%"></i></span></div><div class="row"><span class="k">リサイクルされていると思う</span><span class="v">38%</span><span class="bar"><i style="background:#2f66b5;width:38.0%"></i></span></div><div class="row"><span class="k">家などの電池に使われていると思う</span><span class="v">15%</span><span class="bar"><i style="background:#2f66b5;width:15.0%"></i></span></div><!--/g:F_US-->
+<p>電気自動車と、充電できるハイブリッド車の電池について。<span class="src">［<a href="#src3">出典3</a>］</span></p></div>
+<p>心配する人は7割をこえるのに、「電池は、リサイクルされて材料が取り出されている」と思う人は、38%だけでした。電池の寿命を「5〜8年」と思っている人も32%います。<span class="src">［<a href="#src3">出典3</a>］</span>調べた数字より、ずっと短く見られています。</p>
+<div class="fig"><h3>日本の人に「聞いたことがあるか」を聞いた（1,200人、2025年10月）</h3>
+<!--g:F_JP--><div class="row"><span class="k">放射性廃棄物が出る</span><span class="v">55.7%</span><span class="bar"><i style="background:#8f8878;width:55.7%"></i></span></div><div class="row"><span class="k">原子力の、よい点</span><span class="v">44.3%</span><span class="bar"><i style="background:#8f8878;width:44.3%"></i></span></div><div class="row"><span class="k">強いごみの捨て場所が、決まっていない</span><span class="v">38.3%</span><span class="bar"><i style="background:#a8401f;width:38.3%"></i></span></div><!--/g:F_JP-->
+<p>原子力についての調べ。<span class="src">［<a href="#src16">出典16</a>］</span></p></div>
+<p>原子力発電で放射性廃棄物が出ることを聞いたことがある人は、55.7%。いちばん強いごみを捨てる場所が、<b>まだ決まっていないこと</b>を聞いたことがある人は、38.3%でした。人に説明できる人は、4.8%です。<span class="src">［<a href="#src16">出典16</a>］</span></p>
+<p>身近な電池でも、同じです。消費者庁が2026年の夏に5,000人に聞いたところ、住んでいる町での<b>モバイルバッテリーの捨て方</b>を知っている人は、30.9%だけでした。<span class="src">［<a href="#src17">出典17</a>］</span>小さな電池の捨て方も分からないまま、大きな電池をのせた車が、ふえています。</p>
+<p>3つの調べから見えるのは、「反対」でも「賛成」でもありません。<b>よく知らないまま、不安に思っている</b>人が多い、ということです。燃料のことは、値段の看板で毎日目にします。燃えかすや、使い終わった部品のことは、だれも看板に書きません。</p>
+
+<h2 id="s8">8｜まとめ</h2>
+<div class="matome">
+<p class="mlead"><u>新しい車ほど、走るときはきれいで、片づけるときは手がかかる。いまの数字は、そう言っています。</u></p>
+<h3>この記事でわかったこと</h3>
+<ol class="mlist">
+<li><b>エンジンの車は、片づけの優等生になった</b>約20年かけて、うめるくずを1台64kgから6kgにへらしました。</li>
+<li><b>電池は、金属が売れても赤字になりやすい</b>そのお金は、いま自動車会社が出しています。<u>しくみを決めないまま、台数だけがふえています。</u></li>
+<li><b>燃料電池車は、タンクが残る</b>炭素繊維のタンクは、とかして元にもどせません。</li>
+<li><b>寿命は、電池だけの問題ではない</b>水素のタンクには、15年という期限があります。</li>
+</ol>
+<h3>まだ分からないこと</h3>
+<ul class="mlist">
+<li>燃料電池車1台の後始末の、本当の値段。</li>
+<li>電気自動車の電池が、17年使ったときに、どれだけ力を残しているのか。</li>
+<li>燃料電池の膜を捨てるときの、環境への害。</li>
+</ul>
+</div>
+<p class="last-word">「走るときに何も出さない」は、うそではありません。けれど、それは物語の真ん中だけです。<u>作るときと、捨てるときを知ったうえで選ぶなら、どの車を選んだ人も、胸をはっていいのだと思います。</u></p>
+
+<details class="more"><summary>計算の式と、数字の注意（押すと開く）</summary>
+<ul class="plain">
+<li><b>1台あたり6kg</b>　くだいたくずを処理したあとに残った1万4,223トン ÷ 約220万5,000台</li>
+<li><b>電池の残り</b>　はじめを100として、毎年2.3%ずつへるとした。8年で約83、17年で約67</li>
+<li><b>ユーロ</b>　1ユーロ173.21円（2026年12月24日）</li>
+<li><b>タンク3本</b>　2万5,000〜3万5,000円は、天然ガス車の、炭素繊維などを巻いたタンクを、検査の会社が引き取る値段（2014年3月の報告）。水素のタンクは圧力が高く、いまの値段ともちがう</li>
+<li><b>燃料電池の時間</b>　アメリカのエネルギー省の2016年の記録。その後の車は、のびている可能性がある</li>
+<li><b>売れる値段</b>　約2万8,000円は2012年度の平均。鉄の値段で毎年変わる</li>
+</ul></details>
+<nav class="ren" aria-label="シリーズの一覧"><b>シリーズ「車で考える、正義と悪」</b><ul><li><a href="/tokushu/diesel-ev/">1回目　ディーゼル車は悪者？電気自動車は正義？</a></li><li><a href="/tokushu/four-cars/">2回目　4つの車を、後始末まで入れて比べる</a></li><li><a href="/tokushu/three-regions/">3回目　同じ車を、日本・ヨーロッパ・アメリカで走らせたら</a></li><li><a href="/tokushu/diesel-power/">4回目　力のいる所では、なぜ今もディーゼルなのか</a></li><li><a href="/tokushu/sea-justice/">5回目　海は、だれが守るのか</a></li><li><b>6回目　最後に残るもの。エンジン、電池、水素のタンク（この記事）</b></li></ul></nav>
+<h2 id="sources">出典</h2>
+<ol class="srclist">
+<li id="src1"><b>1　<a href="https://www.env.go.jp/council/content/03recycle03/000338366.pdf">自動車リサイクル法の施行状況（令和6年度）</a></b><dl><dt>発行元</dt><dd>環境省、経済産業省</dd><dt>公表・更新日</dt><dd>2025年9月5日</dd><dt>参照箇所</dt><dd>台数、使用年数、くだいたくずの量、うめた量</dd></dl></li>
+<li id="src2"><b>2　<a href="https://global.toyota/pages/global_toyota/sustainability/esg/challenge2050/Challenge5/proper-disposal/fcv_manual20.pdf">燃料電池自動車 適正処理・回収・リサイクルマニュアル（ミライ JPD20系）</a></b><dl><dt>発行元</dt><dd>トヨタ自動車</dd><dt>公表・更新日</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>解体の手順、部品の重さ、タンクの捨て方</dd></dl></li>
+<li id="src3"><b>3　<a href="https://ulse.org/wp-content/uploads/2026/04/ULSE-Battery-EOL-Fact-Sheet-V2.pdf">Battery end-of-life fact sheet, ULSE Consumer Tracker</a></b><dl><dt>発行元</dt><dd>ULスタンダーズ・アンド・エンゲージメント</dd><dt>公表・更新日</dt><dd>2026年4月（調べは2025年12月）</dd><dt>参照箇所</dt><dd>電池についての心配と、思っていること</dd></dl></li>
+<li id="src4"><b>4　<a href="https://www.meti.go.jp/policy/mono_info_service/mono/automobile/automobile_recycle/examination/pdf/kaitaichousa.pdf">自動車解体業者の実態調査の報告書</a></b><dl><dt>発行元</dt><dd>経済産業省（矢野経済研究所に委託）</dd><dt>公表・更新日</dt><dd>2014年2月</dd><dt>参照箇所</dt><dd>買い取りの値段、鉄の割合、解体の流れ</dd></dl></li>
+<li id="src5"><b>5　<a href="https://www.env.go.jp/content/000126682.pdf">車の電池のリサイクルの実証（令和4年度）</a></b><dl><dt>発行元</dt><dd>環境省（三菱マテリアルに委託）</dd><dt>公表・更新日</dt><dd>2023年3月</dd><dt>参照箇所</dt><dd>外す時間、ばらす時間、処理のお金、取り出せた金属</dd></dl></li>
+<li id="src6"><b>6　<a href="https://www.geotab.com/uk/press-release/ev-battery-health-degradation-fast-charging-study/">Updated analysis finds average battery degradation of 2.3% per year</a></b><dl><dt>発行元</dt><dd>ジオタブ（車の運行を記録する会社）</dd><dt>公表・更新日</dt><dd>2026年1月13日</dd><dt>参照箇所</dt><dd>電池の力のへり方</dd></dl></li>
+<li id="src7"><b>7　<a href="https://doaj.org/article/8f2d6f042cfa408187c265aec76a8063">Financial viability of electric vehicle lithium-ion battery recycling</a></b><dl><dt>発行元</dt><dd>ランダーほか、iScience</dd><dt>公表・更新日</dt><dd>2021年</dd><dt>参照箇所</dt><dd>1kWhあたりの黒字と赤字（要約を読んだ）</dd></dl></li>
+<li id="src8"><b>8　<a href="https://www.env.go.jp/council/content/03recycle03/000440640.pdf">自動車リサイクル制度の施行状況の評価・検討に関する報告書</a></b><dl><dt>発行元</dt><dd>環境省、経済産業省の合同会議</dd><dt>公表・更新日</dt><dd>2026年8月</dd><dt>参照箇所</dt><dd>電池のお金をはらう人と、リン酸鉄の電池の心配</dd></dl></li>
+<li id="src9"><b>9　<a href="https://www.env.go.jp/content/000040378.pdf">次世代自動車に係る処理実態調査業務 報告書</a></b><dl><dt>発行元</dt><dd>環境省（矢野経済研究所に委託）</dd><dt>公表・更新日</dt><dd>2014年3月</dd><dt>参照箇所</dt><dd>炭素繊維のタンクの行き先、引き取りの値段、炉に入れる試し</dd></dl></li>
+<li id="src10"><b>10　<a href="https://d-nb.info/1366973038/34">Techno-economic analysis of proton exchange membrane fuel cell recycling through pyro- and hydrometallurgy</a></b><dl><dt>発行元</dt><dd>ケンペルディックほか（アーヘン工科大学、ホンダの研究所）、Journal of Cleaner Production</dd><dt>公表・更新日</dt><dd>2025年</dd><dt>参照箇所</dt><dd>ばらす時間、お金、膜の心配</dd></dl></li>
+<li id="src11"><b>11　<a href="https://wwwtb.mlit.go.jp/kyushu/content/000383234.pdf">九州の低公害車保有台数（全国の数も）</a></b><dl><dt>発行元</dt><dd>国土交通省 九州運輸局</dd><dt>公表・更新日</dt><dd>2026年3月末</dd><dt>参照箇所</dt><dd>全国の燃料電池車の台数</dd></dl></li>
+<li id="src12"><b>12　<a href="https://bestcarweb.jp/feature/column/272545">FCVは何年くらいもつのか？</a></b><dl><dt>発行元</dt><dd>ベストカーWeb</dd><dt>公表・更新日</dt><dd>2026年12月に見た内容</dd><dt>参照箇所</dt><dd>水素タンクの15年の期限</dd></dl></li>
+<li id="src13"><b>13　<a href="https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2022/06/20220627_kouatsu_1.html">水素燃料電池自動車用容器のうち大型車の充塡可能期限の延長など</a></b><dl><dt>発行元</dt><dd>経済産業省</dd><dt>公表・更新日</dt><dd>2022年6月27日</dd><dt>参照箇所</dt><dd>大きな車は15年から20年へ</dd></dl></li>
+<li id="src14"><b>14　<a href="https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/16019_fuel_cell_stack_durability_2016.pdf">On-Road Fuel Cell Stack Durability – 2016, Record 16019</a></b><dl><dt>発行元</dt><dd>アメリカ エネルギー省</dd><dt>公表・更新日</dt><dd>2016年</dd><dt>参照箇所</dt><dd>燃料電池がもつ時間と、目標</dd></dl></li>
+<li id="src15"><b>15　<a href="https://global.toyota/jp/newsroom/corporate/42218203.html">新型燃料電池システム（第3世代）</a></b><dl><dt>発行元</dt><dd>トヨタ自動車</dd><dt>公表・更新日</dt><dd>2025年2月14日</dd><dt>参照箇所</dt><dd>長くもつようになったという説明</dd></dl></li>
+<li id="src16"><b>16　<a href="https://www.jaero.or.jp/_files/poll/results_2025.pdf">原子力に関する世論調査（2025年度）</a></b><dl><dt>発行元</dt><dd>日本原子力文化財団</dd><dt>公表・更新日</dt><dd>調べは2025年10月</dd><dt>参照箇所</dt><dd>聞いたことがあること、説明できること（23ページ）</dd></dl></li>
+<li id="src17"><b>17　<a href="https://www.caa.go.jp/notice/assets/consumer_research_cms201_261109_07.pdf">令和8年度 第1回 消費生活意識調査</a></b><dl><dt>発行元</dt><dd>消費者庁</dd><dt>公表・更新日</dt><dd>調べは2026年7月30日から8月3日</dd><dt>参照箇所</dt><dd>モバイルバッテリーの捨て方を知っている人</dd></dl></li>
+</ol>
+<p class="note">出典は、2026年12月28日(月)から29日(火)に確かめました。日本語への言いかえと、「計算」の数字は HiroDesk によるものです。会社や役所が、この記事をみとめたという意味ではありません。解体は、資格と設備のある会社が行うものです。まねをしないでください。</p>
+</article></main>
+<div class="back" style="text-align:center;padding:1rem"><a href="../">← 特集の一覧へ戻る</a></div>
+<footer>HiroDesk ｜ 特集</footer>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "479bd533ee2e4357974787f630eb9651"}'></script><!-- CFWA-20261215 --></body></html>
