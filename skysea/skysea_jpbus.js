@@ -156,7 +156,7 @@
     var b = o.b, a = art(b.feed), d = o.dh != null ? o.dh : b.hd, has = d != null && isFinite(d), el, W, Hh;
     g.save(); g.translate(q[0], q[1]);
     if (isSel) { g.shadowColor = "#ffffff"; g.shadowBlur = 10; }
-    if ((snapS() - (b.ts || snapS())) > 180 && !isSel) g.globalAlpha = 0.45;
+    if ((snapS() - (b.ts || snapS())) > 180 && !isSel) g.globalAlpha *= window.SkyPack && SkyPack.on() ? 0.65 : 0.45;
     if (window.SkyReal && SkyReal.bus()) {   // REAL-20261228 いつも横から見た絵。右向き・左向きの絵を使い分け、裏返さない
       var RV = a && a.views && (a.views.left || a.views.right) ? a.views : a && a.single ? (a.facesRight ? { right: a.single } : { left: a.single }) : { right: sprite() };
       var rs = SkyReal.drawBus(g, "j" + b.feed + "|" + b.vid, 0, 0, has ? d : null, len * SkyReal.busLen(18, a && a.entry && a.entry.model) / SkyReal.busLen(18) * (isSel ? 1.25 : 1), RV);
@@ -203,9 +203,11 @@
       var q = it[0], o = it[1], isSel = sel && (sel.b.feed + "|" + sel.b.vid) === it[2];
       var CRJ = (window.SkyCrowd && SkyCrowd.on());   // CROWD-20261215 点に置き換えず、重なる所だけ小さく
       if (thinB && !isSel && !CRJ) { var kb = Math.floor(q[0] / cellB) + "_" + Math.floor(q[1] / cellB); if (usedB[kb]) { g.beginPath(); g.arc(q[0], q[1], 3, 0, 6.2832); g.fillStyle = "#2f7fe0"; g.fill(); g.lineWidth = 1; g.strokeStyle = "rgba(255,255,255,.9)"; g.stroke(); hits.push({ o: o, x: q[0], y: q[1], r: 8 }); return; } usedB[kb] = 1; }
-      var kJ = CRJ ? SkyCrowd.k("j" + it[2], q[0], q[1], len * 0.5, { min: RB ? 0.8 : 0.4, keep: isSel, w: 0.35 }) : 1, sz = drawOne(g, q, o, CRJ ? Math.max(8, len * kJ) : len, isSel);
+      var PK = window.SkyPack && SkyPack.on() ? SkyPack : null, pr = PK ? PK.put("j", it[2], q[0], q[1], len * (isSel ? 1.25 : 1), len * 0.4, o.dh != null ? o.dh : (o.b.hd == null ? 90 : +o.b.hd), o, { keep: isSel }) : null; if (pr) { if (pr.hide) return; q = [pr.x, pr.y]; }   // KASANARI-20261229
+      var kJ = pr ? pr.k : CRJ ? SkyCrowd.k("j" + it[2], q[0], q[1], len * 0.5, { min: RB ? 0.8 : 0.4, keep: isSel, w: 0.35 }) : 1, sz = drawOne(g, q, o, CRJ ? Math.max(8, len * kJ) : len, isSel);
       if (CRJ && (snapS() - (o.b.ts || snapS())) > 180) SkyCrowd.ring(g, q[0], q[1], RB ? Math.max(7, sz[0] * 0.3) : Math.max(sz[0], sz[1]) * 0.6);
-      if (isSel || (RB ? z >= 15 && SkyReal.labOk(q[0], q[1]) : z >= 12.5)) C.label(q[0] + sz[0] * 0.5 + 4, q[1] - sz[1] * 0.45, "バス " + busName(o.b), 12, true);
+      if (PK) { if (z >= 13 || isSel) PK.tag("j", it[2], [{ t: "バス " + busName(o.b), fs: 11.5, wt: "700" }], { p: 1, big: isSel }); }
+      else if (isSel || (RB ? z >= 15 && SkyReal.labOk(q[0], q[1]) : z >= 12.5)) C.label(q[0] + sz[0] * 0.5 + 4, q[1] - sz[1] * 0.45, "バス " + busName(o.b), 12, true);
       hits.push({ o: o, x: q[0], y: q[1], r: Math.max(14, sz[0] * 0.5) });
     });
   }
@@ -255,6 +257,7 @@
     if (at) at.insertAdjacentHTML("beforeend", " ／ 全国のバス 各社 GTFS-RT（gtfs-data.jp 掲載・CC BY 4.0／CC0）");
     paintNote();
   }
+  if (window.SkyPack) SkyPack.layer("j", { grp: "bus", name: function (o) { var f = fi(o.b) || {}; return ["バス " + (busName(o.b) || o.b.vid), f.org || f.name || ""]; }, select: function (o) { C.unselect(); C.selectExternal(); sel = o; C.refreshInfo(); C.redraw(); } });
   window.SkyBusJP = { spots: function () { return hits; }, draw: draw, pick: pick, info: info, sel: function () { return !!sel; }, unsel: function () { sel = null; },
     art: art, state: function () { return { show: shown(), n: Object.keys(cur).length, hits: hits.length, updated: doc && doc.updated }; } };
   setTimeout(addHead, 0); load(); loadArt(); setTimeout(loadExtra, 1500); setInterval(function () { if (!document.hidden) loadExtra(); }, 30000);

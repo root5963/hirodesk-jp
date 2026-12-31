@@ -5,6 +5,7 @@
 (function () {
   "use strict";
   var C = window.SkyCore; if (!C || /[?&]eki=0(&|$)/.test(location.search)) return;
+  var pb = [];   // KASANARI-20261229 いま出ている札の場所
   var EN = !!(window.HD_LANG && HD_LANG.en), E = null, IX = {}, SP = new Map(), last = [], key = "", ver = 0, asked = false;
   function mx(lon) { return (lon + 180) / 360; }
   function my(lat) { var s = Math.sin(lat * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); }
@@ -61,6 +62,6 @@
     }
     last = box; key = nk; paint(g, d); g.globalAlpha = a0;
   }
-  function paint(g, d) { for (var m = 0; m < last.length; m++) { var p = last[m]; g.drawImage(p.c, Math.round(p.b[0]), Math.round(p.b[1]), p.c.width / d, p.c.height / d); } }
-  window.SkyEki = { draw: draw, takes: takes, list: function () { return last.map(function (p) { return p.n; }); }, n: function () { return E ? E.length : 0; } };
+  function paint(g, d) { pb = []; for (var m = 0; m < last.length; m++) { var p = last[m]; if (window.SkyPack && SkyPack.on() && SkyPack.boxed(p.b)) continue; pb.push([p.b[0] - 1, p.b[1] - 1, p.b[2] + 1, p.b[3] + 1]); g.drawImage(p.c, Math.round(p.b[0]), Math.round(p.b[1]), p.c.width / d, p.c.height / d); } }
+  window.SkyEki = { boxes: function () { return pb; }, draw: draw, takes: takes, list: function () { return last.map(function (p) { return p.n; }); }, n: function () { return E ? E.length : 0; } };
 })();

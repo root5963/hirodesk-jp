@@ -198,17 +198,19 @@
       var q = it[0], o = it[1], isSel = sel && sel.b.vid === it[2], rf = o.P ? null : roadFix(o, posAt(o, t), t, z), hd = o.P ? hdB(o, t) : (rf ? rf.hd : (o.b.hd || 0)), right = !(hd > 180 && hd < 360);
       if (RB && z >= 12 && SkyReal.glide) { if (o.P) { if (z >= 13.5 && o.s1 !== o.s0 && t - o.t0 < 25000) SkyReal.want(180); } else { var pp = posAt(o, t), br = z >= 13 && window.SkyBusRoad && SkyBusRoad.pos ? SkyBusRoad.pos("m|" + it[2], o.b, t) : null; if (br) { hd = br.hd; if (br.run) SkyReal.want(180); } var gp = br ? SkyReal.glide("m" + it[2], br.lat, br.lon, t, br.jump > 2500) : SkyReal.glide("m" + it[2], rf ? rf.lat : +pp[0], rf ? rf.lon : +pp[1], t); q = C.toScr(gp.y, gp.x); } }   // SMOOTH-20261228
       else if (rf) q = C.toScr(rf.lat, rf.lon);
-      var s = sprite("mie", isSel), CRB = (window.SkyCrowd && SkyCrowd.on()), kB = CRB ? SkyCrowd.k("b" + it[2], q[0], q[1], len * 0.5, { min: RB ? 0.8 : 0.45, keep: isSel, w: 0.35 }) : 1;   // CROWD-20261215
+      var PK = window.SkyPack && SkyPack.on() ? SkyPack : null, pr = PK ? PK.put("b", it[2], q[0], q[1], len * (isSel ? 1.25 : 1), len * 0.4, hd, o, { keep: isSel }) : null; if (pr) { if (pr.hide) return; q = [pr.x, pr.y]; }   // KASANARI-20261229
+      var s = sprite("mie", isSel), CRB = (window.SkyCrowd && SkyCrowd.on()), kB = pr ? pr.k : CRB ? SkyCrowd.k("b" + it[2], q[0], q[1], len * 0.5, { min: RB ? 0.8 : 0.45, keep: isSel, w: 0.35 }) : 1;   // CROWD-20261215
       // バスの絵（足もとが地点に来るように）
       var dw = BW * sc * kB, dh = BH * sc * kB;
       // 2026-11-25 乗り物の絵の台帳（vehicles/）：会社・形式の専用画像 → 会社の標準 → 無ければ今までの画像・描いた絵
       var RV = null; if (RB) { try { var ra = window.SkyBusJP && SkyBusJP.art("mie_kotsu"); RV = ra && ra.views && ra.views.left && ra.views.right ? ra.views : null; } catch (e) { RV = null; } }
       if (RB && !RV) RV = { right: s.cv };   // 会社の絵が読めるまでは、ここで描いた横の絵
       if (RV) {   // REAL-20261228 右向き・左向きの絵を使い分け（裏返さない）
-        g.save(); if ((snapS() - (o.b.ts || snapS())) > 180 && !isSel) g.globalAlpha = 0.45; if (isSel) { g.shadowColor = "#ffffff"; g.shadowBlur = 10; }
+        g.save(); if ((snapS() - (o.b.ts || snapS())) > 180 && !isSel) g.globalAlpha *= PK ? 0.65 : 0.45; if (isSel) { g.shadowColor = "#ffffff"; g.shadowBlur = 10; }
         var rs = SkyReal.drawBus(g, "m" + it[2], q[0], q[1], hd, len * kB * (isSel ? 1.25 : 1), RV); g.restore();
         if (CRB && (snapS() - (o.b.ts || snapS())) > 180) SkyCrowd.ring(g, q[0], q[1], Math.max(7, rs[0] * 0.3));
-        if (isSel || (z >= 15 && SkyReal.labOk(q[0], q[1]))) C.label(q[0] + rs[0] * 0.5 + 4, q[1] - rs[1] * 0.45, "バス " + (o.b.label || ""), 12, true);
+        if (PK) { if (z >= 13 || isSel) PK.tag("b", it[2], [{ t: "バス " + (o.b.label || ""), fs: 11.5, wt: "700" }], { p: 1, big: isSel }); }
+        else if (isSel || (z >= 15 && SkyReal.labOk(q[0], q[1]))) C.label(q[0] + rs[0] * 0.5 + 4, q[1] - rs[1] * 0.45, "バス " + (o.b.label || ""), 12, true);
         hits.push({ o: o, x: q[0], y: q[1], r: Math.max(14, rs[0] * 0.5) }); return;
       }
       var V = null;
@@ -287,6 +289,7 @@
     pb();
   }
   window.SkyBusRoad = { state: function () { var n = 0, on = 0; for (var v in cur) { n++; if (cur[v].P) on++; } var f = {}; for (var k in SH) f[k] = SH[k] ? Object.keys(SH[k]).length : 0; return { n: n, onRoad: on, files: f }; } };
+  if (window.SkyPack) SkyPack.layer("b", { grp: "bus", name: function (o) { return ["バス " + (o.b.label || o.b.vid), "三重交通"]; }, select: function (o) { C.unselect(); C.selectExternal(); sel = o; C.refreshInfo(); C.redraw(); } });
   window.SkyBus = { spots: function () { return hits; }, draw: draw, pick: pick, info: info, sel: function () { return !!sel; }, unsel: function () { sel = null; },
     state: function () { return { show: show, n: Object.keys(cur).length, hits: hits.length, btn: !!document.getElementById("busB") }; } };
   addHead(); addButton(); load();

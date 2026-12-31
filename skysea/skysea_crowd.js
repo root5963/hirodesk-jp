@@ -56,9 +56,10 @@
     if (!on || document.getElementById("crowdLeg")) return;
     var d = document.createElement("div"); d.id = "crowdLeg";
     d.style.cssText = "position:fixed;left:8px;bottom:" + (innerWidth < 600 ? 92 : 64) + "px;z-index:30;background:rgba(10,16,24,.78);color:#e8eef4;font:12px/1.45 system-ui,sans-serif;padding:5px 9px;border-radius:8px;pointer-events:none;max-width:" + (innerWidth < 600 ? 190 : 300) + "px";
+    if (window.SkyPack && SkyPack.on()) { d.style.maxWidth = innerWidth < 600 ? "200px" : "none"; d.innerHTML = "<span style='display:inline-block;width:12px;height:12px;border:1.5px dashed #fff;border-radius:50%;vertical-align:-2px'></span> 点線の輪＝計算した位置・受信途切れ　<b style='padding:0 6px;border:1px solid #fff;border-radius:9px;background:#1b2a4a;font-size:11px'>5機</b> まとめた数　<span style='color:#ffe27a'>●―</span> 本当の場所"; } else   // KASANARI-20261229
     d.innerHTML = "<span style='display:inline-block;width:12px;height:12px;border:1.5px dashed #fff;border-radius:50%;vertical-align:-2px'></span> 点線の輪＝時刻表などから計算した位置、または受信が途切れた位置。輪なし＝受信した位置";
     document.body.appendChild(d);
-    if (innerWidth < 600) setTimeout(function () { d.style.maxWidth = "none"; d.innerHTML = "<span style='display:inline-block;width:11px;height:11px;border:1.5px dashed #fff;border-radius:50%;vertical-align:-2px'></span> 点線の輪＝計算した位置・受信途切れ"; }, 8000);   // 携帯は8秒後に1行へ縮め、地図の字を隠さない
+    if (innerWidth < 600) setTimeout(function () { d.style.maxWidth = "none"; d.innerHTML = "<span style='display:inline-block;width:11px;height:11px;border:1.5px dashed #fff;border-radius:50%;vertical-align:-2px'></span> 点線の輪＝計算した位置・受信途切れ" + (window.SkyPack && SkyPack.on() ? "<br><b style='padding:0 5px;border:1px solid #fff;border-radius:9px;background:#1b2a4a;font-size:10.5px'>5機</b> まとめた数" : ""); }, 8000);   // 携帯は8秒後に1行へ縮め、地図の字を隠さない
   }
   window.SkyCrowd = { on: function () { return on; }, set: function (v) { on = !!v; sm = {}; var l = document.getElementById("crowdLeg"); if (l) l.style.display = on ? "" : "none"; else if (on) legend(); if (window.SkyCore) SkyCore.redraw(); }, begin: begin, k: k, end: end, ring: ring, stat: function () { return stat; } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", legend); else legend();

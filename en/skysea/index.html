@@ -175,7 +175,7 @@ details.mini[open]>summary::after{content:"▾"}
 <button type="button" id="dayB" title="地図の明るさを切り替え（自動＝日の出・日の入りに合わせる → 昼 → 明るい地図 → 夜）">昼夜：自動</button>
 </div>
 <div id="attr">地図 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>)・<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a> · <a href="https://github.com/gsi-cyberjapan/optimal_bvmap" target="_blank" rel="noopener">GSI Optimized Vector Tiles</a> (roads under the buses, processed)・<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>・<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> ／ 飛行機 <a href="https://adsb.lol/" target="_blank" rel="noopener">ADSB.lol</a>（<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>） ／ 注意空域 <a href="https://www.easa.europa.eu/en/domains/air-operations/czibs" target="_blank" rel="noopener">EASA</a> ／ 空港の天気 <a href="https://aviationweather.gov/" target="_blank" rel="noopener">NOAA/NWS</a> / Spelling of Japanese place names: <a href="https://geolonia.github.io/japanese-addresses/" target="_blank" rel="noopener">Geolonia</a> (CC BY 4.0), Japan Post</div>
-<script src="skysea_crowd.js?v=c5"></script><script src="skysea_shapes.js?v=20261215ak"></script><script src="skysea_planepath.js?v=20261229veh"></script>
+<script src="skysea_crowd.js?v=20270101k"></script><script src="skysea_pack.js?v=20270101k"></script><script src="skysea_shapes.js?v=20261215ak"></script><script src="skysea_planepath.js?v=20261229veh"></script>
 <script src="aprs_sprite.js?v=20261124a"></script>
 <script>
 (function () {
@@ -404,7 +404,7 @@ function planeLen(p, PB, mpp) {
   return Math.max(A, (PREALM[cls] || 38) / Math.max(0.05, mpp));
 }
 //   地域表示（拡大8〜11.5）で周りが空いていれば、塗装が見える大きさ（前の1.43倍＝PLANE_K前の大きさ）まで。重なる所は0.5倍まで小さく（実物より小さくはしない）
-function planeLenK(p, PB, mpp, x, y, keep) {
+function planeLenK(p, PB, mpp, x, y, keep, raw) {
   var cls = "narrow"; try { cls = SkyShapes.planeClass(p); } catch (e) { }
   var rl = PREALM[cls] || 38, real = rl / Math.max(0.05, mpp), rel = Math.sqrt(rl / 38), aK = (!p.g && typeof airK === "function") ? airK() : 1, air = Math.max(PB * aK, real);
   var og = PB * (view.z < 12 ? 0.72 : 0.72 * Math.pow(0.9, view.z - 12)), gnd = Math.min(air, Math.max(9 * rel, real, Math.min(real * 2, 14 * rel)));   /* ZOOMALL-20261220 地上は本当の大きさ（実物の2倍まで・9px以上。寄るほど大きくなっても滑走路との比は保つ） */   // 地上＝前の地上の0.65倍（14px以上、前より大きくしない）
@@ -413,8 +413,13 @@ function planeLenK(p, PB, mpp, x, y, keep) {
   var bz = z < 7.5 ? 1 : z < 8.5 ? 1 + 0.43 * (z - 7.5) : z <= 11.5 ? 1.43 : z < 12.5 ? 1.43 - 0.43 * (z - 11.5) : 1;
   if (bz > 1 && h != null && h > 6000) bz = 1 + (bz - 1) * Math.max(0.45, 1 - (h - 6000) / 9000);   // 高いところは控えめ
   bz = Math.max(1, bz / aK); bz = 1 + (bz - 1) * f;   // 上空1.5倍と重ねすぎない
+  if (raw) return [Math.max(real, Math.min(base, 7), base * bz), real];   // KASANARI-20261229 まわりを見ない大きさと、本当の大きさ
   var kk = SkyCrowd.k("p" + p.h, x, y, base * 0.5, { min: p.g ? 0.75 : 0.5, max: bz, keep: keep, w: 0.85 });
   return Math.max(real, Math.min(base, 7), base * kk);
+}
+function packPlane(PK, p, s, PB, mpp, more) {   // KASANARI-20261229 重ならない場所と大きさを聞いてから、描く一覧に入れる
+  var on = p.h === sel, z2 = planeLenK(p, PB, mpp, s[0], s[1], on, true), r = PK.put("p", p.h, s[0], s[1], z2[0], z2[0] * 0.88, null, p, { keep: on, kmin: z2[1] / z2[0], grp: p.g ? "gnd" : "air", more: more && more.length ? more : null });
+  if (!r.hide) shown.push([r.x, r.y, p, z2[0] * r.k]);
 }
 function planeEst(p) { return !!p.w || flyS() - p.pt > (p.g ? 120 : 45); }   // CROWD-20261215 飛行中45秒・地上120秒以上受信が途切れた機と、15分ごとの世界の位置から進めた機は「推定」（地上は受信がまばらなので輪を出しすぎない）
 function planeSpd(p) { var t = p.gs != null ? Math.round(p.gs * 1.852) + " km/h" : "速さ 受信なし"; if (planeEst(p)) t += "・最終受信 " + hhmmss(p.pt); return t; }
@@ -632,9 +637,9 @@ function drawPlaces() {
     for (var k = 0; k < boxes.length; k++) { var b = boxes[k]; if (bx[0] < b[2] && bx[2] > b[0] && bx[1] < b[3] && bx[3] > b[1]) { hit = true; break; } }
     if (hit) continue;
     boxes.push(bx);
-    g.font = (e[3] >= 3 ? "italic 600 " : e[3] === 0 ? "700 " : e[3] === 1 ? "600 " : "500 ") + fs + "px system-ui, sans-serif";
+    g.font = (e[3] >= 3 ? "italic 600 " : e[3] === 0 ? "700 " : e[3] === 1 ? "600 " : "600 ") + fs + "px system-ui, sans-serif";
     g.lineWidth = 3; g.strokeStyle = "rgba(6,10,18,.85)";
-    var col = e[3] === 3 ? "rgba(214,240,255,.96)" : e[3] === 4 ? "rgba(255,222,170,.97)" : e[3] === 0 ? "rgba(236,240,255,.82)" : e[3] === 1 ? "rgba(255,236,190,.9)" : "rgba(190,214,255,.75)";
+    var col = e[3] === 3 ? "rgba(214,240,255,.96)" : e[3] === 4 ? "rgba(255,222,170,.97)" : e[3] === 0 ? "rgba(236,240,255,.82)" : e[3] === 1 ? "rgba(255,236,190,.9)" : "#e2ecff";   // USUIJI-20261229 県の名前を濃く
     if (e[3] === 1) { g.beginPath(); g.arc(s[0], s[1] + fs * 0.9, 2.2, 0, 6.2832); g.fillStyle = col; g.fill(); }
     g.strokeText(e[0], s[0], s[1]); g.fillStyle = col; g.fillText(e[0], s[0], s[1]);
   }
@@ -651,17 +656,21 @@ function destJa(d) {
   }
   return out.length ? out.join(" → ") : null;
 }
-function draw() {
+function draw() {   // KASANARI-20261229 乗り物と文字を重ねない（skysea_pack.js）。初めて見る場所では、置き場所を決めてからもう1度描く
+  drawOnce(); if (window.SkyPack) { try { if (SkyPack.finish(false)) { drawOnce(); SkyPack.finish(true); } } catch (e) { console.error(e); } }
+}
+function drawOnce() {
   frame++; if (window.SkyCrowd) { try { SkyCrowd.begin(W, H); } catch (e) { } }   /* CROWD-20261215 */
   var coDim = false; try { coDim = !!(window.SkyKurashi && SkyKurashi.coOn && SkyKurashi.coOn()); } catch (e) { } var coCo = coDim; try { if (!coDim && window.SkyRoads && SkyRoads.dim) coDim = !!SkyRoads.dim(); if (!coDim && window.SkyUsten && SkyUsten.dim) coDim = !!SkyUsten.dim(); } catch (e) { }   /* ROADS-20261210 道路網を見ている間も乗り物を薄く */   // COMPANYDIM-20261202 会社の点を見ている間は乗り物を薄く
   g.setTransform(DPR, 0, 0, DPR, 0, 0);
   drawTiles();
+  var PK = window.SkyPack && SkyPack.on() ? SkyPack : null; if (window.SkyPack) SkyPack.begin(W, H, g);   /* KASANARI-20261229 */
   drawRadar();
   drawTyph();
   if (window.SkyDaichi) { try { SkyDaichi.draw(); } catch (e) { } } if (window.SkyJaxa) { try { SkyJaxa.draw(); } catch (e) { } }   /* 2026-11-29 大地・衛星の目（別画面から統合） */ if (window.SkyHazard) { try { SkyHazard.draw(); } catch (e) { } } if (window.SkyPort) { try { wrapDraw(function () { SkyPort.draw(); }); } catch (e) { } }   // 2026-11-29 災害リスク（地図のすぐ上に重ねる）
   var seaOnly = mode === "sea";   // SEAONLY-20261213 船だけの時は船と海のものだけ
   if (window.SkyRoads && !seaOnly) { try { SkyRoads.draw(); } catch (e) { } }   /* ROADS-20261210 道路網（地理院・OSM・JARTICの車） */
-  window.__plB = []; drawPlaces(); if (window.ENMAP && showPlaces) { try { ENMAP.labels(g, window.__plB || []); } catch (e) { } }
+  if (PK) PK.place(true); window.__plB = []; drawPlaces(); if (window.ENMAP && showPlaces) { try { ENMAP.labels(g, window.__plB || []); } catch (e) { } } if (PK) PK.place(false);   /* KASANARI-20261229 */
   if (!seaOnly && !(window.SkyUsten && SkyUsten.dim && SkyUsten.dim())) drawWx();
   drawPorts();
   shown = [];
@@ -669,12 +678,13 @@ function draw() {
   if (window.SkyFish) { try { SkyFish.draw(); } catch (e) { } }
   if (window.SkyEez) { try { wrapDraw(function () { SkyEez.draw(); }); } catch (e) { } }   /* 2026-11-29 領海・接続水域・EEZ */   /* 2026-11-29 漁業（GFW） */
   if (window.SkySeaLanes) { try { SkySeaLanes.draw(); } catch (e) { } }   /* 2026-11-28 世界の航路図（船の下に描く） */  if (window.SkyMsil) { try { SkyMsil.draw(); } catch (e) { } }  if (window.SkyTaifu) { try { SkyTaifu.draw(); } catch (e) { } }   if (window.SkyWave) { try { SkyWave.draw(); } catch (e) { } }   if (window.SkyJma) { try { SkyJma.draw(); } catch (e) { } }   if (window.SkyInat) { try { SkyInat.draw(); } catch (e) { } }   if (window.SkyAisOwn) { try { SkyAisOwn.draw(); } catch (e) { } }   /* AISOWN-20261222 自分の受信機の船 */   /* INAT-20261221 生き物の観察 */   /* JMA-20261221 雨雲・雲 */   /* WAVE-20261221 海の波の絵 */   /* TAIFU-20261214 昔の台風の通り道（過去の記録） */   /* MSIL-20261209 海しる（灯台・航路・海上保安部署） */
-  if (coDim) g.globalAlpha = 0.2;
+  var dimA = !PK ? 0.2 : coCo ? 0.5 : 0.75;   /* USUIJI-20261229 道路・会社を見ている間の絵のうすさ 0.2→0.75・0.5。字はうすくしない */
+  if (coDim) g.globalAlpha = dimA; if (PK) PK.pri(2);
   if (mode !== "air") { drawShips(); drawStuck(); } else shownS = [];
-  if (!seaOnly) drawAprs();
+  if (PK) PK.pri(0.5); if (!seaOnly) drawAprs(); if (PK) PK.pri(2);
   drawGps();   // 2026-11-24 足あと（携帯のGPS）
   /* LANDMARK-20261212 名所の絵は RESTORE-20261213 で飛行機の名札の後（乗り物の上）へ移した */
-  if (window.SkyLandmark && SkyLandmark.front && !seaOnly) { g.globalAlpha = 1; try { wrapDraw(function () { SkyLandmark.draw(); }); } catch (e) { } if (coDim) g.globalAlpha = 0.2; }
+  if (window.SkyLandmark && SkyLandmark.front && !seaOnly) { g.globalAlpha = 1; try { wrapDraw(function () { SkyLandmark.draw(); }); } catch (e) { } if (coDim) g.globalAlpha = dimA; }
   if (window.SkyRail && !seaOnly) { try { wrapDraw(function () { SkyRail.draw(); }); } catch (e) { } }   // 2026-11-22 電車
   if (window.SkyCityBus && !seaOnly) { try { wrapDraw(function () { SkyCityBus.draw(); }); } catch (e) { } }   // 2026-11-25 市バスの路線と停留所（バスの下に描く）
   if (window.SkyBus && !seaOnly) { try { wrapDraw(function () { SkyBus.draw(); }); } catch (e) { } }   // 2026-11-24 バス
@@ -703,10 +713,16 @@ function draw() {
   }
   if (!coCo) g.globalAlpha = 1;   
   var PB = planeBase(), mppP = mppNow(), size = PB / 4.608, thin = view.z < 10.5, cell = (view.z < 8 ? Math.max(34, PB * 1.45) : Math.max(22, PB)) * airK(), used = {}, usedG = {}, n = 0, dots = view.z < 5, dropP = [];   // FITSCALE-20261215
+  var bkP = PK && !dots && view.z < 7 ? {} : null, dotU = {};   // KASANARI-20261229 引いた地図で、ほとんど同じ点にいる機は先に1つにまとめる（数には入れる）
   for (var i = 0; i < planes.length; i++) {
     var p = planes[i], ll = pos(p), s = toScrW(ll[0], ll[1]);
     if (s[0] < -30 || s[1] < -30 || s[0] > W + 30 || s[1] > H + 30) continue;
     n++;
+    if (PK && !dots) {
+      if (bkP && p.h !== sel) { var bk = (p.g ? "g" : "a") + Math.floor(px(ll[1]) * S() / 7) + "_" + Math.floor(py(ll[0]) * S() / 7); if (bkP[bk]) { bkP[bk].more.push([p.h, p]); continue; } bkP[bk] = { p: p, s: s, more: [] }; continue; }
+      packPlane(PK, p, s, PB, mppP, null); continue;
+    }
+    if (PK && dots && p.h !== sel) { var du = Math.round(s[0] / 4), dv = Math.round(s[1] / 4), dh = false; for (var da = -1; da < 2 && !dh; da++) for (var db = -1; db < 2; db++) if (dotU[(du + da) * 9999 + dv + db]) { dh = true; break; } if (dh) continue; dotU[du * 9999 + dv] = 1; }   // 点どうしも重ねない
     var CRP = !dots && window.SkyCrowd && SkyCrowd.on() && view.z >= (W < 600 ? 7.5 : 7);   // CROWD-20261215 点に置き換えず、重なる所だけ小さく（全国を見る広さでは前と同じに間引き、地図を埋めない）
     if (!dots && p.h !== sel && !CRP) {   // FITSCALE-20261215 重なる絵は1つだけ描き、残りは高さの色の小さな点で残す（空港で止まっている機も同じ）
       if (p.g) { var cg = Math.max(14, planeLen(p, PB, mppP) * 0.85), kg = Math.floor(s[0] / cg) + "_" + Math.floor(s[1] / cg); if (usedG[kg]) { dropP.push([s[0], s[1], p]); continue; } usedG[kg] = 1; }
@@ -714,15 +730,17 @@ function draw() {
     }
     shown.push([s[0], s[1], p, CRP && p.h !== sel ? planeLenK(p, PB, mppP, s[0], s[1], false) : planeLen(p, PB, mppP)]);
   }
+  if (bkP) for (var bq in bkP) packPlane(PK, bkP[bq].p, bkP[bq].s, PB, mppP, bkP[bq].more);
   if (!dots) planeGuides(size);
   if (dots) { for (var jd = 0; jd < shown.length; jd++) { var ed = shown[jd]; if (ed[2].h === sel) continue; g.fillStyle = color(ed[2]); g.fillRect(ed[0] - 1.7, ed[1] - 1.7, 3.4, 3.4); } }
   else {
     for (var jp = 0; jp < dropP.length; jp++) { var ep = dropP[jp]; g.beginPath(); g.arc(ep[0], ep[1], 2.6, 0, 6.2832); g.fillStyle = color(ep[2]); g.fill(); g.lineWidth = 1; g.strokeStyle = "rgba(0,0,0,.75)"; g.stroke(); }
     for (var j = 0; j < shown.length; j++) { var e = shown[j]; if (e[2].h !== sel) { drawPlane(e[0], e[1], e[2], e[3] / 4.608, false);  } }
   }
-  if (view.z >= 8.2 && !coCo) for (var m = 0; m < shown.length; m++) { var q = shown[m]; if (q[2].h !== sel && (q[2].f || q[2].r)) label(q[0] + q[3] * 0.5 + 5, q[1], q[2].f || q[2].r, 12, false); }
+  if (PK && view.z >= 8.2 && !coCo) for (var mt = 0; mt < shown.length; mt++) { var qt = shown[mt][2]; if (qt.h !== sel && (qt.f || qt.r)) { var rt9 = window.SkyIntl && SkyIntl.route ? SkyIntl.route(qt.h) : ""; PK.tag("p", qt.h, [{ t: qt.f || qt.r, fs: 12 }].concat(rt9 ? [{ t: rt9, fs: 10.5, c: "#d6e6ff" }] : []), { p: qt.g ? 1 : 3 }); } }
+  if (!PK && view.z >= 8.2 && !coCo) for (var m = 0; m < shown.length; m++) { var q = shown[m]; if (q[2].h !== sel && (q[2].f || q[2].r)) label(q[0] + q[3] * 0.5 + 5, q[1], q[2].f || q[2].r, 12, false); }
   if (freqMark && !sel && !selShip) { var fm = toScr(freqMark[0], freqMark[1]); g.beginPath(); g.arc(fm[0], fm[1], 7, 0, 6.2832); g.lineWidth = 2.5; g.strokeStyle = "#ffffff"; g.stroke(); g.beginPath(); g.arc(fm[0], fm[1], 150 * 1000 / 40075016 * S() / Math.cos(freqMark[0] * Math.PI / 180), 0, 6.2832); g.setLineDash([3, 6]); g.lineWidth = 1; g.strokeStyle = "rgba(255,255,255,.5)"; g.stroke(); g.setLineDash([]); }
-  if (window.SkyLandmark && !SkyLandmark.front) { g.globalAlpha = 1; try { wrapDraw(function () { SkyLandmark.draw(); }); } catch (e) { } if (coDim) g.globalAlpha = 0.2; }   
+  if (window.SkyLandmark && !SkyLandmark.front) { g.globalAlpha = 1; try { wrapDraw(function () { SkyLandmark.draw(); }); } catch (e) { } if (coDim) g.globalAlpha = dimA; }   
   if (window.SkyEki) { try { SkyEki.draw(); } catch (e) { } }   // EKIMEI-20261228 駅名（電車・バス・飛行機の絵の上）
   if (sp && spos) { var ss = toScrW(spos[0], spos[1]), CRS = window.SkyCrowd && SkyCrowd.on() && !dots, ssz = (CRS ? planeLenK(sp, PB, mppP, ss[0], ss[1], true) / 4.608 : planeSz(sp, PB, mppP)) * 1.12;
     if (CRS && planeEst(sp)) { var ls = toScrW(sp.la, sp.lo); g.save(); g.setLineDash([4, 4]); g.lineWidth = 1.6; g.strokeStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.moveTo(ls[0], ls[1]); g.lineTo(ss[0], ss[1]); g.stroke(); g.setLineDash([]); g.beginPath(); g.arc(ls[0], ls[1], 4, 0, 6.2832); g.lineWidth = 2; g.strokeStyle = "#ffffff"; g.stroke(); g.restore(); }   // CROWD-20261215 最後に受信した位置（白い輪）から、いま描いている推定の位置まで点線
@@ -734,6 +752,7 @@ function draw() {
 }
 var inView = 0, statText = "";
 function hhmmss(t) { var d = new Date(t * 1000); function z(v) { return (v < 10 ? "0" : "") + v; } return z(d.getHours()) + ":" + z(d.getMinutes()) + ":" + z(d.getSeconds()); }
+function PK9() { return window.SkyPack && SkyPack.on(); }   // KASANARI-20261229
 function updateStat() {
   var t;
   if (mode === "sea") t = "<span class='warn'>✈ 飛行機は隠しています（船だけ）</span> <button type='button' id='airBackB' style='font:700 12px inherit;padding:2px 10px;border-radius:12px;border:1px solid #e0a030;background:#3a2a10;color:#ffd27a;cursor:pointer'>飛行機も出す</button>" + (shipInfo.msg ? "<br>" + shipInfo.msg : "");   // AIRBACK-20261215
@@ -742,7 +761,7 @@ function updateStat() {
     t = "日本付近の飛行機 " + stat.n + " 機（この画面の飛行機 " + inView + " 機";
     if (shown.length < inView) t += "・うち " + shown.length + " 機を表示";
     t += "）<br>更新 " + (stat.t_ok ? hhmmss(stat.t_ok) : "―");
-    if (shown.length < inView) t += "　拡大すると全部出ます";
+    if (shown.length < inView) t += PK9() ? "　重なる所は1つにまとめています（拡大すると分かれます）" : "　拡大すると全部出ます";
     var age = nowS() - (stat.t_ok || 0);
     if (stat.err || (stat.t_ok && age > 120) || Date.now() - lastGot > 60000) t += "<br><span class='warn'>データが止まっています。少し待つと戻ることがあります</span>";
   }
@@ -995,17 +1014,22 @@ function drawAprs() {
   }
   list.sort(function (a, b) { return (a[3] ? 1 : 0) - (b[3] ? 1 : 0); }); apGuides(list, mpp, selId);   // 動いている局を上に
   if (list.length > 800) simple = true;   // LIGHT4 2026-11-24 局がとても多い時は簡単な印で（軽くする）
+  var PK = window.SkyPack && SkyPack.on() ? SkyPack : null;   // KASANARI-20261229
   for (var k = 0; k < list.length; k++) {
-    var e = list[k], s2 = e[2], x = e[0], y = e[1], hh = 8;
+    var e = list[k], s2 = e[2], x = e[0], y = e[1], hh = 8, k0 = 1;
+    if (PK && e[3]) { var al = simple ? 10 : minPx * 1.5, ar = PK.put("a", s2[0], x, y, al, al * 0.8, null, s2, { keep: s2[0] === selId }); if (ar.hide) continue; x = ar.x; y = ar.y; k0 = ar.k; }
+    var sm = PK && !e[3] && !simple && s2[0] !== selId && PK.small(s2[0], x, y, minPx * 0.5);   // 絵が重なる局は小さな印に（押せばこれまでどおり）
     shownA.push([x, y, s2]);
-    if (simple) {
-      var r = Math.max(3, Math.min(7, view.z - 2));
+    if (simple || sm) {
+      var r = sm ? 3 : Math.max(3, Math.min(7, view.z - 2));
       g.save(); g.translate(x, y); g.rotate(Math.PI / 4); g.fillStyle = "rgba(0,0,0,.75)"; g.fillRect(-r - 1.5, -r - 1.5, 2 * r + 3, 2 * r + 3); g.fillStyle = apCol(s2); g.fillRect(-r, -r, 2 * r, 2 * r); g.restore();
     } else {
-      hh = ApShapes.draw(g, x, y, { id: s2[0], kind: apKind(s2), cat: apCat(s2), crs: s2[5], mv: e[3] }, mpp, e[3] ? minPx * 1.15 : minPx, apCol(s2));
+      hh = ApShapes.draw(g, x, y, { id: s2[0], kind: apKind(s2), cat: apCat(s2), crs: s2[5], mv: e[3] }, mpp, (e[3] ? minPx * 1.15 : minPx) * k0, apCol(s2));
     }
     if (s2[0] === selId) { g.beginPath(); g.arc(x, y, hh * 0.7 + 10, 0, 6.2832); g.strokeStyle = "#ffffff"; g.lineWidth = 2; g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]); }
-    if (view.z >= 9 || s2[0] === selId) {
+    if (PK && !e[3]) PK.block(x, y, simple || sm ? 4 : 8); if (sm) continue;
+    if (PK && e[3] && s2[0] !== selId) { if (view.z >= 9) PK.tag("a", s2[0], [{ t: s2[0], fs: 11.5 }, { t: (s2[5] != null ? DIR8[Math.round(s2[5] / 45) % 8] + "へ " : "") + "時速 " + Math.round(s2[6]) + "km", fs: 11, c: "#b9f7c8" }], { p: 1 }); }
+    else if (view.z >= 9 || s2[0] === selId) {
       label(x + hh * 0.55 + 6, y - (e[3] ? 6 : 0), s2[0], 12, s2[0] === selId);
       if (e[3]) { g.save(); g.font = "600 11px system-ui, sans-serif"; var tx = (s2[5] != null ? DIR8[Math.round(s2[5] / 45) % 8] + "へ " : "") + "時速 " + Math.round(s2[6]) + "km"; g.lineWidth = 3; g.strokeStyle = "rgba(10,14,20,.9)"; g.strokeText(tx, x + hh * 0.55 + 6, y + 9); g.fillStyle = "#b9f7c8"; g.fillText(tx, x + hh * 0.55 + 6, y + 9); g.restore(); }
     }
@@ -1190,6 +1214,29 @@ function shipNow0(s) {
   if (mask) d = Math.min(d, shipFree(s, kx, ky, sog * 0.5144 * 1800));   // 拡大しているときは陸の手前で止める（引いた地図は最大5分ぶんだけ進める）
   return [s[1] + d * ky, s[2] + d * kx];
 }
+// KASANARI-20261229 船の長さ（px）。drawShips と同じ決まり
+function shipLenPx(q, mpp, dots) {
+  var cls = SkyShapes.shipClass({ type: q[8] }); if (dots) return wsLen(cls, q);
+  var Lm = q[12] || TYPLEN[cls] || 80, m = shipBase() * (Lm < 60 ? 0.7 : Lm < 150 ? 0.95 : Lm < 250 ? 1.2 : 1.45), kk2 = SkyShapes.SHIP[cls].k;
+  if (view.z >= 12 && (q[3] == null || q[3] < 0.5 || q[11] === 1 || q[11] === 5)) m = (q[11] === 5 || q._mh != null) ? Math.min(m, Math.max(14, Lm / mpp)) : Math.min(m, Math.max(14, Lm / mpp, m * 0.6));
+  return Math.max(m, Math.min(400 * 2 * kk2, Lm / mpp));
+}
+function packShip(PK, s, sc, mpp, dots, selId, more) {
+  var L = shipLenPx(s, mpp, dots), real = (s[12] || 0) / mpp, hd = s._mh != null ? s._mh : s[5] != null && s[5] < 360 ? s[5] : s[4], cls = SkyShapes.shipClass({ type: s[8] }), on = s[0] === selId;
+  var r = PK.put("s", s[0], sc[0], sc[1], L, L * (cls === "tug" || cls === "fishing" || cls === "sail" ? 0.42 : 0.3), hd == null ? 0 : hd, s, { keep: on, kmin: Math.min(1, real / L), more: more && more.length ? more : null });
+  if (!r.hide) shownS.push([r.x, r.y, s, L * r.k, r.k]);
+}
+function packShipTag(PK, x, y, q, L, mpp) {   // 名前（受信機の船は拡大9から）と、速さ・止まっている印（拡大11.5から）
+  var o = [], sog = q[3], cog = q[4] != null ? q[4] : q[5], mv = sog != null && sog >= 0.5, age = q[9] ? Date.now() / 1000 + shipClk - q[9] : 0;
+  if (q[6]) o.push({ t: q[6], fs: 11.5, c: "#eaf4ff", wt: "700" });
+  if (view.z >= 11.5) {
+    if (mv && cog != null) {
+      if (!showGuide) { var r = cog * Math.PI / 180, dx = Math.sin(r), dy = -Math.cos(r), d0 = L * 0.55, d1 = d0 + Math.max(14, Math.min(260, sog * 0.5144 * 180 / mpp)); g.beginPath(); g.moveTo(x + dx * d0, y + dy * d0); g.lineTo(x + dx * d1, y + dy * d1); g.setLineDash([4, 4]); g.lineWidth = 1.4; g.strokeStyle = "rgba(120,220,255,.85)"; g.stroke(); g.setLineDash([]); }
+      if (age > 1800) o.push({ t: Math.round(age / 60) + "分前の場所", fs: 11, c: "#ffd08a" }); else o.push({ t: sog.toFixed(1) + "ノット " + Math.round(sog * 1.852) + "km/h" + (age >= 120 ? "（" + Math.round(age / 60) + "分前の受信から推定）" : ""), fs: 11, c: "#bfefff" });
+    } else o.push({ t: q[11] === 1 ? "錨泊" : q[11] === 5 ? "係留" : "停止", fs: 11, c: "#e2e8ee" });
+  }
+  if (o.length) PK.tag("s", q[0], o, { p: mv ? 2.5 : 2 });
+}
 function shipTag(x, y, q, L, mpp) {   // 2026-11-22 速さと進む先（3 分後の位置）を見せる
   var sog = q[3], cog = q[4] != null ? q[4] : q[5], mv = sog != null && sog >= 0.5, txt, col;
   g.save();
@@ -1198,7 +1245,7 @@ function shipTag(x, y, q, L, mpp) {   // 2026-11-22 速さと進む先（3 分�
     if (!showGuide) { g.beginPath(); g.moveTo(x + dx * d0, y + dy * d0); g.lineTo(x + dx * d1, y + dy * d1); g.setLineDash([4, 4]); g.lineWidth = 1.4; g.strokeStyle = "rgba(120,220,255,.85)"; g.stroke(); g.setLineDash([]);
     g.beginPath(); g.arc(x + dx * d1, y + dy * d1, 2.6, 0, 6.2832); g.fillStyle = "rgba(120,220,255,.95)"; g.fill(); }
     txt = sog.toFixed(1) + "ノット " + Math.round(sog * 1.852) + "km/h"; col = "#bfefff";
-    var age = q[9] ? Date.now() / 1000 + shipClk - q[9] : 0; if (age >= 120) { txt += age > 1800 ? "（" + Math.round(age / 60) + "分前に受信した場所・今の位置は不明）" : "（" + Math.round(age / 60) + "分前の受信から推定）"; if (age > 1800) col = "#8fa3ad"; }
+    var age = q[9] ? Date.now() / 1000 + shipClk - q[9] : 0; if (age >= 120) { txt += age > 1800 ? "（" + Math.round(age / 60) + "分前に受信した場所・今の位置は不明）" : "（" + Math.round(age / 60) + "分前の受信から推定）"; if (age > 1800) col = "#ffd08a"; }
   } else {
     txt = q[11] === 1 ? "錨泊" : q[11] === 5 ? "係留" : "停止"; col = "#c8ccd2";
   }
@@ -1282,8 +1329,8 @@ function shipGuides(mpp, selId) {
 //   止まっていて向きが分からない船は丸。拡大すると今までどおり絵の船になる。
 function wsPlane() { return shipBase(); }   // FITSCALE-20261215 （前は飛行機の絵と同じ式）   // SHIPBAL-20261213 飛行機の絵と同じ式
 function wsLen(cls, q) { var Lm = (q && q[12]) || TYPLEN[cls] || 80; return wsPlane() * (Lm < 60 ? 0.7 : Lm < 150 ? 0.95 : Lm < 250 ? 1.2 : 1.45); }   // SHIPBAL-20261213 拡大した時の船と同じ段（小型船0.7倍〜大型船1.45倍）
-function worldShipMark(q, x, y) {
-  var cls = SkyShapes.shipClass({ type: q[8] }), L = wsLen(cls, q), w = L * (cls === "tug" || cls === "fishing" || cls === "sail" ? 0.46 : 0.32);
+function worldShipMark(q, x, y, k0) {
+  var cls = SkyShapes.shipClass({ type: q[8] }), L = wsLen(cls, q) * (k0 || 1), w = L * (cls === "tug" || cls === "fishing" || cls === "sail" ? 0.46 : 0.32);
   var deg = q[5] != null && q[5] < 360 ? q[5] : (q[4] != null && q[4] < 360 ? q[4] : null), mv = q[3] != null && q[3] >= 0.5;
   
   if (deg != null && L >= 9 && window.SkyShapes && SkyShapes.ship) {
@@ -1294,7 +1341,7 @@ function worldShipMark(q, x, y) {
     } catch (eA) { }
     g.restore(); if (okA) return;
   }
-  g.save(); g.translate(x, y); if (!mv) g.globalAlpha = 0.72;
+  g.save(); g.translate(x, y); if (!mv) g.globalAlpha *= 0.85;
   g.beginPath();
   if (deg == null) g.arc(0, 0, Math.max(2, w * 0.6), 0, 6.2832);
   else { g.rotate(deg * Math.PI / 180); g.moveTo(0, -L / 2); g.lineTo(w / 2, -L / 2 + w * 0.95); g.lineTo(w / 2, L / 2); g.lineTo(-w / 2, L / 2); g.lineTo(-w / 2, -L / 2 + w * 0.95); g.closePath(); }
@@ -1307,31 +1354,38 @@ function drawShips() {
   var dotCell = Math.max(5, wsPlane() * 0.95 * 0.7);   // SHIPBAL-20261213   // WORLDSHIP-20261212
   var shipVB = (function () { var a = scrToLL(-80, -80), b = scrToLL(W + 80, H + 80), la0 = Math.min(a[0], b[0]) - 0.5, la1 = Math.max(a[0], b[0]) + 0.5, lo0 = Math.min(a[1], b[1]) - 0.5, lo1 = Math.max(a[1], b[1]) + 0.5;
     return (lo0 < -180 || lo1 > 180 || lo1 - lo0 > 300 || a[1] > b[1]) ? null : [la0, la1, lo0, lo1]; })();   // WORLDSHIP2-20261212 経度180度をまたぐ画面は絞らない（前は船が全部消えていた）   // 2026-11-24 画面の外の船は計算しない
+  var PK = window.SkyPack && SkyPack.on() ? SkyPack : null, bkS = PK && view.z < 7.5 ? {} : null;   // KASANARI-20261229
   for (var i = 0; i < ships.length; i++) {
     if (shipVB) { var s0 = ships[i]; if (s0[1] < shipVB[0] || s0[1] > shipVB[1] || s0[2] < shipVB[2] || s0[2] > shipVB[3]) continue; }
     var s = ships[i], pl = shipNow(s), sc = toScrW(pl[0], pl[1]);
     if (sc[0] < -20 || sc[1] < -20 || sc[0] > W + 20 || sc[1] > H + 20) continue;
+    if (PK) {
+      if (bkS && s[0] !== selId) { var bk = Math.floor(px(pl[1]) * S() / 7) + "_" + Math.floor(py(pl[0]) * S() / 7); if (bkS[bk]) { bkS[bk].more.push([s[0], s]); continue; } bkS[bk] = { s: s, sc: sc, more: [] }; continue; }
+      packShip(PK, s, sc, mpp, dots, selId, null); continue;
+    }
     if ((dots || view.z < 9.5) && s[0] !== selId) { var cl0 = dots ? dotCell : cell, kk = Math.floor(sc[0] / cl0) + "_" + Math.floor(sc[1] / cl0); if (used[kk]) continue; used[kk] = 1; }   // WORLDSHIP-20261212 引いた地図は重なる船を間引く
     shownS.push([sc[0], sc[1], s]);
   }
+  if (bkS) for (var bq in bkS) packShip(PK, bkS[bq].s, bkS[bq].sc, mpp, dots, selId, bkS[bq].more);
   if (!dots) shipGuides(mpp, selId);
   for (var j = 0; j < shownS.length; j++) {
     var e = shownS[j], q = e[2];
-    if (dots) { worldShipMark(q, e[0], e[1]); }   // WORLDSHIP-20261212
+    if (dots) { worldShipMark(q, e[0], e[1], e[4]); }   // WORLDSHIP-20261212
     else {   // 本当の長さ（AIS の値。無ければ種類ごとのふつうの長さ）を地図の縮尺に合わせる。小さすぎる時は見える大きさに
       var cls2 = SkyShapes.shipClass({ type: q[8] }), kk2 = SkyShapes.SHIP[cls2].k, Lm = q[12] || TYPLEN[cls2] || 80;
       var planeP = shipBase();   /* FITSCALE-20261215 船は船の大きさの式で（前は飛行機と同じで町では約75px） */
       var minLen = planeP * (Lm < 60 ? 0.7 : Lm < 150 ? 0.95 : Lm < 250 ? 1.2 : 1.45);   // 実物が長い船ほど長く（小型船 0.8倍〜大型船 2倍）
       if (view.z >= 12 && (q[3] == null || q[3] < 0.5 || q[11] === 1 || q[11] === 5)) minLen = (q[11] === 5 || q._mh != null) ? Math.min(minLen, Math.max(14, Lm / mpp)) : Math.min(minLen, Math.max(14, Lm / mpp, minLen * 0.6));   /* ZOOMGROW2-20261220 岸に着いている船（係留・岸の向きに合わせた船）だけ本当の大きさ。沖で止まっている船は動いている船の0.6倍で、拡大に合わせて大きく */   // LANDSTOP-20261130 止まっている船は実物の大きさ（岸にかからないように）
-      var sz = Math.max(minLen / (2 * kk2), Math.min(400, Lm / mpp / (2 * kk2)));   // 2026-11-22 小さすぎると形が見えないので最低の長さ（拡大時 30px）
-      var oldS = q[9] && q[3] >= 0.5 && (Date.now() / 1000 + shipClk - q[9]) > 1800; if (oldS) { g.save(); g.globalAlpha = 0.5; }   // HEADLAND-20261130 30分より古い受信の動いていた船は、うすく
+      var sz = e[3] ? e[3] / (2 * kk2) : Math.max(minLen / (2 * kk2), Math.min(400, Lm / mpp / (2 * kk2)));   /* KASANARI-20261229 e[3]＝重ならないように決めた長さ */   // 2026-11-22 小さすぎると形が見えないので最低の長さ（拡大時 30px）
+      var oldS = q[9] && q[3] >= 0.5 && (Date.now() / 1000 + shipClk - q[9]) > 1800; if (oldS) { g.save(); g.globalAlpha *= PK ? 0.7 : 0.5; }   // HEADLAND-20261130 30分より古い受信の動いていた船は、うすく
       var sv4 = q[4], sv5 = q[5]; if (q._mh != null) { q[4] = q._mh; q[5] = q._mh; }   // QUAYSNAP-20261215 横付けした船は岸の向きで描く
       try {
       if (!(window.SkyShipArt && SkyShipArt.draw(g, e[0], e[1], q, 2 * sz * kk2)))   // SHIPART-20261215 合格した船の絵があれば絵で、無ければ今までの形
       SkyShapes.ship(g, e[0], e[1], { type: q[8], cog: q[4], hdg: q[5], sog: q[3], id: q[0], nav: q[11] }, sz, nowS());
       } finally { q[4] = sv4; q[5] = sv5; }
       if (oldS) g.restore();
-      if ((view.z >= 11.5 && shownS.length <= 150) || q[0] === selId) shipTag(e[0], e[1], q, 2 * sz * kk2, mpp);
+      if (PK && q[0] !== selId && view.z >= 9 && (q[13] || view.z >= 11.5)) packShipTag(PK, e[0], e[1], q, 2 * sz * kk2, mpp);
+      else if ((view.z >= 11.5 && shownS.length <= 150) || q[0] === selId) shipTag(e[0], e[1], q, 2 * sz * kk2, mpp);
     }
     if (q[0] === selId) {
       g.beginPath(); g.arc(e[0], e[1], size + 8, 0, 6.2832); g.strokeStyle = "#ffffff"; g.lineWidth = 2; g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]);
@@ -1499,6 +1553,7 @@ function fillInfo0() {
   body.innerHTML = h; box.style.display = "block";
 }
 function pick(x, y) {
+  if (window.SkyPack && SkyPack.on() && SkyPack.pick(x, y, 4)) return;   // KASANARI-20261229 まず、押した所に見えている乗り物（または「12隻」の札）を開く
   if (window.SkyRail) { try { if (SkyRail.pick(x, y)) return; SkyRail.unsel(); } catch (e) { } }   // 2026-11-22 電車の印・危ない所
   if (window.SkyTrain) { try { if (SkyTrain.pick(x, y)) return; SkyTrain.unsel(); } catch (e) { } }   // 2026-11-27 走っている電車
   if (window.SkyBusJP) { try { if (SkyBusJP.pick(x, y)) return; SkyBusJP.unsel(); } catch (e) { } }   // 2026-11-25 全国のバス
@@ -1943,6 +1998,19 @@ function paintDigiB() { var b = document.getElementById("digiB"); if (!b) return
   setInterval(paintDigiB, 1000); })();   // 左の分類のチェックで切り替えた時も合わせる
 loadTrails(); setInterval(function () { if (!document.hidden) loadTrails(); }, 15000);
 // 2026-11-22 電車の層（skysea_rail.js）が地図の道具を使えるように
+(function () {   // KASANARI-20261229 乗り物の層の名前と、選んだ時にすること
+  var PK = window.SkyPack; if (!PK) return; var callM = null, callS = null;
+  function done(f) { return function (r, id) { unselect(); f(r, id); }; }
+  PK.layer("p", { grp: "air", name: function (p) { return [p.f || p.r || p.h, (p.g ? "地上" : altM(p) == null ? "" : "高さ " + num(altM(p)) + " m") + (p.t ? "　" + (TY[p.t] || p.t) : "")]; }, select: done(function (p) { selectPlane(byHex[p.h] || p); }) });
+  PK.layer("s", { grp: "ship", name: function (s) { var d = SkyShapes.SHIP[SkyShapes.shipClass({ type: s[8] })]; return [s[6] || "名前を出していない船", (d ? d.name : "船") + "　" + (s[3] == null ? "速さ不明" : s[3] < 0.5 ? "止まっています" : s[3] + " ノット") + "　MMSI " + s[0]]; }, select: done(function (s) { selectShip(shipMap[s[0]] || s); }) });
+  PK.layer("a", { grp: "aprs", name: function (s) { return [s[0], apKind(s) + (s[6] >= 3 ? "　時速 " + Math.round(s[6]) + " km" : "")]; }, select: done(function (s) { selectAprs(s); }) });
+  window.SkyShipHas = function (m) { return mode !== "air" && !(window.SkyHide && SkyHide.ship) && !!shipMap[m]; };   // 同じ船（MMSI）を世界の船の層が描いているか
+  window.SkyShipCall = function (call, la, lo) {   // 同じ呼出符号の船が、近く（約8km）で世界の船の層にいるか
+    if (!call || mode === "air" || (window.SkyHide && SkyHide.ship)) return false;
+    if (callS !== ships) { callS = ships; callM = {}; ships.forEach(function (s) { var c = String(s[10] || "").replace(/\s/g, "").toUpperCase(); if (c) callM[c] = s; }); }
+    var s = callM[String(call).replace(/\s/g, "").toUpperCase()]; return !!s && Math.abs(s[1] - la) < 0.075 && Math.abs(s[2] - lo) < 0.09;
+  };
+})();
 window.SkyCore = { seen: function () { return [shown, shownS]; }, hasPlane: function (hx) { return !!(hx && byHex[hx]); } /* INTLPLANE-20261202 */, g: function () { return g; }, toScr: toScr, fromScr: scrToLL, line: line, label: label, esc: esc, view: view, setView: setView, flyTo: flyTo,
   dims: function () { return [W, H]; }, redraw: function () { dirty = true; }, zbSet: zbSet, unselect: unselect, refreshInfo: function () { fillInfo(); },
   selectExternal: function () { sel = null; selShip = null; selRoute = null; selTrack = []; selPhoto = null; selAprs = null; freqMark = null; fillInfo(); dirty = true; } };
@@ -1967,8 +2035,8 @@ window.__skysea = { cost: function () { return { draw: drawCost, showZ: showZ, w
 <script src="sat_art/skysea_art910.js?v=20261130a"></script>
 <script src="sat_art/skysea_airline910.js?v=20261130b"></script>
 
-<script src="skysea_realsize.js?v=20261229veh"></script><script src="skysea_bus.js?v=20261229veh"></script>
-<script src="skysea_jpbus.js?v=20261229veh"></script><script src="skysea_busroad.js?v=20261229veh"></script>
+<script src="skysea_realsize.js?v=20261229veh"></script><script src="skysea_bus.js?v=20270101k"></script>
+<script src="skysea_jpbus.js?v=20270101k"></script><script src="skysea_busroad.js?v=20261229veh"></script>
 <script src="pub_rail.js?v=20261228eki"></script><script src="pub_raillive.js?v=20261231a"></script><script src="skysea_train.js?v=20261229veh"></script>
 
 
@@ -1991,7 +2059,7 @@ window.__skysea = { cost: function () { return { draw: drawCost, showZ: showZ, w
 <script src="skysea_zbgroup.js?v=20261215fit3"></script>
 
 
-<script src="skysea_eki.js?v=20261229veh"></script><script src="skysea_landmark.js?v=20261220zoomall"></script><script src="skysea_jma.js?v=20261221a"></script><script src="skysea_wave.js?v=20261231umib"></script><script src="skysea_tenki.js?v=20261231umib"></script><script src="skysea_usten.js?v=202612282140"></script><script src="skysea_inat.js?v=20261221a"></script>         
+<script src="skysea_eki.js?v=20270101k"></script><script src="skysea_landmark.js?v=20270101k"></script><script src="skysea_jma.js?v=20261221a"></script><script src="skysea_wave.js?v=20261231umib"></script><script src="skysea_tenki.js?v=20270101k"></script><script src="skysea_usten.js?v=202612282140"></script><script src="skysea_inat.js?v=20261221a"></script>         
 <script>(function () {   // 2026-11-24 色の見本（色の表 relief_palette.json からその場で描く）
   function go() {
     var R = window.HDRelief, c = document.getElementById("reliefLg"); if (!c) return;

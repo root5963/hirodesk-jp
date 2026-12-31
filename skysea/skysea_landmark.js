@@ -51,8 +51,10 @@
     if (bx < 4 || by < 4 || bx + bw > W - 4 || by + bh > H - 4) { g.restore(); return; }
     for (var k = 0; k < taken.length; k++) { if (over([bx - 2, by - 2, bw + 4, bh + 4], taken[k]) > 0) { g.restore(); return; } }
     taken.push([bx, by, bw, bh]);
+    if (window.SkyPack && SkyPack.on()) { g.restore(); SkyPack.late(bx, by, bw, bh, function () { g.save(); g.font = "700 " + f + "px " + FONT; box(); }); return; } box();   // KASANARI-20261229 札は乗り物の絵より上に
+    function box() {
     rr(g, bx, by, bw, bh, 8); g.fillStyle = "rgba(20,14,4,.82)"; g.fill(); g.lineWidth = 1; g.strokeStyle = "rgba(255,210,122,.75)"; g.stroke();
-    g.textBaseline = "middle"; g.textAlign = "center"; g.fillStyle = "#fff3d6"; g.fillText(t, x, by + bh / 2 + 0.5); g.restore();
+    g.textBaseline = "middle"; g.textAlign = "center"; g.fillStyle = "#fff3d6"; g.fillText(t, x, by + bh / 2 + 0.5); g.restore(); }
   }
   function draw() {
     hits = []; last = { drawn: 0, dots: 0, px: 0 };
