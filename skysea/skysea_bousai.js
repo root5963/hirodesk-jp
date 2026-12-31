@@ -59,7 +59,7 @@
     if (!panel) return;
     var g = C.g(), wh = C.dims(), W = wh[0], H = wh[1], i, p;
     g.save();
-    for (i = QK.length - 1; i >= 0; i--) {
+    if (!window.SkyOnly || SkyOnly.eq) for (i = QK.length - 1; i >= 0; i--) {   // ONLY-20261231
       var q = QK[i]; p = C.toScr(q.lat, q.lon);
       if (p[0] < -40 || p[0] > W + 40 || p[1] < -40 || p[1] > H + 40) continue;
       var m = +q.mag || 3, r = Math.max(6, 3 + m * 2.6), sel = pick && pick.k === "q" && pick.i === i;
@@ -70,7 +70,7 @@
       g.lineWidth = 2; g.strokeStyle = "#101418"; g.stroke();
       if (sel || m >= 5 || q.inum >= 4) tag(g, p[0], p[1] - r - 6, q.place + "　M" + (q.mag || "?") + (q.int ? "　震度" + intTxt(q.int) : ""));
     }
-    for (i = 0; i < VO.length; i++) {
+    if (!window.SkyOnly || SkyOnly.vol) for (i = 0; i < VO.length; i++) {
       var v = VO[i]; p = C.toScr(v.lat, v.lon);
       if (p[0] < -40 || p[0] > W + 40 || p[1] < -40 || p[1] > H + 40) continue;
       g.beginPath(); g.moveTo(p[0], p[1] - 11); g.lineTo(p[0] + 10, p[1] + 8); g.lineTo(p[0] - 10, p[1] + 8); g.closePath();

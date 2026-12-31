@@ -46,6 +46,7 @@ a{color:inherit;text-decoration:none}
 #theme{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 #theme button{border:0;background:transparent;color:var(--text);font:inherit;font-size:13px;padding:4px 10px;cursor:pointer}
 #theme button.on{background:var(--accent2);color:#fff;font-weight:700}
+#theme{flex:none}#theme button{white-space:nowrap}@media(max-width:430px){#theme button{font-size:12.5px;padding:4px 6px}}
 [data-theme=dark] #theme button.on{color:#10202a}
 #hero{display:grid;grid-template-columns:54% 1fr;gap:26px;align-items:center;padding-top:12px}
 #hero .pic{border-radius:14px;overflow:hidden;aspect-ratio:3/1;background:var(--line);box-shadow:var(--shadow)}
@@ -149,7 +150,7 @@ html[data-theme=light] #hero .pic img,html[data-theme=light] .door .pic img,html
  <div id="theme"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="auto">Auto</button></div>
 </div></div>
 <div class="wrap">
-<!--SKYSEA-GATE--><div id="skyseaGate"></div><script src="/pub/skysea_gate.js?v=202612262110"></script><!--/SKYSEA-GATE-->
+<!--SKYSEA-GATE--><div id="skyseaGate"></div><script src="/pub/skysea_gate.js?v=20261231a"></script><!--/SKYSEA-GATE-->
 <div id="tokushubar"><a href="/en/tokushu/"><b>Features</b><span>What the numbers published by governments and organizations tell us, explained in plain words.</span></a></div><div id="mokujibar"><a href="/en/mokuji/"><b>What You Can Find Out (index by topic)</b><span>Population, towns, the economy, health care, weather, disaster safety, transport, culture. A list of everything you can look up here. You can print it too.</span></a><a href="/en/chiiki/"><b>Look Up Your Area</b><span>Type the name of a prefecture or town in Japan to see its numbers in one list, each with its source.</span></a></div>
 <div id="hero">
  <div class="pic"><img class="lt" src="/img/head_light.jpg?v=1" alt="A painting of the Earth with a bus, a train, a plane and a ship in a landscape"><img class="dk" src="/img/head_dark.jpg?v=1" alt="A painting of the Earth at night with vehicles in a landscape"><div class="ttl min" aria-hidden="true"><span class="w">Welcome</span><b>Hiro<i>Desk</i></b><span class="s">A Doorway to Learning</span></div></div>

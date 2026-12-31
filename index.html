@@ -46,6 +46,7 @@ a{color:inherit;text-decoration:none}
 #theme{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 #theme button{border:0;background:transparent;color:var(--text);font:inherit;font-size:13px;padding:4px 10px;cursor:pointer}
 #theme button.on{background:var(--accent2);color:#fff;font-weight:700}
+#theme{flex:none}#theme button{white-space:nowrap}@media(max-width:430px){#theme button{font-size:12.5px;padding:4px 6px}}
 [data-theme=dark] #theme button.on{color:#10202a}
 #hero{display:grid;grid-template-columns:54% 1fr;gap:26px;align-items:center;padding-top:12px}
 #hero .pic{border-radius:14px;overflow:hidden;aspect-ratio:3/1;background:var(--line);box-shadow:var(--shadow)}
@@ -149,7 +150,7 @@ html[data-theme=light] #hero .pic img,html[data-theme=light] .door .pic img,html
  <div id="theme"><button data-t="light">明るい</button><button data-t="dark">暗い</button><button data-t="auto">自動</button></div>
 </div></div>
 <div class="wrap">
-<!--SKYSEA-GATE--><div id="skyseaGate"></div><script src="/pub/skysea_gate.js?v=202612262110"></script><!--/SKYSEA-GATE-->
+<!--SKYSEA-GATE--><div id="skyseaGate"></div><script src="/pub/skysea_gate.js?v=20261231a"></script><!--/SKYSEA-GATE-->
 <div id="tokushubar"><a href="tokushu/"><b>特集（とくしゅう）</b><span>国や団体が公開している数字から分かることを、やさしい言葉でまとめています。</span></a></div><div id="mokujibar"><a href="mokuji/"><b>何が知れるか（分野別の目次）</b><span>人口・町・経済・医療・気象・防災・交通・文化。どれだけのことが分かるかを一覧に。印刷もできます。</span></a><a href="chiiki/"><b>地域しらべ</b><span>都道府県・市町村の名前を入れると、その地域の数字が出典つきで一覧に出ます。</span></a></div>
 <div id="hero">
  <div class="pic"><img class="lt" src="img/head_light.jpg?v=1" alt="地球と、バスや電車、飛行機、船のある風景の絵"><img class="dk" src="img/head_dark.jpg?v=1" alt="夜の地球と、乗りもののある風景の絵"><div class="ttl min" aria-hidden="true"><span class="w">ようこそ</span><b>Hiro<i>Desk</i></b><span class="s">まなびの入口</span></div></div>

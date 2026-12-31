@@ -9,6 +9,10 @@
   var C = window.SKYSEA_GATE || {}, EN = C.en != null ? C.en : /^\/en(\/|$)/.test(location.pathname);
   var IMG = C.img || "/img/skysea_gate/", GO = C.go || (EN ? "/en/skysea/" : "/skysea/");
   var JP = "?lat=36.5&lon=138&z=5.6";   // 入り口の絵と同じ、日本全体から始める
+  // GATEBTN-20261231 札はボタンの形にし、押すとその種類だけの地図へ（地図の側は skysea/skysea_only.js）。名所の絵と題名の札も押せる。サーバーで作り直すときも、ここを残す
+  var Z = window.innerWidth < 600 ? 4.9 : 5.6, ALLJ = "lat=36&lon=137&z=" + Z;
+  var Q = { air: "?show=air&" + ALLJ, rail: "?show=rail&lat=35.735&lon=139.745&z=12", bus: "?show=bus&lat=35.0935&lon=136.6318&z=12.5", lm: "?show=lm&" + ALLJ, eq: "?show=eq&" + ALLJ, vol: "?show=vol&lat=31.4&lon=130.5&z=" + (window.innerWidth < 600 ? 6.6 : 7) };
+  var DQ = { "fuji.webp": ["35.36083&lon=138.7275&z=11", "富士山", "Mount Fuji"], "torii.webp": ["34.2972&lon=132.3187&z=13", "嚴島神社の大鳥居", "Itsukushima Shrine torii gate"], "clock.webp": ["43.06253&lon=141.35361&z=14", "札幌市時計台", "Sapporo Clock Tower"], "shuri.webp": ["26.217&lon=127.71937&z=14", "首里城", "Shuri Castle"] };
   var V = "?v=" + D.v;
   var T = EN ? {
     name: "Sky and Sea", kick: "Explore the map", lead: "Planes, trains, buses, quakes, volcanoes and castles on one map.",
@@ -36,10 +40,11 @@
     ".sg-all{position:absolute;inset:0;z-index:1}" +
     ".sg-p{position:absolute;z-index:3;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-decoration:none;min-width:48px;min-height:44px;justify-content:center;transition:transform .15s}" +
     ".sg-p img{display:block;width:var(--w);height:auto;filter:drop-shadow(0 3px 4px rgba(0,20,50,.55))}" +
-    ".sg-p b{display:block;margin-top:3px;padding:3px 11px 4px;border-radius:12px;background:rgba(255,255,255,.95);color:#12283d;font-size:16px;font-weight:800;line-height:1.25;text-align:center;white-space:nowrap;box-shadow:0 2px 6px rgba(0,20,50,.4)}" +
+    ".sg-p b{display:block;margin-top:3px;padding:3px 11px 4px;border-radius:12px;background:#fff;color:#12283d;border:2px solid #BC4F08;font-size:16px;font-weight:800;line-height:1.25;text-align:center;white-space:nowrap;box-shadow:0 3px 0 #BC4F08,0 6px 10px rgba(0,20,50,.45)}" +
+    ".sg-p b i{font-style:normal;color:#BC4F08;margin-left:4px}.sg-p:active b{transform:translateY(3px);box-shadow:0 0 0 #BC4F08;background:#FFE9D6}.sg-p,.sg-d,.sg-hl{-webkit-tap-highlight-color:rgba(188,79,8,.25);touch-action:manipulation}" +
     ".sg-p b small{display:block;font-size:12.5px;font-weight:600;color:#33475a}" +
     ".sg-p:hover{transform:translate(-50%,-50%) scale(1.06)}.sg-p:focus-visible,.sg-all:focus-visible,.sg-go:focus-visible{outline:3px solid #FFD25E;outline-offset:2px}" +
-    ".sg-d{position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-62%);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,20,50,.5))}" +
+    ".sg-d{position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-62%);display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;filter:drop-shadow(0 2px 3px rgba(0,20,50,.5))}.sg-d img{display:block;width:var(--w);height:auto}.sg-d:hover img{transform:scale(1.08)}.sg-d:focus-visible,.sg-hl:focus-visible{outline:3px solid #FFD25E;outline-offset:2px}.sg-h{position:relative}.sg-hl{position:absolute;inset:0;border-radius:12px}" +
     ".sg-t{position:absolute;z-index:4;left:26px;top:50%;transform:translateY(-50%);width:35%;max-width:410px;padding:20px 24px 22px;border-radius:14px;background:rgba(255,255,255,.93);color:#12283d;box-shadow:0 4px 18px rgba(0,20,50,.35)}" +
     ".sg-k{font-size:14px;font-weight:700;color:#A5470A}.sg-n{margin:0;font-size:44px;font-weight:800;line-height:1.2;letter-spacing:.02em;color:#0F2A47}" +
     ".sg-l{margin:8px 0 0;font-size:17px;font-weight:600;line-height:1.65}.sg-o{margin:8px 0 0;font-size:14.5px;line-height:1.65;color:#2F4356}" +
@@ -47,9 +52,9 @@
     ".sg-f{padding:8px 16px 10px;font-size:12.5px;line-height:1.6;color:var(--text)}.sg-f summary{cursor:pointer;display:inline-block;padding:2px 0;text-decoration:underline;text-underline-offset:3px}.sg-f details{display:inline}.sg-f details p{margin:2px 0 0}" +
     ".sg-eq{transform-box:fill-box;transform-origin:center;animation:sgp 2.6s ease-out infinite}@keyframes sgp{0%{transform:scale(.6);opacity:.95}100%{transform:scale(1.9);opacity:0}}@media (prefers-reduced-motion:reduce){.sg-eq{animation:none;opacity:.6}}" +
     ".sg-word{word-break:auto-phrase;line-break:strict}" +
-    "[data-theme=dark] .sg-m>picture>img{filter:brightness(.78) saturate(.9)}[data-theme=dark] .sg-t{background:rgba(20,30,45,.94);color:#F0F2F5}[data-theme=dark] .sg-n{color:#fff}[data-theme=dark] .sg-k{color:#FFB26B}[data-theme=dark] .sg-o{color:#C9D3DE}[data-theme=dark] .sg-p b{background:rgba(20,30,45,.95);color:#F5F7FA}[data-theme=dark] .sg-p b small{color:#C9D3DE}" +
+    "[data-theme=dark] .sg-m>picture>img{filter:brightness(.78) saturate(.9)}[data-theme=dark] .sg-t{background:rgba(20,30,45,.94);color:#F0F2F5}[data-theme=dark] .sg-n{color:#fff}[data-theme=dark] .sg-k{color:#FFB26B}[data-theme=dark] .sg-o{color:#C9D3DE}[data-theme=dark] .sg-p b{background:#141E2D;color:#F5F7FA;border-color:#FF9A4D;box-shadow:0 3px 0 #FF9A4D,0 6px 10px rgba(0,0,0,.5)}[data-theme=dark] .sg-p b i{color:#FFB26B}[data-theme=dark] .sg-p:active b{background:#3A2A1C}[data-theme=dark] .sg-p b small{color:#C9D3DE}" +
     "@media (max-width:1000px){" + ".sg-pc{display:none}.sg-sp{display:block}.sg-m{aspect-ratio:" + D.sp.w + "/" + D.sp.h + "}" +
-    ".sg-p{left:var(--mx);top:var(--my)}.sg-p img{width:var(--mw)}.sg-d{left:var(--mx);top:var(--my);width:var(--mw)}.sg-p b{font-size:14px;padding:2px 8px 3px;border-radius:10px;margin-top:1px}.sg-p b small{font-size:12px}" +
+    ".sg-p{left:var(--mx);top:var(--my)}.sg-p img{width:var(--mw)}.sg-d{left:var(--mx);top:var(--my);width:var(--mw)}.sg-d img{width:var(--mw)}.sg-p b{font-size:14px;padding:2px 8px 3px;border-radius:10px;margin-top:1px}.sg-p b small{font-size:12px}" +
     "}" +
     "@media (min-width:641px) and (max-width:1000px){.sg{display:grid;grid-template-columns:minmax(350px,52%) 1fr}.sg-f{grid-column:1/3}.sg-t{position:static;transform:none;width:auto;max-width:none;border-radius:0;box-shadow:none;background:none!important;color:var(--head);display:flex;flex-direction:column;justify-content:center;padding:16px 22px}.sg-n{color:var(--head);font-size:40px}.sg-k{color:var(--head)}.sg-o{color:var(--text)}}" +
     "@media (max-width:640px){#skyseaGate{margin:10px 0 4px}" +
@@ -71,9 +76,9 @@
   var h = '<section class="sg' + (EN ? " sg-en" : "") + '" lang="' + (EN ? "en" : "ja") + '" aria-label="' + esc(T.name) + '"><div class="sg-m">' +
     '<picture><source media="(max-width:1000px)" srcset="' + IMG + "map_sp.jpg" + V + '"><img src="' + IMG + "map_pc.jpg" + V + '" alt=""></picture>' + svg(D.pc, "sg-pc") + svg(D.sp, "sg-sp") +
     '<a class="sg-all" href="' + url(JP) + '" aria-label="' + esc(T.aria) + '" tabindex="-1"></a>';
-  D.deco.forEach(function (p) { h += '<img class="sg-d" src="' + IMG + p.img + V + '" alt="" style="' + pos(p) + '">'; });
-  D.pins.forEach(function (p) { h += '<a class="sg-p" href="' + url(p.q) + '" style="' + pos(p) + '">' + (p.img ? '<img src="' + IMG + p.img + V + '" alt="">' : "") + "<b>" + esc(T[p.k][0]) + "<small>" + esc(T[p.k][1]) + "</small></b></a>"; });
-  h += '</div><div class="sg-t"><div class="sg-h sg-word"><div class="sg-k">' + esc(T.kick) + '</div><h2 class="sg-n">' + esc(T.name) + '</h2><p class="sg-l">' + esc(T.lead) + "</p></div>" +
+  D.deco.forEach(function (p) { var d = DQ[p.img], im = '<img src="' + IMG + p.img + V + '" alt="">'; h += d ? '<a class="sg-d" href="' + url("?show=lm&lat=" + d[0]) + '" aria-label="' + esc(EN ? d[2] : d[1]) + '" style="' + pos(p) + '">' + im + "</a>" : '<span class="sg-d" style="' + pos(p) + '">' + im + "</span>"; });
+  D.pins.forEach(function (p) { h += '<a class="sg-p" href="' + url(Q[p.k] || p.q) + '" style="' + pos(p) + '">' + (p.img ? '<img src="' + IMG + p.img + V + '" alt="">' : "") + "<b>" + esc(T[p.k][0]) + '<i aria-hidden="true">›</i><small>' + esc(T[p.k][1]) + "</small></b></a>"; });
+  h += '</div><div class="sg-t"><div class="sg-h sg-word"><div class="sg-k">' + esc(T.kick) + '</div><h2 class="sg-n">' + esc(T.name) + '</h2><p class="sg-l">' + esc(T.lead) + '</p><a class="sg-hl" href="' + url(JP) + '" aria-label="' + esc(T.aria) + '" tabindex="-1"></a></div>' +
     '<a class="sg-go" href="' + url(JP) + '">' + esc(T.go) + '<i aria-hidden="true">›</i></a><p class="sg-o sg-word">' + esc(T.more) + "</p></div>" +
     '<div class="sg-f">' + esc(T.when) + " <details><summary>" + (EN ? "Sources" : "出典") + "</summary><p>" + esc(T.src) + "</p></details></div></section>";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);

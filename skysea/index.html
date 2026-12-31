@@ -114,7 +114,7 @@ details.mini[open]>summary::after{content:"▾"}
 @media (max-width:760px){#head{flex-direction:column}#head details.sec,#head #secLand{width:270px}}
 @media (min-width:601px){#head{top:calc(var(--hd-nav-h,0px) + 8px)!important}}/* FITSCALE-20261215 上の帯にかからない */
 </style>
-<script src="ext/chikyu/relief.js?v=c3"></script>
+<script src="skysea_only.js?v=20261231a"></script><script src="ext/chikyu/relief.js?v=c3"></script>
 </head>
 <body>
 <canvas id="map" aria-label="飛行機と電車の地図"></canvas>
@@ -703,7 +703,7 @@ function draw() {
   }
   if (!coCo) g.globalAlpha = 1;   
   var PB = planeBase(), mppP = mppNow(), size = PB / 4.608, thin = view.z < 10.5, cell = (view.z < 8 ? Math.max(34, PB * 1.45) : Math.max(22, PB)) * airK(), used = {}, usedG = {}, n = 0, dots = view.z < 5, dropP = [];   // FITSCALE-20261215
-  for (var i = 0; i < planes.length; i++) {
+  for (var i = window.SkyOnly && !SkyOnly.air ? planes.length : 0; i < planes.length; i++) {   /* ONLY-20261231 */
     var p = planes[i], ll = pos(p), s = toScrW(ll[0], ll[1]);
     if (s[0] < -30 || s[1] < -30 || s[0] > W + 30 || s[1] > H + 30) continue;
     n++;
@@ -1985,7 +1985,7 @@ window.__skysea = { cost: function () { return { draw: drawCost, showZ: showZ, w
 <script src="skysea_world.js?v=20261123b"></script>
 <script src="explain_data.js?v=20261122e"></script><script src="explain_kit.js?v=20261122e"></script>
 <script src="skysea_fold.js?v=20261130b"></script>
-<script src="skysea_bousai.js?v=20261226b"></script>
+<script src="skysea_bousai.js?v=20261231a"></script>
 
 
 <script src="skysea_zbgroup.js?v=20261215fit3"></script>
