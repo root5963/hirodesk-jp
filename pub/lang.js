@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   // 特集と入口では、案内（次に読む・教える・疑問・SNS）も読む。TSUZUKI-20261231
-  if (/^\/(en\/)?(tokushu\/([^\/]+\/)?)?(index\.html)?$/.test(location.pathname)) { var z = document.createElement("script"); z.src = "/pub/tsuzuki.js?v=20261231b"; z.async = true; document.head.appendChild(z); }
+  if (/^\/(en\/)?(tokushu\/([^\/]+\/)?)?(index\.html)?$/.test(location.pathname)) { var z = document.createElement("script"); z.src = "/pub/tsuzuki.js?v=20261231c"; z.async = true; document.head.appendChild(z); }
   var a = document.getElementById("hdLang"); if (!a) return;
   var to = a.getAttribute("hreflang"), base = a.getAttribute("href");
   function get() { try { return localStorage.getItem("hd_lang"); } catch (e) { return null; } }
