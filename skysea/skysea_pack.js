@@ -34,7 +34,7 @@
   function z() { return window.SkyCore ? SkyCore.view.z : 5; }
   function layer(k, d) { L[k] = d; }
   function begin(w, h, gc) {
-    W = w; H = h; boxF = []; lates = []; prevL = lateB; lateB = []; smN = {}; texts = []; ps = null; lastX = null; pri = 3; if (gc) { cap(gc); capOn = on; } now = performance.now(); dt = lastT ? Math.min(0.3, Math.max(0.004, (now - lastT) / 1000)) : 0.016; lastT = now; frame++;
+    W = w; H = h; boxF = []; lates = []; prevL = lateB; lateB = []; smN = {}; texts = []; ps = null; lastX = null; pri = 3; if (gc) { cap(gc); capOn = on; } ink = { t: [], b: [], l: [] }; now = performance.now(); dt = lastT ? Math.min(0.3, Math.max(0.004, (now - lastT) / 1000)) : 0.016; lastT = now; frame++;
     cur = []; ids = {}; tags = []; need = false; unk = 0;
     if (frame % 400 === 0) { for (var k in st) if (now - st[k].t > 60000) delete st[k]; slot = {}; }
   }
@@ -50,6 +50,7 @@
     var x0 = al === "center" ? X - w / 2 : al === "right" || al === "end" ? X - w : X, cy = bl === "middle" ? Y : bl === "top" ? Y + fs * 0.55 : bl === "bottom" ? Y - fs * 0.55 : Y - fs * 0.35;
     for (var v = 0; v < prevL.length; v++) if (x0 < prevL[v][2] && x0 + w > prevL[v][0] && cy - fs * 0.6 < prevL[v][3] && cy + fs * 0.6 > prevL[v][1]) return true; return false;
   }
+  var ink = { t: [], b: [], l: [] };   // INK-20270102 この1コマで描いた字・札・線。波の絵（skysea_tenki.js）が、この形どおりに波を抜く（海の上の字を薄くしない）
   function cap(gc) {
     if (gc._pack) return; gc._pack = 1; var P = CanvasRenderingContext2D.prototype;
     gc.strokeText = function (t, x, y) { if (!capOn || (place && !cov(gc, String(t), x, y))) return P.strokeText.apply(gc, arguments); if (place) return; ps = { t: String(t), x: x, y: y }; };
@@ -59,8 +60,8 @@
       if (!plain) return P.fillText.apply(gc, arguments);
       var fs = +(/([\d.]+)px/.exec(f) || [0, 12])[1], w = tw(gc, t, f), al = gc.textAlign, bl = gc.textBaseline, X = tr.e / dpr + x, Y = tr.f / dpr + y;
       var x0 = al === "center" ? X - w / 2 : al === "right" || al === "end" ? X - w : X, cy = bl === "middle" ? Y : bl === "top" ? Y + fs * 0.55 : bl === "bottom" ? Y - fs * 0.55 : Y - fs * 0.35, c = opaque(gc.fillStyle);
-      if (!st0 && !place) { P.fillText.apply(gc, arguments); if (t) boxF.push([x0 - 5, cy - fs * 0.5 - 4, x0 + w + 5, cy + fs * 0.5 + 4]); return; }
-      if (place) { for (var v = 0; v < prevL.length; v++) if (x0 < prevL[v][2] && x0 + w > prevL[v][0] && cy - fs * 0.6 < prevL[v][3] && cy + fs * 0.6 > prevL[v][1]) return; var c0 = gc.fillStyle, a0 = gc.globalAlpha; gc.fillStyle = c; gc.globalAlpha = 1; P.fillText.apply(gc, arguments); gc.fillStyle = c0; gc.globalAlpha = a0; boxF.push([x0 - 2, cy - fs * 0.6, x0 + w + 2, cy + fs * 0.6]); return; }
+      if (!st0 && !place) { P.fillText.apply(gc, arguments); if (t) ink.b.push([x0 - 5, cy - fs * 0.5 - 4, x0 + w + 5, cy + fs * 0.5 + 4]); if (t) boxF.push([x0 - 5, cy - fs * 0.5 - 4, x0 + w + 5, cy + fs * 0.5 + 4]); return; }
+      if (place) { for (var v = 0; v < prevL.length; v++) if (x0 < prevL[v][2] && x0 + w > prevL[v][0] && cy - fs * 0.6 < prevL[v][3] && cy + fs * 0.6 > prevL[v][1]) return; var c0 = gc.fillStyle, a0 = gc.globalAlpha; gc.fillStyle = c; gc.globalAlpha = 1; P.fillText.apply(gc, arguments); ink.t.push([t, f, x0, cy, w]); gc.fillStyle = c0; gc.globalAlpha = a0; boxF.push([x0 - 2, cy - fs * 0.6, x0 + w + 2, cy + fs * 0.6]); return; }
       if (!t || X < -300 || X > W + 300 || Y < -40 || Y > H + 40) return;
       var ln = { t: t, f: f, fs: fs, c: c, w: w }, q = lastX;
       if (q && q.al === al && q.p === pri && Math.abs(q.ax - X) < 1 && cy - q.cy > 8 && cy - q.cy <= 19) { q.l.push(ln); q.cy = cy; q.h = cy + fs * 0.6 - q.y0; q.w = Math.max(q.w, w); q.x0 = Math.min(q.x0, x0); return; }
@@ -242,10 +243,10 @@
     g.globalAlpha = 1;
     for (i = 0; i < out.length; i++) {   // ずらした絵：本当の場所の点と細い線
       e = out[i]; if (e.fix || e.keep) continue; var dx = e.X - e.x, dy = e.Y - e.y, d = Math.sqrt(dx * dx + dy * dy); if (d < 3 || inside(e, e.x, e.y, 0)) continue;
-      g.beginPath(); g.moveTo(e.x, e.y); g.lineTo(e.X - dx / d * e.r * e.kk * 0.6, e.Y - dy / d * e.r * e.kk * 0.6); g.lineWidth = 2.6; g.strokeStyle = "rgba(8,14,24,.75)"; g.stroke(); g.lineWidth = 1.1; g.strokeStyle = "#ffe27a"; g.stroke();
+      g.beginPath(); g.moveTo(e.x, e.y); g.lineTo(e.X - dx / d * e.r * e.kk * 0.6, e.Y - dy / d * e.r * e.kk * 0.6); g.lineWidth = 2.6; g.strokeStyle = "rgba(8,14,24,.75)"; g.stroke(); g.lineWidth = 1.1; g.strokeStyle = "#ffe27a"; g.stroke(); ink.l.push([e.x, e.y, e.X, e.Y]);
       g.beginPath(); g.arc(e.x, e.y, 2.4, 0, 6.2832); g.fillStyle = "#ffe27a"; g.fill(); g.lineWidth = 1; g.strokeStyle = "rgba(8,14,24,.9)"; g.stroke();
     }
-    lates.forEach(function (f) { try { f(); } catch (er) { } }); g.textAlign = "left"; g.textBaseline = "middle";
+    lates.forEach(function (f) { try { f(); } catch (er) { } }); ink.b = ink.b.concat(lateB); g.textAlign = "left"; g.textBaseline = "middle";
     var zz = z(), bf = "700 " + (zz < 7 ? 10 : 11) + "px " + FONT, hh = zz < 7 ? 13 : 15;
     var by = {}, all = [], seen = {}; for (i = 0; i < out.length; i++) by[out[i].key] = out[i];
     tags.forEach(function (T) { e = by[T.key]; if (!e) return; var wd = 0, th = 0; T.l.forEach(function (n) { n.f = (n.wt || "600") + " " + n.fs + "px " + FONT; n.w = tw(g, n.t, n.f); wd = Math.max(wd, n.w); th += n.fs + 3; }); all.push({ k: "t" + T.key, l: T.l, w: wd, h: th, big: T.big, p: T.p, e: e }); });
@@ -257,7 +258,7 @@
       var BP = function (j) { var c = j % 6, d = 13 * Math.floor(j / 6), X = c < 2 ? e.X + h[0] - 3 + d : c < 4 ? e.X - h[0] - w + 3 - d : e.X - w / 2; return [X, c === 4 || c === 1 || c === 3 ? e.Y + h[1] - 4 + (c === 4 ? d : d / 2) : e.Y - h[1] - hh + 4 - (c === 5 ? d : d / 2)]; };
       for (var q = -1; q < 60 && !pos; q++) { var j = q < 0 ? sl : q % 30; if (j == null) continue; loose = q >= 30; var p0 = BP(j), b = [p0[0], p0[1], p0[0] + w, p0[1] + hh]; if (free(b, e)) { pos = b; slot["b" + e.key] = j; } }
       loose = false; if (!pos) pos = [e.X - w / 2, e.Y - hh / 2, e.X + w / 2, e.Y + hh / 2];   // どこにも置けない時は、まとめた絵そのものの上に
-      boxes.push(pos); badges.push({ b: pos, e: e });
+      boxes.push(pos); badges.push({ b: pos, e: e }); ink.b.push([pos[0] - 1, pos[1] - 1, pos[0] + w + 1, pos[1] + hh + 1]);
       g.beginPath(); if (g.roundRect) g.roundRect(pos[0], pos[1], w, hh, hh / 2); else g.rect(pos[0], pos[1], w, hh); g.fillStyle = e.grp === "ship" ? "#0b4f8a" : e.grp === "train" ? "#1f6b3a" : e.grp === "bus" ? "#8a3b0b" : e.grp === "aprs" ? "#5b3a8a" : "#1b2a4a"; g.fill(); g.lineWidth = 1.2; g.strokeStyle = "#ffffff"; g.stroke();
       g.font = bf; g.fillStyle = "#ffffff"; g.fillText(t, pos[0] + 4, pos[1] + hh / 2 + 0.5);
     }
@@ -273,7 +274,7 @@
       if (T.pre) ps1 = T.pre; for (q = -1; q < Q.length && !ps1; q++) { j = q < 0 ? T.s : q; if (j == null || !Q[j]) continue; b = [Q[j][0] - 1, Q[j][1], Q[j][0] + w1 + 1, Q[j][1] + h1]; if (free([b[0] - 3, b[1], b[2] + 3, b[3]], e)) { ps1 = b; slot[T.k] = j; } }
       if (!ps1) { delete slot[T.k]; nd++; continue; }
       if (!T.pre) boxes.push(ps1); (same[t0] || (same[t0] = [])).push([ps1[0], ps1[1]]); nt++; var yy = ps1[1], lh = h1 / T.l.length;
-      for (k = 0; k < T.l.length; k++) { var ln = T.l[k]; yy += lh / 2; var xx = ps1[0] + 1 + (cen ? (w1 - ln.w) / 2 : T.al === "right" ? w1 - ln.w : 0); g.font = ln.f; g.lineWidth = 3.4; g.lineJoin = "round"; g.strokeStyle = "rgba(0,0,0,.9)"; g.strokeText(ln.t, xx, yy); g.fillStyle = ln.c || "#ffffff"; g.fillText(ln.t, xx, yy); yy += lh / 2; }
+      for (k = 0; k < T.l.length; k++) { var ln = T.l[k]; yy += lh / 2; var xx = ps1[0] + 1 + (cen ? (w1 - ln.w) / 2 : T.al === "right" ? w1 - ln.w : 0); g.font = ln.f; g.lineWidth = 3.4; g.lineJoin = "round"; g.strokeStyle = "rgba(0,0,0,.9)"; g.strokeText(ln.t, xx, yy); ink.t.push([ln.t, ln.f, xx, yy, ln.w]); g.fillStyle = ln.c || "#ffffff"; g.fillText(ln.t, xx, yy); yy += lh / 2; }
     }
     info.txt = nt; info.txtHid = nd; if (dbg) dbgB = boxes.map(function (b) { return b.map(Math.round); });
     g.restore(); g.globalAlpha = a0;
@@ -312,5 +313,5 @@
   function textOver() { var n = 0, l = [], mk = 0; for (var i = 0; i < boxes.length; i++) for (var j = i + 1; j < boxes.length; j++) { var a = boxes[i], b = boxes[j]; if (a.m && b.m) continue; if (a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1] && a[2] > 0 && a[0] < W && a[3] > 0 && a[1] < H) { if (a.m || b.m) { mk++; continue; } n++; if (l.length < 6) l.push([a.map(Math.round), b.map(Math.round)]); } } return { boxes: boxes.length, over: n, mark: mk, list: l }; }
   // 確かめ用：いま描いてある絵どうしの重なりを数える
   function check(g) { var n = 0, l = [], i, j; for (i = 0; i < out.length; i++) for (j = i + 1; j < out.length; j++) { var a = out[i], b = out[j]; if (a.X < -10 || a.Y < -10 || a.X > W + 10 || a.Y > H + 10) continue; if (over(a, a.X, a.Y, a.kk, b, b.X, b.Y, b.kk, g || 0)) { n++; if (l.length < 12) l.push([a.key, b.key, Math.round(a.X), Math.round(a.Y)]); } } return { over: n, list: l, info: info, badges: badges.length, all: cur.length, out: out.length, sum: out.reduce(function (s, e) { return s + cnt(e); }, 0), put: cur.reduce(function (s, e) { return s + 1 + (e.more ? e.more.length : 0); }, 0), text: textOver() }; }
-  window.SkyPack = { on: function () { return on; }, set: function (v) { on = !!v; st = {}; zS = null; close(); SkyCore.redraw(); }, layer: layer, begin: begin, put: put, tag: tag, boxed: boxed, block: block, late: late, small: small, pri: function (n) { pri = n; lastX = null; }, place: function (v) { place = !!v; }, finish: finish, pick: pick, hit: hit, badge: badge, open: open, blocked: blocked, check: check, info: function () { return info; }, out: function () { return out; }, badges: function () { return badges; } };
+  window.SkyPack = { on: function () { return on; }, ink: function () { return on ? { t: ink.t, b: window.SkyEki && SkyEki.list().length ? ink.b.concat(SkyEki.boxes()) : ink.b, l: ink.l, m: boxF.filter(function (b) { return b.m; }), v: out } : null; }, set: function (v) { on = !!v; st = {}; zS = null; close(); SkyCore.redraw(); }, layer: layer, begin: begin, put: put, tag: tag, boxed: boxed, block: block, late: late, small: small, pri: function (n) { pri = n; lastX = null; }, place: function (v) { place = !!v; }, finish: finish, pick: pick, hit: hit, badge: badge, open: open, blocked: blocked, check: check, info: function () { return info; }, out: function () { return out; }, badges: function () { return badges; } };
 })();

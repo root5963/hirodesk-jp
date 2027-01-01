@@ -133,12 +133,28 @@
     return true;
   }
   var landV = null, movedT = 0, holeOld = true, maskCv = null, hole = null, AIR = {};
+  function inkHole(c, K) {   // INK-20270102 地図に描いた乗り物・印・札・字の形どおりに、波を抜く。字は1文字ずつの形なので、まわりの波はそのまま残る
+    var n = 0; function off(x0, y0, x1, y1) { return x1 < 0 || y1 < 0 || x0 > W || y0 > H; }
+    c.save(); c.lineCap = c.lineJoin = "round"; c.strokeStyle = c.fillStyle = "#000"; c.setLineDash([]);
+    K.v.forEach(function (e) {
+      if (n > 400 || off(e.X - e.R, e.Y - e.R, e.X + e.R, e.Y + e.R) || !onSea(e.X, e.Y)) return; n++;
+      c.beginPath(); c.moveTo(e.X + e.p[0] * e.kk, e.Y + e.p[1] * e.kk); if (e.p.length < 4) c.lineTo(e.X + e.p[0] * e.kk + 0.01, e.Y + e.p[1] * e.kk); for (var i = 2; i < e.p.length; i += 2) c.lineTo(e.X + e.p[i] * e.kk, e.Y + e.p[i + 1] * e.kk);
+      var q = 2 * e.r * e.kk; [[q + 9, 0.25], [q + 5, 0.4], [q + 1, 1]].forEach(function (a) { c.lineWidth = a[0]; c.globalAlpha = a[1]; c.stroke(); });   // ふちはぼかす
+    });
+    c.globalAlpha = 1; c.lineWidth = 3.4; c.beginPath(); K.l.forEach(function (a) { c.moveTo(a[0], a[1]); c.lineTo(a[2], a[3]); }); c.stroke();
+    K.m.forEach(function (b) { if (off(b[0], b[1], b[2], b[3])) return; c.beginPath(); c.arc((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2 + 1, 0, TAU); c.fill(); });
+    K.b.forEach(function (b) { if (off(b[0], b[1], b[2], b[3])) return; box(c, b[0], b[1], b[2] - b[0], b[3] - b[1], Math.min(6, (b[3] - b[1]) / 2)); c.fill(); });
+    c.textAlign = "left"; c.textBaseline = "middle"; c.lineWidth = 4.4;
+    K.t.forEach(function (a) { if (off(a[2], a[3] - 12, a[2] + a[4], a[3] + 12) || !(onSea(a[2], a[3]) || onSea(a[2] + a[4], a[3]))) return; c.font = a[1]; c.strokeText(a[0], a[2], a[3]); c.fillText(a[0], a[2], a[3]); });
+    c.restore();
+  }
   function mask() {   // 海岸線の型に、船・飛行機の穴を足したもの。地図本体が描き直された時だけ作る
     var fresh = landMask();
     if (holeOld && fresh) {
       holeOld = false; if (!maskCv) maskCv = mk(8, 8); fit(maskCv);
       var c = maskCv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, maskCv.width, maskCv.height); c.drawImage(landCv, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (!hole) { hole = mk(64, 64); var h = hole.getContext("2d"), q = h.createRadialGradient(32, 32, 14, 32, 32, 32); q.addColorStop(0, "#000"); q.addColorStop(1, "rgba(0,0,0,0)"); h.fillStyle = q; h.fillRect(0, 0, 64, 64); }
+      var K = window.SkyPack && SkyPack.ink ? SkyPack.ink() : null; if (K) { inkHole(c, K); return maskCv; }
       var sn = C.seen ? C.seen() : [], r = Math.max(9, Math.min(26, 5 + C.view.z * 1.6)), n = 0;
       for (var i = sn.length - 1; i >= 0; i--) for (var j = 0; j < sn[i].length && n < 400; j++) {
         var e = sn[i][j], rr = Math.max(r, Math.min(60, (+e[3] || 0) * 0.55)), hit = onSea(e[0], e[1]);
