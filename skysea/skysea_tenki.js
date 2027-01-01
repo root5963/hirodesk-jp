@@ -229,7 +229,7 @@
     }
     if (C.view.z >= 6.5) {   // 高さの札
       g.font = "700 12px " + FONT; g.textBaseline = "middle"; g.textAlign = "center";
-      waves.forEach(function (v) { var q = C.toScr(v.lat, v.lon); v.x = q[0]; v.y = q[1]; var s = v.h.toFixed(1) + "m", tw = g.measureText(s).width + 10; g.fillStyle = "rgba(10,16,30,.8)"; box(g, v.x - tw / 2, v.y - 8, tw, 17, 5); g.fill(); g.fillStyle = v.col; g.fillText(s, v.x, v.y + 0.5); });
+      waves.forEach(function (v) { var q = C.toScr(v.lat, v.lon), of = OFF["w" + v.lat + "," + v.lon]; if (of && of.v < 0.5) { v.x = null; return; } v.x = q[0] + (of ? of.dx : 0); v.y = q[1] + (of ? of.dy : 0); var s = v.h.toFixed(1) + "m", tw = g.measureText(s).width + 10; g.fillStyle = "rgba(10,16,30,.8)"; box(g, v.x - tw / 2, v.y - 8, tw, 17, 5); g.fill(); g.fillStyle = v.col; g.fillText(s, v.x, v.y + 0.5); });
     }
   }
   function pour(t, a0, S, X, Y, area, R) {
@@ -373,14 +373,86 @@
       var q = C.toScr(m.lat, m.lon); if (q[0] < -s * 2 || q[0] > W + s * 2 || q[1] < -s || q[1] > H + s * 3) return;
       m.big = m.k === "h" ? 1.25 : 1;
       for (var i = 0; i < out.length; i++) { var o = out[i], f = (m.big + o.big) / 2; if (Math.abs(o.x - q[0]) < gx * f && Math.abs(o.y - q[1]) < gy * f) return; }
-      m.x = q[0]; m.y = q[1]; m.s = s * (m.k === "h" ? 1.12 : 1); out.push(m);
+      m.x = m.x0 = q[0]; m.y = m.y0 = q[1]; m.s = m.s0 = s * (m.k === "h" ? 1.12 : 1); out.push(m);
     });
     marks = out.slice(0, small ? 40 : 70).sort(function (x, y) { return x.y - y.y; });
   }
+  // ---------- 名前をよける（YOKE-20270102）----------
+  // 雪だるま・傘・波の高さの札が、地図の名前・数の札・乗り物に重なる時は、絵や札の方をずらす。雪だるまと傘は、本当の場所に点を打って線で結ぶ
+  // 近くに置けなければ少し小さくし、それでも置けない時だけ出さない（拡大すると出る）。大雨などの警報は必ず出す
+  var OFF = {}, NB = [], seatT = 0, seatF = 0, FSZ = {}, yokeN = {}, chg = 0;
+  function fsz(f) { return FSZ[f] || (FSZ[f] = +(/([\d.]+)px/.exec(f) || [0, 12])[1]); }
+  function cross(a, b, q) { return a[0] - q < b[2] && a[2] + q > b[0] && a[1] - q < b[3] && a[3] + q > b[1]; }
+  var bits = null, bitsKey = "", BW = 0, BH = 0, bitCv = null;
+  function onLand(x, y) {   // 波の札を陸の上に置かないため。陸の型を小さくした写しで見る
+    if (!landP || !landCv || !landV) return false;
+    if (bitsKey !== landKey) { bitsKey = landKey; BW = Math.ceil(W / 4); BH = Math.ceil(H / 4); if (!bitCv) bitCv = mk(8, 8); bitCv.width = BW; bitCv.height = BH; var q = bitCv.getContext("2d", { willReadFrequently: true }); q.drawImage(landCv, 0, 0, BW, BH); bits = q.getImageData(0, 0, BW, BH).data; }
+    var a = C.toScr(0, 0), r = (C.toScr(0, 10)[0] - a[0]) / 10 / landV.k, i = Math.floor(((x - a[0]) / r + landV.x) / 4), j = Math.floor(((y - a[1]) / r + landV.y) / 4); return i >= 0 && j >= 0 && i < BW && j < BH && bits[(j * BW + i) * 4 + 3] > 90;
+  }
+  function shape(it, x, y, k) {   // その場所に置いた時に、絵・降るもの・札がふさぐ四角
+    if (it.w) return [[x - it.tw / 2, y - 8, x + it.tw / 2, y + 9]];
+    var m = it.m, s = m.s0 * k, L = m.k === "h", h = s * (L ? 1.55 : 1.15), w = s * (L ? 2 : 1.1), top = y - h - (L ? 0 : s * 0.1), iy = top - s * (L ? 0.18 : 0.42), d = Math.max(-1.1, Math.min(1.1, (m.ex || 0) / 9)) * h * 0.5;
+    var o = [[x - s * 0.52, iy - s * 0.58, x + s * 0.52, iy + s * 0.55], [x - w / 2 + (L ? 0 : Math.min(0, d)), top, x + w / 2 + (L ? 0 : Math.max(0, d)), y + 2]]; if (it.tw && !it.nl) o.push([x - it.tw / 2, y + 4, x + it.tw / 2, y + 21]); return o;
+  }
+  function wide(t) { var w = 0; for (var i = 0; i < t.length; i++) w += t.charCodeAt(i) > 255 ? 11.8 : 6.6; return w; }
+  function seat(now) {
+    var z = C.view.z, K = window.SkyPack && SkyPack.ink ? SkyPack.ink() : null, L = [], fresh = false, e = seatF ? 1 - Math.exp(-Math.min(300, now - seatF) / 160) : 1; seatF = now; if (still) e = 1;
+    if (show && D) { layout(); marks.forEach(function (m) { L.push({ key: "m" + m.id, m: m, x: m.x0, y: m.y0, r: m.s0, p: m.k === "h" ? 1e6 + m.p : m.p, tw: z >= 7.2 || (m.k === "h" && m.txt) ? (m.tw || wide(m.txt || m.nm + " 0.5mm") + 12) : 0 }); }); }
+    if (z >= 6.5) waves.forEach(function (v) { var q = C.toScr(v.lat, v.lon); L.push({ key: "w" + v.lat + "," + v.lon, w: 1, x: q[0], y: q[1], r: 34, p: -1, tw: v.h.toFixed(1).length * 7.4 + 21 }); });
+    if (!K) { OFF = {}; NB = []; L.forEach(function (it) { if (it.m) { it.m.x = it.x; it.m.y = it.y; it.m.s = it.m.s0; } }); return; }
+    L.forEach(function (it) { it.o = OFF[it.key]; if (!it.o) fresh = true; });
+    if (fresh || now - seatT > 130) { seatT = now; settle(L, K, now); }
+    L.forEach(function (it) {
+      var o = it.o; if (o.neu) { o.dx = o.tx; o.dy = o.ty; o.k = o.tk; o.v = o.tv; o.neu = false; } else { o.dx += (o.tx - o.dx) * e; o.dy += (o.ty - o.dy) * e; o.k += (o.tk - o.k) * e; o.v += (o.tv - o.v) * e; } o.t = now;
+      if (it.m) { if (o.v < 0.12) { it.m.x = it.m.y = -9999; } else { it.m.x = it.x + o.dx; it.m.y = it.y + o.dy; } it.m.s = it.m.s0 * o.k * (0.35 + 0.65 * o.v); it.m.nl = o.nl; }
+    });
+  }
+  var DIR = [0, 6, 3, 9, 1, 5, 11, 7, 2, 4, 10, 8].map(function (i) { return [Math.cos(i * Math.PI / 6), Math.sin(i * Math.PI / 6)]; });
+  function settle(L, K, now) {
+    var t0 = performance.now(), moving = now - movedT < 150, V = [], put = [], zk = C.view.z.toFixed(1); NB = [];
+    K.t.forEach(function (a) { var h = fsz(a[1]) * 0.56; if (a[2] < W && a[2] + a[4] > 0 && a[3] > -20 && a[3] < H + 20) NB.push([a[2] - 1, a[3] - h, a[2] + a[4] + 1, a[3] + h]); });
+    K.b.forEach(function (b) { if (b[0] < W && b[2] > 0 && b[1] < H && b[3] > 0) NB.push(b); });
+    K.v.forEach(function (e) { var r = e.R * e.kk * 0.6; V.push([e.X - r, e.Y - r, e.X + r, e.Y + r]); });
+    var ks = Object.keys(OFF); if (ks.length > 500) ks.forEach(function (q) { if (now - OFF[q].t > 20000) delete OFF[q]; });
+    L.sort(function (a, b) { return (b.p >= 1e6) - (a.p >= 1e6) || (b.o ? 1 : 0) - (a.o ? 1 : 0) || b.p - a.p || (a.key < b.key ? -1 : 1); });
+    L.forEach(function (it) {
+      var o = it.o, neu = !o, x = it.x, y = it.y; if (neu) o = it.o = OFF[it.key] = { dx: 0, dy: 0, k: 1, v: 1, tx: 0, ty: 0, tk: 1, tv: 1, at: -1e9, neu: true };
+      it.nl = o.nl || 0; if (moving && !neu) { if (o.tv) put = put.concat(shape(it, x + o.tx, y + o.ty, o.tk)); return; }   // 地図を動かしている間は、置き場所を変えない
+      var rc = it.r * 4.4 + it.tw / 2 + 30, area = [x - rc, y - rc, x + rc, y + rc], n1 = NB.filter(function (b) { return cross(area, b, 0); }), v1 = V.filter(function (b) { return cross(area, b, 0); }), p1 = put.filter(function (b) { return cross(area, b, 0); });
+      function ok(dx, dy, kk, gap, veh) {
+        var S = shape(it, x + dx, y + dy, kk), i, j; for (i = 0; i < S.length; i++) { var a = S[i]; for (j = 0; j < n1.length; j++) if (cross(a, n1[j], gap)) return false; for (j = 0; j < p1.length; j++) if (cross(a, p1[j], 2)) return false; if (veh) for (j = 0; j < v1.length; j++) if (cross(a, v1[j], 0)) return false; }
+        return !(it.w && (dx || dy)) || (onSea(x + dx, y + dy) && !onLand(x + dx, y + dy));
+      }
+      function set(dx, dy, kk, v, nv) { if (o.tx !== dx || o.ty !== dy || o.tv !== v) { o.at = now; chg++; } o.tx = dx; o.ty = dy; o.tk = kk; o.tv = v; o.nv = nv; o.nl = it.nl; o.z = zk; if (v) put = put.concat(shape(it, x + dx, y + dy, kk)); }
+      it.nl = 0; var home = !neu && o.tv && !o.tx && !o.ty && o.tk === 1, rest = now - o.at > 1200;
+      if (ok(0, 0, 1, home ? 1 : neu ? 3 : 5, !(home && o.nv)) && (home || neu || rest)) return set(0, 0, 1, 1, 0);
+      it.nl = o.nl || 0; if (!neu && o.tv && (o.z === zk || (!o.nl && o.tk === 1)) && ok(o.tx, o.ty, o.tk, 1, !o.nv)) { if (o.tk < 1 && rest && ok(o.tx, o.ty, 1, 5, 1)) return set(o.tx, o.ty, 1, 1, 0); return set(o.tx, o.ty, o.tk, 1, o.nv); }
+      if (!neu && !o.tv && !rest) return;
+      var R = it.w ? [[1, 0.5, 1.7, 1], [1, 0.5, 2.9, 1], [1, 0.5, 2.9, 0]] : [[1, 0.35, 1.1, 1], [0.8, 0.35, 1.1, 1], [1, 0.35, 1.1, 0], [0.8, 0.35, 1.1, 0], [0.64, 0.35, 1.1, 0], [1, 1.2, 1.8, 0], [0.8, 1.2, 1.8, 0], [0.64, 1.2, 2.6, 0], [1, 0.35, 1.1, 0, 1], [0.8, 0.35, 1.8, 0, 1], [0.64, 0.35, 2.6, 0, 1]];   // 近い所から。遠くへやるより、少し小さくする。最後は観測所の名前の札を外す（押すと名前が出る）
+      for (var i = 0; i < R.length; i++) {
+        var kk = R[i][0], veh = R[i][3]; it.nl = R[i][4] || 0; if (ok(0, 0, kk, 3, veh)) return set(0, 0, kk, 1, veh ? 0 : 1);
+        for (var d = R[i][1]; d <= R[i][2]; d += 0.24) for (var q = 0; q < 12; q++) { var dx = DIR[q][0] * d * it.r, dy = DIR[q][1] * d * it.r; if (ok(dx, dy, kk, 3, veh)) return set(dx, dy, kk, 1, veh ? 0 : 1); }
+      }
+      it.nl = 0; if (it.p >= 1e6) return set(0, 0, 0.8, 1, 1);   // 警報は必ず出す
+      set(0, 0, it.w ? 1 : 0.64, 0, 0);
+    });
+    var c = 0, sh = 0, hd = 0; L.forEach(function (it) { var o = it.o; if (!o.tv) { hd++; return; } if (o.tx || o.ty) sh++; if (shape(it, it.x + o.tx, it.y + o.ty, o.tk).some(function (a) { return NB.some(function (b) { return cross(a, b, 0); }); })) c++; }); yokeN = { n: L.length, moved: sh, hidden: hd, over: c, ms: +(performance.now() - t0).toFixed(1), chg: chg };
+  }
+  function tether(m) {   // ずらした絵から、本当の場所まで。名前の上には引かない
+    var dx = m.x0 - m.x, dy = m.y0 - m.y, d = Math.sqrt(dx * dx + dy * dy); if (m.x < -9000 || d < Math.max(9, m.s * 0.3)) return;
+    var ax = m.x, ay = m.y - m.s * 0.5; dx = m.x0 - ax; dy = m.y0 - ay; d = Math.sqrt(dx * dx + dy * dy);
+    function on(x, y, q) { for (var i = 0; i < NB.length; i++) { var b = NB[i]; if (x > b[0] - q && x < b[2] + q && y > b[1] - q && y < b[3] + q) return true; } return false; }
+    g.beginPath(); for (var u = 0, pen = false; u <= d; u += 2) { var x = ax + dx * u / d, y = ay + dy * u / d; if (on(x, y, 1)) pen = false; else if (pen) g.lineTo(x, y); else { g.moveTo(x, y); pen = true; } }
+    g.lineWidth = 2.6; g.strokeStyle = "rgba(8,14,24,.75)"; g.stroke(); g.lineWidth = 1.1; g.strokeStyle = "#ffe27a"; g.stroke();
+    if (!on(m.x0, m.y0, 1)) { g.beginPath(); g.arc(m.x0, m.y0, 2.4, 0, TAU); g.fillStyle = "#ffe27a"; g.fill(); g.lineWidth = 1; g.strokeStyle = "rgba(8,14,24,.9)"; g.stroke(); }
+  }
+
   function drawMarks(t) {
     layout(); if (!marks.length) return;
     var zoomed = C.view.z >= 7.2, k = marks.length > 45 ? 0.7 : 1;
+    marks.forEach(tether);
     marks.forEach(function (m) {
+      if (m.x < -9000) return;
       var s = m.s, h = s * 1.15, w = s * 1.15, top = m.y - h - s * 0.1, iy = top - s * 0.42, sl = Math.max(-1.1, Math.min(1.1, (m.ex || 0) / 9));   // 点の場所＝降っている先
       if (m.k === "h") {
         w = s * 1.75; h = s * 1.55; top = m.y - h; iy = top - s * 0.18;
@@ -390,8 +462,8 @@
       else { air(m.x, top, w, h, "18,44,84", 0.42); rain(m, t, m.x, top, w * 0.95, h, 3, sl); snow(m, t, m.x, top, w, h, 4, sl); }
       g.drawImage(icon(m.k, s), m.x - s * 0.75, iy - s * 0.75, s * 1.5, s * 1.5);
       var tx = m.k === "h" ? (m.txt || m.nm + L2(" 強い雨", ": strong rain")) : m.nm + (m.mm ? " " + m.mm + "mm" : "");
-      if (zoomed || (m.k === "h" && m.txt)) {
-        g.font = "700 " + (m.k === "h" ? 12 : 11.5) + "px " + FONT; g.textAlign = "center"; g.textBaseline = "middle"; var tw = g.measureText(tx).width + 10;
+      if (!m.nl && (zoomed || (m.k === "h" && m.txt))) {
+        g.font = "700 " + (m.k === "h" ? 12 : 11.5) + "px " + FONT; g.textAlign = "center"; g.textBaseline = "middle"; var tw = m.tw = g.measureText(tx).width + 10;
         g.fillStyle = m.k === "h" ? (m.lv >= 5 ? "rgba(20,4,24,.95)" : m.lv >= 4 ? "rgba(120,30,160,.94)" : "rgba(190,24,30,.94)") : "rgba(10,18,34,.78)"; box(g, m.x - tw / 2, m.y + 4, tw, 17, 5); g.fill(); g.fillStyle = "#fff"; g.fillText(tx, m.x, m.y + 13);
       }
     });
@@ -407,10 +479,11 @@
     var need = (show && D) || SEA.length;
     if (!need) { if (dirty && g) clear(); dirty = false; return; }
     var v = C.view, k = v.cx.toFixed(7) + v.cy.toFixed(7) + v.z.toFixed(4), moved = k !== vKey, gap = Math.max(1000 / FPS, cost * 3.2, slow > 45 ? Math.min(500, slow * 3) : 0); if (moved) movedT = now;   // 重い画面では間をあける
+    if (still && now - last > 500) dirty = true;   // 止まった絵の設定でも、名前が動いたらよける
     if (!moved && (still ? !dirty : now - last < gap)) return;
     if (!sheet()) return;
     var t0 = performance.now(), t = still ? 1234.5 : Date.now() / 1000 % 100000; vKey = k; dirty = false; last = now; clear();
-    try { drawWaves(t); if (show && D) drawMarks(t); } catch (e) { window.SkyTenki.err = String(e && e.stack || e).slice(0, 300); }
+    try { seat(now); drawWaves(t); if (show && D) drawMarks(t); } catch (e) { window.SkyTenki.err = String(e && e.stack || e).slice(0, 300); }
     var c = performance.now() - t0; cost = cost ? cost * 0.85 + c * 0.15 : c;
   }
 
@@ -449,7 +522,7 @@
     }
   }, true);
   window.addEventListener("resize", function () { small = Math.min(window.innerWidth, window.innerHeight) <= 600; FPS = small ? 20 : 25; landKey = layoutKey = vKey = ""; });
-  window.SkyTenki = { boxes: function () { var o = []; try { if (C.view.z >= 6.5) waves.forEach(function (v) { if (v.x != null) o.push([v.x - 24, v.y - 9, v.x + 24, v.y + 10]); }); if (show && C.view.z >= 7.2) marks.forEach(function (m) { var n = (m.nm || "").length * 6 + 30; o.push([m.x - n, m.y + 3, m.x + n, m.y + 22]); }); } catch (e) { } return o; } /* KASANARI-20261229 */, set: set, reload: load, err: "", state: function () { return { show: show, mode: MODE, data: D && { obs: D.obs, n: D.n, st: D.st.length, warn: D.warn.length, ok: D.warn_ok }, marks: marks.map(function (m) { return m.k + ":" + m.nm; }), waves: waves.length, nami: Object.keys(ART).map(function (k) { return k + (ART[k].ok ? "" : "…") + (ART[k].e || ""); }).join(" "), land: !!landP, cost: +cost.toFixed(1), raf: +slow.toFixed(0), still: still, err: window.SkyTenki.err }; } };
+  window.SkyTenki = { yoke: function () { return yokeN; }, boxes: function () { var o = []; try { if (C.view.z >= 6.5) waves.forEach(function (v) { if (v.x != null) o.push([v.x - 24, v.y - 9, v.x + 24, v.y + 10]); }); if (show && C.view.z >= 7.2) marks.forEach(function (m) { var n = (m.nm || "").length * 6 + 30; o.push([m.x - n, m.y + 3, m.x + n, m.y + 22]); }); } catch (e) { } return o; } /* KASANARI-20261229 */, set: set, reload: load, err: "", state: function () { return { show: show, mode: MODE, data: D && { obs: D.obs, n: D.n, st: D.st.length, warn: D.warn.length, ok: D.warn_ok }, marks: marks.map(function (m) { return m.k + ":" + m.nm; }), waves: waves.length, nami: Object.keys(ART).map(function (k) { return k + (ART[k].ok ? "" : "…") + (ART[k].e || ""); }).join(" "), land: !!landP, cost: +cost.toFixed(1), raf: +slow.toFixed(0), still: still, err: window.SkyTenki.err }; } };
   setTimeout(addUi, 0); setInterval(function () { if (!btn) addUi(); else paint(); }, 5000);
   load(); setInterval(load, 300000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { load(); vKey = ""; } });

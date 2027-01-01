@@ -239,7 +239,7 @@
   function half(e) { var x = 0, y = 0; for (var i = 0; i < e.p.length; i += 2) { x = Math.max(x, Math.abs(e.p[i])); y = Math.max(y, Math.abs(e.p[i + 1])); } return [(x + e.r) * e.kk, (y + e.r) * e.kk]; }
   function drawTop() {
     var g = SkyCore.g(), i, e, k, a0 = g.globalAlpha; badges = []; boxes = []; g.save(); g.setLineDash([]); g.lineCap = "round"; g.textAlign = "left"; g.textBaseline = "middle";
-    boxes = boxF.slice(); [window.SkyEki, window.SkyTenki].forEach(function (o) { if (o && o.boxes) boxes = boxes.concat(o.boxes()); });
+    boxes = boxF.slice(); [window.SkyEki].forEach(/* YOKE-20270102 雪だるま・傘・波の札は、あちらが名前をよける */function (o) { if (o && o.boxes) boxes = boxes.concat(o.boxes()); });
     g.globalAlpha = 1;
     for (i = 0; i < out.length; i++) {   // ずらした絵：本当の場所の点と細い線
       e = out[i]; if (e.fix || e.keep) continue; var dx = e.X - e.x, dy = e.Y - e.y, d = Math.sqrt(dx * dx + dy * dy); if (d < 3 || inside(e, e.x, e.y, 0)) continue;
