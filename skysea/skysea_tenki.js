@@ -113,7 +113,7 @@
   var landP = null, landCv = null, landBusy = false;
   function loadLand() {
     if (landP || landBusy) return; landBusy = true;
-    fetch("tenki_art/land.json?v=1", { priority: "high" }).then(function (r) { return r.json(); }).then(function (j) {
+    fetch("tenki_art/land.json?v=2", { priority: "high" }).then(function (r) { return r.json(); }).then(function (j) {
       var p = new Path2D();   // 地球1周＝256 の座標
       j.r.forEach(function (a) { var x = 0, y = 0; for (var i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; if (i) p.lineTo(x / 1e4, y / 1e4); else p.moveTo(x / 1e4, y / 1e4); } p.closePath(); });
       landP = p; landKey = ""; dirty = true;
@@ -129,7 +129,7 @@
     var c = landCv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, landCv.width, landCv.height); if (!landP) return true;
     var s = k * 360 / 256;
     c.setTransform(s * dpr, 0, 0, s * dpr, (a[0] - 128 * s) * dpr, (a[1] - 128 * s) * dpr);
-    c.fillStyle = c.strokeStyle = "#000"; c.lineWidth = 1.4 / s; c.lineJoin = "round"; c.fill(landP, "nonzero"); c.stroke(landP);   // 線も引いて、市町村の境目のすき間をふさぐ
+    c.fillStyle = c.strokeStyle = "#000"; c.lineWidth = 1.4 / s; c.lineJoin = "round"; c.fill(landP, "nonzero"); c.stroke(landP);   // 線も引いて、海岸の細かいぎざぎざをふさぐ（陸の形は LAND2-20270101 で海岸線だけにした。町の境目のすき間はない）
     return true;
   }
   var landV = null, movedT = 0, holeOld = true, maskCv = null, hole = null, AIR = {};
