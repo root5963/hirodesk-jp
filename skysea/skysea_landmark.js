@@ -76,7 +76,7 @@
       for (var k = 0; k < placed.length; k++) { if (over(o.box, placed[k].box) > (FRONT ? 0.45 : 0.25)) { dots.push(o); return; } }
       placed.push(o);
     });
-    dots.forEach(function (o) { dot(g, o.q, false); hits.push({ x: o.q[0], y: o.q[1], r: 11, i: o.i }); });
+    dots.forEach(function (o) { if (window.SkyPack && SkyPack.pin) SkyPack.pin(o.q[0], o.q[1], 6); /* NAMAE-20270102 */ dot(g, o.q, false); hits.push({ x: o.q[0], y: o.q[1], r: 11, i: o.i }); });
     placed.sort(function (a, b) { return a.q[1] - b.q[1]; });   // 北（画面の上）から描き、手前（南）の絵が上に来る
     g.save(); g.imageSmoothingEnabled = true; try { g.imageSmoothingQuality = "high"; } catch (e) { }
     placed.forEach(function (o) {
@@ -86,7 +86,7 @@
       var cy = o.q[1] - o.ay * 0.5, hr = o.s * 0.5, gr = g.createRadialGradient(o.q[0], cy, hr * 0.2, o.q[0], cy, hr);   // RESTORE-20261213 絵の後ろに薄い明るい丸（電車・飛行機の多い所でも絵が浮いて見える）
       gr.addColorStop(0, "rgba(255,248,230,.62)"); gr.addColorStop(0.7, "rgba(255,240,210,.32)"); gr.addColorStop(1, "rgba(255,240,210,0)");
       g.shadowBlur = 0; g.beginPath(); g.arc(o.q[0], cy, hr, 0, Math.PI * 2); g.fillStyle = gr; g.fill();
-      if (FRONT) { g.beginPath(); g.arc(o.q[0], cy, hr * 0.92, 0, Math.PI * 2); g.fillStyle = "rgba(14,20,34,.74)"; g.fill(); g.lineWidth = Math.max(1.5, o.s * 0.03); g.strokeStyle = "rgba(255,210,122,.9)"; g.stroke(); }   // LMFRONT 暗い丸の台と金の縁（少し透ける）
+      if (FRONT) { if (window.SkyPack && SkyPack.pin) SkyPack.pin(o.q[0], cy, hr * 0.92); g.beginPath(); g.arc(o.q[0], cy, hr * 0.92, 0, Math.PI * 2); g.fillStyle = "rgba(14,20,34,.74)"; g.fill(); g.lineWidth = Math.max(1.5, o.s * 0.03); g.strokeStyle = "rgba(255,210,122,.9)"; g.stroke(); }   // LMFRONT 暗い丸の台と金の縁（少し透ける）
       g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = Math.max(4, o.s * 0.06);   // 0613 にぎやかな地図の上でも絵の輪郭が分かるよう薄い影
       g.drawImage(im, o.q[0] - o.ax, o.q[1] - o.ay, o.s, o.s);
       hits.push({ x: o.q[0], y: o.q[1] - o.ay * 0.5, r: Math.max(14, o.s * 0.42), i: o.i });

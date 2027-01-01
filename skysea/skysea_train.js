@@ -571,6 +571,7 @@
     g.save();
     if (r > 9) { g.beginPath(); g.arc(q[0], q[1], r, 0, 6.2832); g.fillStyle = "rgba(30,136,229,.16)"; g.fill(); g.lineWidth = 1.5; g.strokeStyle = "rgba(30,136,229,.65)"; g.stroke(); }
     if (fix.hd != null) { g.save(); g.translate(q[0], q[1]); g.rotate(fix.hd * Math.PI / 180); g.beginPath(); g.moveTo(0, -22); g.lineTo(-9, -8); g.lineTo(9, -8); g.closePath(); g.fillStyle = "rgba(30,136,229,.85)"; g.fill(); g.restore(); }
+    if (window.SkyPack && SkyPack.pin) SkyPack.pin(q[0], q[1], 10);   // NAMAE-20270102 現在地の点
     g.beginPath(); g.arc(q[0], q[1], 8, 0, 6.2832); g.fillStyle = "#1e88e5"; g.strokeStyle = "#ffffff"; g.lineWidth = 3; g.fill(); g.stroke();
     g.restore();
     C.label(q[0] + 14, q[1] + 4, "現在地 ±" + Math.round(fix.acc) + "m", 12, true);
@@ -614,7 +615,7 @@
     if (r > 20) { g.setLineDash([8, 6]); g.lineWidth = 1.6; g.strokeStyle = "rgba(120,180,255,.85)"; g.beginPath(); g.arc(q[0], q[1], r, 0, 6.2832); g.stroke(); g.setLineDash([]); }
     if (!fixLive()) {
       g.beginPath(); g.arc(q[0], q[1], 15, 0, 6.2832); g.fillStyle = "rgba(66,165,245,.25)"; g.fill();
-      g.beginPath(); g.arc(q[0], q[1], 6.5, 0, 6.2832); g.fillStyle = me ? "#42a5f5" : "#ffb74d"; g.strokeStyle = "#ffffff"; g.lineWidth = 2; g.fill(); g.stroke();
+      if (window.SkyPack && SkyPack.pin) SkyPack.pin(q[0], q[1], 8); g.beginPath(); g.arc(q[0], q[1], 6.5, 0, 6.2832); g.fillStyle = me ? "#42a5f5" : "#ffb74d"; g.strokeStyle = "#ffffff"; g.lineWidth = 2; g.fill(); g.stroke();
     }
     g.restore();
     if (!fixLive()) C.label(q[0] + 12, q[1] + 4, me ? (meSrc === "携帯の足あとの記録" ? "足あとの最後の位置" : "現在地") : "えらんだ地域", 12, true);

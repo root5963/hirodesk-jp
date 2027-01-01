@@ -34,7 +34,7 @@
   function z() { return window.SkyCore ? SkyCore.view.z : 5; }
   function layer(k, d) { L[k] = d; }
   function begin(w, h, gc) {
-    W = w; H = h; boxF = []; lates = []; prevL = lateB; lateB = []; smN = {}; texts = []; ps = null; lastX = null; pri = 3; if (gc) { cap(gc); capOn = on; } ink = { t: [], b: [], l: [] }; now = performance.now(); dt = lastT ? Math.min(0.3, Math.max(0.004, (now - lastT) / 1000)) : 0.016; lastT = now; frame++;
+    W = w; H = h; boxF = []; lates = []; prevL = lateB; lateB = []; smN = {}; texts = []; ps = null; pnL = []; pnC = {}; pnA = null; tops = []; pins = []; lastX = null; pri = 3; if (gc) { cap(gc); capOn = on; } ink = { t: [], b: [], l: [] }; now = performance.now(); dt = lastT ? Math.min(0.3, Math.max(0.004, (now - lastT) / 1000)) : 0.016; lastT = now; frame++;
     cur = []; ids = {}; tags = []; need = false; unk = 0;
     if (frame % 400 === 0) { for (var k in st) if (now - st[k].t > 60000) delete st[k]; slot = {}; }
   }
@@ -51,17 +51,73 @@
     for (var v = 0; v < prevL.length; v++) if (x0 < prevL[v][2] && x0 + w > prevL[v][0] && cy - fs * 0.6 < prevL[v][3] && cy + fs * 0.6 > prevL[v][1]) return true; return false;
   }
   var ink = { t: [], b: [], l: [] };   // INK-20270102 この1コマで描いた字・札・線。波の絵（skysea_tenki.js）が、この形どおりに波を抜く（海の上の字を薄くしない）
+  // ---- 地名（NAMAE-20270102 Hiro 2:41「点や印の下に隠れる名前を横へずらす」） ----
+  //   ・地名を書く間（place）に字の場所を覚え、1コマの終わりに、動かない印・ほかの地名・名所の札とぶつからない、いちばん近い場所を決める
+  //   ・乗り物は動くので、3秒より長く名前の上にいる時だけよける。元の場所が空いたら戻る（行ったり来たりしないよう、間をあける）
+  var PN = {}, pnL = [], pnC = {}, pnT = 0, pnA = null, tops = [], pnI = {}, pins = [];
+  function pin(x, y, r) { if (capOn) { if (r > 12) r *= 0.9; pins.push([x - r, y - r, x + r, y + r]); } }   // 地名だけがよける印（空港の点・現在地の点・名所の点と絵）
+  var CAND = (function () { var a = [], r, q; for (r = 5; r <= 84; r += r < 24 ? 3 : r < 44 ? 5 : 8) for (q = 0; q < 16; q++) { var c = Math.cos(q * Math.PI / 8), s = Math.sin(q * Math.PI / 8); a.push([c * r, s * r, r * (1 + 0.12 * Math.abs(c))]); } return a.sort(function (x, y) { return x[2] - y[2]; }); })();
+  function pnAdd(gc, t, x, y) {   // 地名の1行を受け取る。今のずらし方を返す
+    var tr = gc.getTransform(), dpr = gc.canvas.width / W; if (Math.abs(tr.b) > 1e-6 || Math.abs(tr.a - dpr) >= 0.01) return null;
+    var f = gc.font, fs = +(/([\d.]+)px/.exec(f) || [0, 12])[1], w = tw(gc, t, f), al = gc.textAlign, bl = gc.textBaseline, X = tr.e / dpr + x, Y = tr.f / dpr + y;
+    var x0 = al === "center" ? X - w / 2 : al === "right" || al === "end" ? X - w : X, cy = bl === "middle" ? Y : bl === "top" ? Y + fs * 0.55 : bl === "bottom" ? Y - fs * 0.55 : Y - fs * 0.35, l = pnL.length ? pnL[pnL.length - 1] : null;
+    if (l && !l.dotN && l.f === f && Math.abs(l.ax - X) < 0.5 && cy - l.cy > 2 && cy - l.cy < fs * 1.3) { l.b[0] = Math.min(l.b[0], x0); l.b[2] = Math.max(l.b[2], x0 + w); l.b[3] = cy + fs * 0.56; l.cy = cy; return l.s; }   // 2行に分けた名前は、いっしょに動かす
+    var n = pnC[t] = (pnC[t] || 0) + 1, k = t + "#" + n, s = PN[k], dot = pnA && Math.abs(pnA[0] - X) < 30 && Math.abs(pnA[1] - cy) < 34 ? pnA : null; if (l) l.dotN = 1;
+    if (!s) s = PN[k] = { ox: 0, oy: 0, tx: 0, ty: 0, at: -1e9, cv: 0, neu: true, top: 0 };
+    s.t = now; var e = 1 - Math.exp(-dt / 0.16), d = s.tx - s.ox; if (Math.abs(d) > 0.15) { s.ox += d * e; need = true; } else s.ox = s.tx; d = s.ty - s.oy; if (Math.abs(d) > 0.15) { s.oy += d * e; need = true; } else s.oy = s.ty;
+    pnL.push({ k: k, s: s, f: f, ax: X, cy: cy, b: [x0, cy - fs * 0.56, x0 + w, cy + fs * 0.56], dot: dot, sea: /italic/.test(f) }); pnA = null; return s;
+  }
+  function lap(a, b) { var w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); return w > 0 && h > 0 ? w * h : 0; }
+  function names(snap) {
+    if (!pnL.length || (!snap && now - pnT < Math.max(130, (pnI.ms || 0) * 25))) return; pnT = now; var t0 = performance.now(), M = [], put = [], rest = [], i, mv = 0, tp = 0, lf = 0;
+    boxF.forEach(function (b) { if (!b.n && b[2] > -60 && b[0] < W + 60 && b[3] > -40 && b[1] < H + 40) M.push(b); });
+    M = M.concat(pins); pnL.forEach(function (L) { if (L.dot) M.push([L.dot[0] - L.dot[2], L.dot[1] - L.dot[2], L.dot[0] + L.dot[2], L.dot[1] + L.dot[2]]); });
+    function veh(b) { var h = false; near(outG, (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, Math.max(b[2] - b[0], b[3] - b[1]) / 2, function (e) { if (hitRect(e, b)) { h = true; return false; } }); return h; }
+    function at(L, dx, dy, g) { var b = L.b; return [b[0] + dx - g, b[1] + dy - g, b[2] + dx + g, b[3] + dy + g]; }
+    function any(l, b) { for (var i = 0; i < l.length; i++) { var q = l[i]; if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) return true; } return false; }
+    function set(L, dx, dy, top) { var s = L.s; if (s.tx !== dx || s.ty !== dy) { s.at = now; s.tx = dx; s.ty = dy; need = true; } s.top = top; if (snap || s.neu) { s.ox = dx; s.oy = dy; } s.neu = false; if (dx || dy) mv++; if (top) tp++; put.push(at(L, dx, dy, 1.5)); }
+    for (i = 0; i < pnL.length; i++) {   // まず、今の場所のままでよい名前
+      var L = pnL[i], s = L.s, hm = !s.tx && !s.ty, fr = s.neu || snap, c0 = at(L, s.tx, s.ty, -1), v = veh(c0), h0 = at(L, 0, 0, hm ? -1 : 2);
+      if (!v) s.cv = 0; else if (!s.cv) s.cv = fr ? now - 9999 : now; L.v = !!s.cv && now - s.cv > 3000; if (L.v && !fr && now - s.at < 6000) L.v = false;
+      if (!any(M, h0) && !any(put, h0) && (hm ? !L.v : now - s.at > 1200 && (!s.bv || now - s.at > 15000) && !veh(at(L, 0, 0, 3)))) { s.bv = 0; set(L, 0, 0, 0); }
+      else if (!hm && !s.top && !L.v && !any(M, c0) && !any(put, c0)) set(L, s.tx, s.ty, 0);
+      else rest.push(L);
+    }
+    rest.forEach(function (L) {
+      var s = L.s, lim = L.sea ? 84 : L.dot ? 40 : 54, R = lim + 8, far = at(L, 0, 0, R), m = M.filter(function (b) { return lap(far, b) > 0; }), p = put.filter(function (b) { return lap(far, b) > 0; }), best = null, bs = 1e18, j, k, c, b, v;
+      if (s.top && !s.neu && !snap && now - s.at < 1200) { set(L, s.tx, s.ty, 1); return; }
+      for (k = 0; k < 2; k++) for (j = -1; j < CAND.length; j++) {   // 1回目は乗り物もよける。2回目は動かない物だけ
+        c = j < 0 ? [0, 0, 0] : CAND[j]; if (c[2] > lim) break; b = at(L, c[0], c[1], j < 0 ? 0 : 1.5); if (j >= 0 && (b[0] < 2 || b[2] > W - 2) && L.b[0] > 2 && L.b[2] < W - 2) continue;
+        if (any(m, b) || any(p, b)) continue; if (!k && veh(b)) continue; s.bv = L.v ? 1 : 0; if (!k) s.cv = 0; set(L, c[0], c[1], 0); return;
+      }
+      for (j = -1; j < CAND.length; j++) {   // どこにも空きがない：いちばん重ならない近い所で、印の上に書く
+        c = j < 0 ? [0, 0, 0] : CAND[j]; if (c[2] > Math.min(lim, 30)) break; b = at(L, c[0], c[1], 0); v = c[2] * 1.5; m.forEach(function (q) { v += lap(b, q); }); p.forEach(function (q) { v += lap(b, q) * 6; }); if (v < bs - 12) { bs = v; best = c; }
+      }
+      if (!s.neu && !snap && s.top) { b = at(L, s.tx, s.ty, 0); v = 0; m.forEach(function (q) { v += lap(b, q); }); p.forEach(function (q) { v += lap(b, q) * 6; }); if (v < bs + 60) best = [s.tx, s.ty]; }
+      set(L, best[0], best[1], 1);
+    });
+    if (frame % 200 < 3) for (var q in PN) if (now - PN[q].t > 20000) delete PN[q];
+    pnL.forEach(function (L) { var b = at(L, L.s.tx, L.s.ty, -1); if (!L.s.top && any(M, b)) lf++; });
+    var nn = 0; for (i = 0; i < put.length; i++) for (var j = i + 1; j < put.length; j++) { var A = put[i], B = put[j]; if (A[0] + 2 < B[2] - 2 && A[2] - 2 > B[0] + 2 && A[1] + 2 < B[3] - 2 && A[3] - 2 > B[1] + 2) nn++; }
+    var b0 = 0; pnL.forEach(function (L) { if (any(M, at(L, 0, 0, -1))) b0++; }); pnI = { n: pnL.length, home: b0, moved: mv, top: tp, left: lf, pair: nn, ms: +(performance.now() - t0).toFixed(1) };
+  }
   function cap(gc) {
     if (gc._pack) return; gc._pack = 1; var P = CanvasRenderingContext2D.prototype;
-    gc.strokeText = function (t, x, y) { if (!capOn || (place && !cov(gc, String(t), x, y))) return P.strokeText.apply(gc, arguments); if (place) return; ps = { t: String(t), x: x, y: y }; };
+    gc.arc = function (x, y, r) { if (place && capOn) { var q = gc.getTransform(), d = gc.canvas.width / W; pnA = [(q.a * x + q.e) / d, (q.d * y + q.f) / d, r + 1.5]; } return P.arc.apply(gc, arguments); };   // 地名に付く町の点
+    gc.strokeText = function (t, x, y) {
+      if (!capOn) return P.strokeText.apply(gc, arguments);
+      if (place) { var s = pnAdd(gc, String(t), x, y), ox = s ? s.ox : 0, oy = s ? s.oy : 0; ps = { t: String(t), x: x, y: y, s: s, lw: gc.lineWidth, ss: gc.strokeStyle }; if (!(s && s.top) && !cov(gc, String(t), x + ox, y + oy)) P.strokeText.call(gc, t, x + ox, y + oy); return; }
+      ps = { t: String(t), x: x, y: y };
+    };
     gc.fillText = function (t, x, y) {
       if (!capOn) return P.fillText.apply(gc, arguments);
-      t = String(t); var tr = gc.getTransform(), k = tr.a || 1, dpr = gc.canvas.width / W, plain = Math.abs(tr.b) < 1e-6 && Math.abs(tr.c) < 1e-6 && tr.a > 0 && Math.abs(tr.a - dpr) < 0.01, f = gc.font, st0 = ps && ps.t === t && ps.x === x && ps.y === y; ps = null;
+      t = String(t); var tr = gc.getTransform(), k = tr.a || 1, dpr = gc.canvas.width / W, plain = Math.abs(tr.b) < 1e-6 && Math.abs(tr.c) < 1e-6 && tr.a > 0 && Math.abs(tr.a - dpr) < 0.01, f = gc.font, st0 = ps && ps.t === t && ps.x === x && ps.y === y, sN = st0 && place && plain ? ps : null; ps = null; if (sN && sN.s) { x += sN.s.ox; y += sN.s.oy; }
       if (!plain) return P.fillText.apply(gc, arguments);
       var fs = +(/([\d.]+)px/.exec(f) || [0, 12])[1], w = tw(gc, t, f), al = gc.textAlign, bl = gc.textBaseline, X = tr.e / dpr + x, Y = tr.f / dpr + y;
       var x0 = al === "center" ? X - w / 2 : al === "right" || al === "end" ? X - w : X, cy = bl === "middle" ? Y : bl === "top" ? Y + fs * 0.55 : bl === "bottom" ? Y - fs * 0.55 : Y - fs * 0.35, c = opaque(gc.fillStyle);
       if (!st0 && !place) { P.fillText.apply(gc, arguments); if (t) ink.b.push([x0 - 5, cy - fs * 0.5 - 4, x0 + w + 5, cy + fs * 0.5 + 4]); if (t) boxF.push([x0 - 5, cy - fs * 0.5 - 4, x0 + w + 5, cy + fs * 0.5 + 4]); return; }
-      if (place) { for (var v = 0; v < prevL.length; v++) if (x0 < prevL[v][2] && x0 + w > prevL[v][0] && cy - fs * 0.6 < prevL[v][3] && cy + fs * 0.6 > prevL[v][1]) return; var c0 = gc.fillStyle, a0 = gc.globalAlpha; gc.fillStyle = c; gc.globalAlpha = 1; P.fillText.apply(gc, arguments); ink.t.push([t, f, x0, cy, w]); gc.fillStyle = c0; gc.globalAlpha = a0; boxF.push([x0 - 2, cy - fs * 0.6, x0 + w + 2, cy + fs * 0.6]); return; }
+      if (place && sN && sN.s && sN.s.top) { tops.push([t, f, x0, cy, w, c, sN.lw, sN.ss]); var bT = [x0 - 2, cy - fs * 0.6, x0 + w + 2, cy + fs * 0.6]; bT.n = 1; boxF.push(bT); return; }
+      if (place) { for (var v = 0; v < prevL.length; v++) if (x0 < prevL[v][2] && x0 + w > prevL[v][0] && cy - fs * 0.6 < prevL[v][3] && cy + fs * 0.6 > prevL[v][1]) return; var c0 = gc.fillStyle, a0 = gc.globalAlpha; gc.fillStyle = c; gc.globalAlpha = 1; P.fillText.call(gc, t, x, y); ink.t.push([t, f, x0, cy, w]); gc.fillStyle = c0; gc.globalAlpha = a0; var bN = [x0 - 2, cy - fs * 0.6, x0 + w + 2, cy + fs * 0.6]; bN.n = 1; boxF.push(bN); return; }
       if (!t || X < -300 || X > W + 300 || Y < -40 || Y > H + 40) return;
       var ln = { t: t, f: f, fs: fs, c: c, w: w }, q = lastX;
       if (q && q.al === al && q.p === pri && Math.abs(q.ax - X) < 1 && cy - q.cy > 8 && cy - q.cy <= 19) { q.l.push(ln); q.cy = cy; q.h = cy + fs * 0.6 - q.y0; q.w = Math.max(q.w, w); q.x0 = Math.min(q.x0, x0); return; }
@@ -189,9 +245,9 @@
   function finish(last) {
     capOn = false; if (!on) return false;
     var big = zS == null || Math.abs(z() - zS) > 0.12 || unk > Math.max(6, cur.length * 0.25), due = unk > 0 || now - solT > Math.max(70, cost * 14);
-    if (!last && big && cur.length) { solve(true); solve(true); return true; }
+    if (!last && big && cur.length) { solve(true); solve(true); members(); names(true); return true; }
     if (!last && due) solve(false);
-    members(); drawTop();
+    members(); names(false); drawTop();
     if (need) { if (window.SkyReal && SkyReal.want) SkyReal.want(45); else if (window.SkyCore) SkyCore.redraw(); }
     return false;
   }
@@ -247,6 +303,7 @@
       g.beginPath(); g.arc(e.x, e.y, 2.4, 0, 6.2832); g.fillStyle = "#ffe27a"; g.fill(); g.lineWidth = 1; g.strokeStyle = "rgba(8,14,24,.9)"; g.stroke();
     }
     lates.forEach(function (f) { try { f(); } catch (er) { } }); ink.b = ink.b.concat(lateB); g.textAlign = "left"; g.textBaseline = "middle";
+    tops.forEach(function (T) { g.font = T[1]; g.lineJoin = "round"; g.lineWidth = T[6]; g.strokeStyle = T[7]; g.strokeText(T[0], T[2], T[3]); g.fillStyle = T[5]; g.fillText(T[0], T[2], T[3]); ink.t.push([T[0], T[1], T[2], T[3], T[4]]); });   // 空いた所がない地名は、印の上に書く
     var zz = z(), bf = "700 " + (zz < 7 ? 10 : 11) + "px " + FONT, hh = zz < 7 ? 13 : 15;
     var by = {}, all = [], seen = {}; for (i = 0; i < out.length; i++) by[out[i].key] = out[i];
     tags.forEach(function (T) { e = by[T.key]; if (!e) return; var wd = 0, th = 0; T.l.forEach(function (n) { n.f = (n.wt || "600") + " " + n.fs + "px " + FONT; n.w = tw(g, n.t, n.f); wd = Math.max(wd, n.w); th += n.fs + 3; }); all.push({ k: "t" + T.key, l: T.l, w: wd, h: th, big: T.big, p: T.p, e: e }); });
@@ -313,5 +370,5 @@
   function textOver() { var n = 0, l = [], mk = 0; for (var i = 0; i < boxes.length; i++) for (var j = i + 1; j < boxes.length; j++) { var a = boxes[i], b = boxes[j]; if (a.m && b.m) continue; if (a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1] && a[2] > 0 && a[0] < W && a[3] > 0 && a[1] < H) { if (a.m || b.m) { mk++; continue; } n++; if (l.length < 6) l.push([a.map(Math.round), b.map(Math.round)]); } } return { boxes: boxes.length, over: n, mark: mk, list: l }; }
   // 確かめ用：いま描いてある絵どうしの重なりを数える
   function check(g) { var n = 0, l = [], i, j; for (i = 0; i < out.length; i++) for (j = i + 1; j < out.length; j++) { var a = out[i], b = out[j]; if (a.X < -10 || a.Y < -10 || a.X > W + 10 || a.Y > H + 10) continue; if (over(a, a.X, a.Y, a.kk, b, b.X, b.Y, b.kk, g || 0)) { n++; if (l.length < 12) l.push([a.key, b.key, Math.round(a.X), Math.round(a.Y)]); } } return { over: n, list: l, info: info, badges: badges.length, all: cur.length, out: out.length, sum: out.reduce(function (s, e) { return s + cnt(e); }, 0), put: cur.reduce(function (s, e) { return s + 1 + (e.more ? e.more.length : 0); }, 0), text: textOver() }; }
-  window.SkyPack = { on: function () { return on; }, ink: function () { return on ? { t: ink.t, b: window.SkyEki && SkyEki.list().length ? ink.b.concat(SkyEki.boxes()) : ink.b, l: ink.l, m: boxF.filter(function (b) { return b.m; }), v: out } : null; }, set: function (v) { on = !!v; st = {}; zS = null; close(); SkyCore.redraw(); }, layer: layer, begin: begin, put: put, tag: tag, boxed: boxed, block: block, late: late, small: small, pri: function (n) { pri = n; lastX = null; }, place: function (v) { place = !!v; }, finish: finish, pick: pick, hit: hit, badge: badge, open: open, blocked: blocked, check: check, info: function () { return info; }, out: function () { return out; }, badges: function () { return badges; } };
+  window.SkyPack = { on: function () { return on; }, pin: pin, names: function (l) { return l ? pnL.map(function (L) { return [L.k, Math.round(L.s.tx), Math.round(L.s.ty), L.s.top, Math.round(L.ax), Math.round(L.cy)]; }) : pnI; }, ink: function () { return on ? { t: ink.t, b: window.SkyEki && SkyEki.list().length ? ink.b.concat(SkyEki.boxes()) : ink.b, l: ink.l, m: boxF.filter(function (b) { return b.m; }), v: out } : null; }, set: function (v) { on = !!v; st = {}; zS = null; close(); SkyCore.redraw(); }, layer: layer, begin: begin, put: put, tag: tag, boxed: boxed, block: block, late: late, small: small, pri: function (n) { pri = n; lastX = null; }, place: function (v) { place = !!v; }, finish: finish, pick: pick, hit: hit, badge: badge, open: open, blocked: blocked, check: check, info: function () { return info; }, out: function () { return out; }, badges: function () { return badges; } };
 })();

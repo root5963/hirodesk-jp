@@ -175,7 +175,7 @@ details.mini[open]>summary::after{content:"▾"}
 <button type="button" id="dayB" title="地図の明るさを切り替え（自動＝日の出・日の入りに合わせる → 昼 → 明るい地図 → 夜）">昼夜：自動</button>
 </div>
 <div id="attr">地図 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors・<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>・<a href="https://github.com/gsi-cyberjapan/optimal_bvmap" target="_blank" rel="noopener">国土地理院最適化ベクトルタイル</a>（バスを乗せる道、加工）・<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>・<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> ／ 飛行機 <a href="https://adsb.lol/" target="_blank" rel="noopener">ADSB.lol</a>（<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>） ／ 注意空域 <a href="https://www.easa.europa.eu/en/domains/air-operations/czibs" target="_blank" rel="noopener">EASA</a> ／ 空港の天気 <a href="https://aviationweather.gov/" target="_blank" rel="noopener">NOAA/NWS</a></div>
-<script src="skysea_crowd.js?v=20270101k"></script><script src="skysea_pack.js?v=20270102yoke2"></script><script src="skysea_shapes.js?v=20261215ak"></script><script src="skysea_planepath.js?v=20261229veh"></script>
+<script src="skysea_crowd.js?v=20270101k"></script><script src="skysea_pack.js?v=20270102namae"></script><script src="skysea_shapes.js?v=20261215ak"></script><script src="skysea_planepath.js?v=20261229veh"></script>
 <script src="aprs_sprite.js?v=20261124a"></script>
 <script>
 (function () {
@@ -548,6 +548,7 @@ function drawWx() {
       var a = (r[5] + 180) * Math.PI / 180, L = 7 + Math.min(30, r[6] * 0.9);
       g.beginPath(); g.moveTo(s[0], s[1]); g.lineTo(s[0] + Math.sin(a) * L, s[1] - Math.cos(a) * L); g.lineWidth = 2; g.strokeStyle = "rgba(220,235,255,.8)"; g.stroke();
     }
+    if (window.SkyPack && SkyPack.pin) SkyPack.pin(s[0], s[1], 7);   // NAMAE-20270102 空港の点の上に名前を置かない
     if (warn) { var pu = 0.5 + 0.5 * Math.sin(Date.now() / 300); g.beginPath(); g.arc(s[0], s[1], 9 + pu * 4, 0, 6.2832); g.lineWidth = 2; g.strokeStyle = "rgba(255,170,60," + (0.5 + 0.4 * pu) + ")"; g.stroke(); }
     g.beginPath(); g.arc(s[0], s[1], big ? 5.5 : 4.5, 0, 6.2832); g.fillStyle = col; g.fill(); g.lineWidth = 1.5; g.strokeStyle = "rgba(5,8,14,.9)"; g.stroke();
     if (big || warn) {
@@ -2037,7 +2038,7 @@ window.__skysea = { cost: function () { return { draw: drawCost, showZ: showZ, w
 
 <script src="skysea_realsize.js?v=20261229veh"></script><script src="skysea_bus.js?v=20270101k"></script>
 <script src="skysea_jpbus.js?v=20270101k"></script><script src="skysea_busroad.js?v=20261229veh"></script>
-<script src="pub_rail.js?v=20261228eki"></script><script src="pub_raillive.js?v=20261231a"></script><script src="skysea_train.js?v=20261229veh"></script>
+<script src="pub_rail.js?v=20261228eki"></script><script src="pub_raillive.js?v=20261231a"></script><script src="skysea_train.js?v=20270102namae"></script>
 
 
 
@@ -2059,7 +2060,7 @@ window.__skysea = { cost: function () { return { draw: drawCost, showZ: showZ, w
 <script src="skysea_zbgroup.js?v=20261215fit3"></script>
 
 
-<script src="skysea_eki.js?v=20270101k"></script><script src="skysea_landmark.js?v=20270101k"></script><script src="skysea_jma.js?v=20261221a"></script><script src="skysea_wave.js?v=20261231umib"></script><script src="skysea_tenki.js?v=20270102yoke2"></script><script src="skysea_usten.js?v=202612282140"></script><script src="skysea_inat.js?v=20261221a"></script>         
+<script src="skysea_eki.js?v=20270101k"></script><script src="skysea_landmark.js?v=20270102namae"></script><script src="skysea_jma.js?v=20261221a"></script><script src="skysea_wave.js?v=20261231umib"></script><script src="skysea_tenki.js?v=20270102yoke2"></script><script src="skysea_usten.js?v=202612282140"></script><script src="skysea_inat.js?v=20261221a"></script>         
 <script>(function () {   // 2026-11-24 色の見本（色の表 relief_palette.json からその場で描く）
   function go() {
     var R = window.HDRelief, c = document.getElementById("reliefLg"); if (!c) return;
